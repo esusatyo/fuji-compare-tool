@@ -1,4 +1,5 @@
 // Guide: the lightest APS-C cameras. Prose approved by the owner 2026-11-17.
+// Closing sentence about 2026 launches rewritten 2026-12-03 (X-T6, Z70), awaiting approval.
 'use strict';
 
 const BRAND_SERIES = { fujifilm: 1, canon: 2, sony: 3, nikon: 4 };
@@ -52,7 +53,7 @@ module.exports = {
       current: all.filter(c => c.current).slice(0, 6),
       years,
       lightestEver: all[0],
-      launches2026: all.filter(c => c.year === 2026).length,
+      launches2026: all.filter(c => c.year === 2026),
       xm5: cam('fujifilm', 'x-m5'),
       r100: cam('canon', 'eos-r100'),
       xs20: cam('fujifilm', 'x-s20'),
@@ -81,7 +82,8 @@ module.exports = {
       ['The lightest APS-C camera ever is lighter than any in the chart', s.lightestEver.weight < Math.min(...s.years.map(v => v.weight))],
       ['The X-M5 and EOS R100 weigh almost the same', Math.abs(s.xm5.weight - s.r100.weight) <= 5],
       ['The X-S20 is far heavier than the list and has IBIS', s.xs20.weight > s.current[s.current.length - 1].weight + 50 && s.xs20.ibis],
-      ['No APS-C camera has launched in 2026 yet', s.launches2026 === 0],
+      ['The only 2026 APS-C cameras are the X-T6 and Z70, both heavier than everything in the list',
+        s.launches2026.map(c => c.id).sort().join() === 'x-t6,z70' && s.launches2026.every(c => c.weight > s.current[s.current.length - 1].weight)],
     ];
   },
 
@@ -144,7 +146,7 @@ ${chart}
 
 <h2>How we weighed them</h2>
 <p>Weights are each maker's published figure with battery and memory card. We count every APS-C mirrorless camera in our database from Canon, Fujifilm, Leica, Nikon, Sigma and Sony, ${s.count} in all.</p>
-<p>Canon's retired EOS M cameras aren't in the database, so they aren't in the chart. ${s.launches2026 ? '' : 'No new APS-C cameras have launched in 2026 so far.'}</p>`;
+<p>Canon's retired EOS M cameras aren't in the database, so they aren't in the chart. The chart stops at 2025. The Fujifilm X-T6 and Nikon Z70 were announced in December 2026, and both weigh more than anything in the list above.</p>`;
   },
 };
 
