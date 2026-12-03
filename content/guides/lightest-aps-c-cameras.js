@@ -1,5 +1,5 @@
 // Guide: the lightest APS-C cameras. Prose approved by the owner 2026-11-17.
-// Closing sentence about 2026 launches rewritten 2026-12-03 (X-T6, Z70), awaiting approval.
+// Closing sentence about 2026 launches rewritten 2026-12-03 (X-T6, Z70), approved by the owner.
 'use strict';
 
 const BRAND_SERIES = { fujifilm: 1, canon: 2, sony: 3, nikon: 4 };

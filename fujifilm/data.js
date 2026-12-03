@@ -460,14 +460,13 @@ const CAMERAS = {
     productUrl:'https://www.fujifilm-x.com/global/products/cameras/x-t6/',
     imageUrl:'https://fujifilm-x.b-cdn.net/wp-content/uploads/2026/12/X-T6_front_XF16-55_black_thumb_ac82af1.webp?width=400',
     imageSource: { url:'https://www.fujifilm-x.com/global/products/cameras/', tier:'T1', title:'Fujifilm global camera list', note:'official product thumbnail, front view of the black body with an XF16-55mm attached; "X-T6" badge legible', date:'2026-12-03' },
-    prices:{USD:2099,AUD:3479,EUR:2099,GBP:1849,JPY:null,CAD:2729,SGD:2999},
+    // Pre-release: only prices from the maker's announcement or own store are stored (owner, 2026-12-03). Retailer pre-order SGD not used.
+    prices:{USD:2099,AUD:3479,EUR:2099,GBP:1849,JPY:null,CAD:2729,SGD:null},
     priceSource: [
       { url:'https://newsroom-us.fujifilm.com/press-releases/press-release-details/2026/Where-Tradition-Moves-Forward-Fujifilm-Introduces-FUJIFILM-X-T6-Mirrorless-Digital-Camera/default.aspx', tier:'T1', title:'Fujifilm North America press release', note:'MSRP $2,099.95 USD and $2,729.99 CAD, body only; expected late December 2026', date:'2026-12-03' },
       { url:'https://www.fujifilm.com/au/en/news/Mirrorless-digital-camera-FUJIFILM-X-T6', tier:'T1', title:'Fujifilm Australia press release', note:'AUD: RRP $3,479 body (including GST); release date TBC', date:'2026-12-03' },
       { url:'https://www.fujifilm-x.com/de-de/news/pressemitteilung-fujifilm-x-t6/', tier:'T1', title:'Fujifilm Germany press release', note:'EUR: UVP 2.099,- Euro, from mid December 2026', date:'2026-12-03' },
       { url:'https://eshop.fujifilm-x.com/uk/fujifilm-x-t6-body.html', tier:'T1', title:'Official FUJIFILM Store UK', note:'GBP £1,849.00 body', date:'2026-12-03' },
-      { url:'https://www.hardwarezone.com.sg/lifestyle/photography/fujifilm-x-t6-forte-chrome-camera-singapore-launch-price-preorder-promo', tier:'NEWS', title:'HardwareZone Singapore launch report', note:'SGD S$2,999 body, retail from 17 December', date:'2026-12-03' },
-      { url:'https://tkfoto.com.sg/products/fujifilm-x-t5-mirrorless-camera-free-gifts-copy', tier:'T3', title:'T K Foto Technic (Singapore) pre-order', note:'SGD 2999: listing titled "*PRE-ORDER* FujiFIlm X-T6" (the URL slug was copied from an X-T5 listing)', date:'2026-12-03' },
       { url:'https://www.bhphotovideo.com/c/product/2016921-REG/fujifilm_fuxt6b_fujifilm_x_t6_mirrorless_camera.html', tier:'T3', title:'B&H Photo Video listing', note:'USD pre-order listed at $2,099; est. ship 21 December', date:'2026-12-03' },
     ],
     specSources: [
@@ -1547,14 +1546,13 @@ const LENSES = {
     imageUrl:'https://fujifilm-x.b-cdn.net/wp-content/uploads/2026/12/xf50-140mm%E2%85%A1_product-list-1.jpg?width=400',
     imageSource: { url:'https://www.fujifilm-x.com/global/products/lenses/', tier:'T1', title:'Fujifilm global lens list', note:'official product thumbnail for the Mark II (no tripod collar, red badge)', date:'2026-12-03' },
     asin:null,
-    prices:{USD:1799,AUD:2749,EUR:1699,GBP:1499,JPY:null,CAD:2299,SGD:null},
+    // Pre-release: only prices from the maker's announcement or own store are stored (owner, 2026-12-03). Retailer pre-order GBP not used.
+    prices:{USD:1799,AUD:2749,EUR:1699,GBP:null,JPY:null,CAD:2299,SGD:null},
     priceIncomplete:true,
     priceSource: [
       { url:'https://newsroom-us.fujifilm.com/press-releases/press-release-details/2026/Fujifilm-Announces-FUJINON-XF50-140mmF2-8-R-LM-OIS-WR-II-Lens/default.aspx', tier:'T1', title:'Fujifilm North America press release', note:'MSRP $1,799.95 USD and $2,299.99 CAD; February 2027', date:'2026-12-03' },
       { url:'https://www.fujifilm.com/au/en/news/FUJIFILM-Australia-Launches-Fujinon-XF50-140mm', tier:'T1', title:'Fujifilm Australia press release', note:'AUD: RRP $2,749 (including GST); release date TBC', date:'2026-12-03' },
       { url:'https://www.fujifilm-x.com/de-de/news/pressemitteilung-fujinon-xf50-140mmf2-8-r-lm-ois-wr-ii/', tier:'T1', title:'Fujifilm Germany press release', note:'EUR: UVP 1.699,- Euro, from February 2027', date:'2026-12-03' },
-      { url:'https://harrisoncameras.co.uk/products/fujifilm-xf-50-140mm-f2-8-r-lm-ois-wr-ii-lens', tier:'T3', title:'Harrison Cameras (UK) pre-order', note:'GBP £1,499.00; not yet on the official FUJIFILM UK store', date:'2026-12-03' },
-      { url:'https://www.digitalcameraworld.com/cameras/lenses/fujifilm-xf-50-140mm-f-2-8-r-lm-ois-wr-ii-review', tier:'NEWS', title:'Digital Camera World hands-on', note:'launch price $1799.95 / £1,499', date:'2026-12-03' },
     ],
     productUrl:'https://www.fujifilm-x.com/global/products/lenses/xf50-140mmf28-r-lm-ois-wr-ii/',
   },

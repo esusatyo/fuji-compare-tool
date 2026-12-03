@@ -618,14 +618,12 @@ const CAMERAS = {
     productUrl:'https://shop.panasonic.com/products/lumix-shx1-6k-full-frame-open-gate-box-style-cinema-camera',
     imageUrl:'https://cdn.shopify.com/s/files/1/0724/5371/8324/files/lumix-2026-shx1-keyvisual-1-261023.png?width=500',
     imageSource: { url:'https://shop.panasonic.com/products/lumix-shx1-6k-full-frame-open-gate-box-style-cinema-camera', tier:'T1', title:'Panasonic US shop listing', note:'official product gallery, front view of the bare body; "SHX1" legible', date:'2026-12-03' },
-    prices:{USD:4699,AUD:7199,EUR:5199,GBP:4399,JPY:null,CAD:null,SGD:null},
+    // Pre-release: only prices from the maker's announcement or own store are stored (owner, 2026-12-03). Retailer pre-order EUR and GBP not used.
+    prices:{USD:4699,AUD:7199,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
     priceSource: [
       { url:'https://shop.panasonic.com/products/lumix-shx1-6k-full-frame-open-gate-box-style-cinema-camera', tier:'T1', title:'Panasonic US shop listing', note:'USD $4,699.99 body', date:'2026-12-03' },
       { url:'https://na.panasonic.com/news/panasonic-announces-the-lumix-shx1-the-first-compact-cinema-camera-in-lumix-history', tier:'T1', title:'Panasonic North America press release', note:'USD $4,699.99 body; availability January 2027', date:'2026-12-03' },
       { url:'https://www.panasonic.com/au/corporate/news/articles/panasonic-announces-the-lumix-shx1-the-first-compact-cinematic-camera-in-lumix-history.html', tier:'T1', title:'Panasonic Australia press release', note:'AUD: AU-SHX1GN body $7,199 RRP, from January 2027', date:'2026-12-03' },
-      { url:'https://www.foto-erhardt.com/video/camcorder/panasonic-lumix-shx1-housing.html', tier:'T3', title:'Foto Erhardt (Germany) pre-order', note:'EUR 5.199,00 €; no Panasonic euro price page found', date:'2026-12-03' },
-      { url:'https://www.wilkinson.co.uk/panasonic-lumix-shx1-cinema-camera-body/', tier:'T3', title:'Wilkinson Cameras (UK) pre-order', note:'GBP £4,399.00', date:'2026-12-03' },
-      { url:'https://camerajabber.com/photography-news/panasonic-lumix-shx1-price-specifications-and-availability-announced/', tier:'NEWS', title:'Camera Jabber launch report', note:'UK body price £4,399', date:'2026-12-03' },
     ],
     specSources: [
       { url:'https://panasonic.jp/dc/products/AU-SHX1/spec.html', tier:'T1', title:'Panasonic Japan official specifications (AU-SHX1)', note:'L-Mount, sensor, card slots, monitor, stabiliser, dimensions (excluding protrusions), weight 984 g body only (no internal battery), dust/drip resistance: none, Bluetooth 5.0, power by USB PD / DC (no battery charging)', date:'2026-12-03' },
