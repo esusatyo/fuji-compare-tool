@@ -1,19 +1,23 @@
 {
   "": {
-    "hash": "4b1f6f4dc857faa1",
-    "lastmod": "2026-12-03"
+    "hash": "6ce91c902f7e63f2",
+    "lastmod": "2026-12-04"
   },
   "about": {
-    "hash": "139924e85be09877",
-    "lastmod": "2026-12-03"
+    "hash": "18068c1f06302c92",
+    "lastmod": "2026-12-04"
   },
   "articles/": {
-    "hash": "4ae777d514fc9ef2",
-    "lastmod": "2026-11-18"
+    "hash": "7739c1f2a72e0a19",
+    "lastmod": "2026-11-21"
   },
   "articles/camera-specs-we-got-wrong-2026": {
-    "hash": "02f8ebc38c5f541e",
-    "lastmod": "2026-11-20"
+    "hash": "f91e8053457b4f9a",
+    "lastmod": "2026-11-22"
+  },
+  "articles/small-site-vs-spec-databases-2026": {
+    "hash": "7ec1df4e275538d1",
+    "lastmod": "2026-11-22"
   },
   "canon/": {
     "hash": "086b700c3d58664d",
@@ -158,6 +162,10 @@
   "leica/": {
     "hash": "5eb64874313ab018",
     "lastmod": "2026-11-26"
+  },
+  "methodology": {
+    "hash": "0801d8c9136b82e3",
+    "lastmod": "2026-12-04"
   },
   "mount/": {
     "hash": "3a367bd357bfed0c",
@@ -344,8 +352,8 @@
     "lastmod": "2026-11-17"
   },
   "privacy": {
-    "hash": "01023db3379f3d77",
-    "lastmod": "2026-12-03"
+    "hash": "721f5508e9bb6f39",
+    "lastmod": "2026-12-04"
   },
   "sigma/": {
     "hash": "b695854067f46bc5",
