@@ -379,6 +379,42 @@ const CAMERAS = {
   },
 
   /* ── Z APS-C (DX) ── */
+  'z70': {
+    // maxBurst: legacy single field like the other Nikon bodies. 20 fps = Continuous H (extended), electronic shutter, non-RAW (same on every Nikon page).
+    // Nikon USA gives 17 fps for the same mode with RAW / other shutters, Nikon Japan and UK give 10 fps. C30/C60/C120 are excluded (owner rule).
+    name:'Z70', series:'Z (APS-C)', mount:'z', year:2026, discontinued:false, preRelease:true,
+    tagline:'41MP DX with In-Body VR',
+    productUrl:'https://www.nikonusa.com/p/z70/2029/overview',
+    imageUrl:'https://images.cdn.us-central1.gcp.commercetools.com/f7c8f2bb-aff1-4581-a826-1ad2527be222/z70-front-7-WzES_J6y-large.png',
+    imageSource: { url:'https://www.nikonusa.com/p/z70/2029/overview', tier:'T1', title:'Nikon USA product page', note:'official product gallery, front view with the Z DX 16-50mm f/2.8 VR attached', date:'2026-12-03' },
+    prices:{USD:2199,AUD:3499,EUR:2499,GBP:2199,JPY:null,CAD:2999,SGD:null},
+    priceSource: [
+      { url:'https://www.nikonusa.com/p/z70/2029/overview', tier:'T1', title:'Nikon USA product page', note:'USD: "Starting at $2,199.95" (body)', date:'2026-12-03' },
+      { url:'https://www.nikon.com.au/products/cameras/mirrorless/z70-camera-kits', tier:'T1', title:'Nikon Australia store', note:'AUD: Z70 body only $3,499.00', date:'2026-12-03' },
+      { url:'https://www.nikon.de/de_DE/product/cameras/mirrorless/z70-VOA160AE', tier:'T1', title:'Nikon Germany store', note:'EUR 2.499,00 € body, pre-order, ships 17.12.2026 (Nikon France shows the same; Nikon Ireland shows €2,599, which some press quotes as the European price)', date:'2026-12-03' },
+      { url:'https://www.nikon.co.uk/en_GB/product/cameras/mirrorless/z70-VOA160AE', tier:'T1', title:'Nikon UK store', note:'GBP £2,199.00 body, pre-order, ships 17/12/2026', date:'2026-12-03' },
+      { url:'https://en.nikon.ca/p/z70/2029/overview', tier:'T1', title:'Nikon Canada product page', note:'CAD: "Starting at $2,999.00"', date:'2026-12-03' },
+    ],
+    specSources: [
+      { url:'https://www.nikonusa.com/p/z70/2029/overview', tier:'T1', title:'Nikon USA specifications', note:'sensor, viewfinder, monitor, video, card slots, Bluetooth 5.0, battery (Energy saving OFF: 350 viewfinder / 380 monitor), subject detection (9 types). Lists 594 g, which is the body alone', date:'2026-12-03' },
+      { url:'https://www.nikon.co.uk/en_GB/product/cameras/mirrorless/z70', tier:'T1', title:'Nikon UK technical specifications', note:'131.9 x 98.9 x 88.8 mm (72.5 mm grip to monitor; headline depth stored); 682 g with battery and card, 594 g body only', date:'2026-12-03' },
+      { url:'https://nij.nikon.com/products/lineup/mirrorless/z70/spec.html', tier:'T1', title:'Nikon Japan specifications', note:'dimensions and weight match the UK page; on sale 2026-12-25 in Japan (open price)', date:'2026-12-03' },
+      { url:'https://www.nikon.com/company/news/2026/1203_01/', tier:'T1', title:'Nikon press release (2026-12-03)', note:'announcement; first Nikon DX body with in-body VR (7.5 stops at centre, CIPA 2024). No dust or drip resistance claim on this or any Nikon page read, so weatherSealed is false', date:'2026-12-03' },
+    ],
+    sensorMP:41.0, sensorType:'APS-C (DX) BSI CMOS', processor:'EXPEED 7',
+    width:131.9, height:98.9, depth:88.8, weight:682, weatherSealed:false,
+    lcdSize:'3.2"', lcdDots:1040, lcdType:'Vari-angle',
+    evfType:'EVF', evfDots:3.69, evfMag:0.8,
+    faceDetection:true, subjectDetection:'9 types (People / Animals / Birds / Vehicles / Aircraft)',
+    ibis:true, ibisStops:7.5, maxBurst:20,
+    maxVideoRes:'8K / 60P RAW',
+    logVideo:true,
+    expeed:'EXPEED 7', nRaw:'8K', pixelShift:null, preCapture:true,
+    bluetooth:'5.0', wifi:true,
+    cardSlots:'1× CFexpress Type B + 1× SD UHS-II', batteryLife:380, batteryLifeLcd:380, batteryLifeEvf:350, usbCharging:true,
+    lensType:'Interchangeable', lensSpec:null,
+  },
+
   'z50-ii': {
     // evfMag is 35mm-equivalent site-wide (2026-09-27): Nikon's "Approx. 1.02x (50 mm lens at infinity)" (nikonusa.com) is native; / 1.5 DX crop = 0.68x 35mm-equivalent.
     name:'Z50 II', series:'Z (APS-C)', mount:'z', year:2024, discontinued:false,
@@ -517,14 +553,14 @@ const CAMERA_ORDER = [
   'z7-ii', 'z7', 'z6-ii', 'z6', 'z5',
   'zr',
   'zf', 'zfc',
-  'z50-ii', 'z50', 'z30',
+  'z70', 'z50-ii', 'z50', 'z30',
 ];
 
 const DROPDOWN_GROUPS = [
   { label: '── Z Full-Frame ──', ids: ['z9', 'z8', 'z6-iii', 'z5-ii', 'z5-iic', 'z7-ii', 'z7', 'z6-ii', 'z6', 'z5'] },
   { label: '── Z Cinema ──',     ids: ['zr'] },
   { label: '── Z Retro ──',      ids: ['zf', 'zfc'] },
-  { label: '── Z APS-C (DX) ──', ids: ['z50-ii', 'z50', 'z30'] },
+  { label: '── Z APS-C (DX) ──', ids: ['z70', 'z50-ii', 'z50', 'z30'] },
 ];
 
 // ─────────────────────────────────────────────
