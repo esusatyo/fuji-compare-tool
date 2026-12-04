@@ -525,7 +525,7 @@ const CAMERAS = {
     asin:'B084ZTV3QK',
     prices:{USD:1699,AUD:2999,EUR:1799,GBP:1549,JPY:219000,CAD:2199,SGD:2699},
     priceSource: [
-      { url:'https://www.photoreview.com.au/news/products/fujifilm-x-t4-camera-officially-announced/', tier:'NEWS', title:'Photo Review launch report', note:'AUD 2649 -> 2999: launch RRP $2,999 body, from April 2020. Fujifilm Australia launch release no longer online; the Fujifilm Australia store later listed the discontinued body at $2,399', date:'2026-12-04' },
+      { url:'https://www.photoreview.com.au/news/products/fujifilm-x-t4-camera-officially-announced/', tier:'NEWS', title:'Photo Review launch report', note:'AUD 2649 -> 2999: launch RRP $2,999 body, from April 2020. No Fujifilm Australia page with the launch price was found; the Fujifilm Australia store later listed the discontinued body at $2,399', date:'2026-12-04' },
       { url:'https://fujifilm-x.com/de-de/news/2020/0226_15445', tier:'T1', title:'Fujifilm Germany launch press release', note:'EUR 1699 -> 1799: UVP 1.799,- Euro body', date:'2026-12-04' },
       { url:'https://www.ephotozine.com/article/fujifilm-x-t4-officially-announced-with-ibis-34517', tier:'NEWS', title:'ePHOTOzine launch report', note:'GBP 1449 -> 1549: launch price £1,549.00 body', date:'2026-12-04' },
       { url:'https://www.provideocoalition.com/fujifilm-x-t4-a-stabilized-x-t3-with-new-video-options/', tier:'NEWS', title:'ProVideo Coalition launch report', note:'CAD 2299 -> 2199: manufacturer suggested retail price $1,699.95 USD and $2,199.99 CAD. USD no change. Fujifilm Canada launch release no longer online', date:'2026-12-04' },
