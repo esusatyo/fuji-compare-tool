@@ -454,6 +454,39 @@ const CAMERAS = {
   },
 
   /* ── X-T Series (Pro) ── */
+  'x-t6': {
+    name:'X-T6', series:'X-T', mount:'x', year:2026, discontinued:false, preRelease:true,
+    tagline:'Sixth-Gen Sensor, 8-Stop IBIS',
+    productUrl:'https://www.fujifilm-x.com/global/products/cameras/x-t6/',
+    imageUrl:'https://fujifilm-x.b-cdn.net/wp-content/uploads/2026/12/X-T6_front_XF16-55_black_thumb_ac82af1.webp?width=400',
+    imageSource: { url:'https://www.fujifilm-x.com/global/products/cameras/', tier:'T1', title:'Fujifilm global camera list', note:'official product thumbnail, front view of the black body with an XF16-55mm attached; "X-T6" badge legible', date:'2026-12-03' },
+    // Pre-release: only prices from the maker's announcement or own store are stored (owner, 2026-12-03). Retailer pre-order SGD not used.
+    prices:{USD:2099,AUD:3479,EUR:2099,GBP:1849,JPY:null,CAD:2729,SGD:null},
+    priceSource: [
+      { url:'https://newsroom-us.fujifilm.com/press-releases/press-release-details/2026/Where-Tradition-Moves-Forward-Fujifilm-Introduces-FUJIFILM-X-T6-Mirrorless-Digital-Camera/default.aspx', tier:'T1', title:'Fujifilm North America press release', note:'MSRP $2,099.95 USD and $2,729.99 CAD, body only; expected late December 2026', date:'2026-12-03' },
+      { url:'https://www.fujifilm.com/au/en/news/Mirrorless-digital-camera-FUJIFILM-X-T6', tier:'T1', title:'Fujifilm Australia press release', note:'AUD: RRP $3,479 body (including GST); release date TBC', date:'2026-12-03' },
+      { url:'https://www.fujifilm-x.com/de-de/news/pressemitteilung-fujifilm-x-t6/', tier:'T1', title:'Fujifilm Germany press release', note:'EUR: UVP 2.099,- Euro, from mid December 2026', date:'2026-12-03' },
+      { url:'https://eshop.fujifilm-x.com/uk/fujifilm-x-t6-body.html', tier:'T1', title:'Official FUJIFILM Store UK', note:'GBP £1,849.00 body', date:'2026-12-03' },
+      { url:'https://www.bhphotovideo.com/c/product/2016921-REG/fujifilm_fuxt6b_fujifilm_x_t6_mirrorless_camera.html', tier:'T3', title:'B&H Photo Video listing', note:'USD pre-order listed at $2,099; est. ship 21 December', date:'2026-12-03' },
+    ],
+    specSources: [
+      { url:'https://www.fujifilm-x.com/global/products/cameras/x-t6/specifications/', tier:'T1', title:'Fujifilm official specifications', note:'sensor, processor, dimensions, weight (578 g with battery and card; 497 g without), monitor, viewfinder, IBIS (8.0 centre / 7.5 periphery), burst (15 mechanical, 20 electronic at 1.29x), video, Bluetooth 5.3, film simulations. Battery = 590 Normal mode (the 770 figure is Economy mode, not used)', date:'2026-12-03' },
+      { url:'https://www.fujifilm-x.com/global/products/cameras/x-t6/', tier:'T1', title:'Fujifilm global product page', note:'weatherSealed: "maintains the same compact dimensions and weather-resistance as its predecessor"; dual SD card slots', date:'2026-12-03' },
+      { url:'https://www.fujifilm.com/jp/en/news/hq/14248', tier:'T1', title:'Fujifilm press release (2026-12-02)', note:'announced 2026-12-02, on sale from 2026-12-17', date:'2026-12-03' },
+      { url:'https://eshop.fujifilm-x.com/uk/fujifilm-x-t6-body.html', tier:'T1', title:'Official FUJIFILM Store UK', note:'usbCharging: box has a USB-C lead and "Charger not included", with the label "power required by the device 2.5 / 15W". The manual was not online yet; re-check', date:'2026-12-03' },
+    ],
+    sensorMP:40.2, sensorType:'X-Trans CMOS 6 HR', processor:'X-Processor 6',
+    width:129.5, height:91.0, depth:62.9, weight:578, weatherSealed:true,
+    lcdSize:'3.0"', lcdDots:1840, lcdType:'3-way Tilt',
+    evfType:'EVF', evfDots:3.69, evfMag:0.8,
+    faceDetection:true, subjectDetection:'Animal / Bird / Vehicle / Plane / Train',
+    ibis:true, ibisStops:8.0, maxBurst:20, maxBurstMech:15, maxBurstElec:20, maxBurstElecCrop:1.29,
+    maxVideoRes:'8K / 30P', logVideo:true,
+    xApp:true, bluetooth:'5.3', wifi:true,
+    cardSlots:'2× SD UHS-II', batteryLife:590, usbCharging:true,
+    lensType:'Interchangeable', lensSpec:null, filmSims:21,
+  },
+
   'x-t5': {
     name:'X-T5', series:'X-T', mount:'x', year:2022, discontinued:false,
     tagline:'40MP Stills-First Mirrorless',
@@ -902,7 +935,7 @@ const CAMERAS = {
 // Ordered list of camera IDs for dropdowns
 const CAMERA_ORDER = [
   'gfx100rf','gfx100s-ii','gfx100-ii','gfx50s-ii',
-  'x-half','x-e5','x-m5','x-t30iii','x100vi','x-t50','x-s20','x-h2s','x-h2','x-t5',
+  'x-half','x-e5','x-m5','x-t30iii','x100vi','x-t50','x-s20','x-h2s','x-h2','x-t6','x-t5',
   'x-pro3','x-t30ii','x-e4','x100v','x-t4','x-s10','x-t200',
   'x-t30','x-h1','x-t3','x-t100','x-e3','x100f','x-t20','x-pro2',
   'x-t10','x-t2','x-e2s','x100t','x-t1','x-e2','x100s','x-m1','x-e1',
@@ -911,7 +944,7 @@ const CAMERA_ORDER = [
 
 const DROPDOWN_GROUPS = [
   { label: '── GFX (Medium Format) ──',     ids: ['gfx100rf','gfx100s-ii','gfx100-ii','gfx50s-ii'] },
-  { label: '── Current (2022–2025) ──',     ids: ['x-half','x-e5','x-m5','x-t30iii','x100vi','x-t50','x-s20','x-h2s','x-h2','x-t5'] },
+  { label: '── Current (2022–2026) ──',     ids: ['x-half','x-e5','x-m5','x-t30iii','x100vi','x-t50','x-s20','x-h2s','x-h2','x-t6','x-t5'] },
   { label: '── Recent (2019–2021) ──',       ids: ['x-pro3','x-t30ii','x-e4','x100v','x-t4','x-s10','x-t200'] },
   { label: '── Mid-Generation (2017–2019) ──', ids: ['x-t30','x-h1','x-t3','x-t100','x-e3','x100f','x-t20','x-pro2'] },
   { label: '── Classic (2013–2016) ──',      ids: ['x-t10','x-t2','x-e2s','x100t','x-t1','x-e2','x100s','x-m1','x-e1'] },
@@ -1498,6 +1531,30 @@ const LENSES = {
     asin:'B00NGFLO74',
     prices:{USD:1899,AUD:2499,EUR:1499,GBP:1279,JPY:239900,CAD:2199,SGD:2199},
     productUrl:'https://www.fujifilm-x.com/global/products/lenses/xf50-140mmf28-r-lm-ois-wr/',
+  },
+  'xf-50-140mm-f28-ii': {
+    name:'XF 50-140mm f/2.8 R LM OIS WR II', manufacturer:'Fujifilm', line:'XF', type:'Zoom',
+    mount:'x', focalLength:null, focalLengthMin:50, focalLengthMax:140, focalLengthEquiv:'76-213mm',
+    specSources: [
+      { url:'https://www.fujifilm-x.com/global/products/lenses/xf50-140mmf28-r-lm-ois-wr-ii/specifications/', tier:'T1', title:'Fujifilm global specifications', note:'18 elements in 13 groups, 11 blades, f/2.8-22, 0.5 m close focus, 0.29x (tele), 78.3 x 135.5 mm, 615 g, 72 mm filter. weatherSealed, linear motor and OIS from the product name (WR, LM, OIS); no OIS stop rating published on any Fujifilm page read, so oisStops is null (Digital Camera World quotes 5.5 stops: not used)', date:'2026-12-03' },
+      { url:'https://www.fujifilm.com/jp/en/news/hq/14249', tier:'T1', title:'Fujifilm press release (2026-12-02)', note:'successor to the XF50-140mm f/2.8 R LM OIS WR; on sale February 2027', date:'2026-12-03' },
+    ],
+    maxAperture:2.8, minAperture:22, weight:615, length:135.5, diameter:78.3,
+    filterThread:72, minFocusDist:50, maxMagnification:0.29,
+    elements:18, groups:13, blades:11, afType:'Linear Motor',
+    weatherSealed:true, ois:true, oisStops:null, year:2027, discontinued:false, preRelease:true,
+    imageUrl:'https://fujifilm-x.b-cdn.net/wp-content/uploads/2026/12/xf50-140mm%E2%85%A1_product-list-1.jpg?width=400',
+    imageSource: { url:'https://www.fujifilm-x.com/global/products/lenses/', tier:'T1', title:'Fujifilm global lens list', note:'official product thumbnail for the Mark II (no tripod collar, red badge)', date:'2026-12-03' },
+    asin:null,
+    // Pre-release: only prices from the maker's announcement or own store are stored (owner, 2026-12-03). Retailer pre-order GBP not used.
+    prices:{USD:1799,AUD:2749,EUR:1699,GBP:null,JPY:null,CAD:2299,SGD:null},
+    priceIncomplete:true,
+    priceSource: [
+      { url:'https://newsroom-us.fujifilm.com/press-releases/press-release-details/2026/Fujifilm-Announces-FUJINON-XF50-140mmF2-8-R-LM-OIS-WR-II-Lens/default.aspx', tier:'T1', title:'Fujifilm North America press release', note:'MSRP $1,799.95 USD and $2,299.99 CAD; February 2027', date:'2026-12-03' },
+      { url:'https://www.fujifilm.com/au/en/news/FUJIFILM-Australia-Launches-Fujinon-XF50-140mm', tier:'T1', title:'Fujifilm Australia press release', note:'AUD: RRP $2,749 (including GST); release date TBC', date:'2026-12-03' },
+      { url:'https://www.fujifilm-x.com/de-de/news/pressemitteilung-fujinon-xf50-140mmf2-8-r-lm-ois-wr-ii/', tier:'T1', title:'Fujifilm Germany press release', note:'EUR: UVP 1.699,- Euro, from February 2027', date:'2026-12-03' },
+    ],
+    productUrl:'https://www.fujifilm-x.com/global/products/lenses/xf50-140mmf28-r-lm-ois-wr-ii/',
   },
   'xf-55-200mm-f35-48': {
     name:'XF 55-200mm f/3.5-4.8 R LM OIS', manufacturer:'Fujifilm', line:'XF', type:'Zoom',
@@ -3986,7 +4043,7 @@ const LENS_DROPDOWN_GROUPS = [
   { label: '── Fujifilm GF Zooms ──',   ids: ['gf20-35mm-f4','gf32-64mm-f4','gf35-70mm-f45-56','gf45-100mm-f4','gf100-200mm-f56'] },
   { label: '── Fujifilm GF Tilt-Shift ──', ids: ['gf30mm-f56-ts','gf110mm-f56-ts-macro'] },
   { label: '── Fujifilm XF Primes ──',  ids: ['xf-8mm-f35','xf-14mm-f28','xf-16mm-f14','xf-16mm-f28','xf-18mm-f14','xf-18mm-f2','xf-23mm-f14-lm-wr','xf-23mm-f2','xf-23mm-f28','xf-27mm-f28','xf-27mm-f28-orig','xf-30mm-f28-macro','xf-33mm-f14','xf-35mm-f14','xf-35mm-f2','xf-50mm-f10','xf-50mm-f2','xf-56mm-f12-wr','xf-56mm-f12-r','xf-56mm-f12-r-apd','xf-60mm-f24-macro','xf-80mm-f28-macro','xf-90mm-f2','xf-200mm-f2','xf-400mm-f45','xf-500mm-f56'] },
-  { label: '── Fujifilm XF Zooms ──',   ids: ['xf-8-16mm-f28','xf-10-24mm-f4','xf-16-50mm-f28-48','xf-16-55mm-f28-ii','xf-16-80mm-f4','xf-18-55mm-f28-4','xf-18-120mm-f4-pz','xf-18-135mm-f35-56','xf-50-140mm-f28','xf-55-200mm-f35-48','xf-70-300mm-f4-56','xf-100-400mm-f45-56','xf-150-600mm-f56-8'] },
+  { label: '── Fujifilm XF Zooms ──',   ids: ['xf-8-16mm-f28','xf-10-24mm-f4','xf-16-50mm-f28-48','xf-16-55mm-f28-ii','xf-16-80mm-f4','xf-18-55mm-f28-4','xf-18-120mm-f4-pz','xf-18-135mm-f35-56','xf-50-140mm-f28','xf-50-140mm-f28-ii','xf-55-200mm-f35-48','xf-70-300mm-f4-56','xf-100-400mm-f45-56','xf-150-600mm-f56-8'] },
   { label: '── Fujifilm XC ──',         ids: ['xc-15-45mm-f35-56','xc-16-50mm-f35-56','xc-35mm-f2','xc-50-230mm-f45-67','xc-13-33mm-f35-63'] },
   { label: '── Sigma ──',               ids: ['sigma-16mm-f14','sigma-23mm-f14','sigma-30mm-f14','sigma-56mm-f14','sigma-12mm-f14','sigma-15mm-f14','sigma-10-18mm-f28','sigma-18-50mm-f28', 'sigma-50-120mm-f28','sigma-16-300mm-f35-67','sigma-17-40mm-f18','sigma-100-400mm-f5-63'] },
   { label: '── Tamron ──',              ids: ['tamron-11-20mm-f28','tamron-16-50mm-f28','tamron-17-70mm-f28','tamron-18-300mm-f35-63','tamron-150-500mm-f5-67'] },

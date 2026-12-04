@@ -36,6 +36,17 @@ test('every definition reads fields the camera data really has', () => {
   }
 });
 
+// A tile is left out only when neither camera has a value for it (two box
+// cinema cameras publish no stills burst rate). Same-brand pages only: no
+// cross-brand pair has such a gap, so those must show every tile.
+function expectedTiles(rel) {
+  const m = rel.match(/^([^/]+)\/vs\/(.+)-vs-(.+)\.html$/);
+  if (!m) return ids;
+  const pair = [m[2], m[3]].map(id => brands[m[1]].CAMERAS[id]);
+  const opts = { currency: 'USD', money: n => `$${n}` };
+  return ids.filter(id => pair.some(c => KeySpecs.DEFS.cameras[id].value(c, opts) != null));
+}
+
 test('every vs-page shows the recorded key specs as tiles, between the CTA and the spec table', () => {
   assert.ok(vsPages.length > 100);
   for (const rel of vsPages) {
@@ -45,7 +56,7 @@ test('every vs-page shows the recorded key specs as tiles, between the CTA and t
     assert.deepEqual(pos, [...pos].sort((a, b) => a - b), `${rel}: key specs are not between the CTA and the table`);
     assert.equal(html.split('<section class="key-specs"').length, 2, `${rel}: more than one key-specs section`);
     const shown = [...html.matchAll(/data-key-spec="([^"]+)"/g)].map(m => m[1]);
-    assert.deepEqual(shown, ids, `${rel}: tiles do not match the recorded list`);
+    assert.deepEqual(shown, expectedTiles(rel), `${rel}: tiles do not match the recorded list`);
   }
 });
 
