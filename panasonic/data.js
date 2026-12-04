@@ -609,7 +609,41 @@ const CAMERAS = {
      hence lcdSize/lcdType 'None' and evf* null. Likewise these publish no
      stills burst rate (連写撮影: なし) → maxBurst 0, and no CIPA rating:
      both run on external 12V DC / PoE+ / an external pack, with no internal
-     battery, so batteryLife is null. ── */
+     battery, so batteryLife is null.
+     The SHX1 differs in one way: it has a 3" tilt free-angle monitor. It still
+     has no viewfinder, stills burst or internal battery. ── */
+  'shx1': {
+    name:'Lumix SHX1', series:'Lumix Box (Cinema)', mount:'l', year:2026, discontinued:false, preRelease:true,
+    tagline:'Full-Frame 6K Box Cinema with ARRI LogC3',
+    productUrl:'https://shop.panasonic.com/products/lumix-shx1-6k-full-frame-open-gate-box-style-cinema-camera',
+    imageUrl:'https://cdn.shopify.com/s/files/1/0724/5371/8324/files/lumix-2026-shx1-keyvisual-1-261023.png?width=500',
+    imageSource: { url:'https://shop.panasonic.com/products/lumix-shx1-6k-full-frame-open-gate-box-style-cinema-camera', tier:'T1', title:'Panasonic US shop listing', note:'official product gallery, front view of the bare body; "SHX1" legible', date:'2026-12-03' },
+    // Pre-release: only prices from the maker's announcement or own store are stored (owner, 2026-12-03). Retailer pre-order EUR and GBP not used.
+    prices:{USD:4699,AUD:7199,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://shop.panasonic.com/products/lumix-shx1-6k-full-frame-open-gate-box-style-cinema-camera', tier:'T1', title:'Panasonic US shop listing', note:'USD $4,699.99 body', date:'2026-12-03' },
+      { url:'https://na.panasonic.com/news/panasonic-announces-the-lumix-shx1-the-first-compact-cinema-camera-in-lumix-history', tier:'T1', title:'Panasonic North America press release', note:'USD $4,699.99 body; availability January 2027', date:'2026-12-03' },
+      { url:'https://www.panasonic.com/au/corporate/news/articles/panasonic-announces-the-lumix-shx1-the-first-compact-cinematic-camera-in-lumix-history.html', tier:'T1', title:'Panasonic Australia press release', note:'AUD: AU-SHX1GN body $7,199 RRP, from January 2027', date:'2026-12-03' },
+    ],
+    specSources: [
+      { url:'https://panasonic.jp/dc/products/AU-SHX1/spec.html', tier:'T1', title:'Panasonic Japan official specifications (AU-SHX1)', note:'L-Mount, sensor, card slots, monitor, stabiliser, dimensions (excluding protrusions), weight 984 g body only (no internal battery), dust/drip resistance: none, Bluetooth 5.0, power by USB PD / DC (no battery charging)', date:'2026-12-03' },
+      { url:'https://news.panasonic.com/global/press/en261117-1', tier:'T1', title:'Panasonic press release (2026-11-17)', note:'partially stacked sensor, ProRes RAW internal, V-Log and ARRI LogC3; no processor name and no stabiliser stop rating published; available in stages from December 2026', date:'2026-12-03' },
+      { url:'https://panasonic.jp/content/dam/panasonic/jp/ja/pim-assets/support/specification/000/000/004/841/112/000000004841112/AU-SHX1_%E5%8B%95%E7%94%BB%E8%A8%98%E9%8C%B2%E3%83%A2%E3%83%BC%E3%83%89%E4%B8%80%E8%A6%A7.pdf', tier:'T1', title:'Panasonic recording mode list (PDF)', note:'maxVideoRes: 5952x3968 (3:2 open gate) up to 29.97p; internal Apple ProRes modes', date:'2026-12-03' },
+    ],
+    sensorMP:24.1, sensorType:'Full-frame Partially-Stacked CMOS', processor:'New engine (not named)',
+    width:110.7, height:112.6, depth:120.2, weight:984, weatherSealed:false,
+    lcdSize:'3.0"', lcdDots:1840, lcdType:'Tilt & Free-angle Touch',
+    evfType:null, evfDots:null, evfMag:null,
+    faceDetection:true, subjectDetection:'Human / Animal / Car / Motorcycle / Train / Airplane',
+    ibis:true, ibisStops:null, maxBurst:0,
+    maxVideoRes:'6K / 30P (3:2 Open Gate)',
+    logVideo:true,
+    vLog:'V-Log / V-Gamut', dualNativeIso:true, openGate:'6K', proResInternal:true,
+    bluetooth:'5.0', wifi:true,
+    cardSlots:'1× CFexpress Type B + 1× SD UHS-II', batteryLife:null, usbCharging:false,
+    lensType:'Interchangeable', lensSpec:null,
+  },
+
   'bs1h': {
     name:'Lumix BS1H', series:'Lumix Box (Cinema)', mount:'l', year:2021, discontinued:false,
     tagline:'Full-Frame 6K Box Cinema',
@@ -669,7 +703,7 @@ const CAMERA_ORDER = [
   'gh7', 'gh6', 'gh5-ii', 'gh5',
   'g9-ii', 'g100d', 'g97', 'g100', 'g9', 'gx9', 'g95',
   'l10',
-  'bs1h', 'bgh1',
+  'shx1', 'bs1h', 'bgh1',
 ];
 
 const DROPDOWN_GROUPS = [
@@ -677,7 +711,7 @@ const DROPDOWN_GROUPS = [
   { label: '── Lumix GH — Micro Four Thirds ──',   ids: ['gh7', 'gh6', 'gh5-ii', 'gh5'] },
   { label: '── Lumix G — Micro Four Thirds ──',    ids: ['g9-ii', 'g100d', 'g97', 'g100', 'g9', 'gx9', 'g95'] },
   { label: '── Lumix Compact (fixed-lens) ──',     ids: ['l10'] },
-  { label: '── Lumix Box — L-Mount (cinema / live event) ──', ids: ['bs1h'] },
+  { label: '── Lumix Box — L-Mount (cinema / live event) ──', ids: ['shx1', 'bs1h'] },
   { label: '── Lumix Box — MFT (cinema / live event) ──',    ids: ['bgh1'] },
 ];
 
