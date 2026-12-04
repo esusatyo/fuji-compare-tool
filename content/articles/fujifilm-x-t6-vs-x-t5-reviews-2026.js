@@ -20,21 +20,27 @@ const ALL = Object.keys(REVIEWS);
 
 // Who said what. Each list is the reviews that make that point themselves.
 const SAID = {
-  afChange: ALL,
-  eightK: ALL,
+  afChange: ['pp', 'ap', 'dcw', 'cl', 'mom'], // DPReview: mixed; Fuji X Weekly: the dial lock matters more
+  eightK: ['dpr', 'pp', 'ap', 'dcw', 'cl', 'mom'], // Fuji X Weekly says 8K, not full width
   sameImage: ['pp', 'ap', 'dcw', 'cl', 'fxw'],
   brighter: ['dpr', 'pp', 'ap', 'dcw', 'cl', 'mom'],
   dials: ['dpr', 'pp', 'ap', 'cl', 'mom', 'fxw'],
   t5NoRush: ['dpr', 'ap', 'dcw', 'cl', 'mom', 'fxw'],
-  t5Upgrade: ['pp'],
+  t5NotAddressed: ['pp'], // tells action and wildlife shooters to upgrade
   olderYes: ['ap', 'dcw', 'cl', 'mom', 'fxw'],
+};
+// Maker-published facts that aren't in our data, cited to Fujifilm itself.
+// The brightness figures are in the US X-T6 release (the snapshot's CAD source).
+const FUJIFILM = {
+  evfNits: 3000, lcdNits: 2000,
+  t5LaunchUsd: 1699, // body only, $1,699.95
+  t5LaunchRelease: 'https://www.globenewswire.com/news-release/2022/11/02/2546702/0/en/Fujifilm-Introduces-FUJIFILM-X-T5-Mirrorless-Digital-Camera.html',
+  t6TokyoRelease: 'https://www.fujifilm.com/jp/en/news/hq/14248', // sales start 17 December
 };
 // Figures that come from a review, not from our data.
 const FROM_REVIEWS = {
-  evfNits: 3000, lcdNits: 2000, // Amateur Photographer, Camera Labs
   rollingShutterMs: 30.8, // DPReview, 8K/30 and 4K HQ
   burstShots: 42, clearOnSeconds: 'almost a minute', clearOffSeconds: 17, // PetaPixel, noise mode on vs off
-  t5LaunchUsd: 1699, // Digital Camera World
 };
 
 const FIELDS = ['name', 'sensorMP', 'sensorType', 'processor', 'width', 'height', 'depth', 'weight', 'weatherSealed',
@@ -49,7 +55,7 @@ const camera = (brandData, id) => {
 
 module.exports = {
   slug: 'fujifilm-x-t6-vs-x-t5-reviews-2026',
-  title: 'Fujifilm X-T6 vs X-T5: What 7 Early Reviews Agree On',
+  title: 'Fujifilm X-T6 vs X-T5: What 7 Early Reviews Agree On (2026)',
   headline: 'Fujifilm X-T6 vs X-T5: what 7 reviews agree on, and who should upgrade',
   dek: 'Same 40 megapixels, nearly the same body, new eyes. Do you need them?',
   published: '2026-12-04',
@@ -110,15 +116,18 @@ module.exports = {
       ['The X-T6 has the bigger viewfinder, more megapixels, two card slots and sealing next to the X-S20',
         t6.evfMag > s20.evfMag && t6.sensorMP > s20.sensorMP && /^2×/.test(t6.cardSlots) && t6.weatherSealed === true],
       ['The X-T6 is not on sale yet', s.t6PreRelease],
-      ['Six of seven tell X-T5 owners there is no rush; the seventh says upgrade',
-        ALL.length === 7 && SAID.t5NoRush.length === 6 && SAID.t5Upgrade.length === 1 && !SAID.t5NoRush.includes(SAID.t5Upgrade[0])],
-      ['Five reviews call it a clear step up from older bodies', SAID.olderYes.length === 5],
+      ['Six of seven tell X-T5 owners there is no rush; the seventh does not address them',
+        ALL.length === 7 && SAID.t5NoRush.length === 6 && SAID.t5NotAddressed.length === 1 && !SAID.t5NoRush.includes(SAID.t5NotAddressed[0])],
+      ['Five reviews say an upgrade makes more sense from an older camera', SAID.olderYes.length === 5],
+      ['Five put autofocus first and six report full-width 8K', SAID.afChange.length === 5 && SAID.eightK.length === 6],
+      ['The X-T5 now lists above its launch price', s.t5Prices.USD > FUJIFILM.t5LaunchUsd],
     ];
   },
 
   render(s, k) {
     const { t6, t5, t4, t3, t2, s20 } = s;
     const r = FROM_REVIEWS;
+    const f = FUJIFILM;
     const n = key => SAID[key].length;
     const words = i => ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven'][i];
     const link = key => k.src(REVIEWS[key][1], REVIEWS[key][0]);
@@ -134,7 +143,7 @@ module.exports = {
     const sizeLink = text => k.a('fujifilm/size/x-t6-vs-x-t5', text);
 
     return `
-<p class="guide-answer">The X-T6 is an <strong>autofocus upgrade, not an image-quality one</strong>. Own an X-T5? ${words(n('t5NoRush'))} of ${words(ALL.length).toLowerCase()} reviewers say there's no rush. Coming from an older body? That's where it's a real step.</p>
+<p class="guide-answer">The X-T6 is an <strong>autofocus upgrade, not an image-quality one</strong>. Own an X-T5? ${words(n('t5NoRush'))} of ${words(ALL.length).toLowerCase()} reviewers say there's no rush. Coming from an older body? That's where reviewers find it easier to recommend.</p>
 
 <p>${k.usd(s.t6Prices.USD)} is a lot to pay for polish, and the answer is spread across a pile of long reviews. So we read them, and checked the spec talk against ${k.src(s.t6SpecSource, "Fujifilm's own figures")}. I shoot an X-S20, so I had a personal interest.</p>
 
@@ -155,32 +164,32 @@ ${k.table(['Spec', 'X-T5', 'X-T6'], [
       ['Weight with battery and card', `${t5.weight} g`, `${t6.weight} g`],
       ['Size', mm(t5), mm(t6)],
     ], { wrap: true })}
-<p>What didn't move: ${t6.sensorMP} megapixels, ${burst(t6)}, a ${t6.evfDots}M-dot ${t6.evfMag}x viewfinder, a ${t6.lcdSize} three-way tilting screen, weather sealing and two UHS-II card slots. The viewfinder and screen are much brighter, though: ${num(r.evfNits)} and ${num(r.lcdNits)} nits, per ${link('ap')} and ${link('cl')}.</p>
-<p>Elsewhere, Fujifilm lists the X-T6 body at ${k.src(s.t6PriceSources.GBP, `£${num(s.t6Prices.GBP)} in the UK`)}, ${k.src(s.t6PriceSources.AUD, `A$${num(s.t6Prices.AUD)} in Australia`)} and ${k.src(s.t6PriceSources.CAD, `C$${num(s.t6Prices.CAD)} in Canada`)}. It's due from late December. The X-T5 launched at ${k.usd(r.t5LaunchUsd)} in the US and has gone up since (${link('dcw')}), so check what one costs near you today.</p>
+<p>What didn't move: ${t6.sensorMP} megapixels, ${burst(t6)}, a ${t6.evfDots}M-dot ${t6.evfMag}x viewfinder, a ${t6.lcdSize} three-way tilting screen, weather sealing and two UHS-II card slots. The viewfinder and screen are much brighter, though: up to ${num(f.evfNits)} and ${num(f.lcdNits)} nits, ${k.src(s.t6PriceSources.CAD, 'says Fujifilm')}.</p>
+<p>Elsewhere, Fujifilm lists the X-T6 body at ${k.src(s.t6PriceSources.GBP, `£${num(s.t6Prices.GBP)} in the UK`)}, ${k.src(s.t6PriceSources.AUD, `A$${num(s.t6Prices.AUD)} in Australia`)} and ${k.src(s.t6PriceSources.CAD, `C$${num(s.t6Prices.CAD)} in Canada`)}. Fujifilm's US release expects it in late December, and its ${k.src(f.t6TokyoRelease, 'Tokyo release')} says sales start on 17 December. The X-T5 ${k.src(f.t5LaunchRelease, `launched at ${k.usd(f.t5LaunchUsd)}`)} in the US and lists at ${k.usd(s.t5Prices.USD)} now, so check what one costs near you today.</p>
 
 <h2>What do the X-T6 reviews agree on?</h2>
 <p>These points came up again and again.</p>
 ${k.table(['Verdict', 'What they found', 'Who says so'], [
-      ['Autofocus is the big change', 'It\'s the headline. There\'s a new Auto subject mode, and clear pixels let it focus in one stop less light (Fujifilm\'s rating). How much better is argued below.', who(SAID.afChange)],
+      ['Autofocus is the big change', `A new Auto subject mode, and focus in one stop less light (Fujifilm's rating). Not unanimous: ${link('dpr')} calls the progress mixed, and ${link('fxw')} rates the drive-dial lock as the bigger change.`, who(SAID.afChange)],
       ['Image quality is about the same', 'Expect X-T5 files. Any noise advantage from the new sensor is small.', who(SAID.sameImage)],
       ['Brighter viewfinder and screen', 'Same resolution, much brighter.', who(SAID.brighter)],
-      ['Better dials', 'Easier to turn, and the drive dial now locks.', who(SAID.dials)],
-      ['8K without the crop', `Full-width ${video(t6)}, and 4K oversampled from it.`, who(SAID.eightK)],
+      ['Better dials', 'Nicer to use, and the drive dial now locks.', who(SAID.dials)],
+      ['8K without the crop', `Full-width ${video(t6)}, which the X-T5 didn't have.`, who(SAID.eightK)],
     ], { wrap: true })}
 
 <h2>Where do reviewers disagree?</h2>
 <p>And these are the arguments.</p>
 ${k.table(['Question', 'One side', 'The other'], [
       ['Has autofocus caught up?', `Yes, on par with rivals: ${link('pp')}.`, `Better, not best: ${link('dpr')} says it still struggles to drive the lens to the right distance, and ${link('mom')} calls results mixed. ${link('ap')} wants more testing.`],
-      ['Can you see the extra stabilization?', `Yes: ${link('fxw')} could shoot about ⅔ to 1 stop slower. ${link('pp')} found it steadier.`, `Not dramatically, says ${link('dcw')}. ${link('cl')} hadn't tested it yet.`],
+      ['Can you see the extra stabilization?', `Yes: ${link('fxw')} could shoot about ⅔ to 1 stop slower. ${link('pp')} lists steadier stabilization as a plus, without showing a test.`, `Not dramatically, says ${link('dcw')}. ${link('cl')} hadn't tested it yet.`],
       ['Is the new noise reduction worth it?', `Visibly cleaner at high ISO, if sometimes subtle: ${link('ap')}, ${link('cl')}.`, `${link('dpr')} noticed the wait more than the gain. ${link('pp')} got ${r.burstShots} burst shots with it on, then ${r.clearOnSeconds} of buffer clearing (${r.clearOffSeconds} seconds with it off).`],
       ['New eyecup and rear pad?', `${link('dpr')} and ${link('mom')} like the eyecup with glasses.`, `${link('dcw')} finds the eyecup less comfortable (and prefers the old dial shape). ${link('cl')} prefers the old separate buttons.`],
-      ['Is the price fair?', `Yes, says ${link('pp')}.`, `It's full-frame money, say ${link('dcw')}, ${link('cl')} and ${link('mom')}.`],
+      ['Is the price fair?', `Yes, says ${link('pp')}. ${link('dcw')} calls it a lot for APS-C, then says the sensor-size debate is mostly overblown.`, `Full-frame cameras cost about the same, warn ${link('cl')} and ${link('mom')}.`],
     ], { wrap: true })}
 
 <h2>Should X-T5 owners upgrade to the X-T6?</h2>
-<p>Mostly no. Everyone except ${who(SAID.t5Upgrade)} says you can wait. ${link('dpr')} calls it "a highly polished X-T5", and that sums up the mood.</p>
-<p>"No rush" isn't "never", though. ${link('dcw')} says autofocus alone may justify it for moving subjects or low light, and ${link('fxw')} says the same for autofocus, stabilization or 8K. ${link('pp')} is the loud yes, especially for action.</p>
+<p>Mostly no. Everyone but ${who(SAID.t5NotAddressed)} tells X-T5 owners they can wait. ${link('dpr')} calls it "a highly polished X-T5", and that sums up the mood.</p>
+<p>"No rush" isn't "never", though. ${link('dcw')} says autofocus alone may justify it for moving subjects or low light, and ${link('fxw')} says the same for autofocus, stabilization or 8K. ${link('pp')} doesn't speak to X-T5 owners directly, but tells action and wildlife shooters to upgrade.</p>
 
 <h2>Upgrade if, skip if</h2>
 <p>Find what you shoot. Under it is the one spec that should decide it.</p>
@@ -190,12 +199,12 @@ ${k.table(['You shoot', 'Upgrade if', 'Skip if'], [
       [pick('Landscapes, studio', `Resolution: ${t6.sensorMP} MP both`), 'You want the brighter finder outdoors.', 'You have an X-T5. Same megapixels.'],
       [pick('Handheld at night', 'Stabilization'), 'Your camera has none, or you live at slow shutter speeds.', 'One more rated stop isn\'t worth the money to you.'],
       [pick('Video too', 'Uncropped 8K'), 'You want to crop or oversample from the full width.', `You pan fast (${link('dpr')} measured ${r.rollingShutterMs} ms rolling shutter) or need a screen that faces you.`],
-      [pick('JPEGs and recipes', 'New processing'), 'You want Forte Chrome and the new local dynamic range mode.', `You love D Range Priority Strong. ${link('fxw')} says it's gone, and the new mode can't quite match its look.`],
+      [pick('JPEGs and recipes', 'New processing'), 'You want Forte Chrome and the new local dynamic range mode.', `You rely on D Range Priority. ${link('fxw')} says it's been removed, and the new mode can't quite match the Strong setting.`],
     ], { wrap: true })}
 <p>One more thing before you order. The body is nearly the same size, but the battery and port doors are a bit bigger, and ${link('ap')} found they don't open through the cutouts of some X-T5 grips and brackets.</p>
 
 <h2>Coming from an X-T4, X-T3, X-T2 or X-S20?</h2>
-<p>${words(n('olderYes'))} reviews say the case is much stronger from an older camera: all but ${ALL.filter(key => !SAID.olderYes.includes(key)).map(link).join(' and ')}, which don't draw that line. Here's the jump from yours.</p>
+<p>${words(n('olderYes'))} reviews say an upgrade makes more sense from an older camera: all but ${ALL.filter(key => !SAID.olderYes.includes(key)).map(link).join(' and ')}, which don't draw that line. Here's the jump from yours.</p>
 ${k.table(['Camera', 'Megapixels', 'Stabilization', 'Top video', 'Battery', 'Weight', 'Screen'],
       [t6, t5, t4, t3, t2, s20].map(c => [c.name, c.sensorMP, ibis(c), video(c), num(c.batteryLife), `${c.weight} g`, c.lcdType.replace(/ \(Touch\)$/, '')]))}
 <p>From an X-T2 or X-T3 you gain in-body stabilization, which neither has. From an X-T4 you save ${t4.weight - t6.weight} g but give up the vari-angle screen.</p>
