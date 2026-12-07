@@ -16,8 +16,8 @@
     "lastmod": "2026-12-03"
   },
   "cameras/": {
-    "hash": "5ca68f1ededb09da",
-    "lastmod": "2026-12-04"
+    "hash": "18265af795a73f67",
+    "lastmod": "2026-12-07"
   },
   "cameras/cheapest-full-frame": {
     "hash": "2540127ee4342336",
@@ -32,8 +32,8 @@
     "lastmod": "2026-12-04"
   },
   "cameras/lightest-aps-c": {
-    "hash": "103c0dfef1c0fb5b",
-    "lastmod": "2026-12-04"
+    "hash": "ecee3646946bf882",
+    "lastmod": "2026-12-07"
   },
   "cameras/lightest-full-frame": {
     "hash": "fa4a28699c7ece76",
@@ -140,8 +140,8 @@
     "lastmod": "2026-12-03"
   },
   "fujifilm/": {
-    "hash": "3b06b5ba87164377",
-    "lastmod": "2026-12-03"
+    "hash": "2d73b8eb738bb496",
+    "lastmod": "2026-12-04"
   },
   "fujifilm/size/x-t30iii-vs-x-t30ii": {
     "hash": "3151fde5f1b6e7e7",
@@ -152,8 +152,8 @@
     "lastmod": "2026-12-03"
   },
   "fujifilm/size/x-t6-vs-x-t5": {
-    "hash": "28a7483261ac4fa8",
-    "lastmod": "2026-12-04"
+    "hash": "ed3c869f851884db",
+    "lastmod": "2026-12-07"
   },
   "fujifilm/vs/x-t30iii-vs-x-t30ii": {
     "hash": "db27ea1180c82391",
@@ -164,8 +164,8 @@
     "lastmod": "2026-12-03"
   },
   "fujifilm/vs/x-t6-vs-x-t5": {
-    "hash": "f47fd5c2670e0ac3",
-    "lastmod": "2026-12-04"
+    "hash": "0e5f5bc1999c144a",
+    "lastmod": "2026-12-07"
   },
   "guides/": {
     "hash": "4ee32d33bd92ab79",
@@ -404,8 +404,8 @@
     "lastmod": "2026-12-03"
   },
   "size/nikon-zf-vs-fujifilm-x-t5": {
-    "hash": "a24c6f34dfe16ac8",
-    "lastmod": "2026-12-03"
+    "hash": "4c21d72e0061f3c0",
+    "lastmod": "2026-12-07"
   },
   "size/nikon-zr-vs-sony-zv-e1": {
     "hash": "e9fdfd1f68673193",
@@ -496,8 +496,8 @@
     "lastmod": "2026-12-03"
   },
   "vs/nikon-zf-vs-fujifilm-x-t5": {
-    "hash": "7672510873ef554c",
-    "lastmod": "2026-12-03"
+    "hash": "cf9202ecd809f7d7",
+    "lastmod": "2026-12-07"
   },
   "vs/nikon-zr-vs-sony-zv-e1": {
     "hash": "c40a732a08c55b19",
