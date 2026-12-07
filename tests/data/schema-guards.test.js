@@ -194,6 +194,40 @@ test('a bad citation inside a priceSource list is reported with its index', () =
   reports(validateCamera('bad-price-source', bad, []), 'priceSource[1]');
 });
 
+// ── launchPrices / launchPriceSource ─────────────────────────────────
+
+const LAUNCH = { url: 'https://maker.example/launch', tier: 'T1', note: 'USD 1699 and EUR 1999' };
+const launched = (patch) => camera({ launchPrices: { USD: 1699, EUR: 1999, AUD: null }, launchPriceSource: LAUNCH, ...patch });
+
+test('launch prices with maker citations are accepted, as one citation or a list', () => {
+  assert.deepEqual(validateCamera('launch', launched(), []), []);
+  assert.deepEqual(validateCamera('launch-list', launched({ launchPriceSource: [LAUNCH] }), []), []);
+});
+
+test('launch prices without a citation, or a citation without prices, are rejected', () => {
+  reports(validateCamera('uncited', launched({ launchPriceSource: undefined }), []), 'needs a "launchPriceSource"');
+  reports(validateCamera('empty', launched({ launchPriceSource: [] }), []), 'needs a "launchPriceSource"');
+  reports(validateCamera('orphan', launched({ launchPrices: undefined }), []), 'is set but "launchPrices" is not');
+});
+
+test('a launch price in a currency no citation names is rejected', () => {
+  reports(validateCamera('unnamed', launched({ launchPrices: { USD: 1699, GBP: 1699 } }), []), 'launchPrices.GBP');
+});
+
+test('only maker-published citations count for launch prices', () => {
+  reports(validateCamera('retailer', launched({ launchPriceSource: { ...LAUNCH, tier: 'T3' } }), []), 'must be T1');
+});
+
+test('bad launch price values, unknown currencies and all-null objects are rejected', () => {
+  reports(validateCamera('string', launched({ launchPrices: { USD: '1699' } }), []), 'launchPrices.USD');
+  reports(validateCamera('currency', launched({ launchPrices: { USD: 1699, NZD: 3000 } }), []), 'launchPrices.NZD');
+  reports(validateCamera('all-null', launched({ launchPrices: { USD: null } }), []), 'no price in any currency');
+});
+
+test('launch prices are a camera field only', () => {
+  reports(validateLens('lens-launch', prime({ launchPrices: { USD: 1 } })), 'camera field');
+});
+
 // ── minFocusDist unit guard (cm) ─────────────────────────────────────
 
 test('a minimum focus distance entered 10x too large is rejected', () => {

@@ -189,6 +189,9 @@ group) and `npm run test:data`.
   `priceIncomplete` items). Put any confirmed regional figures in
   `scripts/price-overrides/<brand>.json`. Flag unconfirmable lens regional prices
   `priceIncomplete: true`.
+- **Launch prices** — for a current camera whose list price has moved since release,
+  the maker's own release price can go in `launchPrices` + `launchPriceSource`
+  (maker-published only; `docs/data-methodology.md` → "Launch prices"). Optional.
 - **ASINs** — fill missing `asin`s with the **check-prices-and-buy-links** skill
   (search amazon.com by the brand's model code, e.g. Sony `SEL…`, and pick the
   plain product listing — not a bundle/Renewed/International) so Buy buttons hit

@@ -257,6 +257,38 @@ function checkMount(obj, mountIds) {
 }
 
 // ── CAMERA ──────────────────────────────────
+/**
+ * Optional `launchPrices` (cameras only): what the maker itself published when
+ * the camera was new, kept for a current camera whose `prices` has since moved.
+ * Same currency keys as `prices`, `null` where the maker published nothing.
+ * Cited in `launchPriceSource` (one citation or a list, T1 only), and every
+ * filled currency is named by its code in a note, so none goes in uncited.
+ */
+function checkLaunchPrices(obj) {
+  const { launchPrices: p, launchPriceSource: source } = obj;
+  if (p == null) return source == null ? [] : ['"launchPriceSource" is set but "launchPrices" is not'];
+  if (typeof p !== 'object' || Array.isArray(p)) return ['"launchPrices" should be an object'];
+  const errs = [];
+  for (const [cur, val] of Object.entries(p)) {
+    if (!CURRENCIES.includes(cur)) errs.push(`"launchPrices.${cur}" is not a recognised currency`);
+    else if (val != null && (typeof val !== 'number' || val <= 0)) errs.push(`"launchPrices.${cur}" must be a positive number or null`);
+  }
+  const filled = CURRENCIES.filter(cur => p[cur] != null);
+  if (!filled.length) errs.push('"launchPrices" has no price in any currency (omit it)');
+  const citations = [].concat(source ?? []);
+  if (!citations.length) errs.push('"launchPrices" needs a "launchPriceSource" citation');
+  citations.forEach((c, i) => {
+    errs.push(...checkCitation(c, `launchPriceSource[${i}]`));
+    if (c && c.tier !== 'T1') errs.push(`"launchPriceSource[${i}].tier" must be T1 (maker-published only)`);
+  });
+  for (const cur of filled) {
+    if (!citations.some(c => new RegExp(`\\b${cur}\\b`).test((c && c.note) || ''))) {
+      errs.push(`"launchPrices.${cur}" is not named in any "launchPriceSource" note`);
+    }
+  }
+  return errs;
+}
+
 function validateCamera(id, cam, brandSections = [], mountIds = null) {
   const e = [];
   const add = (arr) => arr.forEach(m => e.push(m));
@@ -350,6 +382,7 @@ function validateCamera(id, cam, brandSections = [], mountIds = null) {
   // Prices: USD required & positive; other currencies may be null
   // (the UI falls back to the USD launch price for those).
   add(checkPrices(cam));
+  add(checkLaunchPrices(cam));
   add(checkPreRelease(cam));
 
   // Brand-specific fields.
@@ -408,6 +441,7 @@ function validateCamera(id, cam, brandSections = [], mountIds = null) {
 function validateLens(id, lens, mountIds = null) {
   const e = [];
   const add = (arr) => arr.forEach(m => e.push(m));
+  if (lens.launchPrices != null || lens.launchPriceSource != null) e.push('"launchPrices" is a camera field');
 
   add(checkField(lens, 'name', { type: 'string' }));
   add(checkField(lens, 'manufacturer', { type: 'string' }));
