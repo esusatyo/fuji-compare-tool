@@ -58,7 +58,7 @@ module.exports = {
   title: 'Fujifilm X-T6 vs X-T5: What 7 Early Reviews Agree On (2026)',
   headline: 'Fujifilm X-T6 vs X-T5: what 7 reviews agree on, and who should upgrade',
   dek: 'Same 40 megapixels, nearly the same body, new eyes. Do you need them?',
-  published: '2026-12-04',
+  published: '2026-12-07',
   query: {
     text: 'fujifilm x-t6 vs x-t5 / should I upgrade to the x-t6',
     evidence: 'Owner brief 2026-12-04: launch-week upgrade question (X-T6 announced 2026-12-02), answered only across several long reviews. No search-console data yet; review at 4–8 weeks.',
@@ -81,7 +81,7 @@ module.exports = {
       s20: camera(brandData, 'x-s20'),
       t6PreRelease: !!t6.preRelease,
       t6Prices: t6.prices,
-      // USD and EUR only: the currencies with a cited source on the X-T5 too.
+      // USD and EUR only: the two currencies the article compares.
       t5Prices: { USD: t5.prices.USD, EUR: t5.prices.EUR },
       t6SpecSource: t1(t6.specSources),
       t6PriceSources: {
