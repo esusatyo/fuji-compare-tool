@@ -1451,8 +1451,8 @@ footer a:hover { text-decoration: underline; }
 
 /* ─── GUIDES AND ARTICLES (scripts/articles.js, generate-seo.js) ───
    A reading column: one H1, a dek, the byline and date, short paragraphs,
-   tables that scroll sideways on their own, and HTML bar charts whose labels
-   stay real text at any width. */
+   tables that scroll sideways on their own (and spread wider than the text on
+   big screens), and HTML bar charts whose labels stay real text at any width. */
 .guide-main { max-width: 720px; margin: 0 auto; padding: 28px 16px 56px; }
 .guide { font-size: 17px; line-height: 1.65; color: var(--text-primary); }
 .guide h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; margin: 8px 0 8px; }
@@ -1503,4 +1503,26 @@ footer a:hover { text-decoration: underline; }
   .guide h1 { font-size: 28px; }
   .guide h2 { font-size: 20px; }
   .gbar-row { grid-template-columns: minmax(88px, 38%) 1fr; gap: 8px; }
+}
+/* Bigger screens: a table may spread past the reading column when its content
+   wants the room, up to --guide-wide; short tables stay as wide as the text.
+   A header cell holding .gcol-main, .gcol-half or .gcol-label claims a set
+   share of the table. */
+@media (min-width: 900px) {
+  .guide { --guide-col: 688px; }
+  .guide > .guide-table-wrap {
+    --guide-wide: min(1120px, 100vw - 64px);
+    display: flex; justify-content: safe center; align-items: flex-start;
+    margin-inline: calc((100% - var(--guide-wide)) / 2);
+  }
+  .guide > .guide-table-wrap > .guide-table { width: auto; min-width: var(--guide-col); }
+  .guide-table th:has(> .gcol-main) { width: 48%; }
+  .guide-table th:has(> .gcol-half) { width: 40%; }
+  .guide-table th:has(> .gcol-label) { width: 20%; }
+}
+/* Wide screens: the text grows with the column, so lines stay about as long. */
+@media (min-width: 1100px) {
+  .guide-main:has(> .guide) { max-width: 768px; }
+  .guide { --guide-col: 736px; font-size: 18px; }
+  .guide > .guide-table-wrap > .guide-table { font-size: 15px; }
 }

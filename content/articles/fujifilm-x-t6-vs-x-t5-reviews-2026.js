@@ -178,22 +178,22 @@ ${k.table(['Spec', 'X-T5', 'X-T6'], [
 
 <h2>What do the X-T6 reviews agree on?</h2>
 <p>These points came up again and again.</p>
-${k.table(['Verdict', 'What they found', 'Who says so'], [
-      ['Autofocus is the big change', `A new Auto subject mode, and focus in one stop less light (Fujifilm's rating). Not unanimous: ${link('dpr')} calls the progress mixed, and ${link('fxw')} rates the drive-dial lock as the bigger change.`, who(SAID.afChange)],
-      ['Image quality is about the same', 'Expect X-T5 files. Any noise advantage from the new sensor is small.', who(SAID.sameImage)],
+${k.table(['Verdict', '<span class="gcol-main">What they found</span>', 'Who says so'], [
+      ['Autofocus is the big change', `New Auto subject mode, and focus in one stop less light (Fujifilm's rating). Not unanimous: ${link('dpr')} calls progress mixed; ${link('fxw')} ranks the drive-dial lock higher.`, who(SAID.afChange)],
+      ['Image quality is about the same', 'Expect X-T5 files. Any noise advantage is small.', who(SAID.sameImage)],
       ['Brighter viewfinder and screen', 'Same resolution, much brighter.', who(SAID.brighter)],
-      ['Better dials', 'Nicer to use, and the drive dial now locks.', who(SAID.dials)],
+      ['Better dials', 'Nicer to use; the drive dial now locks.', who(SAID.dials)],
       ['8K without the crop', `Full-width ${video(t6)}, which the X-T5 didn't have.`, who(SAID.eightK)],
     ], { wrap: true })}
 
 <h2>Where do reviewers disagree?</h2>
 <p>And these are the arguments.</p>
-${k.table(['Question', 'One side', 'The other'], [
-      ['Has autofocus caught up?', `Yes, on par with rivals: ${link('pp')}.`, `Better, not best: ${link('dpr')} says it still struggles to drive the lens to the right distance, and ${link('mom')} calls results mixed. ${link('ap')} wants more testing.`],
-      ['Can you see the extra stabilization?', `Yes: ${link('fxw')} could shoot about ⅔ to 1 stop slower. ${link('pp')} lists steadier stabilization as a plus, without showing a test.`, `Not dramatically, says ${link('dcw')}. ${link('cl')} hadn't tested it yet.`],
-      ['Is the new noise reduction worth it?', `Visibly cleaner at high ISO, if sometimes subtle: ${link('ap')}, ${link('cl')}.`, `${link('dpr')} noticed the wait more than the gain. ${link('pp')} got ${r.burstShots} burst shots with it on, then ${r.clearOnSeconds} of buffer clearing (${r.clearOffSeconds} seconds with it off).`],
-      ['New eyecup and rear pad?', `${link('dpr')} and ${link('mom')} like the eyecup with glasses.`, `${link('dcw')} finds the eyecup less comfortable (and prefers the old dial shape). ${link('cl')} prefers the old separate buttons.`],
-      ['Is the price fair?', `Yes, says ${link('pp')}. ${link('dcw')} calls it a lot for APS-C, then says the sensor-size debate is mostly overblown.`, `Full-frame cameras cost about the same, warn ${link('cl')} and ${link('mom')}.`],
+${k.table(['Question', '<span class="gcol-half">One side</span>', '<span class="gcol-half">The other</span>'], [
+      ['Has autofocus caught up?', `${link('pp')}: yes, on par with rivals.`, `Better, not best. ${link('dpr')}: still weak at driving the lens to the right distance. ${link('mom')}: mixed. ${link('ap')}: needs more testing.`],
+      ['Can you see the extra stabilization?', `${link('fxw')}: yes, about ⅔ to 1 stop slower shutter speeds. ${link('pp')}: lists steadier stabilization as a plus, no test shown.`, `${link('dcw')}: not dramatically. ${link('cl')}: not tested yet.`],
+      ['Is the new noise reduction worth it?', `${link('ap')} and ${link('cl')}: visibly cleaner at high ISO, if sometimes subtle.`, `${link('dpr')}: the wait stands out more than the gain. ${link('pp')}: with it on, ${r.burstShots} burst shots took ${r.clearOnSeconds} to clear (${r.clearOffSeconds} seconds off).`],
+      ['New eyecup and rear pad?', `${link('dpr')} and ${link('mom')}: the eyecup works well with glasses.`, `${link('dcw')}: eyecup less comfortable; prefers the old dials. ${link('cl')}: prefers the old separate buttons.`],
+      ['Is the price fair?', `${link('pp')}: yes. ${link('dcw')}: a lot for APS-C, but the sensor-size debate is mostly overblown.`, `${link('cl')} and ${link('mom')}: full-frame cameras cost about the same.`],
     ], { wrap: true })}
 
 <h2>Should X-T5 owners upgrade to the X-T6?</h2>
@@ -202,7 +202,7 @@ ${k.table(['Question', 'One side', 'The other'], [
 
 <h2>Upgrade if, skip if</h2>
 <p>Find what you shoot. Under it is the one spec that should decide it.</p>
-${k.table(['You shoot', 'Upgrade if', 'Skip if'], [
+${k.table(['<span class="gcol-label">You shoot</span>', 'Upgrade if', 'Skip if'], [
       [pick('Action, birds, kids', 'Subject tracking'), 'Missed focus is costing you shots.', 'Your hit rate is fine. Burst speed is unchanged.'],
       [pick('Events, dim rooms', 'Low-light autofocus'), 'Your camera hunts in the dark.', 'You want cleaner files. Those are about the same.'],
       [pick('Landscapes, studio', `Resolution: ${t6.sensorMP} MP both`), 'You want the brighter finder outdoors.', 'You have an X-T5. Same megapixels.'],
