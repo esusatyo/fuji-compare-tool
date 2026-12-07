@@ -2,6 +2,7 @@
   "t6": {
     "name": "X-T6",
     "year": 2026,
+    "discontinued": false,
     "sensorMP": 40.2,
     "sensorType": "X-Trans CMOS 6 HR",
     "processor": "X-Processor 6",
@@ -29,6 +30,7 @@
   "t5": {
     "name": "X-T5",
     "year": 2022,
+    "discontinued": false,
     "sensorMP": 40.2,
     "sensorType": "X-Trans CMOS 5 HR",
     "processor": "X-Processor 5",
@@ -56,6 +58,7 @@
   "t4": {
     "name": "X-T4",
     "year": 2020,
+    "discontinued": true,
     "sensorMP": 26.1,
     "sensorType": "X-Trans CMOS 4 BSI",
     "processor": "X-Processor 4",
@@ -83,6 +86,7 @@
   "t3": {
     "name": "X-T3",
     "year": 2018,
+    "discontinued": true,
     "sensorMP": 26.1,
     "sensorType": "X-Trans CMOS 4",
     "processor": "X-Processor 4",
@@ -110,6 +114,7 @@
   "t2": {
     "name": "X-T2",
     "year": 2016,
+    "discontinued": true,
     "sensorMP": 24.3,
     "sensorType": "X-Trans CMOS III",
     "processor": "X-Processor Pro",
@@ -137,6 +142,7 @@
   "s20": {
     "name": "X-S20",
     "year": 2023,
+    "discontinued": false,
     "sensorMP": 26.1,
     "sensorType": "X-Trans CMOS 4",
     "processor": "X-Processor 5",
@@ -162,14 +168,86 @@
     "filmSims": 19
   },
   "t6PreRelease": true,
-  "t4Prices": {
-    "USD": 1699,
-    "AUD": null,
-    "EUR": 1799,
-    "GBP": null,
-    "JPY": null,
-    "CAD": null,
-    "SGD": null
+  "launch": {
+    "x-t3": {
+      "USD": {
+        "price": 1499,
+        "url": "https://web.archive.org/web/20210802122032/https://www.fujifilm.com/ca/en/news/digital-cameras/the-x-t3-mirroless-digital-camera-x-series-fourth-gen"
+      },
+      "EUR": {
+        "price": 1499,
+        "url": "https://web.archive.org/web/20181224235419/https://www.fujifilm.eu/de/presse/artikel/perfekt-ausgestattet-die-neue-spiegellose-systemkamera-fujifilm-x-t3"
+      },
+      "GBP": {
+        "price": 1349,
+        "url": "https://web.archive.org/web/20190920010620/https://www.fujifilm.eu/uk/news/article/x-series-evolution-into-the-4th-generation-fujifilm-introduces-the-iconic-x-t3"
+      },
+      "AUD": null,
+      "CAD": {
+        "price": 1899,
+        "url": "https://web.archive.org/web/20210802122032/https://www.fujifilm.com/ca/en/news/digital-cameras/the-x-t3-mirroless-digital-camera-x-series-fourth-gen"
+      }
+    },
+    "x-t4": {
+      "USD": {
+        "price": 1699,
+        "url": null
+      },
+      "EUR": {
+        "price": 1799,
+        "url": "https://www.fujifilm-x.com/de-de/news/professionelles-kraftpaket-die-neue-spiegellose-systemkamera-fujifilm-x-t4-mit-integriertem-fuenf-achsen-bildstabilisator/"
+      },
+      "GBP": {
+        "price": 1549,
+        "url": "https://web.archive.org/web/20200916030447/https://shop.fujifilm.co.uk/digital-cameras?ff_model=X-T4&utm_source=fujifilm-x.com%2FOfficialSite&utm_medium=buynow&utm_campaign=X-T4&utm_term=X-T4&utm_content=X-T4"
+      },
+      "AUD": null,
+      "CAD": {
+        "price": 2199,
+        "url": "https://web.archive.org/web/20210512190340/https://www.fujifilm.com/ca/en/news/digital-cameras/introducing-the-fujifilm-x-t4"
+      }
+    },
+    "x-t5": {
+      "USD": {
+        "price": 1699,
+        "url": "https://web.archive.org/web/20221102141638/https://www.fujifilm.com/us/en/news/digital-cameras/fujifilm-introduces-xt5-mirrorless-digital-camera"
+      },
+      "EUR": {
+        "price": 1999,
+        "url": "https://www.fujifilm-x.com/de-de/news/fujifilm-launches-fujifilm-x-t5/"
+      },
+      "GBP": {
+        "price": 1699,
+        "url": "https://web.archive.org/web/20230131040233/https://eshop.fujifilm-x.com/uk/fujifilm-x-t5-body.html"
+      },
+      "AUD": null,
+      "CAD": {
+        "price": 2299,
+        "url": "https://web.archive.org/web/20221102141638/https://www.fujifilm.com/us/en/news/digital-cameras/fujifilm-introduces-xt5-mirrorless-digital-camera"
+      }
+    },
+    "x-t6": {
+      "USD": {
+        "price": 2099,
+        "url": "https://newsroom-us.fujifilm.com/press-releases/press-release-details/2026/Where-Tradition-Moves-Forward-Fujifilm-Introduces-FUJIFILM-X-T6-Mirrorless-Digital-Camera/default.aspx"
+      },
+      "EUR": {
+        "price": 2099,
+        "url": "https://www.fujifilm-x.com/de-de/news/pressemitteilung-fujifilm-x-t6/"
+      },
+      "GBP": {
+        "price": 1849,
+        "url": "https://eshop.fujifilm-x.com/uk/fujifilm-x-t6-body.html"
+      },
+      "AUD": {
+        "price": 3479,
+        "url": "https://www.fujifilm.com/au/en/news/Mirrorless-digital-camera-FUJIFILM-X-T6"
+      },
+      "CAD": {
+        "price": 2729,
+        "url": "https://newsroom-us.fujifilm.com/press-releases/press-release-details/2026/Where-Tradition-Moves-Forward-Fujifilm-Introduces-FUJIFILM-X-T6-Mirrorless-Digital-Camera/default.aspx"
+      }
+    }
   },
   "t6Prices": {
     "USD": 2099,
@@ -187,10 +265,5 @@
     "AUD": 2899,
     "CAD": 2299
   },
-  "t6SpecSource": "https://www.fujifilm-x.com/global/products/cameras/x-t6/specifications/",
-  "t6PriceSources": {
-    "CAD": "https://newsroom-us.fujifilm.com/press-releases/press-release-details/2026/Where-Tradition-Moves-Forward-Fujifilm-Introduces-FUJIFILM-X-T6-Mirrorless-Digital-Camera/default.aspx",
-    "AUD": "https://www.fujifilm.com/au/en/news/Mirrorless-digital-camera-FUJIFILM-X-T6",
-    "GBP": "https://eshop.fujifilm-x.com/uk/fujifilm-x-t6-body.html"
-  }
+  "t6SpecSource": "https://www.fujifilm-x.com/global/products/cameras/x-t6/specifications/"
 }
