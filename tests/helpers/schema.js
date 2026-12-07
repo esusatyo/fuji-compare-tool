@@ -257,18 +257,31 @@ function checkMount(obj, mountIds) {
 }
 
 // ── CAMERA ──────────────────────────────────
+// Domains a launch price may be cited from: the makers' own. An archived copy is
+// judged by the page it holds. A new maker or domain is added here on purpose.
+const MAKER_HOST = /(^|\.)(fujifilm|fujifilm-x|fujifilm-houseofphotography|canon|nikon|nikonusa|sony|panasonic|lumix|leica-camera|sigma-global|sigmaphoto|om-system|olympus|olympus-global|olympus-imaging)(\.(co|com))?\.[a-z]{2,3}$|\.canon$/;
+
+function isMakerUrl(url) {
+  const archived = /^https:\/\/web\.archive\.org\/web\/\d+[a-z_]*\/(https?:\/\/.+)$/.exec(url || '');
+  try { return MAKER_HOST.test(new URL(archived ? archived[1] : url).hostname); } catch { return false; }
+}
+
 /**
  * Optional `launchPrices` (cameras only): what the maker itself published when
  * the camera was new, kept for a current camera whose `prices` has since moved.
  * Same currency keys as `prices`, `null` where the maker published nothing.
- * Cited in `launchPriceSource` (one citation or a list, T1 only), and every
- * filled currency is named by its code in a note, so none goes in uncited.
+ * Cited in `launchPriceSource` (one citation or a list, T1 only, on a maker
+ * domain), and every filled currency is written as code and figure ("GBP 1699")
+ * in a note, so none goes in uncited or against what its note says. Only for a
+ * camera on sale: otherwise `prices` already is the launch price.
  */
 function checkLaunchPrices(obj) {
   const { launchPrices: p, launchPriceSource: source } = obj;
   if (p == null) return source == null ? [] : ['"launchPriceSource" is set but "launchPrices" is not'];
   if (typeof p !== 'object' || Array.isArray(p)) return ['"launchPrices" should be an object'];
   const errs = [];
+  if (obj.discontinued) errs.push('"launchPrices" on a discontinued camera: its "prices" is already the launch price');
+  if (obj.preRelease) errs.push('"launchPrices" on a pre-release camera: its "prices" is the launch price');
   for (const [cur, val] of Object.entries(p)) {
     if (!CURRENCIES.includes(cur)) errs.push(`"launchPrices.${cur}" is not a recognised currency`);
     else if (val != null && (typeof val !== 'number' || val <= 0)) errs.push(`"launchPrices.${cur}" must be a positive number or null`);
@@ -280,10 +293,14 @@ function checkLaunchPrices(obj) {
   citations.forEach((c, i) => {
     errs.push(...checkCitation(c, `launchPriceSource[${i}]`));
     if (c && c.tier !== 'T1') errs.push(`"launchPriceSource[${i}].tier" must be T1 (maker-published only)`);
+    if (c && !isMakerUrl(c.url)) errs.push(`"launchPriceSource[${i}].url" is not on the maker's own domain: ${c.url}`);
   });
   for (const cur of filled) {
-    if (!citations.some(c => new RegExp(`\\b${cur}\\b`).test((c && c.note) || ''))) {
-      errs.push(`"launchPrices.${cur}" is not named in any "launchPriceSource" note`);
+    const val = p[cur];
+    if (typeof val !== 'number') continue; // already reported
+    const written = new RegExp(`\\b${cur} (${val}|${val.toLocaleString('en-US')})(?!\\d|,\\d)`);
+    if (!citations.some(c => written.test((c && c.note) || ''))) {
+      errs.push(`"launchPrices.${cur}" = ${val} is not written as "${cur} ${val}" in any "launchPriceSource" note`);
     }
   }
   return errs;

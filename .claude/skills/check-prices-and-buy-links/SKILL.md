@@ -56,7 +56,7 @@ There are **no `buyUrl` fields** — don't reintroduce them.
 - **`launchPrices` / `launchPriceSource`** (some current cameras): the maker's own
   price at release. **Never change it in a price refresh** — update `prices` only.
   Add one only from maker-published pages (launch release, regional news or the
-  maker's store, archived copies included), naming each currency in a citation note
+  maker's store, archived copies included), writing each as code and figure (`GBP 1699`) in a citation note
   (`docs/data-methodology.md` → "Launch prices").
 
 If the user narrows scope ("just Fujifilm", "only cameras", "USD only"), respect it.

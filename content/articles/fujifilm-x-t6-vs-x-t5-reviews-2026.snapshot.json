@@ -191,7 +191,7 @@
     "x-t4": {
       "USD": {
         "price": 1699,
-        "url": null
+        "url": "https://web.archive.org/web/20210512190340/https://www.fujifilm.com/ca/en/news/digital-cameras/introducing-the-fujifilm-x-t4"
       },
       "EUR": {
         "price": 1799,
@@ -265,5 +265,6 @@
     "AUD": 2899,
     "CAD": 2299
   },
-  "t6SpecSource": "https://www.fujifilm-x.com/global/products/cameras/x-t6/specifications/"
+  "t6SpecSource": "https://www.fujifilm-x.com/global/products/cameras/x-t6/specifications/",
+  "t5CadSource": "https://www.fujifilm-x.com/en-ca/save-up-to-100-on-various-x-series-cameras-and-kits/"
 }

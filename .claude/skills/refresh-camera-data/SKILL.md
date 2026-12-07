@@ -91,7 +91,7 @@ strikethrough", "listing looks stale".
 
 **Launch prices are separate** (owner 2026-12-08). A current camera may carry
 `launchPrices` + `launchPriceSource`: the maker's own price at release, maker-published
-sources only (archived copies count), each filled currency named in a note. A refresh
+sources only (archived copies count), each filled currency written as code and figure (`GBP 1699`) in a note. A refresh
 changes `prices`, never `launchPrices` (`docs/data-methodology.md` → "Launch prices").
 
 **Pick the price the sources agree on.** Never store:

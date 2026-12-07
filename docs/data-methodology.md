@@ -110,13 +110,16 @@ which launched at $1,699 and listed at $1,999 in December 2026).
   cite the archive URL. Press reports, retailers and conversions do not count.
 - Body only, the same figure `prices` would hold. A currency with no maker figure
   stays `null`.
-- Every filled currency is named by its code in a citation note (schema-enforced).
+- Every filled currency is written as code and figure (`GBP 1699`) in a citation note,
+  and the cited page must be on a maker domain, archive copies included. Only a camera
+  on sale carries the field. All three are schema-enforced.
 - A store capture must show the price from when the camera was new, and its note
   says when it was taken. X-T5 GBP comes from a capture about two and a half months
   after release; the Australian store's A$2,899, first captured a year after release,
   was left out.
 - A price refresh never changes it: it is history, not the current price.
-- The site does not display it yet.
+- The comparison tool and the generated pages do not show it. A dated article may
+  quote it (first: the X-T6 vs X-T5 piece's price table).
 
 Discontinued cameras do not need it, because their `prices` is already the launch
 price. The X-T4 and X-T3 figures found on 2026-12-08 under the same source rule went
@@ -192,8 +195,9 @@ are in `.claude/skills/verify-specs/SKILL.md` → "Per-brand source recipes". No
   difference as the screw-on hood; if a Leica source confirms that, the no-hood
   convention means 40.9.
 - **EOS R8 Mark II** sealing is stored `true`; Canon Japan makes no claim for it either.
-- **`launchPrices` on a camera that is later discontinued**: `prices` is then meant to
-  be the launch price too. Whether to move `launchPrices` into it is not decided.
+- **`launchPrices` on a camera that is later discontinued**: the schema rejects the
+  combination, so the change that marks it discontinued must remove the field. Whether
+  its figures then replace `prices` (which should be the launch price) is not decided.
 
 ## 6. Decision log (append only)
 

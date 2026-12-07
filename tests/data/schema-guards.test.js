@@ -196,7 +196,7 @@ test('a bad citation inside a priceSource list is reported with its index', () =
 
 // ── launchPrices / launchPriceSource ─────────────────────────────────
 
-const LAUNCH = { url: 'https://maker.example/launch', tier: 'T1', note: 'USD 1699 and EUR 1999' };
+const LAUNCH = { url: 'https://www.fujifilm-x.com/launch', tier: 'T1', note: 'USD 1699 and EUR 1999' };
 const launched = (patch) => camera({ launchPrices: { USD: 1699, EUR: 1999, AUD: null }, launchPriceSource: LAUNCH, ...patch });
 
 test('launch prices with maker citations are accepted, as one citation or a list', () => {
@@ -216,6 +216,35 @@ test('a launch price in a currency no citation names is rejected', () => {
 
 test('only maker-published citations count for launch prices', () => {
   reports(validateCamera('retailer', launched({ launchPriceSource: { ...LAUNCH, tier: 'T3' } }), []), 'must be T1');
+});
+
+test('a launch price its own note contradicts is rejected', () => {
+  const note = 'USD 1699. AUD: none found; the store shows $2,899 only from a year later';
+  reports(validateCamera('contradicted', launched({ launchPrices: { USD: 1699, AUD: 2899 }, launchPriceSource: { ...LAUNCH, note } }), []), 'launchPrices.AUD');
+  reports(validateCamera('other-figure', launched({ launchPrices: { USD: 1599 } }), []), 'launchPrices.USD');
+  reports(validateCamera('longer-figure', launched({ launchPrices: { USD: 169 } }), []), 'launchPrices.USD');
+});
+
+test('a retailer page is not a maker source, however it is labelled', () => {
+  for (const url of [
+    'https://www.bhphotovideo.com/c/product/1899774-REG/',
+    'https://www.fuji-store.de/p/fujifilm-x-t5',
+    'https://fujifilm.example.com/x-t5',
+    'https://web.archive.org/web/20221102141638/https://www.bhphotovideo.com/c/product/1899774-REG/',
+  ]) {
+    reports(validateCamera('retailer-t1', launched({ launchPriceSource: { ...LAUNCH, url } }), []), "not on the maker's own domain");
+  }
+  for (const url of [
+    'https://web.archive.org/web/20230131040233/https://eshop.fujifilm-x.com/uk/fujifilm-x-t5-body.html',
+    'https://shop.fujifilm.co.uk/x', 'https://global.canon/en/news', 'https://www.nikonusa.com/p',
+  ]) {
+    assert.deepEqual(validateCamera('maker', launched({ launchPriceSource: { ...LAUNCH, url } }), []), [], url);
+  }
+});
+
+test('launch prices belong only to a camera that is on sale', () => {
+  reports(validateCamera('gone', launched({ discontinued: true }), []), 'on a discontinued camera');
+  reports(validateCamera('soon', launched({ preRelease: true }), []), 'on a pre-release camera');
 });
 
 test('bad launch price values, unknown currencies and all-null objects are rejected', () => {

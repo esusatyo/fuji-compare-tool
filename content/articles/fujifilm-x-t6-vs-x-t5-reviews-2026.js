@@ -34,6 +34,7 @@ const SAID = {
 const FUJIFILM = {
   evfNits: 3000, lcdNits: 2000,
   t6TokyoRelease: 'https://www.fujifilm.com/jp/en/news/hq/14248', // sales start 17 December
+  t5CadOffer: '11 May to 5 July 2026', // the Canada offer the X-T5's C$ price comes from
 };
 // The price table's currencies, in column order.
 const CODES = ['USD', 'EUR', 'GBP', 'AUD', 'CAD'];
@@ -53,7 +54,7 @@ const FIELDS = ['name', 'year', 'discontinued', 'sensorMP', 'sensorType', 'proce
 
 // A camera's launch prices, each with the Fujifilm citation that states it: a
 // current camera records them in launchPrices, otherwise `prices` is the launch
-// price. No link where the cited page doesn't show the figure on screen.
+// price.
 const launchPrices = (brandData, id) => {
   const c = brandData.fujifilm.CAMERAS[id];
   const prices = c.launchPrices || c.prices;
@@ -64,7 +65,7 @@ const launchPrices = (brandData, id) => {
     const forms = [String(price), price.toLocaleString('en-US'), price.toLocaleString('de-DE')];
     const hit = citations.find(x => x.tier === 'T1' && x.note.includes(code) && forms.some(f => x.note.includes(f)));
     if (!hit) throw new Error(`fujifilm:${id} ${code} ${price} has no maker citation`);
-    return [code, { price, url: /no price shown on screen/.test(hit.note) ? null : FINAL_URL[hit.url] || hit.url }];
+    return [code, { price, url: FINAL_URL[hit.url] || hit.url }];
   }));
 };
 
@@ -102,6 +103,8 @@ module.exports = {
       // The five currencies where Fujifilm publishes a price for both bodies.
       t5Prices: { USD: t5.prices.USD, EUR: t5.prices.EUR, GBP: t5.prices.GBP, AUD: t5.prices.AUD, CAD: t5.prices.CAD },
       t6SpecSource: t1(t6.specSources),
+      // Fujifilm Canada's "Was" price: the basis of the X-T5's current C$ figure.
+      t5CadSource: [].concat(t5.priceSource).find(x => x.note.startsWith('CAD:')).url,
     };
   },
 
@@ -134,6 +137,7 @@ module.exports = {
         ALL.length === 7 && SAID.t5NoRush.length === 6 && SAID.t5NotAddressed.length === 1 && !SAID.t5NoRush.includes(SAID.t5NotAddressed[0])],
       ['Five reviews say an upgrade makes more sense from an older camera', SAID.olderYes.length === 5],
       ['Five put autofocus first and six report full-width 8K', SAID.afChange.length === 5 && SAID.eightK.length === 6],
+      ['The X-T5 C$ figure still comes from the Fujifilm Canada offer page', /fujifilm-x\.com\/en-ca\/save-/.test(s.t5CadSource)],
       ['The X-T5 now lists above its US launch price', s.t5Prices.USD > s.launch['x-t5'].USD.price],
       ['The only blank launch prices are Australian ones for the X-T3, X-T4 and X-T5',
         ['x-t3', 'x-t4', 'x-t5'].every(id => CODES.every(c => !s.launch[id][c] === (c === 'AUD'))) && CODES.every(c => s.launch['x-t6'][c])],
@@ -154,7 +158,7 @@ module.exports = {
     const launchRow = (c, id) => [`${c.name} at launch (${c.year})`, ...CODES.map(code => {
       const v = s.launch[id][code];
       if (!v) return '–';
-      return v.url ? k.src(v.url, num(v.price)) : num(v.price);
+      return k.src(v.url, num(v.price));
     })];
     const mm = c => `${c.width} × ${c.height} × ${c.depth} mm`;
     const ibis = c => (c.ibis ? `${c.ibisStops} stops` : 'None');
@@ -187,17 +191,17 @@ ${k.table(['Spec', 'X-T5', 'X-T6'], [
     ], { wrap: true })}
 
 <h2>How much does the X-T6 cost?</h2>
-<p>Body only. Launch prices come first, then the X-T5's current list price and what the X-T6 adds to it.</p>
+<p>Body only. Launch prices come first, then the latest Fujifilm price we have for the X-T5 and what the X-T6 adds to it.</p>
 ${k.table(['<span class="gcol-price">Body only</span>', 'US$', '€', '£', 'A$', 'C$'], [
       launchRow(t3, 'x-t3'),
       launchRow(t4, 'x-t4'),
       launchRow(t5, 'x-t5'),
       launchRow(t6, 'x-t6'),
-      [`<strong>${t5.name} today</strong>`, ...CODES.map(code => num(s.t5Prices[code]))],
-      [`<strong>${t6.name} over today's ${t5.name}</strong>`, ...CODES.map(code => `+${num(s.t6Prices[code] - s.t5Prices[code])}`)],
+      [`<strong>${t5.name}, latest price</strong>`, ...CODES.map(code => num(s.t5Prices[code]))],
+      [`<strong>${t6.name} over that</strong>`, ...CODES.map(code => `+${num(s.t6Prices[code] - s.t5Prices[code])}`)],
     ], { wrap: true })}
 <p><strong>${vsLink('Compare the X-T5 and X-T6 side by side')}</strong>. For prices in your currency, ${k.a('fujifilm/#cameras=x-t6,x-t5', 'open the pair in the comparison tool')}.</p>
-<p><small>A dash means Fujifilm didn't publish an Australian launch price we could source. The X-T4 and X-T5 UK figures are from Fujifilm's UK store a few months after launch.</small></p>
+<p><small>A dash: we found no Fujifilm-published Australian launch price. The X-T4 and X-T5 UK launch figures are from Fujifilm's UK store a few months after release. The X-T5's latest C$ figure comes from a ${k.src(s.t5CadSource, 'Fujifilm Canada offer')} (${f.t5CadOffer}) that gave the regular price as $2,300; we list it as ${num(s.t5Prices.CAD)}.</small></p>
 <p>Fujifilm's US release expects the X-T6 in late December, and its ${k.src(f.t6TokyoRelease, 'Tokyo release')} says sales start on 17 December. Prices move, so check what an X-T5 costs near you.</p>
 
 <h2>What do the X-T6 reviews agree on?</h2>

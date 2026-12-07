@@ -11,7 +11,7 @@
 // timeouts only warn, since they say nothing about whether the link works
 // for a human. Every URL the data cites is swept: productUrl, imageUrl and
 // every specSources / priceSource / imageSource citation (they render as
-// References links), plus launchPriceSource (recorded, not rendered).
+// References links), plus launchPriceSource (linked from articles that quote it, not by the tool).
 // ─────────────────────────────────────────────
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
