@@ -1,6 +1,7 @@
 {
   "t6": {
     "name": "X-T6",
+    "year": 2026,
     "sensorMP": 40.2,
     "sensorType": "X-Trans CMOS 6 HR",
     "processor": "X-Processor 6",
@@ -27,6 +28,7 @@
   },
   "t5": {
     "name": "X-T5",
+    "year": 2022,
     "sensorMP": 40.2,
     "sensorType": "X-Trans CMOS 5 HR",
     "processor": "X-Processor 5",
@@ -53,6 +55,7 @@
   },
   "t4": {
     "name": "X-T4",
+    "year": 2020,
     "sensorMP": 26.1,
     "sensorType": "X-Trans CMOS 4 BSI",
     "processor": "X-Processor 4",
@@ -79,6 +82,7 @@
   },
   "t3": {
     "name": "X-T3",
+    "year": 2018,
     "sensorMP": 26.1,
     "sensorType": "X-Trans CMOS 4",
     "processor": "X-Processor 4",
@@ -105,6 +109,7 @@
   },
   "t2": {
     "name": "X-T2",
+    "year": 2016,
     "sensorMP": 24.3,
     "sensorType": "X-Trans CMOS III",
     "processor": "X-Processor Pro",
@@ -131,6 +136,7 @@
   },
   "s20": {
     "name": "X-S20",
+    "year": 2023,
     "sensorMP": 26.1,
     "sensorType": "X-Trans CMOS 4",
     "processor": "X-Processor 5",
@@ -156,6 +162,15 @@
     "filmSims": 19
   },
   "t6PreRelease": true,
+  "t4Prices": {
+    "USD": 1699,
+    "AUD": null,
+    "EUR": 1799,
+    "GBP": null,
+    "JPY": null,
+    "CAD": null,
+    "SGD": null
+  },
   "t6Prices": {
     "USD": 2099,
     "AUD": 3479,

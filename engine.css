@@ -1503,6 +1503,9 @@ footer a:hover { text-decoration: underline; }
   .guide h1 { font-size: 28px; }
   .guide h2 { font-size: 20px; }
   .gbar-row { grid-template-columns: minmax(88px, 38%) 1fr; gap: 8px; }
+  /* A price table: five currency columns have to fit a phone. */
+  .guide-table:has(.gcol-price) { font-size: 13px; }
+  .guide-table:has(.gcol-price) th, .guide-table:has(.gcol-price) td { padding-left: 4px; padding-right: 4px; }
 }
 /* Bigger screens: a table may spread past the reading column when its content
    wants the room, up to --guide-wide; short tables stay as wide as the text.

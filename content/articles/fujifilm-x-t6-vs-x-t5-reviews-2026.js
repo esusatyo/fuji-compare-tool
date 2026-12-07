@@ -36,6 +36,9 @@ const FUJIFILM = {
   t5LaunchUsd: 1699, // body only, $1,699.95
   t5LaunchRelease: 'https://www.globenewswire.com/news-release/2022/11/02/2546702/0/en/Fujifilm-Introduces-FUJIFILM-X-T5-Mirrorless-Digital-Camera.html',
   t6TokyoRelease: 'https://www.fujifilm.com/jp/en/news/hq/14248', // sales start 17 December
+  t5LaunchCad: 2299, // same 2022 release, $2,299.99 CDN
+  // Fujifilm Germany's X-T4 launch release (1.799 Euro), at its final address.
+  t4LaunchReleaseEur: 'https://www.fujifilm-x.com/de-de/news/professionelles-kraftpaket-die-neue-spiegellose-systemkamera-fujifilm-x-t4-mit-integriertem-fuenf-achsen-bildstabilisator/',
 };
 // Figures that come from a review, not from our data.
 const FROM_REVIEWS = {
@@ -43,7 +46,7 @@ const FROM_REVIEWS = {
   burstShots: 42, clearOnSeconds: 'almost a minute', clearOffSeconds: 17, // PetaPixel, noise mode on vs off
 };
 
-const FIELDS = ['name', 'sensorMP', 'sensorType', 'processor', 'width', 'height', 'depth', 'weight', 'weatherSealed',
+const FIELDS = ['name', 'year', 'sensorMP', 'sensorType', 'processor', 'width', 'height', 'depth', 'weight', 'weatherSealed',
   'lcdSize', 'lcdDots', 'lcdType', 'evfDots', 'evfMag', 'ibis', 'ibisStops', 'maxBurstMech', 'maxBurstElec',
   'maxBurstElecCrop', 'maxVideoRes', 'bluetooth', 'cardSlots', 'batteryLife', 'filmSims'];
 
@@ -80,6 +83,9 @@ module.exports = {
       t2: camera(brandData, 'x-t2'),
       s20: camera(brandData, 'x-s20'),
       t6PreRelease: !!t6.preRelease,
+      // Discontinued, so what we store is the launch price. The X-T3 has no
+      // sourced price at all, so it stays out of the price table.
+      t4Prices: brandData.fujifilm.CAMERAS['x-t4'].prices,
       t6Prices: t6.prices,
       // The five currencies where Fujifilm publishes a price for both bodies.
       t5Prices: { USD: t5.prices.USD, EUR: t5.prices.EUR, GBP: t5.prices.GBP, AUD: t5.prices.AUD, CAD: t5.prices.CAD },
@@ -122,6 +128,7 @@ module.exports = {
       ['Five reviews say an upgrade makes more sense from an older camera', SAID.olderYes.length === 5],
       ['Five put autofocus first and six report full-width 8K', SAID.afChange.length === 5 && SAID.eightK.length === 6],
       ['The X-T5 now lists above its launch price', s.t5Prices.USD > FUJIFILM.t5LaunchUsd],
+      ['The X-T5 launch price in Canada is the one still stored', s.t5Prices.CAD === FUJIFILM.t5LaunchCad],
     ];
   },
 
@@ -134,12 +141,12 @@ module.exports = {
     const link = key => k.src(REVIEWS[key][1], REVIEWS[key][0]);
     const who = keys => keys.map(link).join(', ');
     const num = v => v.toLocaleString('en-US');
-    // One list-price row per currency, with the X-T6's extra in brackets.
-    const price = (market, code, sign, source) => {
-      const t6Price = `${sign}${num(s.t6Prices[code])}`;
-      return [`List price, body (${market})`, `${sign}${num(s.t5Prices[code])}`,
-        `${source ? k.src(source, t6Price) : t6Price} (+\u2060${sign}${num(s.t6Prices[code] - s.t5Prices[code])})`];
-    };
+    // Price table: one column per currency, a dash where we have no sourced price.
+    const CODES = ['USD', 'EUR', 'GBP', 'AUD', 'CAD'];
+    const cells = (prices, sources = {}) => CODES.map(code => {
+      if (!prices[code]) return '–';
+      return sources[code] ? k.src(sources[code], num(prices[code])) : num(prices[code]);
+    });
     const mm = c => `${c.width} × ${c.height} × ${c.depth} mm`;
     const ibis = c => (c.ibis ? `${c.ibisStops} stops` : 'None');
     const pick = (shooter, spec) => `${shooter}<br><small>${spec}</small>`;
@@ -156,13 +163,9 @@ module.exports = {
 <p>Want the raw numbers first? ${vsLink('Compare the X-T6 and X-T5 spec by spec')} or ${sizeLink('see their sizes to scale')}.</p>
 
 <h2>What changed from the X-T5</h2>
-<p>Here's what moved on the spec sheet. Brackets show how much more the X-T6 costs.</p>
+<p>Plenty stayed put: ${t6.sensorMP} megapixels, ${burst(t6)}, a ${t6.evfDots}M-dot ${t6.evfMag}x viewfinder, a ${t6.lcdSize} three-way tilting screen, weather sealing and two UHS-II card slots. Both displays are much brighter, though: up to ${num(f.evfNits)} and ${num(f.lcdNits)} nits, ${k.src(s.t6PriceSources.CAD, 'says Fujifilm')}.</p>
+<p>Here's what moved on the spec sheet.</p>
 ${k.table(['Spec', 'X-T5', 'X-T6'], [
-      price('US', 'USD', '$'),
-      price('euro', 'EUR', '€'),
-      price('UK', 'GBP', '£', s.t6PriceSources.GBP),
-      price('Australia', 'AUD', 'A$', s.t6PriceSources.AUD),
-      price('Canada', 'CAD', 'C$', s.t6PriceSources.CAD),
       ['Sensor', t5.sensorType, t6.sensorType],
       ['Processor', t5.processor, t6.processor],
       ['Stabilization (rated)', ibis(t5), ibis(t6)],
@@ -173,8 +176,18 @@ ${k.table(['Spec', 'X-T5', 'X-T6'], [
       ['Weight with battery and card', `${t5.weight} g`, `${t6.weight} g`],
       ['Size', mm(t5), mm(t6)],
     ], { wrap: true })}
-<p>What didn't move: ${t6.sensorMP} megapixels, ${burst(t6)}, a ${t6.evfDots}M-dot ${t6.evfMag}x viewfinder, a ${t6.lcdSize} three-way tilting screen, weather sealing and two UHS-II card slots. The viewfinder and screen are much brighter, though: up to ${num(f.evfNits)} and ${num(f.lcdNits)} nits, ${k.src(s.t6PriceSources.CAD, 'says Fujifilm')}.</p>
-<p>Fujifilm's US release expects the X-T6 in late December, and its ${k.src(f.t6TokyoRelease, 'Tokyo release')} says sales start on 17 December. The X-T5 ${k.src(f.t5LaunchRelease, `launched at ${k.usd(f.t5LaunchUsd)}`)} in the US and lists at ${k.usd(s.t5Prices.USD)} now, so check what one costs near you today.</p>
+
+<h2>How much does the X-T6 cost?</h2>
+<p>Body only. Launch prices come first, then the X-T5's current list price and what the X-T6 adds to it.</p>
+${k.table(['<span class="gcol-price">Body only</span>', 'US$', '€', '£', 'A$', 'C$'], [
+      [`${t4.name} at launch (${t4.year})`, ...cells(s.t4Prices, { EUR: f.t4LaunchReleaseEur })],
+      [`${t5.name} at launch (${t5.year})`, ...cells({ USD: f.t5LaunchUsd, CAD: f.t5LaunchCad }, { USD: f.t5LaunchRelease, CAD: f.t5LaunchRelease })],
+      [`${t6.name} at launch (${t6.year})`, ...cells(s.t6Prices, s.t6PriceSources)],
+      [`<strong>${t5.name} today</strong>`, ...cells(s.t5Prices)],
+      [`<strong>${t6.name} over today's ${t5.name}</strong>`, ...CODES.map(code => `+${num(s.t6Prices[code] - s.t5Prices[code])}`)],
+    ], { wrap: true })}
+<p><small>A dash means Fujifilm didn't publish a price we could source. We have no sourced price for the X-T3, so it isn't listed.</small></p>
+<p>Fujifilm's US release expects the X-T6 in late December, and its ${k.src(f.t6TokyoRelease, 'Tokyo release')} says sales start on 17 December. Prices move, so check what an X-T5 costs near you.</p>
 
 <h2>What do the X-T6 reviews agree on?</h2>
 <p>These points came up again and again.</p>
@@ -230,6 +243,6 @@ ${k.table(['Camera', 'Megapixels', 'Stabilization', 'Top video', 'Battery', 'Wei
 
 <h2>How we did this</h2>
 <p>We counted ${ALL.length} reviews published around 2 December 2026: ${who(ALL)}. ${k.src(WRITE_UP[1], WRITE_UP[0])} also wrote up Camera Labs' video, which we didn't count twice.</p>
-<p>All are early looks, some on pre-production cameras or firmware, and we haven't tested the X-T6 ourselves. Verdicts may change with final testing. Table specs and prices come from our database; each reviewer's points are in our words.</p>`;
+<p>All are early looks, some on pre-production cameras or firmware, and we haven't tested the X-T6 ourselves. Verdicts may change with final testing. Table specs and prices come from our database, except the X-T5's launch prices, which are from Fujifilm's 2022 release. Each reviewer's points are in our words.</p>`;
   },
 };
