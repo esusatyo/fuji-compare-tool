@@ -81,8 +81,8 @@ module.exports = {
       s20: camera(brandData, 'x-s20'),
       t6PreRelease: !!t6.preRelease,
       t6Prices: t6.prices,
-      // USD and EUR only: the two currencies the article compares.
-      t5Prices: { USD: t5.prices.USD, EUR: t5.prices.EUR },
+      // The five currencies where Fujifilm publishes a price for both bodies.
+      t5Prices: { USD: t5.prices.USD, EUR: t5.prices.EUR, GBP: t5.prices.GBP, AUD: t5.prices.AUD, CAD: t5.prices.CAD },
       t6SpecSource: t1(t6.specSources),
       t6PriceSources: {
         CAD: t1(t6.priceSource, 'newsroom-us.fujifilm.com'),
@@ -104,7 +104,8 @@ module.exports = {
         same('sensorMP', 'maxBurstMech', 'maxBurstElec', 'maxBurstElecCrop', 'evfDots', 'evfMag', 'lcdSize', 'lcdDots', 'lcdType', 'weatherSealed', 'cardSlots') && t6.weatherSealed],
       ['The X-T6 is the same width and height, slightly thinner and slightly heavier than the X-T5',
         same('width', 'height') && t6.depth < t5.depth && t6.weight > t5.weight],
-      ['The X-T6 lists $100 and €100 above the X-T5', s.t6Prices.USD - s.t5Prices.USD === 100 && s.t6Prices.EUR - s.t5Prices.EUR === 100],
+      ['The X-T6 lists above the X-T5 in all five currencies compared',
+        ['USD', 'EUR', 'GBP', 'AUD', 'CAD'].every(c => s.t5Prices[c] > 0 && s.t6Prices[c] > s.t5Prices[c])],
       ['The X-T6 is about $2,100', s.t6Prices.USD >= 2050 && s.t6Prices.USD <= 2150],
       ['IBIS goes from 7 to 8 stops, video from 6.2K to 8K', t5.ibisStops === 7 && t6.ibisStops === 8 && /^6\.2K/.test(t5.maxVideoRes) && /^8K/.test(t6.maxVideoRes)],
       ['The battery rating barely moves', Math.abs(t6.batteryLife - t5.batteryLife) <= 20],
@@ -133,7 +134,12 @@ module.exports = {
     const link = key => k.src(REVIEWS[key][1], REVIEWS[key][0]);
     const who = keys => keys.map(link).join(', ');
     const num = v => v.toLocaleString('en-US');
-    const eur = v => `€${num(v)}`;
+    // One list-price row per currency, with the X-T6's extra in brackets.
+    const price = (market, code, sign, source) => {
+      const t6Price = `${sign}${num(s.t6Prices[code])}`;
+      return [`List price, body (${market})`, `${sign}${num(s.t5Prices[code])}`,
+        `${source ? k.src(source, t6Price) : t6Price} (+\u2060${sign}${num(s.t6Prices[code] - s.t5Prices[code])})`];
+    };
     const mm = c => `${c.width} × ${c.height} × ${c.depth} mm`;
     const ibis = c => (c.ibis ? `${c.ibisStops} stops` : 'None');
     const pick = (shooter, spec) => `${shooter}<br><small>${spec}</small>`;
@@ -150,10 +156,13 @@ module.exports = {
 <p>Want the raw numbers first? ${vsLink('Compare the X-T6 and X-T5 spec by spec')} or ${sizeLink('see their sizes to scale')}.</p>
 
 <h2>What changed from the X-T5</h2>
-<p>Here's what moved on the spec sheet.</p>
+<p>Here's what moved on the spec sheet. Brackets show how much more the X-T6 costs.</p>
 ${k.table(['Spec', 'X-T5', 'X-T6'], [
-      ['List price, body (US)', k.usd(s.t5Prices.USD), k.usd(s.t6Prices.USD)],
-      ['List price, body (euro)', eur(s.t5Prices.EUR), eur(s.t6Prices.EUR)],
+      price('US', 'USD', '$'),
+      price('euro', 'EUR', '€'),
+      price('UK', 'GBP', '£', s.t6PriceSources.GBP),
+      price('Australia', 'AUD', 'A$', s.t6PriceSources.AUD),
+      price('Canada', 'CAD', 'C$', s.t6PriceSources.CAD),
       ['Sensor', t5.sensorType, t6.sensorType],
       ['Processor', t5.processor, t6.processor],
       ['Stabilization (rated)', ibis(t5), ibis(t6)],
@@ -165,7 +174,7 @@ ${k.table(['Spec', 'X-T5', 'X-T6'], [
       ['Size', mm(t5), mm(t6)],
     ], { wrap: true })}
 <p>What didn't move: ${t6.sensorMP} megapixels, ${burst(t6)}, a ${t6.evfDots}M-dot ${t6.evfMag}x viewfinder, a ${t6.lcdSize} three-way tilting screen, weather sealing and two UHS-II card slots. The viewfinder and screen are much brighter, though: up to ${num(f.evfNits)} and ${num(f.lcdNits)} nits, ${k.src(s.t6PriceSources.CAD, 'says Fujifilm')}.</p>
-<p>Elsewhere, Fujifilm lists the X-T6 body at ${k.src(s.t6PriceSources.GBP, `£${num(s.t6Prices.GBP)} in the UK`)}, ${k.src(s.t6PriceSources.AUD, `A$${num(s.t6Prices.AUD)} in Australia`)} and ${k.src(s.t6PriceSources.CAD, `C$${num(s.t6Prices.CAD)} in Canada`)}. Fujifilm's US release expects it in late December, and its ${k.src(f.t6TokyoRelease, 'Tokyo release')} says sales start on 17 December. The X-T5 ${k.src(f.t5LaunchRelease, `launched at ${k.usd(f.t5LaunchUsd)}`)} in the US and lists at ${k.usd(s.t5Prices.USD)} now, so check what one costs near you today.</p>
+<p>Fujifilm's US release expects the X-T6 in late December, and its ${k.src(f.t6TokyoRelease, 'Tokyo release')} says sales start on 17 December. The X-T5 ${k.src(f.t5LaunchRelease, `launched at ${k.usd(f.t5LaunchUsd)}`)} in the US and lists at ${k.usd(s.t5Prices.USD)} now, so check what one costs near you today.</p>
 
 <h2>What do the X-T6 reviews agree on?</h2>
 <p>These points came up again and again.</p>
