@@ -132,46 +132,63 @@ ${rows}
 ${table ? `<details><summary>Show as a table</summary>${kit.table(table.head, table.rows, { rowHeader: table.rowHeader || 0 })}</details>` : ''}
 </figure>`;
     },
-    // A few points joined by one line, as static SVG (no script): x to scale
-    // (every whole step has a tick; the points' own x values are labelled), y
-    // from zero up to `yMax`. Each point is labelled with its model and value.
-    // The series colour is --chart-1, all text wears text tokens, and the SVG
-    // names its values for screen readers (`title`, `desc`).
+    // The y range for a line chart, fitted to the values on clean steps: from
+    // half a step under the lowest value to half a step over the highest.
+    fit(values, step) {
+      return { yMin: Math.floor((Math.min(...values) - step / 2) / step) * step, yMax: Math.ceil((Math.max(...values) + step / 2) / step) * step, yStep: step };
+    },
+    // A few points joined by one line, static (no script). Text is real HTML at
+    // fixed pixel sizes, so it reads the same at any width; only the line and
+    // gridlines are an SVG stretched to the plot box (constant stroke width).
+    // x is to scale; y runs from yMin to yMax (not from zero); every colour is
+    // a site token. Each point has a label (model, then value): above its point,
+    // or below and to the right of it when the line climbs away to the right, so
+    // a label never sits on the line. Overlaps are checked at the narrowest plot
+    // a phone gives (220px) and fail the build rather than ship.
     // points: [{ x, y, label, value }].
-    line({ title, desc, caption, points, yMax, yStep = 500, yLabel = n => `$${n.toLocaleString('en-US')}` }) {
-      const W = 400, H = 238, L = 54, R = 14, T = 22, B = 206;
+    line({ title, desc, caption, points, yMin, yMax, yStep, yLabel = n => `$${n.toLocaleString('en-US')}` }) {
       const xs = points.map(pt => pt.x);
-      const x0 = Math.min(...xs) - 1, x1 = Math.max(...xs) + 1;
-      const px = x => (L + ((x - x0) / (x1 - x0)) * (W - L - R)).toFixed(1);
-      const py = y => (B - (y / yMax) * (B - T)).toFixed(1);
+      const x0 = Math.min(...xs) - 1.5, x1 = Math.max(...xs) + 1.5;
+      const pctX = x => ((x - x0) / (x1 - x0)) * 100;
+      const pctY = y => ((yMax - y) / (yMax - yMin)) * 100;
+      const f = n => Number(n.toFixed(2));
       const id = `${page.slug}-chart-${++charts}`;
-      const grid = [];
-      for (let v = 0; v <= yMax; v += yStep) {
-        grid.push(`<line class="gline-grid" x1="${L}" x2="${W - R}" y1="${py(v)}" y2="${py(v)}"/><text class="gline-axis" x="${L - 8}" y="${Number(py(v)) + 4}" text-anchor="end">${esc(yLabel(v))}</text>`);
+
+      const placed = points.map((pt, i) => {
+        const next = points[i + 1];
+        return { ...pt, side: next && next.y > pt.y ? 'below' : 'above', cx: pctX(pt.x), cy: pctY(pt.y) };
+      });
+      // Label width: about 7.7px a letter at 14px, plus its padding.
+      const PLOT = 214, width = pt => Math.max(pt.label.length * 8.3, pt.value.length * 7.7) + 10;
+      for (const side of ['above', 'below']) {
+        const row = placed.filter(pt => pt.side === side);
+        for (let i = 1; i < row.length; i++) {
+          const [a, b] = [row[i - 1], row[i]];
+          const apart = ((b.cx - a.cx) / 100) * PLOT;
+          // Centred labels meet half a width from each point; below labels start at their point.
+          const need = side === 'above' ? (width(a) + width(b)) / 2 : width(a);
+          if (apart - need < 4) throw new Error(`${page.url}: the ${side} labels for ${a.label} and ${b.label} would overlap on a phone`);
+        }
       }
-      const ticks = [];
-      for (let x = x0; x <= x1; x++) {
-        ticks.push(`<line class="gline-grid" x1="${px(x)}" x2="${px(x)}" y1="${B}" y2="${B + 4}"/>`
-          + (xs.includes(x) ? `<text class="gline-axis" x="${px(x)}" y="${B + 19}" text-anchor="middle">${x}</text>` : ''));
+
+      const grid = [], yticks = [];
+      for (let v = yMin; v <= yMax; v += yStep) {
+        grid.push(`<line class="gline-grid" x1="0" x2="100" y1="${f(pctY(v))}" y2="${f(pctY(v))}"/>`);
+        yticks.push(`<span class="gline-ytick" style="top:${f(pctY(v))}%">${esc(yLabel(v))}</span>`);
       }
-      const path = points.map(pt => `${px(pt.x)},${py(pt.y)}`).join(' ');
-      // A label goes above its point, or below it when the label before it that
-      // sits above would come within 10 units (text is about 7.4 units a letter).
-      let lastAbove = null;
-      const dots = points.map(pt => {
-        const cx = Number(px(pt.x)), cy = Number(py(pt.y));
-        const half = (Math.max(pt.label.length, pt.value.length) * 7.4) / 2;
-        const below = lastAbove !== null && (cx - half) - lastAbove < 10;
-        if (!below) lastAbove = cx + half;
-        const y = below ? cy + 24 : cy - 25;
-        return `<circle class="gline-dot" cx="${cx}" cy="${cy}" r="5"/>`
-          + `<text class="gline-label" x="${cx}" y="${y}" text-anchor="middle"><tspan x="${cx}">${esc(pt.label)}</tspan><tspan class="gline-value" x="${cx}" dy="15">${esc(pt.value)}</tspan></text>`;
-      }).join('');
+      const xticks = [];
+      for (let x = Math.ceil(x0); x <= Math.floor(x1); x++) {
+        xticks.push(`<span class="gline-xtick${xs.includes(x) ? ' gline-xtick--year' : ''}" style="left:${f(pctX(x))}%"></span>`
+          + (xs.includes(x) ? `<span class="gline-year" style="left:${f(pctX(x))}%">${x}</span>` : ''));
+      }
+      const path = placed.map(pt => `${f(pt.cx)},${f(pt.cy)}`).join(' ');
+      const marks = placed.map(pt => `<span class="gline-dot" style="left:${f(pt.cx)}%;top:${f(pt.cy)}%"></span>`
+        + `<span class="gline-label gline-label--${pt.side}" style="left:${f(pt.cx)}%;top:${f(pt.cy)}%"><b>${esc(pt.label)}</b><span>${esc(pt.value)}</span></span>`).join('');
       return `<figure class="gline-chart">
-<svg class="gline" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-t ${id}-d" focusable="false">
-<title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)}</desc>
-${grid.join('')}${ticks.join('')}<polyline class="gline-path" points="${path}"/>${dots}
-</svg>
+<div class="gline-plot">
+<svg class="gline" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-labelledby="${id}-t ${id}-d" focusable="false"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)}</desc>${grid.join('')}<polyline class="gline-path" points="${path}"/></svg>
+<div class="gline-text" aria-hidden="true">${yticks.join('')}${xticks.join('')}${marks}</div>
+</div>
 <figcaption>${caption}</figcaption>
 </figure>`;
     },

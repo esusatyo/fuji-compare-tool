@@ -157,6 +157,7 @@ module.exports = {
     // The four US launch prices, for the chart: built from the snapshot.
     const usd = v => k.usd(v);
     const launches = [['x-t3', t3], ['x-t4', t4], ['x-t5', t5], ['x-t6', t6]].map(([id, c]) => ({ name: c.name, year: c.year, price: s.launch[id].USD.price }));
+    const fitted = k.fit(launches.map(c => c.price), 200);
     const mm = c => `${c.width} × ${c.height} × ${c.depth} mm`;
     const ibis = c => (c.ibis ? `${c.ibisStops} stops` : 'None');
     const pick = (shooter, spec) => `${shooter}<br><small>${spec}</small>`;
@@ -201,9 +202,9 @@ ${k.table(['<span class="gcol-price">Body only</span>', 'US$', '€', '£', 'A$'
 ${k.line({
       title: 'US launch price of each X-T, by launch year',
       desc: `Line chart of US launch prices: ${launches.map(c => `${c.name} ${usd(c.price).replace('$', 'US$')} in ${c.year}`).join(', ')}.`,
-      caption: 'US launch price, body only, by launch year (axis from $0). The years are spaced to scale.',
+      caption: `US launch price, body only, by launch year. The price axis runs from ${usd(fitted.yMin)} to ${usd(fitted.yMax)}, not from $0, and the years are spaced to scale.`,
       points: launches.map(c => ({ x: c.year, y: c.price, label: c.name, value: usd(c.price).replace('$', 'US$') })),
-      yMax: 2500,
+      ...fitted,
     })}
 <p>Fujifilm's US release expects the X-T6 in late December, and its ${k.src(f.t6TokyoRelease, 'Tokyo release')} says sales start on 17 December. Prices move, so check what an X-T5 costs near you.</p>
 
