@@ -257,6 +257,55 @@ function checkMount(obj, mountIds) {
 }
 
 // ── CAMERA ──────────────────────────────────
+// Domains a launch price may be cited from: the makers' own. An archived copy is
+// judged by the page it holds. A new maker or domain is added here on purpose.
+const MAKER_HOST = /(^|\.)(fujifilm|fujifilm-x|fujifilm-houseofphotography|canon|nikon|nikonusa|sony|panasonic|lumix|leica-camera|sigma-global|sigmaphoto|om-system|olympus|olympus-global|olympus-imaging)(\.(co|com))?\.[a-z]{2,3}$|\.canon$/;
+
+function isMakerUrl(url) {
+  const archived = /^https:\/\/web\.archive\.org\/web\/\d+[a-z_]*\/(https?:\/\/.+)$/.exec(url || '');
+  try { return MAKER_HOST.test(new URL(archived ? archived[1] : url).hostname); } catch { return false; }
+}
+
+/**
+ * Optional `launchPrices` (cameras only): what the maker itself published when
+ * the camera was new, kept for a current camera whose `prices` has since moved.
+ * Same currency keys as `prices`, `null` where the maker published nothing.
+ * Cited in `launchPriceSource` (one citation or a list, T1 only, on a maker
+ * domain), and every filled currency is written as code and figure ("GBP 1699")
+ * in a note, so none goes in uncited or against what its note says. Only for a
+ * camera on sale: otherwise `prices` already is the launch price.
+ */
+function checkLaunchPrices(obj) {
+  const { launchPrices: p, launchPriceSource: source } = obj;
+  if (p == null) return source == null ? [] : ['"launchPriceSource" is set but "launchPrices" is not'];
+  if (typeof p !== 'object' || Array.isArray(p)) return ['"launchPrices" should be an object'];
+  const errs = [];
+  if (obj.discontinued) errs.push('"launchPrices" on a discontinued camera: its "prices" is already the launch price');
+  if (obj.preRelease) errs.push('"launchPrices" on a pre-release camera: its "prices" is the launch price');
+  for (const [cur, val] of Object.entries(p)) {
+    if (!CURRENCIES.includes(cur)) errs.push(`"launchPrices.${cur}" is not a recognised currency`);
+    else if (val != null && (typeof val !== 'number' || val <= 0)) errs.push(`"launchPrices.${cur}" must be a positive number or null`);
+  }
+  const filled = CURRENCIES.filter(cur => p[cur] != null);
+  if (!filled.length) errs.push('"launchPrices" has no price in any currency (omit it)');
+  const citations = [].concat(source ?? []);
+  if (!citations.length) errs.push('"launchPrices" needs a "launchPriceSource" citation');
+  citations.forEach((c, i) => {
+    errs.push(...checkCitation(c, `launchPriceSource[${i}]`));
+    if (c && c.tier !== 'T1') errs.push(`"launchPriceSource[${i}].tier" must be T1 (maker-published only)`);
+    if (c && !isMakerUrl(c.url)) errs.push(`"launchPriceSource[${i}].url" is not on the maker's own domain: ${c.url}`);
+  });
+  for (const cur of filled) {
+    const val = p[cur];
+    if (typeof val !== 'number') continue; // already reported
+    const written = new RegExp(`\\b${cur} (${val}|${val.toLocaleString('en-US')})(?!\\d|,\\d)`);
+    if (!citations.some(c => written.test((c && c.note) || ''))) {
+      errs.push(`"launchPrices.${cur}" = ${val} is not written as "${cur} ${val}" in any "launchPriceSource" note`);
+    }
+  }
+  return errs;
+}
+
 function validateCamera(id, cam, brandSections = [], mountIds = null) {
   const e = [];
   const add = (arr) => arr.forEach(m => e.push(m));
@@ -350,6 +399,7 @@ function validateCamera(id, cam, brandSections = [], mountIds = null) {
   // Prices: USD required & positive; other currencies may be null
   // (the UI falls back to the USD launch price for those).
   add(checkPrices(cam));
+  add(checkLaunchPrices(cam));
   add(checkPreRelease(cam));
 
   // Brand-specific fields.
@@ -408,6 +458,7 @@ function validateCamera(id, cam, brandSections = [], mountIds = null) {
 function validateLens(id, lens, mountIds = null) {
   const e = [];
   const add = (arr) => arr.forEach(m => e.push(m));
+  if (lens.launchPrices != null || lens.launchPriceSource != null) e.push('"launchPrices" is a camera field');
 
   add(checkField(lens, 'name', { type: 'string' }));
   add(checkField(lens, 'manufacturer', { type: 'string' }));

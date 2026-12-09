@@ -97,6 +97,34 @@ values compare fairly across brands.
 | burst, **Nikon** | the low-resolution high-speed frame capture modes (C30 / C60 / C120) are **excluded** from `maxBurstElec` | owner, confirmed 2026-11-18. Reason: they are reduced-resolution JPEG modes, closer to video frame grabs |
 | burst when the maker lists only some rates | store what the maker lists; a widely quoted figure that no maker source contains is not used (owner, 2026-11-18: Leica Q2 / Q2 Monochrom 20 → 10, Leica lists 10/5/3 fps) | |
 
+### Launch prices (cameras)
+
+`prices` is what a current item lists at **today**; for a discontinued item it is
+the launch price it kept. A current camera whose list price has moved since release
+needs both, so it may also carry `launchPrices`: the same seven currency keys,
+cited in `launchPriceSource` (owner, 2026-12-08; first used on the Fujifilm X-T5,
+which launched at $1,699 and listed at $1,999 in December 2026).
+
+- **Maker-published only** (T1): the launch announcement, a regional press release
+  or news page, or the maker's own store. An archived copy of one of these counts;
+  cite the archive URL. Press reports, retailers and conversions do not count.
+- Body only, the same figure `prices` would hold. A currency with no maker figure
+  stays `null`.
+- Every filled currency is written as code and figure (`GBP 1699`) in a citation note,
+  and the cited page must be on a maker domain, archive copies included. Only a camera
+  on sale carries the field. All three are schema-enforced.
+- A store capture must show the price from when the camera was new, and its note
+  says when it was taken. X-T5 GBP comes from a capture about two and a half months
+  after release; the Australian store's A$2,899, first captured a year after release,
+  was left out.
+- A price refresh never changes it: it is history, not the current price.
+- The comparison tool and the generated pages do not show it. A dated article may
+  quote it (first: the X-T6 vs X-T5 piece's price table).
+
+Discontinued cameras do not need it, because their `prices` is already the launch
+price. The X-T4 and X-T3 figures found on 2026-12-08 under the same source rule went
+there; their AUD, JPY and SGD are still empty.
+
 ### Weather sealing (cameras and lenses)
 
 `weatherSealed: true` **only** when the maker claims dust/splash/moisture
@@ -167,6 +195,9 @@ are in `.claude/skills/verify-specs/SKILL.md` → "Per-brand source recipes". No
   difference as the screw-on hood; if a Leica source confirms that, the no-hood
   convention means 40.9.
 - **EOS R8 Mark II** sealing is stored `true`; Canon Japan makes no claim for it either.
+- **`launchPrices` on a camera that is later discontinued**: the schema rejects the
+  combination, so the change that marks it discontinued must remove the field. Whether
+  its figures then replace `prices` (which should be the launch price) is not decided.
 
 ## 6. Decision log (append only)
 
@@ -191,3 +222,4 @@ are in `.claude/skills/verify-specs/SKILL.md` → "Per-brand source recipes". No
 | 2026-11-18 | Conflicting maker pages need a third maker source; Canon UK sealing field treated as unreliable | owner + Canon Japan evidence | RF 16-28, RF 75-300, EOS R8 |
 | 2026-11-18 | A maker page beats an older stored figure even when it looks odd (OM 40-150 f/4 PRO 19 elements; Laowa 15mm f/2 Ø77.2) | owner | Panasonic / Olympus / Leica runs |
 | 2026-11-18 | `test:links` fails on any persistent error status, not only 404/410 | owner asked for citation URLs to be checked | dead Leica PDFs (502) |
+| 2026-12-08 | Current cameras may record `launchPrices` (cited in `launchPriceSource`, maker-published only) beside today's `prices` | owner | X-T5 launch prices for the X-T6 article |

@@ -1,6 +1,6 @@
 {
   "": {
-    "hash": "d562e645ceaefebe",
+    "hash": "0cf513b7950caee1",
     "lastmod": "2026-12-09"
   },
   "about": {
@@ -8,16 +8,20 @@
     "lastmod": "2026-12-04"
   },
   "articles/": {
-    "hash": "07157efdfa3bcbc4",
-    "lastmod": "2026-12-03"
+    "hash": "fe5a840c8775ddff",
+    "lastmod": "2026-12-09"
   },
   "articles/camera-specs-we-got-wrong-2026": {
     "hash": "5ac151016763ee70",
     "lastmod": "2026-12-09"
   },
+  "articles/fujifilm-x-t6-vs-x-t5-reviews-2026": {
+    "hash": "3c2146f9afc941cb",
+    "lastmod": "2026-12-09"
+  },
   "cameras/": {
-    "hash": "18265af795a73f67",
-    "lastmod": "2026-12-07"
+    "hash": "8bc2f5f14c2a1bf1",
+    "lastmod": "2026-12-09"
   },
   "cameras/cheapest-full-frame": {
     "hash": "2540127ee4342336",
@@ -140,8 +144,8 @@
     "lastmod": "2026-12-04"
   },
   "fujifilm/": {
-    "hash": "5b858823f7b7a724",
-    "lastmod": "2026-12-07"
+    "hash": "f9eb3d460b9779cd",
+    "lastmod": "2026-12-09"
   },
   "fujifilm/size/x-t30iii-vs-x-t30ii": {
     "hash": "e953ef0d31d1030b",

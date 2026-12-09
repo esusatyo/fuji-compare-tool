@@ -1588,8 +1588,8 @@ footer a:hover { text-decoration: underline; }
 
 /* ─── GUIDES AND ARTICLES (scripts/articles.js, generate-seo.js) ───
    A reading column: one H1, a dek, the byline and date, short paragraphs,
-   tables that scroll sideways on their own, and HTML bar charts whose labels
-   stay real text at any width. */
+   tables that scroll sideways on their own (and spread wider than the text on
+   big screens), and HTML bar charts whose labels stay real text at any width. */
 .guide-main { max-width: 720px; margin: 0 auto; padding: 28px 16px 56px; }
 .guide { font-size: 17px; line-height: 1.65; color: var(--text-primary); }
 .guide h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; margin: 8px 0 8px; }
@@ -1607,6 +1607,7 @@ footer a:hover { text-decoration: underline; }
 .guide-table-wrap { overflow-x: auto; margin: 4px 0 16px; }
 .guide-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.4; }
 .guide-table th, .guide-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.guide-table-text th, .guide-table-text td { white-space: normal; vertical-align: top; }
 .guide-table thead th { color: var(--text-secondary); font-weight: 600; font-size: 13px; }
 .guide-table tbody th { font-weight: 600; }
 .guide-table td { color: var(--text-secondary); }
@@ -1633,12 +1634,62 @@ footer a:hover { text-decoration: underline; }
 .gbar-chart figcaption { font-size: 13px; color: var(--text-secondary); margin-top: 10px; }
 .gbar-chart details { margin-top: 8px; font-size: 14px; }
 .gbar-chart summary { cursor: pointer; color: var(--accent-primary); }
+/* A line chart (kit.line): the line and gridlines are one SVG stretched to the
+   plot box; the dots, ticks and labels are HTML at fixed pixel sizes, so text
+   is never scaled. Every colour is a site token. */
+.gline-chart { margin: 8px 0 22px; }
+.gline-plot { position: relative; height: 260px; margin: 40px 14px 40px 60px; }
+.gline { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.gline-grid { stroke: color-mix(in srgb, var(--text-secondary) 28%, transparent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.gline-path { fill: none; stroke: var(--chart-1); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.gline-text { position: absolute; inset: 0; pointer-events: none; }
+.gline-ytick { position: absolute; right: 100%; margin-right: 10px; transform: translateY(-50%); white-space: nowrap;
+               font-size: 13px; line-height: 1; color: var(--text-secondary); }
+.gline-xtick { position: absolute; top: 100%; width: 1px; height: 6px; background: color-mix(in srgb, var(--text-secondary) 50%, transparent); }
+.gline-xtick--year { height: 9px; background: var(--text-secondary); }
+.gline-year { position: absolute; top: 100%; margin-top: 13px; transform: translateX(-50%); white-space: nowrap;
+              font-size: 13px; line-height: 1; color: var(--text-secondary); }
+.gline-dot { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+             background: var(--chart-1); box-shadow: 0 0 0 2px var(--bg-deep); }
+.gline-label { position: absolute; display: block; padding: 2px 5px; border-radius: 6px; white-space: nowrap; line-height: 1.2;
+               color: var(--text-primary); background: color-mix(in srgb, var(--bg-deep) 88%, transparent);
+               text-shadow: 0 0 3px var(--bg-deep), 0 0 3px var(--bg-deep); }
+.gline-label b { display: block; font-size: 15px; font-weight: 700; }
+.gline-label span { display: block; font-size: 14px; font-weight: 500; }
+.gline-label--above { transform: translate(-50%, -100%); margin-top: -13px; text-align: center; }
+.gline-label--below { transform: translate(-5px, 0); margin-top: 13px; text-align: left; }
+.gline-chart figcaption { font-size: 13px; color: var(--text-secondary); margin-top: 6px; }
 .guide-index { list-style: none; display: grid; gap: 14px; }
 @media (max-width: 599px) {
   .guide { font-size: 16px; }
   .guide h1 { font-size: 28px; }
   .guide h2 { font-size: 20px; }
   .gbar-row { grid-template-columns: minmax(88px, 38%) 1fr; gap: 8px; }
+  /* A price table: five currency columns have to fit a phone. */
+  .guide-table:has(.gcol-price) { font-size: 13px; }
+  .guide-table:has(.gcol-price) th, .guide-table:has(.gcol-price) td { padding-left: 4px; padding-right: 4px; }
+}
+/* Bigger screens: a table may spread past the reading column when its content
+   wants the room, up to --guide-wide; short tables stay as wide as the text.
+   A header cell holding .gcol-main, .gcol-half or .gcol-label claims a set
+   share of the table. */
+@media (min-width: 900px) {
+  .guide { --guide-col: 688px; }
+  .guide > .guide-table-wrap {
+    --guide-wide: min(1120px, 100vw - 64px);
+    display: flex; justify-content: safe center; align-items: flex-start;
+    margin-inline: calc((100% - var(--guide-wide)) / 2);
+  }
+  .guide > .guide-table-wrap > .guide-table { width: auto; min-width: var(--guide-col); }
+  .guide-table th:has(> .gcol-main) { width: 48%; }
+  .guide-table th:has(> .gcol-half) { width: 40%; }
+  .guide-table th:has(> .gcol-label) { width: 20%; }
+}
+/* Wide screens: the text grows with the column, so lines stay about as long. */
+@media (min-width: 1100px) {
+  .guide-main:has(> .guide) { max-width: 768px; }
+  .guide { --guide-col: 736px; font-size: 18px; }
+  .guide > .guide-table-wrap > .guide-table { font-size: 15px; }
 }
 
 /* Finders on phones: the top controls stack, the compare bar spans the

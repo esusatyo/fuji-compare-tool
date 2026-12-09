@@ -511,7 +511,7 @@ const LENS_SPEC_SECTIONS = [
       // No local price → the tagged USD figure (price-display spec), and no
       // winner unless every slot has a local price: "not published in A$"
       // isn't "dearer", and A$ vs US$ isn't a comparison.
-      { key: 'price',           label: 'RRP (list price)',         type: 'number', lowerBetter: true,  needsAll: true, fn: l => l.prices ? (l.prices[currentCurrency] ?? null) : null, fmt: v => CURRENCY[currentCurrency].symbol + v.toLocaleString(), fallback: l => l.prices && l.prices.USD != null ? usdTaggedHTML(l.prices.USD) : null },
+      { key: 'price',           label: 'RRP (list price)',         type: 'number', lowerBetter: true,  needsAll: true, fn: l => l.prices ? (l.prices[currentCurrency] ?? null) : null, fmt: (v, l) => (l && l.discontinued ? 'Launch ' : '') + CURRENCY[currentCurrency].symbol + v.toLocaleString(), fallback: l => l.prices && l.prices.USD != null ? (l.discontinued ? 'Launch ' : '') + usdTaggedHTML(l.prices.USD) : null },
     ]
   },
 ];
@@ -1483,8 +1483,10 @@ function selectItem(slotIndex, id, how) {
 // ─────────────────────────────────────────────
 // RENDER PRICE (shared by slot and table)
 // Rules:
-//   1. Local-currency price available → show with local symbol + RRP label
-//   2. Discontinued → show "Discontinued / Launch: USD $X" (no RRP label)
+//   1. Discontinued → "Discontinued / Launch: <price>", in the page currency
+//      when the item has one, else tagged USD. Never an RRP label: a discontinued
+//      item's `prices` is what it launched at, in every currency (owner, 2026-12-09).
+//   2. Local-currency price available → show with local symbol + RRP label
 //   3. Live item, no local price but USD exists → show tagged "USD $X" + RRP label
 //   4. Announced, not on sale, no price yet → "Price not announced"
 //   5. No price at all → "Price unavailable"
@@ -1494,11 +1496,13 @@ function renderPriceHTML(item) {
   if (!prices) return `<div class="slot-price discontinued">Price unavailable</div>`;
   const localPrice = prices[currentCurrency];
   const sym = CURRENCY[currentCurrency].symbol;
+  if (item.discontinued) {
+    const launch = localPrice != null ? `${sym}${localPrice.toLocaleString()}`
+      : prices.USD != null ? `USD $${prices.USD.toLocaleString()}` : 'N/A';
+    return `<div class="slot-price discontinued">Discontinued<br><small>Launch: ${launch}</small></div>`;
+  }
   if (localPrice != null) {
     return `<div class="slot-price"><span class="price-rrp-label">RRP</span> ${sym}${localPrice.toLocaleString()}</div>`;
-  }
-  if (item.discontinued) {
-    return `<div class="slot-price discontinued">Discontinued<br><small>Launch: ${prices.USD != null ? `USD $${prices.USD.toLocaleString()}` : 'N/A'}</small></div>`;
   }
   if (prices.USD != null) {
     return `<div class="slot-price"><span class="price-rrp-label">RRP</span> ${usdTaggedHTML(prices.USD)}</div>`;
@@ -2008,7 +2012,8 @@ function kitPickerButton(key, id, label, placeholder) {
 // should lead with — the lens maker, not the brand file the entry came from.
 function kitMetaHTML(item, id, view, buyBrand, fullName) {
   const priced = item.prices && item.prices.USD != null;
-  const price = priced ? kitMoney(item.prices[view.currency], view)
+  // A discontinued item's held price is its launch price, and says so.
+  const price = priced ? (item.discontinued ? 'Launch ' : '') + kitMoney(item.prices[view.currency], view)
     : (item.preRelease ? 'Price not announced' : 'Price unavailable');
   return `<div class="kit-meta">
         <span class="kit-weight">${item.weight.toLocaleString('en-US')} g</span>
@@ -2112,7 +2117,7 @@ function renderKit() {
   }
   const gone = sums.flatMap(s => s.discontinued);
   if (gone.length) {
-    notes.push(`${kitNameList(gone)} ${new Set(gone).size > 1 ? 'are' : 'is'} discontinued: the price counted is the list price we hold, and you may only find ${new Set(gone).size > 1 ? 'them' : 'it'} used.`);
+    notes.push(`${kitNameList(gone)} ${new Set(gone).size > 1 ? 'are' : 'is'} discontinued: the price counted is ${new Set(gone).size > 1 ? 'their launch prices' : 'its launch price'}, and you may only find ${new Set(gone).size > 1 ? 'them' : 'it'} used.`);
   }
   if (all.length) {
     notes.push('Totals add up each item’s list price (RRP); retail bundles are often cheaper. Weights are the makers’ stated figures, and a camera’s normally includes its battery and card.');
