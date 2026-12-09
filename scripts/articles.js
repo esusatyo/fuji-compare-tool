@@ -82,6 +82,7 @@ function pageSnapshot(page, brandData, root = ROOT) {
 // directory deep, so they get a '../' prefix and a click event.
 function makeKit(page) {
   const links = [];
+  let charts = 0;
   const kit = {
     esc,
     usd: n => '$' + Number(n).toLocaleString('en-US'),
@@ -129,6 +130,49 @@ ${rows}
 </div>
 <figcaption>${caption}</figcaption>
 ${table ? `<details><summary>Show as a table</summary>${kit.table(table.head, table.rows, { rowHeader: table.rowHeader || 0 })}</details>` : ''}
+</figure>`;
+    },
+    // A few points joined by one line, as static SVG (no script): x to scale
+    // (every whole step has a tick; the points' own x values are labelled), y
+    // from zero up to `yMax`. Each point is labelled with its model and value.
+    // The series colour is --chart-1, all text wears text tokens, and the SVG
+    // names its values for screen readers (`title`, `desc`).
+    // points: [{ x, y, label, value }].
+    line({ title, desc, caption, points, yMax, yStep = 500, yLabel = n => `$${n.toLocaleString('en-US')}` }) {
+      const W = 400, H = 238, L = 54, R = 14, T = 22, B = 206;
+      const xs = points.map(pt => pt.x);
+      const x0 = Math.min(...xs) - 1, x1 = Math.max(...xs) + 1;
+      const px = x => (L + ((x - x0) / (x1 - x0)) * (W - L - R)).toFixed(1);
+      const py = y => (B - (y / yMax) * (B - T)).toFixed(1);
+      const id = `${page.slug}-chart-${++charts}`;
+      const grid = [];
+      for (let v = 0; v <= yMax; v += yStep) {
+        grid.push(`<line class="gline-grid" x1="${L}" x2="${W - R}" y1="${py(v)}" y2="${py(v)}"/><text class="gline-axis" x="${L - 8}" y="${Number(py(v)) + 4}" text-anchor="end">${esc(yLabel(v))}</text>`);
+      }
+      const ticks = [];
+      for (let x = x0; x <= x1; x++) {
+        ticks.push(`<line class="gline-grid" x1="${px(x)}" x2="${px(x)}" y1="${B}" y2="${B + 4}"/>`
+          + (xs.includes(x) ? `<text class="gline-axis" x="${px(x)}" y="${B + 19}" text-anchor="middle">${x}</text>` : ''));
+      }
+      const path = points.map(pt => `${px(pt.x)},${py(pt.y)}`).join(' ');
+      // A label goes above its point, or below it when the label before it that
+      // sits above would come within 10 units (text is about 7.4 units a letter).
+      let lastAbove = null;
+      const dots = points.map(pt => {
+        const cx = Number(px(pt.x)), cy = Number(py(pt.y));
+        const half = (Math.max(pt.label.length, pt.value.length) * 7.4) / 2;
+        const below = lastAbove !== null && (cx - half) - lastAbove < 10;
+        if (!below) lastAbove = cx + half;
+        const y = below ? cy + 24 : cy - 25;
+        return `<circle class="gline-dot" cx="${cx}" cy="${cy}" r="5"/>`
+          + `<text class="gline-label" x="${cx}" y="${y}" text-anchor="middle"><tspan x="${cx}">${esc(pt.label)}</tspan><tspan class="gline-value" x="${cx}" dy="15">${esc(pt.value)}</tspan></text>`;
+      }).join('');
+      return `<figure class="gline-chart">
+<svg class="gline" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-t ${id}-d" focusable="false">
+<title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)}</desc>
+${grid.join('')}${ticks.join('')}<polyline class="gline-path" points="${path}"/>${dots}
+</svg>
+<figcaption>${caption}</figcaption>
 </figure>`;
     },
   };

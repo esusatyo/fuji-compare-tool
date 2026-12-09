@@ -258,13 +258,5 @@
     "CAD": 2729,
     "SGD": null
   },
-  "t5Prices": {
-    "USD": 1999,
-    "EUR": 1999,
-    "GBP": 1699,
-    "AUD": 2899,
-    "CAD": 2299
-  },
-  "t6SpecSource": "https://www.fujifilm-x.com/global/products/cameras/x-t6/specifications/",
-  "t5CadSource": "https://www.fujifilm-x.com/en-ca/save-up-to-100-on-various-x-series-cameras-and-kits/"
+  "t6SpecSource": "https://www.fujifilm-x.com/global/products/cameras/x-t6/specifications/"
 }

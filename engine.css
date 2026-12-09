@@ -1502,6 +1502,18 @@ footer a:hover { text-decoration: underline; }
 .gbar-chart figcaption { font-size: 13px; color: var(--text-secondary); margin-top: 10px; }
 .gbar-chart details { margin-top: 8px; font-size: 14px; }
 .gbar-chart summary { cursor: pointer; color: var(--accent-primary); }
+/* A line chart (kit.line): inline SVG on the site's tokens. Marks wear the
+   series colour; every piece of text wears a text token. */
+.gline-chart { margin: 8px 0 18px; max-width: 480px; }
+.gline { display: block; width: 100%; height: auto; overflow: visible; }
+.gline-grid { stroke: var(--border); stroke-width: 1; }
+.gline-axis { fill: var(--text-secondary); font-size: 12px; }
+.gline-path { fill: none; stroke: var(--chart-1); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gline-dot { fill: var(--chart-1); stroke: var(--bg-deep); stroke-width: 2; }
+.gline-label { fill: var(--text-primary); font-size: 13px; font-weight: 600;
+               paint-order: stroke; stroke: var(--bg-deep); stroke-width: 3px; stroke-linejoin: round; }
+.gline-value { fill: var(--text-secondary); font-weight: 500; }
+.gline-chart figcaption { font-size: 13px; color: var(--text-secondary); margin-top: 6px; }
 .guide-index { list-style: none; display: grid; gap: 14px; }
 @media (max-width: 599px) {
   .guide { font-size: 16px; }

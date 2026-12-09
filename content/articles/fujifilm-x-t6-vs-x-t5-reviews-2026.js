@@ -34,7 +34,6 @@ const SAID = {
 const FUJIFILM = {
   evfNits: 3000, lcdNits: 2000,
   t6TokyoRelease: 'https://www.fujifilm.com/jp/en/news/hq/14248', // sales start 17 December
-  t5CadOffer: '11 May to 5 July 2026', // the Canada offer the X-T5's C$ price comes from
 };
 // The price table's currencies, in column order.
 const CODES = ['USD', 'EUR', 'GBP', 'AUD', 'CAD'];
@@ -100,11 +99,7 @@ module.exports = {
       t6PreRelease: !!t6.preRelease,
       launch: Object.fromEntries(['x-t3', 'x-t4', 'x-t5', 'x-t6'].map(id => [id, launchPrices(brandData, id)])),
       t6Prices: t6.prices,
-      // The five currencies where Fujifilm publishes a price for both bodies.
-      t5Prices: { USD: t5.prices.USD, EUR: t5.prices.EUR, GBP: t5.prices.GBP, AUD: t5.prices.AUD, CAD: t5.prices.CAD },
       t6SpecSource: t1(t6.specSources),
-      // Fujifilm Canada's "Was" price: the basis of the X-T5's current C$ figure.
-      t5CadSource: [].concat(t5.priceSource).find(x => x.note.startsWith('CAD:')).url,
     };
   },
 
@@ -120,8 +115,6 @@ module.exports = {
         same('sensorMP', 'maxBurstMech', 'maxBurstElec', 'maxBurstElecCrop', 'evfDots', 'evfMag', 'lcdSize', 'lcdDots', 'lcdType', 'weatherSealed', 'cardSlots') && t6.weatherSealed],
       ['The X-T6 is the same width and height, slightly thinner and slightly heavier than the X-T5',
         same('width', 'height') && t6.depth < t5.depth && t6.weight > t5.weight],
-      ['The X-T6 lists above the X-T5 in all five currencies compared',
-        ['USD', 'EUR', 'GBP', 'AUD', 'CAD'].every(c => s.t5Prices[c] > 0 && s.t6Prices[c] > s.t5Prices[c])],
       ['The X-T6 is about $2,100', s.t6Prices.USD >= 2050 && s.t6Prices.USD <= 2150],
       ['IBIS goes from 7 to 8 stops, video from 6.2K to 8K', t5.ibisStops === 7 && t6.ibisStops === 8 && /^6\.2K/.test(t5.maxVideoRes) && /^8K/.test(t6.maxVideoRes)],
       ['The battery rating barely moves', Math.abs(t6.batteryLife - t5.batteryLife) <= 20],
@@ -137,8 +130,9 @@ module.exports = {
         ALL.length === 7 && SAID.t5NoRush.length === 6 && SAID.t5NotAddressed.length === 1 && !SAID.t5NoRush.includes(SAID.t5NotAddressed[0])],
       ['Five reviews say an upgrade makes more sense from an older camera', SAID.olderYes.length === 5],
       ['Five put autofocus first and six report full-width 8K', SAID.afChange.length === 5 && SAID.eightK.length === 6],
-      ['The X-T5 C$ figure still comes from the Fujifilm Canada offer page', /fujifilm-x\.com\/en-ca\/save-/.test(s.t5CadSource)],
-      ['The X-T5 now lists above its US launch price', s.t5Prices.USD > s.launch['x-t5'].USD.price],
+      ['The X-T4 and X-T5 launched at the same US price, and the X-T6 above it',
+        s.launch['x-t4'].USD.price === s.launch['x-t5'].USD.price && s.launch['x-t6'].USD.price > s.launch['x-t5'].USD.price],
+      ['The US launch years are four distinct years, in order, from 2018', [t3, t4, t5, t6].every((c, i, all) => !i || c.year > all[i - 1].year) && t3.year === 2018],
       ['The only blank launch prices are Australian ones for the X-T3, X-T4 and X-T5',
         ['x-t3', 'x-t4', 'x-t5'].every(id => CODES.every(c => !s.launch[id][c] === (c === 'AUD'))) && CODES.every(c => s.launch['x-t6'][c])],
       ['The X-T3 and X-T4 are discontinued, so their stored prices are launch prices', t3.discontinued && t4.discontinued && !t5.discontinued],
@@ -160,6 +154,9 @@ module.exports = {
       if (!v) return '–';
       return k.src(v.url, num(v.price));
     })];
+    // The four US launch prices, for the chart: built from the snapshot.
+    const usd = v => k.usd(v);
+    const launches = [['x-t3', t3], ['x-t4', t4], ['x-t5', t5], ['x-t6', t6]].map(([id, c]) => ({ name: c.name, year: c.year, price: s.launch[id].USD.price }));
     const mm = c => `${c.width} × ${c.height} × ${c.depth} mm`;
     const ibis = c => (c.ibis ? `${c.ibisStops} stops` : 'None');
     const pick = (shooter, spec) => `${shooter}<br><small>${spec}</small>`;
@@ -191,17 +188,23 @@ ${k.table(['Spec', 'X-T5', 'X-T6'], [
     ], { wrap: true })}
 
 <h2>How much does the X-T6 cost?</h2>
-<p>Body only. Launch prices come first, then the latest Fujifilm price we have for the X-T5 and what the X-T6 adds to it.</p>
+<p>Body only, what Fujifilm launched each camera at.</p>
 ${k.table(['<span class="gcol-price">Body only</span>', 'US$', '€', '£', 'A$', 'C$'], [
       launchRow(t3, 'x-t3'),
       launchRow(t4, 'x-t4'),
       launchRow(t5, 'x-t5'),
       launchRow(t6, 'x-t6'),
-      [`<strong>${t5.name}, latest price</strong>`, ...CODES.map(code => num(s.t5Prices[code]))],
-      [`<strong>${t6.name} over that</strong>`, ...CODES.map(code => `+${num(s.t6Prices[code] - s.t5Prices[code])}`)],
     ], { wrap: true })}
 <p><strong>${vsLink('Compare the X-T5 and X-T6 side by side')}</strong>. For prices in your currency, ${k.a('fujifilm/#cameras=x-t6,x-t5', 'open the pair in the comparison tool')}.</p>
-<p><small>A dash: we found no Fujifilm-published Australian launch price. The X-T4 and X-T5 UK launch figures are from Fujifilm's UK store a few months after release. The X-T5's latest C$ figure comes from a ${k.src(s.t5CadSource, 'Fujifilm Canada offer')} (${f.t5CadOffer}) that gave the regular price as $2,300; we list it as ${num(s.t5Prices.CAD)}.</small></p>
+<p><small>A dash: we found no Fujifilm-published Australian launch price. The X-T4 and X-T5 UK launch figures are from Fujifilm's UK store a few months after release.</small></p>
+<p>Here are the four US launch prices on a timeline, with the years to scale.</p>
+${k.line({
+      title: 'US launch price of each X-T, by launch year',
+      desc: `Line chart of US launch prices: ${launches.map(c => `${c.name} ${usd(c.price).replace('$', 'US$')} in ${c.year}`).join(', ')}.`,
+      caption: 'US launch price, body only, by launch year (axis from $0). The years are spaced to scale.',
+      points: launches.map(c => ({ x: c.year, y: c.price, label: c.name, value: usd(c.price).replace('$', 'US$') })),
+      yMax: 2500,
+    })}
 <p>Fujifilm's US release expects the X-T6 in late December, and its ${k.src(f.t6TokyoRelease, 'Tokyo release')} says sales start on 17 December. Prices move, so check what an X-T5 costs near you.</p>
 
 <h2>What do the X-T6 reviews agree on?</h2>
