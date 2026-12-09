@@ -80,7 +80,7 @@ module.exports = {
   title: 'Fujifilm X-T6 vs X-T5: What 7 Early Reviews Agree On (2026)',
   headline: 'Fujifilm X-T6 vs X-T5: what 7 reviews agree on, and who should upgrade',
   dek: 'Same 40 megapixels, nearly the same body, new eyes. Do you need them?',
-  published: '2026-12-08',
+  published: '2026-12-09',
   query: {
     text: 'fujifilm x-t6 vs x-t5 / should I upgrade to the x-t6',
     evidence: 'Owner brief 2026-12-04: launch-week upgrade question (X-T6 announced 2026-12-02), answered only across several long reviews. No search-console data yet; review at 4–8 weeks.',
