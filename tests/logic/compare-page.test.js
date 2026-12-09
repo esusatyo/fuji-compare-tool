@@ -289,3 +289,17 @@ test('placeholder colors come from the owning brand series palette', () => {
   const foreign = engine.seriesColor('sony:a7-iv', 'X-T');
   assert.notEqual(foreign.bg, fuji.bg, 'series names resolve within the owning brand only');
 });
+
+test('a discontinued camera shows its launch price beside a current camera’s RRP, in pounds', () => {
+  const { window } = loadCompare();
+  setCurrency(window, 'GBP');
+  setSlot(window, 0, 'fujifilm:x-t4');      // discontinued, launch prices in several currencies
+  setSlot(window, 1, 'fujifilm:x-t5');      // current
+  const cams = window.BRAND_DATA.fujifilm.CAMERAS;
+  const text = i => window.document.querySelector(`#slot-${i} .slot-price`).textContent.replace(/\s+/g, ' ').trim();
+  assert.match(text(0), /Discontinued/);
+  assert.ok(text(0).includes(`Launch: £${cams['x-t4'].prices.GBP.toLocaleString()}`), text(0));
+  assert.doesNotMatch(text(0), /RRP/, 'a launch price is not an RRP');
+  assert.match(text(1), /RRP/);
+  assert.ok(text(1).includes(`£${cams['x-t5'].prices.GBP.toLocaleString()}`), text(1));
+});

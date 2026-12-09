@@ -121,3 +121,55 @@ test('discontinued item in a non-USD currency labels its launch price USD', () =
   assert.match(text, /Discontinued/);
   assert.ok(text.includes(`Launch: USD $${cam.prices.USD.toLocaleString()}`), `got "${text}"`);
 });
+
+// ── Discontinued items: a launch price, never an RRP (owner, 2026-12-09) ──
+// A discontinued item's `prices` is what it launched at. The header says
+// "Discontinued / Launch: <price>" in every currency it has, tagged USD where it
+// has none, and a current item still says RRP.
+const SYMBOL = { USD: '$', AUD: 'A$', EUR: '€', GBP: '£', JPY: '¥', CAD: 'C$', SGD: 'S$' };
+const slotText = (window, i) => window.document.querySelector(`#slot-${i} .slot-price`).textContent.replace(/\s+/g, ' ').trim();
+
+test('a discontinued camera shows its launch price, never an RRP, in every currency', () => {
+  const { window, data } = loadBrand('fujifilm', { engine: true });
+  const cam = data.CAMERAS['x-t4'];
+  assert.ok(cam.discontinued && Object.values(cam.prices).filter(v => v != null).length >= 3, 'premise: the X-T4 is discontinued with several launch prices');
+  setSlot(window, 0, 'x-t4');
+  for (const cur of Object.keys(SYMBOL)) {
+    setCurrency(window, cur);
+    const text = slotText(window, 0);
+    assert.match(text, /^Discontinued/, cur);
+    assert.doesNotMatch(text, /RRP/, `${cur}: "${text}"`);
+    const want = cam.prices[cur] != null
+      ? `Launch: ${SYMBOL[cur]}${cam.prices[cur].toLocaleString()}`
+      : `Launch: USD $${cam.prices.USD.toLocaleString()}`;
+    assert.ok(text.includes(want), `${cur}: wanted "${want}" in "${text}"`);
+  }
+});
+
+test('a current camera still says RRP in the same currencies', () => {
+  const { window, data } = loadBrand('fujifilm', { engine: true });
+  setSlot(window, 0, 'x-t5');
+  setCurrency(window, 'GBP');
+  const text = slotText(window, 0);
+  assert.match(text, /RRP/);
+  assert.ok(text.includes(`£${data.CAMERAS['x-t5'].prices.GBP.toLocaleString()}`));
+  assert.doesNotMatch(text, /Launch|Discontinued/);
+});
+
+test('a discontinued lens says Launch in its slot and in the price row', (t) => {
+  for (const brand of brandDirs()) {
+    const { window, data } = loadBrand(brand, { engine: true });
+    const found = Object.entries(data.LENSES).find(([, l]) => l.discontinued && l.prices && l.prices.USD != null);
+    if (!found) continue;
+    const [id, lens] = found;
+    clickMode(window, 'lenses');
+    setCurrency(window, 'USD');
+    setSlot(window, 0, id);
+    assert.match(slotText(window, 0), /^Discontinued/);
+    assert.ok(slotText(window, 0).includes(`Launch: $${lens.prices.USD.toLocaleString()}`), slotText(window, 0));
+    assert.doesNotMatch(slotText(window, 0), /RRP/);
+    assert.equal(priceRow(window)[0].text, `Launch $${lens.prices.USD.toLocaleString()}`);
+    return;
+  }
+  t.skip('no discontinued, priced lens in the data right now');
+});
