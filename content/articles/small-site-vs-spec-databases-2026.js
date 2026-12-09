@@ -30,7 +30,7 @@ module.exports = {
   title: 'Small Site vs Big Spec Databases: Who Gets It Right?',
   headline: 'Why a small site can get camera specs more right than a big database',
   dek: "We can't out-list them. We can out-check them.",
-  published: '2026-11-22',
+  published: '2026-12-09',
   query: {
     text: 'are camera spec websites accurate / camera spec database errors',
     evidence: 'Owner decision 2026-11-21: published for reader trust alongside /methodology, not for search volume.',
