@@ -1093,7 +1093,9 @@ const GUIDE_INDEX = {
   guide: { title: 'Camera Guides: Lightest, Smallest and Best, Ranked by the Data', h1: 'Camera guides',
     sub: 'Short rankings built from the specs of every mirrorless camera and lens we track.' },
   article: { title: 'Camera Articles: What Changed, Month by Month', h1: 'Articles',
-    sub: 'Dated pieces about new releases and price changes. Each one is true as of its date.' },
+    sub: 'Dated pieces about new releases and price changes. Each one is true as of its date.',
+    // Fixed text: listing every headline outgrows a search snippet.
+    description: 'Dated articles on mirrorless cameras: new releases, price changes and spec checks, each true as of its date, with links to compare the cameras.' },
 };
 
 function guideIndexHTML(site, kind, pages, card = null) {
@@ -1101,7 +1103,7 @@ function guideIndexHTML(site, kind, pages, card = null) {
   const k = Articles.KINDS[kind];
   const info = GUIDE_INDEX[kind];
   const url = `${site.baseUrl}/${k.dir}/`;
-  const desc = `${info.sub} ${pages.length} so far: ${pages.map(p => p.mod.headline.replace(/^The /, 'the ')).join('; ')}.`;
+  const desc = info.description || `${info.sub} ${pages.length} so far: ${pages.map(p => p.mod.headline.replace(/^The /, 'the ')).join('; ')}.`;
   const items = pages.map(p => `      <li><a class="size-hub-card" href="${p.slug}" data-goatcounter-click="${k.event}:index:${p.slug}" data-goatcounter-title="${k.label} index: ${esc(p.mod.headline)}">
         <span class="size-hub-title">${esc(p.mod.headline)}</span>
         <span class="size-hub-text">${esc(p.mod.dek)}</span>

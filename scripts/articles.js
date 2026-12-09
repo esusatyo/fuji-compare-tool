@@ -82,6 +82,7 @@ function pageSnapshot(page, brandData, root = ROOT) {
 // directory deep, so they get a '../' prefix and a click event.
 function makeKit(page) {
   const links = [];
+  let charts = 0;
   const kit = {
     esc,
     usd: n => '$' + Number(n).toLocaleString('en-US'),
@@ -129,6 +130,66 @@ ${rows}
 </div>
 <figcaption>${caption}</figcaption>
 ${table ? `<details><summary>Show as a table</summary>${kit.table(table.head, table.rows, { rowHeader: table.rowHeader || 0 })}</details>` : ''}
+</figure>`;
+    },
+    // The y range for a line chart, fitted to the values on clean steps: from
+    // half a step under the lowest value to half a step over the highest.
+    fit(values, step) {
+      return { yMin: Math.floor((Math.min(...values) - step / 2) / step) * step, yMax: Math.ceil((Math.max(...values) + step / 2) / step) * step, yStep: step };
+    },
+    // A few points joined by one line, static (no script). Text is real HTML at
+    // fixed pixel sizes, so it reads the same at any width; only the line and
+    // gridlines are an SVG stretched to the plot box (constant stroke width).
+    // x is to scale; y runs from yMin to yMax (not from zero); every colour is
+    // a site token. Each point has a label (model, then value): above its point,
+    // or below and to the right of it when the line climbs away to the right, so
+    // a label never sits on the line. Overlaps are checked at the narrowest plot
+    // a phone gives (220px) and fail the build rather than ship.
+    // points: [{ x, y, label, value }].
+    line({ title, desc, caption, points, yMin, yMax, yStep, yLabel = n => `$${n.toLocaleString('en-US')}` }) {
+      const xs = points.map(pt => pt.x);
+      const x0 = Math.min(...xs) - 1.5, x1 = Math.max(...xs) + 1.5;
+      const pctX = x => ((x - x0) / (x1 - x0)) * 100;
+      const pctY = y => ((yMax - y) / (yMax - yMin)) * 100;
+      const f = n => Number(n.toFixed(2));
+      const id = `${page.slug}-chart-${++charts}`;
+
+      const placed = points.map((pt, i) => {
+        const next = points[i + 1];
+        return { ...pt, side: next && next.y > pt.y ? 'below' : 'above', cx: pctX(pt.x), cy: pctY(pt.y) };
+      });
+      // Label width: about 7.7px a letter at 14px, plus its padding.
+      const PLOT = 214, width = pt => Math.max(pt.label.length * 8.3, pt.value.length * 7.7) + 10;
+      for (const side of ['above', 'below']) {
+        const row = placed.filter(pt => pt.side === side);
+        for (let i = 1; i < row.length; i++) {
+          const [a, b] = [row[i - 1], row[i]];
+          const apart = ((b.cx - a.cx) / 100) * PLOT;
+          // Centred labels meet half a width from each point; below labels start at their point.
+          const need = side === 'above' ? (width(a) + width(b)) / 2 : width(a);
+          if (apart - need < 4) throw new Error(`${page.url}: the ${side} labels for ${a.label} and ${b.label} would overlap on a phone`);
+        }
+      }
+
+      const grid = [], yticks = [];
+      for (let v = yMin; v <= yMax; v += yStep) {
+        grid.push(`<line class="gline-grid" x1="0" x2="100" y1="${f(pctY(v))}" y2="${f(pctY(v))}"/>`);
+        yticks.push(`<span class="gline-ytick" style="top:${f(pctY(v))}%">${esc(yLabel(v))}</span>`);
+      }
+      const xticks = [];
+      for (let x = Math.ceil(x0); x <= Math.floor(x1); x++) {
+        xticks.push(`<span class="gline-xtick${xs.includes(x) ? ' gline-xtick--year' : ''}" style="left:${f(pctX(x))}%"></span>`
+          + (xs.includes(x) ? `<span class="gline-year" style="left:${f(pctX(x))}%">${x}</span>` : ''));
+      }
+      const path = placed.map(pt => `${f(pt.cx)},${f(pt.cy)}`).join(' ');
+      const marks = placed.map(pt => `<span class="gline-dot" style="left:${f(pt.cx)}%;top:${f(pt.cy)}%"></span>`
+        + `<span class="gline-label gline-label--${pt.side}" style="left:${f(pt.cx)}%;top:${f(pt.cy)}%"><b>${esc(pt.label)}</b><span>${esc(pt.value)}</span></span>`).join('');
+      return `<figure class="gline-chart">
+<div class="gline-plot">
+<svg class="gline" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-labelledby="${id}-t ${id}-d" focusable="false"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)}</desc>${grid.join('')}<polyline class="gline-path" points="${path}"/></svg>
+<div class="gline-text" aria-hidden="true">${yticks.join('')}${xticks.join('')}${marks}</div>
+</div>
+<figcaption>${caption}</figcaption>
 </figure>`;
     },
   };

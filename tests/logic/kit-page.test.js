@@ -286,3 +286,19 @@ test('the kit page footer and every engine footer link the kit builder', () => {
   const hrefs = [...doc.querySelectorAll('footer a')].map(a => a.getAttribute('href'));
   assert.ok(hrefs.includes('../kit/'));
 });
+
+test('a discontinued body shows its launch price, which is still counted, and the note says so', () => {
+  const { doc, window, cat } = load();
+  const gbp = cat.cameras['fujifilm:x-t4'].prices.GBP;
+  assert.ok(cat.cameras['fujifilm:x-t4'].discontinued && gbp, 'premise: the X-T4 is discontinued and has a launch price in pounds');
+  dom.setCurrency(window, 'GBP');
+  pick(window, '0:body', 'fujifilm:x-t4');
+  const money = `£${gbp.toLocaleString('en-US')}`;
+  assert.equal(col(doc, 0).querySelector('.kit-meta .kit-price').textContent, `Launch ${money}`);
+  assert.ok(col(doc, 0).querySelector('.kit-meta .kit-tag'), 'the Discontinued tag stays');
+  assert.equal(total(doc, 0, 'Total price'), money, 'counted as it is today, not dropped');
+  assert.match(doc.getElementById('kit-notes').textContent, /is discontinued: the price counted is its launch price/);
+  // A current body in the same kit page is a plain price.
+  pick(window, '1:body', 'fujifilm:x-t5');
+  assert.doesNotMatch(col(doc, 1).querySelector('.kit-meta .kit-price').textContent, /Launch/);
+});

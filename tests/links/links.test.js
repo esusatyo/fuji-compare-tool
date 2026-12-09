@@ -11,7 +11,7 @@
 // timeouts only warn, since they say nothing about whether the link works
 // for a human. Every URL the data cites is swept: productUrl, imageUrl and
 // every specSources / priceSource / imageSource citation (they render as
-// References links).
+// References links), plus launchPriceSource (linked from articles that quote it, not by the tool).
 // ─────────────────────────────────────────────
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -40,6 +40,7 @@ function collectUrls() {
         // productUrl/imageUrl, so it belongs in this sweep too.
         for (const c of (item.specSources || [])) addUrl(c.url, 'spec-source', `${brand}/${type}/${id}`);
         for (const c of [].concat(item.priceSource || [])) addUrl(c.url, 'price-source', `${brand}/${type}/${id}`);
+        for (const c of [].concat(item.launchPriceSource || [])) addUrl(c.url, 'price-source', `${brand}/${type}/${id}`);
         if (item.imageSource) addUrl(item.imageSource.url, 'image-source', `${brand}/${type}/${id}`);
         if (item.imageCredit) addUrl(item.imageCredit.source, 'image-source', `${brand}/${type}/${id}`);
       }

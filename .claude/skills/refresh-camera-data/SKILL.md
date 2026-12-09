@@ -105,6 +105,11 @@ read several (each `{url, tier, title, note, date}`; the References row shows th
 Put what each showed in its note: "regular $999, on sale $849 until 11-02", "no
 strikethrough", "listing looks stale".
 
+**Launch prices are separate** (owner 2026-12-08). A current camera may carry
+`launchPrices` + `launchPriceSource`: the maker's own price at release, maker-published
+sources only (archived copies count), each filled currency written as code and figure (`GBP 1699`) in a note. A refresh
+changes `prices`, never `launchPrices` (`docs/data-methodology.md` → "Launch prices").
+
 **Pick the price the sources agree on.** Never store:
 - **a one-off or time-limited discount** (instant rebates, holiday sales) — note it;
 - **an anomaly** — one store far from the rest, a stale listing (B&H's Fujifilm X listing

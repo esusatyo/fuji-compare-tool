@@ -43,7 +43,7 @@ module.exports = {
   title: 'Camera Specs We Got Wrong in 2026, and Why',
   headline: 'The camera specs we got wrong (and why it happens)',
   dek: 'We checked our specs against the manufacturers. The manufacturers won. Often.',
-  published: '2026-11-22',
+  published: '2026-12-09',
   query: {
     text: 'camera specs wrong / which camera spec sites are accurate',
     evidence: 'Owner decision 2026-11-18: a trust and outreach piece, not chasing search volume. Built from the November 2026 verify-specs runs against manufacturers’ own spec pages.',

@@ -1,6 +1,6 @@
 {
   "": {
-    "hash": "40356d3eeb2d728d",
+    "hash": "3191fc7bda4705e8",
     "lastmod": "2026-12-09"
   },
   "about": {
@@ -8,11 +8,15 @@
     "lastmod": "2026-12-04"
   },
   "articles/": {
-    "hash": "7739c1f2a72e0a19",
-    "lastmod": "2026-11-21"
+    "hash": "f7af716cfd0aa903",
+    "lastmod": "2026-12-09"
   },
   "articles/camera-specs-we-got-wrong-2026": {
-    "hash": "7a3b1c451ff250a3",
+    "hash": "34d6caeefb450f32",
+    "lastmod": "2026-12-09"
+  },
+  "articles/fujifilm-x-t6-vs-x-t5-reviews-2026": {
+    "hash": "bf9bac09f393776f",
     "lastmod": "2026-12-09"
   },
   "articles/small-site-vs-spec-databases-2026": {
@@ -116,8 +120,8 @@
     "lastmod": "2026-12-04"
   },
   "fujifilm/": {
-    "hash": "5b858823f7b7a724",
-    "lastmod": "2026-12-07"
+    "hash": "f9eb3d460b9779cd",
+    "lastmod": "2026-12-09"
   },
   "fujifilm/size/x-t30iii-vs-x-t30ii": {
     "hash": "7c594e9da3a242fb",
@@ -164,8 +168,8 @@
     "lastmod": "2026-12-03"
   },
   "methodology": {
-    "hash": "0801d8c9136b82e3",
-    "lastmod": "2026-12-04"
+    "hash": "401e6e6e3eae2e6f",
+    "lastmod": "2026-12-09"
   },
   "mount/": {
     "hash": "3a367bd357bfed0c",
