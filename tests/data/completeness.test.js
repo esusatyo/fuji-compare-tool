@@ -2,7 +2,7 @@
 // These enforce business expectations: every product has an image, and every
 // current camera/lens is priced in all supported currencies.
 //
-// `priceIncomplete: true` on a lens item is an explicit acknowledgement that
+// `priceIncomplete: true` on a camera or lens is an explicit acknowledgement that
 // a regional RRP is genuinely unavailable (e.g. no official distribution).
 // Items with this flag skip the currency-completeness check but still require
 // a valid USD price. Remove the flag once the price is filled in.
@@ -638,6 +638,7 @@ for (const brand of brandDirs()) {
     for (const [id, c] of Object.entries(data.CAMERAS)) {
       if (c.discontinued) continue; // discontinued bodies legitimately show USD only
       if (c.preRelease) continue;   // announced, not on sale: regional prices don't exist yet
+      if (c.priceIncomplete) continue; // explicit acknowledgement: no maker-published regional price
       for (const cur of CURRENCIES) {
         if (c.prices[cur] == null) gaps.push(`${id}: missing ${cur}`);
       }
