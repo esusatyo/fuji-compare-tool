@@ -45,7 +45,7 @@ Panasonic S9 470 (panasonic.jp).
 | eos-r5 | BSI CMOS | CMOS | "CMOS sensor" (manual C003; Canon Camera Museum Japanese guide) |
 | eos-r5c | BSI CMOS | CMOS | "35mm full-frame CMOS sensor" (Canon Japan FAQ 103233; video-edition guide) |
 | eos-r1, eos-r3 | Stacked BSI CMOS | unchanged | "back-illuminated stacked CMOS sensor" |
-| eos-r5-ii | BSI CMOS | unchanged | "back-illuminated stacked CMOS sensor" (so "Stacked" could be added) |
+| eos-r5-ii | BSI CMOS | Stacked BSI CMOS (follow-up below) | "back-illuminated stacked CMOS sensor" |
 | nikon:z5-ii | BSI CMOS | unchanged | "back-illuminated CMOS sensor" (imaging.nikon.com) |
 | sony:a7c-ii | BSI CMOS | unchanged | 裏面照射型CMOSセンサー Exmor R (sony.jp) |
 
@@ -66,13 +66,25 @@ No stored figure outside Canon was found to be a power-saving one.
 | Leica | 36 | 0 | 0 | not re-read; no citation notes a power-saving figure |
 | Sigma | 4 | 0 | 0 | not re-read; earlier ledger read one figure each |
 
+## Follow-up, same day: items noticed above, now fixed
+
+| item | field | before | now | maker source |
+|---|---|---|---|---|
+| nikon:z9 | battery, screen / viewfinder | 700 (single; the viewfinder figure) | 740 / 700, energy saving off, EN-EL18d | https://onlinemanual.nikonimglib.com/z9/en/battery_endurance_351.html |
+| nikon:zf | battery, screen / viewfinder | 360 (single; the viewfinder figure) | 380 / 360, energy saving off, EN-EL15c | https://onlinemanual.nikonimglib.com/zf/en/battery_endurance_359.html |
+| nikon:zfc | battery, screen / viewfinder | 300 (single) | 360 / 310, supplied EN-EL25 | https://onlinemanual.nikonimglib.com/zfc/en/15-12.html |
+| canon:eos-r5-ii | sensor label | Full-frame BSI CMOS | Full-frame Stacked BSI CMOS | https://cam.start.canon/en/C017/manual/html/UG-10_Reference_0110.html |
+
+The Z fc manual also gives 400 / 360 for the newer EN-EL25a (needs camera firmware
+C 1.50). The EN-EL25 pair is stored: the manual's package contents and Nikon's global
+and US pages list it as the supplied battery, and Nikon Japan lists "EN-EL25a or
+EN-EL25" in the box but prints the EN-EL25 counts (310 / 360). Nikon USA's product
+page still prints a single 300.
+
 ## Noticed, not changed
 
-- Nikon bodies with one `batteryLife` figure mix screen and viewfinder: Z9 700 and
-  Z f 360 are the viewfinder figures (screen: 740 and 380), while Z8 340 and Z5 470
-  are screen figures.
-- Z fc is stored 300; today's Nikon manual gives 310 / 360 (EN-EL25) or 360 / 400
-  (EN-EL25a).
+- Other Nikon bodies still carry one `batteryLife` figure with no screen / viewfinder
+  split (Z8 340 and Z5 470 are screen figures).
 - The dated article `canon-eos-r8-mark-ii-vs-r8-reviews-2026` renders from its
   snapshot and still quotes the power-saving figures (340 / 220, 370 / 220), labelled
   as such.

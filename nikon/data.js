@@ -86,7 +86,7 @@ const CAMERAS = {
       { url:'https://www.nikonusa.com/p/z-9/1669/overview', tier:'T1', title:'Nikon USA product page', note:'USD list price confirmed: Nikon USA\'s own page data lists the body-only list (base) price 5899.95 (before any instant-savings discount) (read 2026-11-22)', date:'2026-11-22' },
       { url:'https://store.nikon.ca/p/z-9/1669', tier:'T1', title:'Nikon Online Store Canada', note:'CAD 7499 confirmed: Nikon\'s own Canadian store lists the regular price CAD 7499 (currently on sale at 6999, not used) (read 2026-11-22)', date:'2026-11-22' },
     ],
-    specSources: [{ url:'https://imaging.nikon.com/imaging/lineup/mirrorless/z_9/', tier:'T1', title:'Nikon global product page', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder re-read', date:'2026-11-15' }, { url:'https://www.nikonusa.com/en/nikon-products/product/mirrorless-cameras/z-9.html', tier:'T1', title:'Nikon USA specifications', note:'verify-specs 2026-11-15: Bluetooth version re-read', date:'2026-11-15' }],
+    specSources: [{ url:'https://imaging.nikon.com/imaging/lineup/mirrorless/z_9/', tier:'T1', title:'Nikon global product page', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder re-read', date:'2026-11-15' }, { url:'https://www.nikonusa.com/en/nikon-products/product/mirrorless-cameras/z-9.html', tier:'T1', title:'Nikon USA specifications', note:'verify-specs 2026-11-15: Bluetooth version re-read', date:'2026-11-15' }, { url:'https://onlinemanual.nikonimglib.com/z9/en/battery_endurance_351.html', tier:'T1', title:'Nikon online manual: Z9 battery endurance', note:'battery 700 (viewfinder only) → 740 screen / 700 viewfinder: the [Energy saving] OFF figures, CIPA standard, EN-EL18d (rule 2026-12-11). Energy saving ON: 770 / 740.', date:'2026-12-11' }],
     sensorMP:45.7, sensorType:'Full-frame Stacked BSI CMOS', processor:'EXPEED 7',
     width:149.0, height:149.5, depth:90.5, weight:1340, weatherSealed:true,
     lcdSize:'3.2"', lcdDots:2100, lcdType:'4-axis Tilting',
@@ -97,7 +97,7 @@ const CAMERAS = {
     logVideo:true,
     expeed:'EXPEED 7', nRaw:'8.3K', pixelShift:'180MP', preCapture:true,
     bluetooth:'5.0', wifi:true,
-    cardSlots:'2× CFexpress Type B', batteryLife:700, usbCharging:true,
+    cardSlots:'2× CFexpress Type B', batteryLife:740, batteryLifeLcd:740, batteryLifeEvf:700, usbCharging:true,
     lensType:'Interchangeable', lensSpec:null,
   },
 
@@ -504,7 +504,7 @@ const CAMERAS = {
     priceSource: [
       { url:'https://www.nikonusa.com/p/z-f/1761/overview', tier:'T1', title:'Nikon USA product page', note:'USD list price confirmed: Nikon USA\'s own page data lists the body-only list (base) price 2199.95 (before any instant-savings discount) (read 2026-11-22)', date:'2026-11-22' },
     ],
-    specSources: [{ url:'https://imaging.nikon.com/imaging/lineup/mirrorless/z_f/', tier:'T1', title:'Nikon global product page', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder re-read', date:'2026-11-15' }, { url:'https://www.nikonusa.com/en/nikon-products/product/mirrorless-cameras/z-f.html', tier:'T1', title:'Nikon USA specifications', note:'verify-specs 2026-11-15: Bluetooth version re-read', date:'2026-11-15' }],
+    specSources: [{ url:'https://imaging.nikon.com/imaging/lineup/mirrorless/z_f/', tier:'T1', title:'Nikon global product page', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder re-read', date:'2026-11-15' }, { url:'https://www.nikonusa.com/en/nikon-products/product/mirrorless-cameras/z-f.html', tier:'T1', title:'Nikon USA specifications', note:'verify-specs 2026-11-15: Bluetooth version re-read', date:'2026-11-15' }, { url:'https://onlinemanual.nikonimglib.com/zf/en/battery_endurance_359.html', tier:'T1', title:'Nikon online manual: Z f battery endurance', note:'battery 360 (viewfinder only) → 380 screen / 360 viewfinder: the [Energy saving] OFF figures, CIPA standard, EN-EL15c (rule 2026-12-11). Energy saving ON: 430 / 410.', date:'2026-12-11' }],
     sensorMP:24.5, sensorType:'Full-frame BSI CMOS', processor:'EXPEED 7',
     width:144.0, height:103.0, depth:49.0, weight:710, weatherSealed:true,
     lcdSize:'3.2"', lcdDots:2100, lcdType:'Vari-angle',
@@ -515,7 +515,7 @@ const CAMERAS = {
     logVideo:true,
     expeed:'EXPEED 7', nRaw:null, pixelShift:'96MP', preCapture:true,
     bluetooth:'5.0', wifi:true,
-    cardSlots:'1× SD UHS-II + 1× microSD UHS-I', batteryLife:360, usbCharging:true,
+    cardSlots:'1× SD UHS-II + 1× microSD UHS-I', batteryLife:380, batteryLifeLcd:380, batteryLifeEvf:360, usbCharging:true,
     lensType:'Interchangeable', lensSpec:null,
   },
 
@@ -531,7 +531,7 @@ const CAMERAS = {
       { url:'https://www.teds.com.au/products/nikon-z-fc-body-silver-black', tier:'T3', title:'Ted\'s Cameras (Australia)', note:'AUD 1499 confirmed: Ted\'s Cameras (Australia) regular price 1499.95 (compare-at; selling at 1124.96) for Nikon Z fc Body Silver (read 2026-11-22)', date:'2026-11-22' },
       { url:'https://www.nikonusa.com/p/z-fc/1671/overview', tier:'T1', title:'Nikon USA product page', note:'USD list price confirmed: Nikon USA\'s own page data lists the body-only list (base) price 1059.95 (before any instant-savings discount) (read 2026-11-22)', date:'2026-11-22' },
     ],
-    specSources: [{ url:'https://imaging.nikon.com/imaging/lineup/mirrorless/z_fc/', tier:'T1', title:'Nikon global product page', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder re-read', date:'2026-11-15' }, { url:'https://www.nikonusa.com/en/nikon-products/product/mirrorless-cameras/z-fc.html', tier:'T1', title:'Nikon USA specifications', note:'verify-specs 2026-11-15: Bluetooth version re-read', date:'2026-11-15' }],
+    specSources: [{ url:'https://imaging.nikon.com/imaging/lineup/mirrorless/z_fc/', tier:'T1', title:'Nikon global product page', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder re-read', date:'2026-11-15' }, { url:'https://www.nikonusa.com/en/nikon-products/product/mirrorless-cameras/z-fc.html', tier:'T1', title:'Nikon USA specifications', note:'verify-specs 2026-11-15: Bluetooth version re-read', date:'2026-11-15' }, { url:'https://onlinemanual.nikonimglib.com/zfc/en/15-12.html', tier:'T1', title:'Nikon online manual: Z fc battery endurance', note:'battery 300 → 360 screen / 310 viewfinder: CIPA figures with the supplied EN-EL25; the manual lists no energy-saving setting for them (rule 2026-12-11). With the newer EN-EL25a: 400 / 360. Nikon USA\'s product page still says 300.', date:'2026-12-11' }],
     sensorMP:20.9, sensorType:'APS-C (DX) CMOS', processor:'EXPEED 6',
     width:134.5, height:93.5, depth:43.5, weight:445, weatherSealed:false,
     lcdSize:'3.0"', lcdDots:1040, lcdType:'Vari-angle',
@@ -542,7 +542,7 @@ const CAMERAS = {
     logVideo:false,
     expeed:'EXPEED 6', nRaw:null, pixelShift:null, preCapture:false,
     bluetooth:'4.2', wifi:true,
-    cardSlots:'1× SD UHS-I', batteryLife:300, usbCharging:true,
+    cardSlots:'1× SD UHS-I', batteryLife:360, batteryLifeLcd:360, batteryLifeEvf:310, usbCharging:true,
     lensType:'Interchangeable', lensSpec:null,
   },
 
