@@ -18,8 +18,6 @@ const REVIEWS = {
   tr: ['TechRadar', 'https://www.techradar.com/cameras/mirrorless-cameras/canon-eos-r8-mark-ii-review'],
 };
 const ALL = Object.keys(REVIEWS);
-// Not counted as a review: PetaPixel's aggregate score, as it read on the day.
-const PIXELMETER = { url: 'https://petapixel.com/pixelmeter/canon-eos-r8-mark-ii/', score: 81, scores: 22, read: '10 December' };
 
 // Who said what. Each list is the reviews that make that point themselves.
 const SAID = {
@@ -27,19 +25,18 @@ const SAID = {
   joystick: ALL,
   battery: ALL,
   autofocus: ['dpr', 'rt', 'pp', 'tdp', 'gx', 'dcw'], // TechRadar had two hours and repeats Canon's claim
-  sameImage: ['dpr', 'pp', 'tdp', 'dcw'],
   screens: ['dpr', 'rt', 'pp', 'cl', 'tr'], // small or dated viewfinder / screen
   oneSlot: ['rt', 'pp', 'cl', 'tdp', 'gx'],
 };
 
 // Figures that come from a review, not from our data.
 const FROM_REVIEWS = {
-  // Mark II shots without power saving, screen / viewfinder, which Canon labels
-  // as its own test conditions (Canon Japan's spec page; DPReview, RTINGS).
-  normalLcd: 270, normalEvf: 150,
+  // Mark II viewfinder shots without power saving, which Canon labels as its own
+  // test conditions (Canon Japan's spec page).
+  normalEvf: 150,
   videoMinutes: 61, // RTINGS, 4K
   galaxusMinutes: 40, // Galaxus, 4K/50
-  stillsReadoutMs: '14.8', video24ReadoutMs: '16.4', // DPReview
+  stillsReadoutMs: '14.8', // DPReview
   tdpReadoutMs: '14.5', // The-Digital-Picture, same figure for the R8
   rtRoll4k: '6.7°', rtRollFhd: '2.3°', // RTINGS
   dynamicRange: '11.5', // RTINGS, raw at base ISO, stops
@@ -138,8 +135,9 @@ module.exports = {
         s.r8UsdNow > usd('eos-r8') && s.r8UsdNow < usd(NEWEST) && !!s.r8UsdNowSource],
       ['The RP shoots far slower and tops out at 4K/25', rp.maxBurst < 10 && mk2.maxBurst >= 40 && /^4K \/ 25P$/.test(rp.maxVideoRes)],
       ['The Mark II is lighter than the APS-C R7', mk2.weight < r7.weight],
+      // Both without power saving: Nikon's stored figure and Canon's 150.
       ['The Z5 II is heavier than the Mark II, with a sharper viewfinder, two card slots and a much longer viewfinder battery rating',
-        z5.weight > mk2.weight && z5.evfDots > mk2.evfDots && /^2×/.test(z5.cardSlots) && z5.batteryLifeEvf >= mk2.batteryLifeEvf * 1.4],
+        z5.weight > mk2.weight && z5.evfDots > mk2.evfDots && /^2×/.test(z5.cardSlots) && z5.batteryLifeEvf > FROM_REVIEWS.normalEvf * 2],
       ['Eight reviews are counted, all of which welcome the stabilization and joystick and criticize the battery',
         ALL.length === 8 && [SAID.ibis, SAID.joystick, SAID.battery].every(list => list.length === 8)],
     ];
@@ -149,11 +147,13 @@ module.exports = {
     const { mk2, r8, rp, r7, z5 } = s;
     const r = FROM_REVIEWS;
     const link = key => k.src(REVIEWS[key][1], REVIEWS[key][0]);
-    const who = keys => (keys.length === ALL.length ? 'All eight: ' : '') + keys.map(link).join(', ');
+    // All eight are linked in the reviewer table, so unanimity needs no list.
+    const who = keys => (keys.length === ALL.length ? 'All eight' : keys.map(link).join(', '));
     const num = v => v.toLocaleString('en-US');
     const usd = v => k.usd(v).replace('$', 'US$');
     const mm = c => `${c.width} × ${c.height} × ${c.depth} mm`;
-    const stab = c => (c.ibis ? `${c.ibisStops} stops` : 'None');
+    // Canon measures its figure with a stabilized lens.
+    const stab = c => (c.ibis ? `Up to ${c.ibisStops} stops (with a stabilized lens)` : 'None');
     const video = c => c.maxVideoRes.replace(' / ', '/').replace('P', 'p');
     const vs = text => k.a('canon/vs/eos-r8-ii-vs-eos-r8', text);
     const size = text => k.a('canon/size/eos-r8-ii-vs-eos-r8', text);
@@ -188,7 +188,7 @@ module.exports = {
 <h2>What changed from the R8?</h2>
 <p>The sensor, burst speeds (${mk2.maxBurstMech} fps mechanical, ${mk2.maxBurstElec} fps electronic), ${video(mk2)} video, viewfinder, screen and single card slot all carry over, and Canon claims weather resistance for both. This is what moved.</p>
 ${k.table(['Spec', 'EOS R8', 'R8 Mark II'], changed, { wrap: true })}
-<p>Battery figures are ${k.src(s.mk2SpecSource, "Canon's CIPA ratings")}, in power-saving mode. ${link('dpr')} also notes a deeper burst buffer, simpler pre-capture (it saves shots from before you press) and a card slot you can reach on a tripod.</p>
+<p>Battery figures are ${k.src(s.mk2SpecSource, "Canon's CIPA ratings")}, in power-saving mode.</p>
 
 <h2>How much does the EOS R8 Mark II cost?</h2>
 <p>Canon's entry-level full-frame body has cost more with each generation in the US.</p>
@@ -205,14 +205,13 @@ ${k.table(['<span class="gcol-price">Body only</span>', 'US$', '£', '€', 'A$'
 <p>The R8 stays on sale, and its US list price is now ${k.src(s.r8UsdNowSource, usd(s.r8UsdNow))}.</p>
 
 <h2>What do the reviews agree on?</h2>
-<p>Three points are unanimous.</p>
+<p>The first three are unanimous. At least half the reviewers share the rest.</p>
 ${k.table(['Verdict', '<span class="gcol-main">What they found</span>', 'Who says so'], [
       ['Stabilization is a big win', 'Slower handheld shots and steadier video.', who(SAID.ibis)],
       ['The joystick is overdue', 'Moving the focus point is much easier.', who(SAID.joystick)],
-      ['Battery life is poor', 'Same small battery. Buy a spare.', who(SAID.battery)],
+      ['Battery life is poor', 'Same small battery as the R8.', who(SAID.battery)],
       ['Autofocus is very good', 'It finds subjects and sticks with them.', who(SAID.autofocus)],
-      ['Photos look like the R8\'s', 'Same sensor, so expect the same files.', who(SAID.sameImage)],
-      ['Viewfinder or screen lag behind', 'Nothing new here, and rivals do better.', who(SAID.screens)],
+      ['Viewfinder and screen are modest', 'Unchanged from the R8.', who(SAID.screens)],
       ['One card slot', 'No instant backup.', who(SAID.oneSlot)],
     ], { wrap: true })}
 
@@ -220,7 +219,6 @@ ${k.table(['Verdict', '<span class="gcol-main">What they found</span>', 'Who say
 <p>These are the mixed messages.</p>
 ${k.table(['Question', '<span class="gcol-half">One side</span>', '<span class="gcol-half">The other</span>'], [
       ['Is rolling shutter a problem?', `${link('dpr')}: very well controlled in video.`, `${link('rt')}: noticeable in 4K, and worse than on the R8.`],
-      ['How well is it sealed?', `${link('tdp')}: significant weather sealing. ${link('dcw')}: same as the R8.`, `${link('tr')}: not weather resistant. ${link('rt')}: resists dust and drops, but isn't fully sealed.`],
       ['Can it focus on birds in branches?', `${link('gx')}: yes, surprisingly well.`, `${link('dcw')}: it sometimes grabbed the branches instead.`],
       ['Better than the Nikon Z5 II?', `${link('tr')}: no, the Nikon seems the better camera and costs less.`, `${link('rt')}: depends. The Canon tracks better; the Nikon has the battery and build.`],
     ], { wrap: true })}
@@ -228,12 +226,8 @@ ${k.table(['Question', '<span class="gcol-half">One side</span>', '<span class="
 <h2>What have reviewers measured?</h2>
 <p>Numbers help where opinions don't.</p>
 ${k.table(['<span class="gcol-label">Test</span>', '<span class="gcol-main">Result</span>', 'Source'], [
-      ['Battery rating', `CIPA, power saving: ${mk2.batteryLifeLcd} shots on the screen, ${mk2.batteryLifeEvf} in the viewfinder. Without it, in Canon's own test conditions: ${r.normalLcd} and ${r.normalEvf}.`, k.src(s.mk2BatterySource, 'Canon') + `, ${link('dpr')}`],
-      ['4K video per charge', `${r.videoMinutes} minutes.`, link('rt')],
-      ['4K/50 video per charge', `${r.galaxusMinutes} minutes.`, link('gx')],
-      ['Heat', 'No overheating in 4K testing.', link('rt')],
-      ['Sensor readout (lower is better)', `${r.stillsReadoutMs} ms for stills, ${r.video24ReadoutMs} ms for 4K/24.`, link('dpr')],
-      ['Sensor readout', `${r.tdpReadoutMs} ms, the same as the R8.`, link('tdp')],
+      ['Video per charge', `${r.videoMinutes} minutes in 4K (RTINGS); ${r.galaxusMinutes} at 4K/50 (Galaxus).`, `${link('rt')}, ${link('gx')}`],
+      ['Sensor readout (lower is better)', `About 15 ms for stills (DPReview ${r.stillsReadoutMs}, The-Digital-Picture ${r.tdpReadoutMs}, same as the R8).`, `${link('dpr')}, ${link('tdp')}`],
       ['Rolling shutter skew', `${r.rtRoll4k} in 4K, ${r.rtRollFhd} in 1080p.`, link('rt')],
       ['Dynamic range', `${r.dynamicRange} stops in RAW at base ISO.`, link('rt')],
       ['Tracking autofocus', `${r.afPerfect} of shots perfectly sharp, all of them usable.`, link('rt')],
@@ -242,41 +236,31 @@ ${k.table(['<span class="gcol-label">Test</span>', '<span class="gcol-main">Resu
     ], { wrap: true })}
 
 <h2>What did each reviewer conclude?</h2>
-<p>One line each, and how much hands-on time is behind it.</p>
+<p>One line each, and what it's based on.</p>
 ${k.table(['Reviewer', '<span class="gcol-main">In their words</span>', 'Based on'], [
       [link('dpr'), '"a remarkably capable camera for the price"', 'Full review, 89%'],
       [link('rt'), 'It "makes the most sense if you want reliable autofocus and stabilization".', 'Lab tests'],
       [link('pp'), 'It "never really feels like a compromise, even if, in some ways, it is."', 'Early review, pre-production camera, 8.5/10'],
-      [link('gx'), '"The biggest weakness of the R8 Mark II is clearly the battery."', 'Product test (machine translated)'],
+      [link('gx'), '"The biggest weakness of the R8 Mark II is clearly the battery."', 'Early test, before release (machine translated)'],
       [link('cl'), '"All of this makes the R8 II a compelling prospect."', 'Early review'],
       [link('tdp'), '"a significant upgrade to the already great EOS R8"', 'Early review, pre-production camera'],
       [link('dcw'), 'It "fixes nearly all of our biggest complaints about the original".', 'Hands-on only'],
       [link('tr'), 'For Canon fans, it\'s "a solid upgrade of the EOS R8".', 'Hands-on only, two hours'],
     ], { wrap: true })}
-<p>${k.src(PIXELMETER.url, "PetaPixel's PixelMeter")}, a weighted average of ${PIXELMETER.scores} reviewer scores, had it at ${PIXELMETER.score} out of 100 on ${PIXELMETER.read}.</p>
 
 <h2>Should you upgrade to the R8 Mark II?</h2>
 <p>Start with the camera you have now.</p>
 ${k.table(['<span class="gcol-label">You have</span>', 'Get the Mark II if', 'Skip it if'], [
-      ['EOS R8', 'You shoot handheld with unstabilized lenses, or miss a joystick.', 'You want better image quality. It\'s the same sensor.'],
-      ['EOS RP', `You want stabilization, ${mk2.maxBurst} fps instead of ${rp.maxBurst}, and ${video(mk2)} instead of ${video(rp)}.`, 'You shoot still subjects and the RP keeps up.'],
+      ['EOS R8', 'You shoot handheld with unstabilized lenses, or miss a joystick.', 'You\'re hoping for better image quality. It\'s the same sensor.'],
+      ['EOS RP', `You want stabilization, ${mk2.maxBurst} fps instead of ${rp.maxBurst}, and ${video(mk2)} instead of ${video(rp)}.`, `You're happy with ${rp.maxBurst} fps and ${video(rp)}, and your lenses are already stabilized.`],
       ['An APS-C Canon', `You want full frame. It's even ${r7.weight - mk2.weight} g lighter than an R7.`, 'You rely on APS-C reach. RF-S lenses fit, but crop the frame.'],
       ['No camera system yet', 'You want a light full-frame body with strong autofocus.', 'You need two card slots or long battery life.'],
     ], { wrap: true })}
-<p>R8 owners get split advice. ${link('pp')} and ${link('tdp')} would pick the Mark II. ${link('cl')} and ${link('tr')} say the cheaper R8 makes sense if you can live without the new features. To see what an RP owner gains, ${k.a('canon/#cameras=eos-r8-ii,eos-rp', 'put the two side by side')}.</p>
+<p>Choosing between the two? Advice is split. ${link('pp')} and ${link('tdp')} would pick the Mark II. ${link('cl')} and ${link('tr')} say the cheaper R8 makes sense if you can live without the new features. To see what an RP owner gains, ${k.a('canon/#cameras=eos-r8-ii,eos-rp', 'put the two side by side')}.</p>
 
 <h2>Should you get the Nikon Z5 II instead?</h2>
-<p>If you own no Canon lenses, look before you buy. The Z5 II has two card slots, a ${z5.evfDots}M-dot viewfinder (Canon: ${mk2.evfDots}M) and ${k.src(s.z5SpecSource, `${z5.batteryLifeEvf} shots per charge through that viewfinder`)}, against the Canon's ${mk2.batteryLifeEvf}. It's also ${z5.weight - mk2.weight} g heavier.</p>
-<p>Lenses matter too. ${link('dpr')} and ${link('cl')} both criticize Canon for limiting third-party autofocus lenses on its RF mount.</p>
-
-<h2>Compare them yourself</h2>
-<p>Pick your question.</p>
-<ul class="guide-links">
-<li>${vs('R8 Mark II vs R8: the full spec comparison')}</li>
-<li>${size('R8 Mark II vs R8 size, drawn to scale')}</li>
-<li>${rivals('R8 Mark II vs Nikon Z5 II, or any other rival, in the comparison tool')}</li>
-<li>${k.a('mount/rf-mount', 'Every RF-mount body and lens')}</li>
-</ul>
+<p>If you own no Canon lenses, look before you buy. The Z5 II has two card slots, a ${z5.evfDots}M-dot viewfinder (Canon: ${mk2.evfDots}M) and a far longer viewfinder battery rating: ${k.src(s.z5SpecSource, `${z5.batteryLifeEvf} shots`)} against ${k.src(s.mk2BatterySource, `the Canon's ${r.normalEvf}`)}, both with power saving off (Canon's figure uses its own test conditions). It's also ${z5.weight - mk2.weight} g heavier.</p>
+<p>Lenses matter too. ${link('dpr')} and ${link('cl')} both criticize Canon for limiting third-party autofocus lenses on its RF mount. ${rivals('Put the R8 Mark II next to the Z5 II, or any rival, in the comparison tool')}.</p>
 
 <h2>How we did this</h2>
 <p>We read eight reviews published from September to November 2026. Some are full tests; others are early looks, as marked above. We haven't tested the camera ourselves.</p>
