@@ -1,15 +1,15 @@
 {
   "": {
-    "hash": "2297ccbcded5d526",
-    "lastmod": "2026-12-09"
+    "hash": "780fb42980e0d9e7",
+    "lastmod": "2026-12-10"
   },
   "about": {
     "hash": "139924e85be09877",
     "lastmod": "2026-12-03"
   },
   "articles/": {
-    "hash": "fdafe0aefb928be4",
-    "lastmod": "2026-12-09"
+    "hash": "836e9132202f1f30",
+    "lastmod": "2026-12-10"
   },
   "articles/camera-specs-we-got-wrong-2026": {
     "hash": "bb17d388b729ef86",
@@ -18,6 +18,10 @@
   "articles/fujifilm-x-t6-vs-x-t5-reviews-2026": {
     "hash": "bf9bac09f393776f",
     "lastmod": "2026-12-09"
+  },
+  "articles/nikon-z70-vs-z50-ii-reviews-2026": {
+    "hash": "2e08242c4327cfad",
+    "lastmod": "2026-12-10"
   },
   "canon/": {
     "hash": "b9eaf8fdc4684207",
@@ -200,8 +204,8 @@
     "lastmod": "2026-12-04"
   },
   "nikon/": {
-    "hash": "7b3af310b3320ba4",
-    "lastmod": "2026-12-04"
+    "hash": "4e0848e9f193f3fd",
+    "lastmod": "2026-12-10"
   },
   "nikon/size/z5-ii-vs-z5": {
     "hash": "bbc7ef6438075821",
