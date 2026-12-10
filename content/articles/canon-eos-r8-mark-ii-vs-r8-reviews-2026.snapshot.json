@@ -1,0 +1,210 @@
+{
+  "mk2": {
+    "name": "EOS R8 Mark II",
+    "year": 2026,
+    "discontinued": false,
+    "sensorMP": 24.2,
+    "processor": "DIGIC X",
+    "width": 131.4,
+    "height": 90,
+    "depth": 79.7,
+    "weight": 546,
+    "weatherSealed": true,
+    "lcdSize": "3.0\"",
+    "lcdDots": 1620,
+    "lcdType": "Vari-angle",
+    "evfDots": 2.36,
+    "evfMag": 0.7,
+    "ibis": true,
+    "ibisStops": 7.5,
+    "maxBurst": 40,
+    "maxBurstMech": 6,
+    "maxBurstElec": 40,
+    "maxVideoRes": "4K / 60P",
+    "cardSlots": "1× SD UHS-II",
+    "bluetooth": "5.3",
+    "batteryLifeLcd": 340,
+    "batteryLifeEvf": 220
+  },
+  "r8": {
+    "name": "EOS R8",
+    "year": 2023,
+    "discontinued": false,
+    "sensorMP": 24.2,
+    "processor": "DIGIC X",
+    "width": 132.5,
+    "height": 86.1,
+    "depth": 70,
+    "weight": 461,
+    "weatherSealed": true,
+    "lcdSize": "3.0\"",
+    "lcdDots": 1620,
+    "lcdType": "Vari-angle",
+    "evfDots": 2.36,
+    "evfMag": 0.7,
+    "ibis": false,
+    "ibisStops": null,
+    "maxBurst": 40,
+    "maxBurstMech": 6,
+    "maxBurstElec": 40,
+    "maxVideoRes": "4K / 60P",
+    "cardSlots": "1× SD UHS-II",
+    "bluetooth": "4.2",
+    "batteryLifeLcd": 370,
+    "batteryLifeEvf": 220
+  },
+  "rp": {
+    "name": "EOS RP",
+    "year": 2019,
+    "discontinued": false,
+    "sensorMP": 26.2,
+    "processor": "DIGIC 8",
+    "width": 132.5,
+    "height": 85,
+    "depth": 70,
+    "weight": 485,
+    "weatherSealed": true,
+    "lcdSize": "3.0\"",
+    "lcdDots": 1040,
+    "lcdType": "Vari-angle",
+    "evfDots": 2.36,
+    "evfMag": 0.7,
+    "ibis": false,
+    "ibisStops": null,
+    "maxBurst": 5,
+    "maxBurstMech": 5,
+    "maxBurstElec": null,
+    "maxVideoRes": "4K / 25P",
+    "cardSlots": "1× SD UHS-II",
+    "bluetooth": "4.1",
+    "batteryLifeLcd": null,
+    "batteryLifeEvf": null
+  },
+  "r7": {
+    "name": "EOS R7",
+    "year": 2022,
+    "discontinued": false,
+    "sensorMP": 32.5,
+    "processor": "DIGIC X",
+    "width": 132,
+    "height": 90.4,
+    "depth": 91.7,
+    "weight": 612,
+    "weatherSealed": true,
+    "lcdSize": "3.0\"",
+    "lcdDots": 1620,
+    "lcdType": "Vari-angle",
+    "evfDots": 2.36,
+    "evfMag": 0.72,
+    "ibis": true,
+    "ibisStops": 7,
+    "maxBurst": 30,
+    "maxBurstMech": 15,
+    "maxBurstElec": 30,
+    "maxVideoRes": "4K / 60P",
+    "cardSlots": "1× CFexpress/SD UHS-II + 1× SD UHS-II",
+    "bluetooth": "5.0",
+    "batteryLifeLcd": 770,
+    "batteryLifeEvf": 500
+  },
+  "z5": {
+    "name": "Z5 II",
+    "year": 2025,
+    "discontinued": false,
+    "sensorMP": 24.5,
+    "processor": "EXPEED 7",
+    "width": 134,
+    "height": 100.5,
+    "depth": 72,
+    "weight": 700,
+    "weatherSealed": true,
+    "lcdSize": "3.2\"",
+    "lcdDots": 2100,
+    "lcdType": "Vari-angle",
+    "evfDots": 3.69,
+    "evfMag": 0.8,
+    "ibis": true,
+    "ibisStops": 7.5,
+    "maxBurst": 14,
+    "maxBurstMech": null,
+    "maxBurstElec": null,
+    "maxVideoRes": "4K / 60P",
+    "cardSlots": "2× SD UHS-II",
+    "bluetooth": "5.0",
+    "batteryLifeLcd": 350,
+    "batteryLifeEvf": 330
+  },
+  "mk2SpecSource": "https://www.canon.co.uk/cameras/eos-r8-mark-ii/specifications/",
+  "mk2BatterySource": "https://personal.canon.jp/product/camera/eos/r8mk2/spec",
+  "z5SpecSource": "https://www.nikonusa.com/p/z5ii/1680/overview",
+  "r8UsdNow": 1649,
+  "r8UsdNowSource": "https://www.usa.canon.com/shop/p/eos-r8",
+  "launch": {
+    "eos-rp": {
+      "USD": {
+        "price": 1299,
+        "url": "https://web.archive.org/web/20230128155045/https://www.usa.canon.com/newsroom/2019/20190213-camera"
+      },
+      "GBP": null,
+      "EUR": null,
+      "AUD": {
+        "price": 2099,
+        "url": "https://web.archive.org/web/20190321172039/https://www.canon.com.au/cameras/eos-rp"
+      },
+      "CAD": {
+        "price": 1699,
+        "url": "https://www.canon.ca/en/About-Canon/News/Press-Releases/Press-Releases-2019/2019-FEB-13-EOS-RP"
+      },
+      "JPY": null
+    },
+    "eos-r8": {
+      "USD": {
+        "price": 1499,
+        "url": "https://web.archive.org/web/20231231055233/https://www.usa.canon.com/newsroom/2023/20230207-camera"
+      },
+      "GBP": {
+        "price": 1699,
+        "url": "https://web.archive.org/web/20230304202519/https://store.canon.co.uk/canon-eos-r8-mirrorless-camera-body/5803C017/"
+      },
+      "EUR": {
+        "price": 1799,
+        "url": "https://www.canon.de/press-centre/press-releases/2023/02/canon-launches-its-lightest-full-frame-eos-r-system-camera/"
+      },
+      "AUD": null,
+      "CAD": {
+        "price": 1999,
+        "url": "https://www.canon.ca/en/About-Canon/News/Press-Releases/2023/2023-FEB-07-EOS-R50-R8"
+      },
+      "JPY": {
+        "price": 264000,
+        "url": "https://web.archive.org/web/20230209210601/https://store.canon.jp/online/g/g5803C001/"
+      }
+    },
+    "eos-r8-ii": {
+      "USD": {
+        "price": 1899,
+        "url": "https://web.archive.org/web/20261204123824/https://www.usa.canon.com/newsroom/2026/20260915-consumer"
+      },
+      "GBP": {
+        "price": 1729,
+        "url": "https://web.archive.org/web/20260918125036/https://www.canon.co.uk/store/canon-eos-r8-mark-ii-mirrorless-camera-body/7503C004/"
+      },
+      "EUR": {
+        "price": 1799,
+        "url": "https://www.canon.de/press-centre/press-releases/2026/09/created-to-explore-canon-eos-r8-mark-ii-inspires-full-frame-confidence/"
+      },
+      "AUD": {
+        "price": 2529,
+        "url": "https://www.canon.com.au/about-canon/news-and-press-releases/canon-eos-r8-mark-ii-inspires-full-frame-confidence-and-stability-in-a-travel-ready-size"
+      },
+      "CAD": {
+        "price": 2499,
+        "url": "https://www.canon.ca/en/About-Canon/News/Press-Releases/2026/20260915-R8-Mark-II"
+      },
+      "JPY": {
+        "price": 275000,
+        "url": "https://web.archive.org/web/20260922155742/https://store.canon.jp/online/g/g7503C001/"
+      }
+    }
+  }
+}

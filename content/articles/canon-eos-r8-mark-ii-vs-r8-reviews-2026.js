@@ -2,6 +2,8 @@
 // months after launch, next to the EOS R8, Dec 2026. Spec and price figures come
 // from the snapshot; what each reviewer said was read on the linked page on
 // 2026-12-10 and is paraphrased, apart from one short quote each.
+// Battery: the site stores Canon's CIPA figures (power-saving mode). Weather
+// sealing is claimed by Canon for both bodies, so it is never listed as a change.
 // Draft for the owner, 2026-12-10.
 'use strict';
 
@@ -32,9 +34,9 @@ const SAID = {
 
 // Figures that come from a review, not from our data.
 const FROM_REVIEWS = {
-  // CIPA shots, screen / viewfinder, normal and power-saving (DPReview, RTINGS).
+  // Mark II shots without power saving, screen / viewfinder, which Canon labels
+  // as its own test conditions (Canon Japan's spec page; DPReview, RTINGS).
   normalLcd: 270, normalEvf: 150,
-  z5LcdCipa: 350, z5EvfCipa: 330, // DPReview's comparison table
   videoMinutes: 61, // RTINGS, 4K
   galaxusMinutes: 40, // Galaxus, 4K/50
   stillsReadoutMs: '14.8', video24ReadoutMs: '16.4', // DPReview
@@ -49,10 +51,15 @@ const FROM_REVIEWS = {
 // The price table's currencies, in column order: US, UK, EU, AU, CA, JP.
 const CODES = ['USD', 'GBP', 'EUR', 'AUD', 'CAD', 'JPY'];
 const NEWEST = 'eos-r8-ii';
+const LINE = ['eos-rp', 'eos-r8', NEWEST];
+// Why a launch price is blank (docs/spec-verification/2026-12-10-canon-r8-rp.md).
+// The claims fail if the blanks in the data stop matching this note.
+const BLANKS = ['eos-rp GBP', 'eos-rp EUR', 'eos-rp JPY', 'eos-r8 AUD'];
+const BLANK_NOTE = 'A dash means Canon gave no body-only launch price that we could find. In the UK and Europe it priced the RP only with a lens adapter, the earliest Japanese RP price we found is from months later, and the R8 launched in Australia with its price still to be confirmed.';
 
 const FIELDS = ['name', 'year', 'discontinued', 'sensorMP', 'processor', 'width', 'height', 'depth', 'weight',
   'weatherSealed', 'lcdSize', 'lcdDots', 'lcdType', 'evfDots', 'evfMag', 'ibis', 'ibisStops', 'maxBurst',
-  'maxVideoRes', 'cardSlots', 'batteryLifeLcd', 'batteryLifeEvf'];
+  'maxBurstMech', 'maxBurstElec', 'maxVideoRes', 'cardSlots', 'bluetooth', 'batteryLifeLcd', 'batteryLifeEvf'];
 
 const camera = (brandData, brand, id) => {
   const c = brandData[brand].CAMERAS[id];
@@ -60,19 +67,19 @@ const camera = (brandData, brand, id) => {
   return Object.fromEntries(FIELDS.map(f => [f, c[f] ?? null]));
 };
 
-// A camera's launch prices, only where one of the maker's own citations states
-// the figure; anything else stays blank. A current camera whose price has moved
-// records `launchPrices`. Without it, `prices` counts as the launch price only
-// for the Mark II (months old) or a discontinued body.
+// A camera's launch prices, each with the Canon citation that states it. A
+// currency Canon published nothing for is null; a figure with no maker citation
+// stops the build.
 const launchPrices = (brandData, id) => {
   const c = brandData.canon.CAMERAS[id];
-  const prices = c.launchPrices || (id === NEWEST || c.discontinued ? c.prices : {});
-  const citations = [].concat((c.launchPrices ? c.launchPriceSource : c.priceSource) || []);
+  const prices = c.launchPrices || {};
+  const citations = [].concat(c.launchPriceSource || []);
   return Object.fromEntries(CODES.map(code => {
     const price = prices[code];
-    const forms = price ? [String(price), price.toLocaleString('en-US'), price.toLocaleString('de-DE')] : [];
-    const hit = citations.find(x => x.tier === 'T1' && x.note && x.note.includes(code) && forms.some(f => x.note.includes(f)));
-    return [code, hit ? { price, url: hit.url } : null];
+    if (!price) return [code, null];
+    const hit = citations.find(x => x.tier === 'T1' && x.note.includes(`${code} ${price}`));
+    if (!hit) throw new Error(`canon:${id} ${code} ${price} has no maker citation`);
+    return [code, { price, url: hit.url }];
   }));
 };
 
@@ -98,9 +105,12 @@ module.exports = {
       r7: camera(brandData, 'canon', 'eos-r7'),
       z5: camera(brandData, 'nikon', 'z5-ii'),
       mk2SpecSource: mk2.specSources.find(x => x.tier === 'T1').url,
+      // Canon Japan prints both battery modes; the UK page only the CIPA one.
+      mk2BatterySource: mk2.specSources.find(x => x.url.includes('personal.canon.jp') && x.url.endsWith('/spec')).url,
+      z5SpecSource: brandData.nikon.CAMERAS['z5-ii'].specSources.find(x => x.url.includes('nikonusa.com')).url,
       r8UsdNow: r8.prices.USD,
       r8UsdNowSource: r8Now ? r8Now.url : null,
-      launch: Object.fromEntries(['eos-rp', 'eos-r8', NEWEST].map(id => [id, launchPrices(brandData, id)])),
+      launch: Object.fromEntries(LINE.map(id => [id, launchPrices(brandData, id)])),
     };
   },
 
@@ -113,20 +123,23 @@ module.exports = {
     const same = (...keys) => keys.every(key => mk2[key] === r8[key]);
     const usd = id => s.launch[id].USD && s.launch[id].USD.price;
     return [
-      ['The Mark II keeps the R8\'s sensor resolution, processor, top burst rate, top video, viewfinder, screen and card slot',
-        same('sensorMP', 'processor', 'maxBurst', 'maxVideoRes', 'evfDots', 'evfMag', 'lcdSize', 'lcdDots', 'lcdType', 'cardSlots') && /^1× SD/.test(mk2.cardSlots)],
+      ['The Mark II keeps the R8\'s sensor resolution, processor, burst rates, top video, viewfinder, screen and card slot',
+        same('sensorMP', 'processor', 'maxBurstMech', 'maxBurstElec', 'maxVideoRes', 'evfDots', 'evfMag', 'lcdSize', 'lcdDots', 'lcdType', 'cardSlots') && /^1× SD/.test(mk2.cardSlots)],
+      ['Canon claims weather resistance for both the R8 and the Mark II', r8.weatherSealed === true && mk2.weatherSealed === true],
       ['The Mark II adds stabilization, which the R8 and RP lack', mk2.ibis === true && r8.ibis === false && rp.ibis === false],
       ['The Mark II is heavier than the R8, with a lower screen battery rating and the same viewfinder rating',
         mk2.weight > r8.weight && mk2.batteryLifeLcd < r8.batteryLifeLcd && mk2.batteryLifeEvf === r8.batteryLifeEvf],
-      ['Canon published a US launch price for all three bodies', ['eos-rp', 'eos-r8', NEWEST].every(usd)],
+      ['Canon published a US launch price for all three bodies', LINE.every(usd)],
+      ['The blank launch prices are exactly the ones the note explains',
+        LINE.flatMap(id => CODES.filter(code => !s.launch[id][code]).map(code => `${id} ${code}`)).join() === BLANKS.join()],
       ['The Mark II is US$1,899 and launched $400 above the R8', usd(NEWEST) === 1899 && usd(NEWEST) - usd('eos-r8') === 400],
       ['Each of the three launched higher in the US than the one before', usd('eos-rp') < usd('eos-r8') && usd('eos-r8') < usd(NEWEST)],
       ['The R8 lists above its US launch price today, and below the Mark II',
         s.r8UsdNow > usd('eos-r8') && s.r8UsdNow < usd(NEWEST) && !!s.r8UsdNowSource],
       ['The RP shoots far slower and tops out at 4K/25', rp.maxBurst < 10 && mk2.maxBurst >= 40 && /^4K \/ 25P$/.test(rp.maxVideoRes)],
       ['The Mark II is lighter than the APS-C R7', mk2.weight < r7.weight],
-      ['The Z5 II is heavier than the Mark II, with a sharper viewfinder, two card slots and weather sealing',
-        z5.weight > mk2.weight && z5.evfDots > mk2.evfDots && /^2×/.test(z5.cardSlots) && z5.weatherSealed === true],
+      ['The Z5 II is heavier than the Mark II, with a sharper viewfinder, two card slots and a much longer viewfinder battery rating',
+        z5.weight > mk2.weight && z5.evfDots > mk2.evfDots && /^2×/.test(z5.cardSlots) && z5.batteryLifeEvf >= mk2.batteryLifeEvf * 1.4],
       ['Eight reviews are counted, all of which welcome the stabilization and joystick and criticize the battery',
         ALL.length === 8 && [SAID.ibis, SAID.joystick, SAID.battery].every(list => list.length === 8)],
     ];
@@ -151,11 +164,9 @@ module.exports = {
     const bodies = [['eos-rp', rp, 'EOS RP'], ['eos-r8', r8, 'EOS R8'], [NEWEST, mk2, 'R8 Mark II']];
     const launches = bodies.map(([id, c, label]) => ({ label, name: c.name, year: c.year, price: s.launch[id].USD.price }));
     const fitted = k.fit(launches.map(c => c.price), 200);
-    // Price table: one column per currency, a dash where we hold no Canon figure.
-    let blank = false;
+    // Price table: one column per currency, a dash where Canon published nothing.
     const priceRows = bodies.map(([id, c]) => [`${c.name} (${c.year})${c.discontinued ? '<br><small>Discontinued</small>' : ''}`, ...CODES.map(code => {
       const v = s.launch[id][code];
-      if (!v) blank = true;
       return v ? k.src(v.url, num(v.price)) : '–';
     })]);
     // Only the rows that differ make the "what changed" table.
@@ -164,6 +175,7 @@ module.exports = {
       ['AF joystick', 'No', 'Yes'],
       ['Battery, using the screen', `${r8.batteryLifeLcd} shots`, `${mk2.batteryLifeLcd} shots`],
       ['Battery, using the viewfinder', `${r8.batteryLifeEvf} shots`, `${mk2.batteryLifeEvf} shots`],
+      ['Bluetooth', r8.bluetooth, mk2.bluetooth],
       ['Weight with battery and card', `${r8.weight} g`, `${mk2.weight} g`],
       ['Size', mm(r8), mm(mk2)],
     ].filter(([, a, b]) => a !== b);
@@ -174,9 +186,9 @@ module.exports = {
 <p>It launched at ${usd(mk2Usd)}, $${num(step)} more than the R8 did. ${vs('See the full spec comparison')} or ${size('compare their sizes to scale')}.</p>
 
 <h2>What changed from the R8?</h2>
-<p>The sensor, ${mk2.maxBurst} fps burst, ${video(mk2)} video, viewfinder, screen and single card slot all carry over. This is what moved.</p>
+<p>The sensor, burst speeds (${mk2.maxBurstMech} fps mechanical, ${mk2.maxBurstElec} fps electronic), ${video(mk2)} video, viewfinder, screen and single card slot all carry over, and Canon claims weather resistance for both. This is what moved.</p>
 ${k.table(['Spec', 'EOS R8', 'R8 Mark II'], changed, { wrap: true })}
-<p>Battery figures are ${k.src(s.mk2SpecSource, "Canon's power-saving ratings")}. ${link('dpr')} also notes a deeper burst buffer, simpler pre-capture (it saves shots from before you press) and a card slot you can reach on a tripod.</p>
+<p>Battery figures are ${k.src(s.mk2SpecSource, "Canon's CIPA ratings")}, in power-saving mode. ${link('dpr')} also notes a deeper burst buffer, simpler pre-capture (it saves shots from before you press) and a card slot you can reach on a tripod.</p>
 
 <h2>How much does the EOS R8 Mark II cost?</h2>
 <p>Canon's entry-level full-frame body has cost more with each generation in the US.</p>
@@ -189,7 +201,8 @@ ${k.line({
     })}
 <p>Here's what Canon asked at launch around the world, body only.</p>
 ${k.table(['<span class="gcol-price">Body only</span>', 'US$', '£', '€', 'A$', 'C$', '¥'], priceRows, { wrap: true })}
-${blank ? '<p><small>A dash: we have no Canon-published launch price for that market.</small></p>\n' : ''}<p>The R8 stays on sale, and its US list price is now ${k.src(s.r8UsdNowSource, usd(s.r8UsdNow))}.</p>
+<p><small>${BLANK_NOTE}</small></p>
+<p>The R8 stays on sale, and its US list price is now ${k.src(s.r8UsdNowSource, usd(s.r8UsdNow))}.</p>
 
 <h2>What do the reviews agree on?</h2>
 <p>Three points are unanimous.</p>
@@ -207,7 +220,7 @@ ${k.table(['Verdict', '<span class="gcol-main">What they found</span>', 'Who say
 <p>These are the mixed messages.</p>
 ${k.table(['Question', '<span class="gcol-half">One side</span>', '<span class="gcol-half">The other</span>'], [
       ['Is rolling shutter a problem?', `${link('dpr')}: very well controlled in video.`, `${link('rt')}: noticeable in 4K, and worse than on the R8.`],
-      ['Is it weather-sealed?', `${link('tdp')}: yes, significantly. ${link('dcw')}: same as the R8.`, `${link('tr')}: not weather resistant. ${link('rt')}: resists dust and drops, but isn't fully sealed.`],
+      ['How well is it sealed?', `${link('tdp')}: significant weather sealing. ${link('dcw')}: same as the R8.`, `${link('tr')}: not weather resistant. ${link('rt')}: resists dust and drops, but isn't fully sealed.`],
       ['Can it focus on birds in branches?', `${link('gx')}: yes, surprisingly well.`, `${link('dcw')}: it sometimes grabbed the branches instead.`],
       ['Better than the Nikon Z5 II?', `${link('tr')}: no, the Nikon seems the better camera and costs less.`, `${link('rt')}: depends. The Canon tracks better; the Nikon has the battery and build.`],
     ], { wrap: true })}
@@ -215,7 +228,7 @@ ${k.table(['Question', '<span class="gcol-half">One side</span>', '<span class="
 <h2>What have reviewers measured?</h2>
 <p>Numbers help where opinions don't.</p>
 ${k.table(['<span class="gcol-label">Test</span>', '<span class="gcol-main">Result</span>', 'Source'], [
-      ['Battery rating (CIPA)', `${r.normalLcd} shots on the screen, ${r.normalEvf} in the viewfinder, without power saving.`, `Canon, via ${link('dpr')}`],
+      ['Battery rating', `CIPA, power saving: ${mk2.batteryLifeLcd} shots on the screen, ${mk2.batteryLifeEvf} in the viewfinder. Without it, in Canon's own test conditions: ${r.normalLcd} and ${r.normalEvf}.`, k.src(s.mk2BatterySource, 'Canon') + `, ${link('dpr')}`],
       ['4K video per charge', `${r.videoMinutes} minutes.`, link('rt')],
       ['4K/50 video per charge', `${r.galaxusMinutes} minutes.`, link('gx')],
       ['Heat', 'No overheating in 4K testing.', link('rt')],
@@ -253,7 +266,7 @@ ${k.table(['<span class="gcol-label">You have</span>', 'Get the Mark II if', 'Sk
 <p>R8 owners get split advice. ${link('pp')} and ${link('tdp')} would pick the Mark II. ${link('cl')} and ${link('tr')} say the cheaper R8 makes sense if you can live without the new features. To see what an RP owner gains, ${k.a('canon/#cameras=eos-r8-ii,eos-rp', 'put the two side by side')}.</p>
 
 <h2>Should you get the Nikon Z5 II instead?</h2>
-<p>If you own no Canon lenses, look before you buy. The Z5 II has two card slots, weather sealing, a ${z5.evfDots}M-dot viewfinder (Canon: ${mk2.evfDots}M) and a ${k.src(REVIEWS.dpr[1], `much better battery rating: ${r.z5LcdCipa} / ${r.z5EvfCipa} shots against ${r.normalLcd} / ${r.normalEvf}`)}. It's also ${z5.weight - mk2.weight} g heavier.</p>
+<p>If you own no Canon lenses, look before you buy. The Z5 II has two card slots, a ${z5.evfDots}M-dot viewfinder (Canon: ${mk2.evfDots}M) and ${k.src(s.z5SpecSource, `${z5.batteryLifeEvf} shots per charge through that viewfinder`)}, against the Canon's ${mk2.batteryLifeEvf}. It's also ${z5.weight - mk2.weight} g heavier.</p>
 <p>Lenses matter too. ${link('dpr')} and ${link('cl')} both criticize Canon for limiting third-party autofocus lenses on its RF mount.</p>
 
 <h2>Compare them yourself</h2>
