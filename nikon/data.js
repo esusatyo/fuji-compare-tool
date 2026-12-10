@@ -381,24 +381,29 @@ const CAMERAS = {
   /* ── Z APS-C (DX) ── */
   'z70': {
     // maxBurst: legacy single field like the other Nikon bodies. 20 fps = Continuous H (extended), electronic shutter, non-RAW (same on every Nikon page).
-    // Nikon USA gives 17 fps for the same mode with RAW / other shutters, Nikon Japan and UK give 10 fps. C30/C60/C120 are excluded (owner rule).
+    // With RAW it is 17 fps (Nikon Japan, USA). Mechanical shutter: Nikon Japan says 11 fps, Nikon UK / Germany print 10, so the split fields stay unfilled (2026-12-10).
+    // C30/C60/C120 are excluded (owner rule), although Nikon says C30 records full resolution on this body.
     name:'Z70', series:'Z (APS-C)', mount:'z', year:2026, discontinued:false, preRelease:true,
     tagline:'41MP DX with In-Body VR',
     productUrl:'https://www.nikonusa.com/p/z70/2029/overview',
     imageUrl:'https://images.cdn.us-central1.gcp.commercetools.com/f7c8f2bb-aff1-4581-a826-1ad2527be222/z70-front-7-WzES_J6y-large.png',
     imageSource: { url:'https://www.nikonusa.com/p/z70/2029/overview', tier:'T1', title:'Nikon USA product page', note:'official product gallery, front view with the Z DX 16-50mm f/2.8 VR attached', date:'2026-12-03' },
-    prices:{USD:2199,AUD:3499,EUR:2499,GBP:2199,JPY:null,CAD:2999,SGD:null},
+    prices:{USD:2199,AUD:3499,EUR:2499,GBP:2199,JPY:349800,CAD:2999,SGD:null},
     priceSource: [
       { url:'https://www.nikonusa.com/p/z70/2029/overview', tier:'T1', title:'Nikon USA product page', note:'USD: "Starting at $2,199.95" (body)', date:'2026-12-03' },
       { url:'https://www.nikon.com.au/products/cameras/mirrorless/z70-camera-kits', tier:'T1', title:'Nikon Australia store', note:'AUD: Z70 body only $3,499.00', date:'2026-12-03' },
       { url:'https://www.nikon.de/de_DE/product/cameras/mirrorless/z70-VOA160AE', tier:'T1', title:'Nikon Germany store', note:'EUR 2.499,00 € body, pre-order, ships 17.12.2026 (Nikon France shows the same; Nikon Ireland shows €2,599, which some press quotes as the European price)', date:'2026-12-03' },
       { url:'https://www.nikon.co.uk/en_GB/product/cameras/mirrorless/z70-VOA160AE', tier:'T1', title:'Nikon UK store', note:'GBP £2,199.00 body, pre-order, ships 17/12/2026', date:'2026-12-03' },
       { url:'https://en.nikon.ca/p/z70/2029/overview', tier:'T1', title:'Nikon Canada product page', note:'CAD: "Starting at $2,999.00"', date:'2026-12-03' },
+      { url:'https://www.nikonusa.com/press-room/z70-da-dx-8-16mm', tier:'T1', title:'Nikon USA press release (2026-12-02)', note:'USD 2199 confirmed: suggested retail price $2,199.95 body only, available mid-December 2026', date:'2026-12-10' },
+      { url:'https://nij.nikon.com/shop/g/g4960759921222/', tier:'T1', title:'Nikon Direct Japan store', note:'JPY 349800: body 349,800円 including tax, pre-order, on sale 2026-12-25. Pre-orders opened 2026-12-10; the product pages still say open price. SGD: Nikon Singapore has published no price', date:'2026-12-10' },
     ],
     specSources: [
       { url:'https://www.nikonusa.com/p/z70/2029/overview', tier:'T1', title:'Nikon USA specifications', note:'sensor, viewfinder, monitor, video, card slots, Bluetooth 5.0, battery (Energy saving OFF: 350 viewfinder / 380 monitor), subject detection (9 types). Lists 594 g, which is the body alone', date:'2026-12-03' },
       { url:'https://www.nikon.co.uk/en_GB/product/cameras/mirrorless/z70', tier:'T1', title:'Nikon UK technical specifications', note:'131.9 x 98.9 x 88.8 mm (72.5 mm grip to monitor; headline depth stored); 682 g with battery and card, 594 g body only', date:'2026-12-03' },
-      { url:'https://nij.nikon.com/products/lineup/mirrorless/z70/spec.html', tier:'T1', title:'Nikon Japan specifications', note:'dimensions and weight match the UK page; on sale 2026-12-25 in Japan (open price)', date:'2026-12-03' },
+      { url:'https://nij.nikon.com/products/lineup/mirrorless/z70/spec.html', tier:'T1', title:'Nikon Japan specifications', note:'dimensions and weight match the UK page; on sale 2026-12-25 in Japan (open price). verify-specs 2026-12-10: re-read, no spec changed. Depth 88.8 mm headline (72.5 mm grip to monitor); battery with Energy saving OFF 350 viewfinder / 380 monitor; Continuous H (extended) 11 fps mechanical, 17 fps electronic with RAW, 20 fps electronic without RAW', date:'2026-12-10' },
+      { url:'https://nij.nikon.com/products/lineup/mirrorless/z70/features02.html', tier:'T1', title:'Nikon Japan features: continuous shooting', note:'C30 records 40.8MP images at about 30 fps; C120 is cropped. C30 is still left out of maxBurst under the Nikon high-speed frame capture rule', date:'2026-12-10' },
+      { url:'https://www.nikonusa.com/press-room/z70-da-dx-8-16mm', tier:'T1', title:'Nikon USA press release (2026-12-02)', note:'verify-specs 2026-12-10: no weather, dust or drip resistance claim here or on the Nikon USA, Canada, UK, Ireland, Germany, France, Japan, Singapore, India or Hong Kong pages. DPReview\'s review says Nikon calls it weather-sealed like the Z6III, but reviews do not count, so weatherSealed stays false', date:'2026-12-10' },
       { url:'https://www.nikon.com/company/news/2026/1203_01/', tier:'T1', title:'Nikon press release (2026-12-03)', note:'announcement; first Nikon DX body with in-body VR (7.5 stops at centre, CIPA 2024). No dust or drip resistance claim on this or any Nikon page read, so weatherSealed is false', date:'2026-12-03' },
     ],
     sensorMP:41.0, sensorType:'APS-C (DX) BSI CMOS', processor:'EXPEED 7',
@@ -428,10 +433,13 @@ const CAMERAS = {
       { url:'https://www.nikonusa.com/p/z50ii/1784/overview', tier:'T1', note:'"Starting at $1,009.95" body-only on nikonusa.com (Aug 2026); corrects the stale $1,007 figure previously stored here', date:'2026-08-23' },
       { url:'https://www.nikonusa.com/p/z50ii/1784/overview', tier:'T1', title:'Nikon USA product page', note:'USD list price confirmed: Nikon USA\'s own page data lists the body-only list (base) price 1009.95 (before any instant-savings discount) (read 2026-11-22)', date:'2026-11-22' },
     ],
-    launchPrices:{USD:909,AUD:null,EUR:null,GBP:null,JPY:null,CAD:1249,SGD:null},
+    launchPrices:{USD:909,AUD:null,EUR:999,GBP:849,JPY:145200,CAD:1249,SGD:null},
     launchPriceSource: [
       { url:'https://www.nikonusa.com/press-room/nikon-z50ii', tier:'T1', title:'Nikon USA launch press release', note:'USD 909: "suggested retail price of $909.95" body only, available late November 2024', date:'2026-12-10' },
-      { url:'https://en.nikon.ca/press-room/nikon-z50ii', tier:'T1', title:'Nikon Canada launch press release', note:'CAD 1249: "suggested retail price of $1,249.95" body only, available late November 2024. EUR and GBP: no Nikon-published launch figure found (archived Nikon European store pages start in October 2025). AUD: left empty, Nikon Australia\'s store showed $1,599 in a 2025-02-17 capture while a launch report quoted A$1,499', date:'2026-12-10' },
+      { url:'https://en.nikon.ca/press-room/nikon-z50ii', tier:'T1', title:'Nikon Canada launch press release', note:'CAD 1249: "suggested retail price of $1,249.95" body only, available late November 2024. AUD: left empty, Nikon Australia\'s store showed $1,599 in a 2025-02-17 capture while a launch report quoted A$1,499. SGD: no Nikon Singapore price found', date:'2026-12-10' },
+      { url:'https://web.archive.org/web/20241116231631/https://www.nikon.co.uk/en_GB/product/cameras/z50ii-VOA150AE', tier:'T1', title:'Nikon UK store, November 2024 (archived)', note:'GBP 849: body £849.00, pre-order, shipping 21/11/2024. Captured 2024-11-16', date:'2026-12-10' },
+      { url:'https://web.archive.org/web/20241211154951/https://www.nikon.de/de_DE/product/cameras/z50ii-VOA150AE', tier:'T1', title:'Nikon Germany store, December 2024 (archived)', note:'EUR 999: body 999,00 €, captured 2024-12-11 while the launch gift (a free backpack) was still offered. Nikon France showed the same on 2024-11-28', date:'2026-12-10' },
+      { url:'https://web.archive.org/web/20241114030926/https://shop.nikon-image.com/front/ProductVOA150AJ', tier:'T1', title:'Nikon Direct Japan store, November 2024 (archived)', note:'JPY 145200: body 145,200円 including tax, on sale 2024-12-13. Captured 2024-11-14', date:'2026-12-10' },
     ],
     specSources: [{ url:'https://imaging.nikon.com/imaging/lineup/mirrorless/z50_2/', tier:'T1', title:'Nikon global product page', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder re-read', date:'2026-11-15' }, { url:'https://www.nikonusa.com/p/z50ii/1784/overview', tier:'T1', title:'Nikon USA specifications', note:'verify-specs 2026-11-15: Bluetooth version and battery life (Energy saving OFF figures, viewfinder / monitor) re-read', date:'2026-11-15' }],
     sensorMP:20.9, sensorType:'APS-C (DX) CMOS', processor:'EXPEED 7',
@@ -455,8 +463,14 @@ const CAMERAS = {
     productUrl:'https://www.nikonusa.com/en/nikon-products/product/mirrorless-cameras/z-50.html',
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Nikon_Z_50_0.jpg/500px-Nikon_Z_50_0.jpg',
     imageCredit:{author:"Thilo Parg", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Nikon_Z_50_0.jpg"}, asin:null,
-    prices:{USD:860,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
-    priceSource: [{ url:'https://www.nikonusa.com/press-room/nikon-z-50', tier:'T1', title:'Nikon USA launch press release', note:'USD 860: "suggested retail price (SRP) of $859.95" body only, available November 2019', date:'2026-12-10' }],
+    prices:{USD:860,AUD:null,EUR:949,GBP:849,JPY:119900,CAD:1169,SGD:null},
+    priceSource: [
+      { url:'https://www.nikonusa.com/press-room/nikon-z-50', tier:'T1', title:'Nikon USA launch press release', note:'USD 860: "suggested retail price (SRP) of $859.95" body only, available November 2019', date:'2026-12-10' },
+      { url:'https://web.archive.org/web/20191020013050/https://en.nikon.ca/nikon-products/product/mirrorless-cameras/z-50.html', tier:'T1', title:'Nikon Canada product page, October 2019 (archived)', note:'CAD 1169: body "Starting at $1,169.95" (the 16-50mm kit is listed at $1,399.95)', date:'2026-12-10' },
+      { url:'https://web.archive.org/web/20191121082455/https://store.nikon.co.uk/mirrorless/z-50-body/VOA050AE/details', tier:'T1', title:'Nikon UK store, November 2019 (archived)', note:'GBP 849: Z 50 Body £849.00 incl. VAT', date:'2026-12-10' },
+      { url:'https://web.archive.org/web/20191023150745/https://www.nikon.de/de_DE/product/digital-cameras/mirrorless/enthusiast/z-50', tier:'T1', title:'Nikon Germany product page, October 2019 (archived)', note:'EUR 949: body (VOA050AE) 949.00 in the page data. Nikon France\'s store showed 999,00 € in November 2019', date:'2026-12-10' },
+      { url:'https://web.archive.org/web/20191121011125/https://shop.nikon-image.com/front/ProductVOA050AJ?cid=JDXNS20810', tier:'T1', title:'Nikon Direct Japan store, November 2019 (archived)', note:'JPY 119900: body 119,900円 including tax, captured the day before the 2019-11-22 release. AUD and SGD left empty: Nikon\'s 2019 Australian and Singapore pages read give no price', date:'2026-12-10' },
+    ],
     specSources: [{ url:'https://imaging.nikon.com/imaging/lineup/mirrorless/z_50/', tier:'T1', title:'Nikon global product page', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder re-read', date:'2026-11-15' }, { url:'https://www.nikonusa.com/en/nikon-products/product/mirrorless-cameras/z-50.html', tier:'T1', title:'Nikon USA specifications', note:'verify-specs 2026-11-15: Bluetooth version re-read', date:'2026-11-15' }],
     sensorMP:20.9, sensorType:'APS-C (DX) CMOS', processor:'EXPEED 6',
     width:126.5, height:93.5, depth:60.0, weight:450, weatherSealed:false,
