@@ -2,7 +2,7 @@
 // whether a Z50 II owner should upgrade, Dec 2026. Spec and price figures come
 // from the snapshot; what each reviewer said is read from the linked piece (all
 // published 2026-12-02 to 2026-12-06, paraphrased except the short quotes).
-// Steve Perry's review is a video, read through Fstoppers' write-up of it.
+// Steve Perry's review is a video; his points are checked against its transcript.
 // Draft for the owner, 2026-12-10.
 'use strict';
 
@@ -10,7 +10,7 @@ const REVIEWS = {
   dpr: ['DPReview', 'https://www.dpreview.com/reviews/nikon-z70-review-the-aps-c-flagship-dx-fans-have-waited-for/'],
   pp: ['PetaPixel', 'https://petapixel.com/2026/12/02/nikon-z70-review-the-much-needed-return-of-a-pro-aps-c-camera/'],
   pt: ['PhotoTrend', 'https://phototrend.fr/en/2026/12/nikon-z70-review/'],
-  sp: ['Steve Perry, via Fstoppers', 'https://fstoppers.com/gear/nikon-z70-wildlife-41-megapixels-reach-and-3-missing-features-905763'],
+  sp: ['Steve Perry', 'https://www.youtube.com/watch?v=8DRBSEKjHjw'],
   th: ['Thom Hogan', 'https://www.zsystemuser.com/z-mount-cameras/nikon-dx-cameras/nikon-z70/review-copy.html'],
   phb: ['The Phoblographer', 'https://www.thephoblographer.com/2026/12/02/nikon-z70-review-they-put-photographers-first/'],
 };
@@ -22,11 +22,10 @@ const PIXELMETER = { url: 'https://petapixel.com/pixelmeter/nikon-z70/', score: 
 
 // Who said what. Each list is the reviews that make that point themselves.
 const SAID = {
-  detail: ['dpr', 'pp', 'pt', 'sp', 'th'],
+  detail: ['pp', 'pt', 'th'], // Perry wants side-by-side tests first; DPReview gives no verdict on stills detail
   handling: ['dpr', 'pp', 'pt', 'th'],
   autofocus: ['dpr', 'pp', 'pt', 'phb'], // Perry holds back a verdict
   video: ['dpr', 'pp', 'pt'],
-  buffer: ['dpr', 'pt', 'sp'],
   jpegOnly: ['dpr', 'pt', 'sp'],
   rolling: ['pp', 'pt', 'sp'], // stills with the electronic shutter
   lenses: ['dpr', 'pt'],
@@ -43,6 +42,10 @@ const NIKON = {
   z50iiMech: 11, z50iiElectronic: 15,
   z70MechUk: 10, z70MechJapan: 11, z70ElectronicJpeg: 20, z70ElectronicRaw: 17,
 };
+// The Z70's on-sale month, from Nikon USA's launch release.
+const Z70_RELEASE = 'https://www.nikonusa.com/press-room/z70-da-dx-8-16mm';
+// Nikon USA's Z50 II page, read 2026-12-10: list price, and the sale price shown.
+const Z50II_US = { list: '$1,009.95', shown: '$959.95' };
 
 // Figures that come from a review, not from our data.
 const FROM_REVIEWS = {
@@ -51,7 +54,6 @@ const FROM_REVIEWS = {
   batteryShots: '7,200', batteries: 2, // PhotoTrend, basketball game
   ibisStops: 4, ibisShutter: '1/3 s', // PhotoTrend, with the DX 16-50mm f/2.8 VR
   isoClean: '1,600', isoLimit: '6,400', // PhotoTrend
-  nikon8kMinutes: 14, nikon4kMinutes: 30, // Nikon's own limits at 25°C, as quoted by PhotoTrend
 };
 
 const CODES = ['USD', 'EUR', 'GBP', 'AUD', 'CAD'];
@@ -138,9 +140,9 @@ module.exports = {
         z70.maxBurst === NIKON.z70ElectronicJpeg && NIKON.z70ElectronicRaw > NIKON.z50iiElectronic],
       ['We do not list either camera as weather-sealed', z70.weatherSealed === false && z50ii.weatherSealed === false],
       ['The Z70 records 8K and the Z50 II stops at 4K', /^8K/.test(z70.maxVideoRes) && /^4K/.test(z50ii.maxVideoRes)],
-      ['Nikon USA now lists the Z50 II above its launch price', s.z50iiUsdNow > was],
+      ['Nikon USA\'s list price for the Z50 II is $1,009.95, above its launch price', s.z50iiUsdNow === 1010 && s.z50iiUsdNow > was],
       ['The Z70 is not on sale yet', s.z70PreRelease],
-      ['Six reviews are counted, five of which praise the detail and four the handling', ALL.length === 6 && SAID.detail.length === 5 && SAID.handling.length === 4],
+      ['Six reviews are counted, three of which praise the detail and four the handling', ALL.length === 6 && SAID.detail.length === 3 && SAID.handling.length === 4],
       ['Nikon published a US launch price for all three bodies', ['z50', 'z50-ii', 'z70'].every(id => s.launch[id].USD)],
       ['The only blank launch prices are Australian ones for the Z50 and Z50 II',
         CODES.every(c => s.launch.z70[c]) && ['z50', 'z50-ii'].every(id => CODES.every(c => !s.launch[id][c] === (c === 'AUD')))],
@@ -149,15 +151,14 @@ module.exports = {
   },
 
   render(s, k) {
-    const { z70, z50ii, z50, zfc, z30 } = s;
+    const { z70, z50ii, z50 } = s;
     const r = FROM_REVIEWS;
-    const words = i => ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][i];
     const link = key => k.src(REVIEWS[key][1], REVIEWS[key][0]);
     const who = keys => keys.map(link).join(', ');
     const num = v => v.toLocaleString('en-US');
     const grams = z70.weight - z50ii.weight;
     // Price table: one column per currency, a dash where Nikon published nothing we found.
-    const launchRow = (c, id) => [`${c.name} at launch (${c.year})`, ...CODES.map(code => {
+    const launchRow = (c, id) => [`${c.name} (${c.year})`, ...CODES.map(code => {
       const v = s.launch[id][code];
       return v ? k.src(v.url, num(v.price)) : '–';
     })];
@@ -170,7 +171,6 @@ module.exports = {
     const video = c => c.maxVideoRes.replace(' / ', '/').replace('P', 'p');
     const evf = c => `${c.evfDots}M dots, ${c.evfMag}x`;
     const cards = c => c.cardSlots.replace(/1× /g, '').replace(' Type B', '').replace(' UHS-II', '').replace(' UHS-I', '');
-    const screen = c => c.lcdType.replace(/ \(Touch\)$/, '');
     // Only the rows that differ make the "what changed" table.
     const changed = [
       ['Resolution', `${z50ii.sensorMP} MP`, `${z70.sensorMP} MP`],
@@ -184,22 +184,18 @@ module.exports = {
       ['Weight with battery and card', `${z50ii.weight} g`, `${z70.weight} g`],
       ['Size', mm(z50ii), mm(z70)],
     ].filter(([, a, b]) => a !== b);
-    const pick = (shooter, spec) => `${shooter}<br><small>${spec}</small>`;
     const pair = text => k.a('nikon/#cameras=z70,z50-ii', text);
     const size = text => k.a('size/#cameras=nikon:z70,nikon:z50-ii', text);
     return `
 <p class="guide-answer">The Z70 is the serious DX body Nikon wildlife shooters have been asking for. <strong>Upgrade from a Z50 II if you keep running out of pixels</strong>, or need stabilization and a second card slot. For everyday and travel photos, keep the Z50 II: it's ${grams} g lighter and launched at less than half the price.</p>
 
-<p>We read the early reviews and checked their spec talk against ${k.src(s.z70SpecSource, "Nikon's own figures")}. We compare it with the Z50 II because that was Nikon's newest and most capable DX mirrorless camera until now.</p>
-
-<p>Want the raw numbers first? ${pair('Compare the Z70 and Z50 II side by side')} or ${size('see their sizes to scale')}.</p>
+<p>The Z50 II was Nikon's most capable DX mirrorless camera until now, so it's the one to beat. ${pair('Compare the two side by side')} or ${size('see their sizes to scale')}.</p>
 
 <h2>What changed from the Z50 II</h2>
-<p>The processor (${z70.processor}), the ${z70.lcdSize} vari-angle screen and the subject detection list carry over. The body doesn't: ${link('dpr')} describes a shrunken Z6 III, with an autofocus joystick, a top screen and a new rear dial.</p>
-<p>Here's what moved on the spec sheet.</p>
+<p>The processor and screen carry over, in a bigger body. Here's what moved on ${k.src(s.z70SpecSource, 'the spec sheet')}.</p>
 ${k.table(['Spec', 'Z50 II', 'Z70'], changed, { wrap: true })}
-<p>With the mechanical shutter there's nothing in it: ${k.src(NIKON.z50iiBurst, `Nikon gives the Z50 II ${NIKON.z50iiMech} fps`)}, and the Z70 ${k.src(NIKON.z70BurstUk, `${NIKON.z70MechUk} fps in the UK`)} or ${k.src(NIKON.z70BurstJapan, `${NIKON.z70MechJapan} in Japan`)}. The gain is with the electronic shutter, from ${NIKON.z50iiElectronic} fps (Nikon calls it silent mode) to ${NIKON.z70ElectronicJpeg} in JPEG or ${NIKON.z70ElectronicRaw} in RAW. We've left both cameras' faster JPEG capture modes out.</p>
-<p>One thing to check before you shoot in rain: Nikon publishes no weather-sealing claim for the Z70, so we don't list it as sealed. ${link('dpr')} reports that Nikon told them it's sealed like its other enthusiast bodies.</p>
+<p>With the mechanical shutter there's nothing in it: ${k.src(NIKON.z50iiBurst, `${NIKON.z50iiMech} fps on the Z50 II`)}, and ${k.src(NIKON.z70BurstUk, `${NIKON.z70MechUk}`)} or ${k.src(NIKON.z70BurstJapan, `${NIKON.z70MechJapan}`)} on the Z70, depending on which Nikon site you read. Both also have faster JPEG-only capture modes, not counted here.</p>
+<p>Nikon publishes no weather-sealing claim for the Z70, so we don't list it as sealed. ${link('dpr')} reports that Nikon told them it's sealed like its other enthusiast bodies.</p>
 
 <h2>How much does the Nikon Z70 cost?</h2>
 <p>Body only, what Nikon launched each camera at.</p>
@@ -208,97 +204,76 @@ ${k.table(['<span class="gcol-price">Body only</span>', 'US$', '€', '£', 'A$'
       launchRow(z50ii, 'z50-ii'),
       launchRow(z70, 'z70'),
     ], { wrap: true })}
-<p><strong>${pair('Open the Z70 and Z50 II in the comparison tool')}</strong> for prices in your currency.</p>
-<p><small>Whole units only; Nikon's US prices end in .95. A dash: we found no Australian launch price published by Nikon. Some older figures come from archived copies of Nikon's store pages. Nikon USA now lists the Z50 II at ${k.src(s.z50iiUsdNowSource, `about ${k.usd(s.z50iiUsdNow)}`)}, more than it launched at.</small></p>
-<p>Here are the three US launch prices on a timeline, with the years to scale.</p>
+<p><small>A dash: no Australian launch price from Nikon that we could find. Nikon USA's list price for the Z50 II is now ${k.src(s.z50iiUsdNowSource, Z50II_US.list)}, though its page showed ${Z50II_US.shown} on 10 December.</small></p>
+<p>Here are the US launch prices on a timeline.</p>
 ${k.line({
       title: 'US launch price of the Nikon Z50, Z50 II and Z70, by launch year',
       desc: `Line chart of US launch prices: ${launches.map(c => `${c.name} ${usd(c.price)} in ${c.year}`).join(', ')}.`,
-      caption: `US launch price, body only, by launch year. The price axis runs from ${k.usd(fitted.yMin)} to ${k.usd(fitted.yMax)}, not from $0, and the years are spaced to scale.`,
+      caption: `US launch price, body only. The axis starts at ${k.usd(fitted.yMin)}, not $0, and the years are to scale.`,
       points: launches.map(c => ({ x: c.year, y: c.price, label: c.name, value: usd(c.price) })),
       ...fitted,
     })}
-<p>The Z70 isn't on sale yet: ${link('dpr')} reports that Nikon expects it in mid-December.</p>
+<p>The Z70 arrives in mid-December, ${k.src(Z70_RELEASE, 'Nikon says')}.</p>
 
 <h2>What do the Z70 reviews agree on?</h2>
 <p>These points came up more than once, good and bad.</p>
 ${k.table(['Verdict', '<span class="gcol-main">What they found</span>', 'Who says so'], [
-      ['Detail is the big win', `${z70.sensorMP} megapixels leaves plenty of room to crop into distant subjects.`, who(SAID.detail)],
-      ['It handles like a bigger Nikon', 'Deep grip, good controls, familiar to anyone with a full-frame Z.', who(SAID.handling)],
-      ['Autofocus is capable', 'Subject detection and tracking work well. Fast action is argued over below.', who(SAID.autofocus)],
-      ['Strong for video', `Internal ${video(z70)}, plus 4K from the full width of the sensor.`, who(SAID.video)],
-      ['Long bursts are no problem', 'A deep buffer, as long as your CFexpress card can keep up.', who(SAID.buffer)],
-      ['The fastest modes are JPEG only', 'So is pre-capture, which records the moment before you press the shutter.', who(SAID.jpegOnly)],
-      ['Rolling shutter shows in stills', 'With the electronic shutter, fast pans can skew straight lines.', who(SAID.rolling)],
-      ['Not enough fast DX lenses', 'No fast DX telephoto zoom, so wildlife shooters will reach for full-frame glass.', who(SAID.lenses)],
+      ['Great detail', `Lots of room to crop. ${link('sp')} wants side-by-side tests first.`, who(SAID.detail)],
+      ['Handles like a bigger Nikon', 'Deep grip, good controls.', who(SAID.handling)],
+      ['Capable autofocus', 'Subject detection works well. Reliability is debated below.', who(SAID.autofocus)],
+      ['Strong for video', `${video(z70)}, plus 4K from the full sensor width.`, who(SAID.video)],
+      ['Fastest modes are JPEG only', 'So is pre-capture, which saves the moment before you press.', who(SAID.jpegOnly)],
+      ['Rolling shutter in stills', 'The electronic shutter can skew fast-moving shots.', who(SAID.rolling)],
+      ['Few fast DX lenses', 'Above all, no fast DX telephoto zoom.', who(SAID.lenses)],
     ], { wrap: true })}
 
 <h2>Where do reviewers disagree?</h2>
 <p>And these are the arguments.</p>
 ${k.table(['Question', '<span class="gcol-half">One side</span>', '<span class="gcol-half">The other</span>'], [
-      ['Is the price fair?', `${link('pp')}: yes, ${k.usd(2200)} is reasonable for what you get.`, `${link('dpr')}: substantially more than its APS-C rivals. ${link('pt')}: poor value next to Canon's cheaper EOS R7 and close to a full-frame Z6 III.`],
-      ['Does the stabilization deliver?', `${link('pp')}: it really helps steady long telephoto lenses.`, `${link('pt')}: disappointing, about ${r.ibisStops} stops in their test against a rated ${z70.ibisStops}.`],
-      ['Can autofocus keep up with fast action?', `${link('pp')}: birds in flight were no issue.`, `${link('pt')}: it struggles with very fast, erratic movement. ${link('sp')}: some pre-production bursts had few sharp frames; verdict on hold.`],
-      ['Is the viewfinder good enough?', `${link('pt')}: a real leap over the Z50 II. ${link('th')}: very bright.`, `${link('sp')}: during fast raw bursts it turns into a slideshow, which makes panning harder.`],
+      ['Is the price fair?', `${link('pp')}: yes, ${k.usd(2200)} is reasonable.`, `${link('dpr')}: substantially more than its APS-C rivals. ${link('pt')}: poor value, too close to a full-frame Z6 III.`],
+      ['Does the stabilization deliver?', `${link('pp')}: it really helps with long lenses.`, `${link('pt')}: disappointing, about ${r.ibisStops} stops against a rated ${z70.ibisStops}.`],
+      ['Can you trust the autofocus?', `${link('pp')}: birds in flight were no issue.`, `${link('pt')}: it struggles with fast, erratic movement. ${link('sp')}: some bursts had few sharp frames, even on fairly still subjects, so he's reserving judgment.`],
     ], { wrap: true })}
 
 <h2>What have reviewers measured?</h2>
-<p>These are early tests on cameras that aren't on sale yet, and nobody has published lab dynamic range numbers we could find.</p>
+<p>Early numbers, from cameras that aren't on sale yet.</p>
 ${k.table(['<span class="gcol-label">Test</span>', '<span class="gcol-main">Result</span>', 'Measured by'], [
-      ['Rolling shutter, video', `${r.videoRollingMs} ms in the 8K modes and 4K/24; ${r.video120RollingMs} ms in cropped 4K/120.`, link('dpr')],
-      ['Sensor readout, stills', `${r.stillsReadoutMs} ms with the electronic shutter.`, link('dpr')],
-      ['Raw buffer', `About ${r.bufferFrames} lossless raw frames on a fast card without hitting the end.`, link('sp')],
-      ['Battery in real use', `${r.batteryShots} shots on ${r.batteries === 2 ? 'two' : r.batteries} batteries at a basketball game, mostly bursts. The rating is ${num(z70.batteryLife)} per charge.`, link('pt')],
-      ['Handheld stabilization', `Reliably sharp from ${r.ibisShutter} with the DX 16-50mm f/2.8 VR, about ${r.ibisStops} stops.`, link('pt')],
-      ['High ISO', `Noise barely visible up to ISO ${r.isoClean}; ISO ${r.isoLimit} is the limit for easy use.`, link('pt')],
-      ['Shadows', 'Color shifts when brightening by three stops or more, so expose with care.', link('pt')],
-      ['Heat', `No overheating in mild fall weather. Nikon's own limit is ${r.nikon8kMinutes} minutes of 8K/60 and ${r.nikon4kMinutes} of 4K/60 at 25°C.`, link('pt')],
+      ['Rolling shutter', `${r.stillsReadoutMs} ms for stills, ${r.videoRollingMs} ms for 8K video, ${r.video120RollingMs} ms for cropped 4K/120.`, link('dpr')],
+      ['Raw buffer', `About ${r.bufferFrames} lossless frames without filling up.`, link('sp')],
+      ['Battery', `${r.batteryShots} shots on two batteries, mostly bursts at a basketball game.`, link('pt')],
+      ['Handheld stabilization', `Reliably sharp from ${r.ibisShutter} with the DX 16-50mm f/2.8 VR.`, link('pt')],
+      ['High ISO', `Noise barely visible to ISO ${r.isoClean}; ${r.isoLimit} is the limit for easy use.`, link('pt')],
     ], { wrap: true })}
 
 <h2>What did each reviewer conclude?</h2>
 <p>One line each, in their own words.</p>
 ${k.table(['Reviewer', '<span class="gcol-main">In their words</span>', 'Score'], [
-      [link('dpr'), '"It is, simply put, a joy to use an enthusiast-class APS-C camera again."', 'None yet'],
-      [link('pp'), '"This is the much needed return of the pro-designed APS-C camera."', '9/10'],
+      [link('dpr'), '"It is, simply put, a joy to use an enthusiast-class APS-C camera again."', 'No score'],
+      [link('pp'), '"This is the much needed return of the pro-designed APS-C camera."', '9/10, review in progress'],
       [link('pt'), '"On many counts, the promise is kept."', '8.6/10'],
-      [link('th'), '"Nikon top-level handling, while the image quality is looking good."', 'None yet'],
-      [link('phb'), '"they\'re putting photographers first."', 'None yet'],
+      [link('sp'), 'To Z50 owners short of pixels: "I think the Z70 is very interesting and something to consider."', 'No score'],
+      [link('th'), '"Nikon top-level handling, while the image quality is looking good."', 'No score'],
+      [link('phb'), 'Opening line: "they\'re putting photographers first."', 'Verdict still to come'],
     ], { wrap: true })}
-<p>${k.src(PIXELMETER.url, "PetaPixel's PixelMeter")}, a weighted average of reviewer scores, showed ${PIXELMETER.score} out of 100 on ${PIXELMETER.read}: ${PIXELMETER.recommended} of ${PIXELMETER.reviews} reviewers recommended it and ${PIXELMETER.mixed} were mixed.</p>
+<p>${k.src(PIXELMETER.url, "PetaPixel's PixelMeter")}, which averages reviewer scores, had it at ${PIXELMETER.score} out of 100 on ${PIXELMETER.read}.</p>
 
 <h2>Should Z50 II owners upgrade to the Z70?</h2>
-<p>Only for a reason you can name. ${link('sp')} calls it a strong upgrade if you keep running out of pixels on a Z50 or Z50 II. Find what you shoot below.</p>
+<p>Only for a reason you can name. ${link('sp')} says it's worth considering if you keep running out of pixels on a Z50 or Z50 II. Find your reason below.</p>
 ${k.table(['<span class="gcol-label">You shoot</span>', 'Upgrade if', 'Keep the Z50 II if'], [
-      [pick('Birds and wildlife', 'Resolution'), 'You crop hard because you can\'t get closer.', 'Your subject already fills the frame.'],
-      [pick('Sports and action', 'Speed and buffer'), 'You want long RAW bursts.', 'You were hoping for RAW pre-capture. The Z70 doesn\'t have it.'],
-      [pick('Events and paid work', 'Two card slots'), 'A backup card matters to you.', 'One SD card has never worried you.'],
-      [pick('Handheld in low light', 'Stabilization'), 'Your lenses aren\'t stabilized.', `You expect all ${z70.ibisStops} stops. ${link('pt')} saw about ${r.ibisStops}.`],
-      [pick('Video too', '8K and 4K oversampling'), 'You want more detail and room to crop.', '4K already covers what you deliver.'],
-      [pick('Travel and family', 'Size and price'), 'You prefer a big grip and don\'t mind carrying it.', `You want the smaller camera. The Z70 adds ${grams} g.`],
+      ['Birds and wildlife', 'You crop hard because you can\'t get closer.', 'Your subject already fills the frame.'],
+      ['Sports and action', 'You want long RAW bursts.', 'You were hoping for RAW pre-capture. The Z70 doesn\'t have it.'],
+      ['Events and paid work', 'You want a backup card.', 'One SD card has never worried you.'],
+      ['Handheld in low light', 'Your lenses aren\'t stabilized.', 'Your lenses already do the job.'],
+      ['Travel and family', 'You like a big grip.', `You'd rather not carry ${grams} g more.`],
     ], { wrap: true })}
+<p>From an older Z50 or Zfc the jump is bigger, since neither has stabilization. ${k.a('nikon/#cameras=z70,zfc,z50', 'See all three side by side')}.</p>
 
 <h2>Is the Z70 the new D500?</h2>
-<p>That depends who you ask. The D500 was Nikon's much-loved APS-C DSLR for action, and ${link('pt')} says the Z70 is presented as its spiritual heir. ${link('dpr')} says flatly that it isn't a successor, and ${link('sp')} places it closer to the mid-range D7500.</p>
-<p>${k.src(D500_PIECE, 'A PetaPixel follow-up')} says Nikon told them it isn't a D500 replacement, then argues that it fills the same role anyway. What nobody disputes: there's no stacked sensor, and ${link('dpr')} says there's no battery grip, now or later.</p>
-
-<h2>Coming from a Z50, Zfc or Z30?</h2>
-<p>The jump is bigger from Nikon's older DX bodies. Here it is from yours.</p>
-${k.table(['Camera', 'Megapixels', 'Stabilization', 'Top video', 'Battery', 'Weight', 'Screen'],
-      [z70, z50ii, zfc, z30, z50].map(c => [c.name, c.sensorMP, ibis(c), video(c), num(c.batteryLife), `${c.weight} g`, screen(c)]))}
-<p>All four older cameras lack in-body stabilization. ${k.a('nikon/#cameras=z70,zfc,z50', 'Put the Z70 next to the Zfc and Z50')} to see the rest.</p>
-
-<h2>See it for yourself</h2>
-<p>Two minutes here beats another long review.</p>
-<ul class="guide-links">
-<li>${pair('Z70 vs Z50 II: every spec side by side')}</li>
-<li>${size('Z70 vs Z50 II size, drawn to scale')}</li>
-<li>${k.a('compare/#cameras=nikon:z70,fujifilm:x-t6,canon:eos-r7', 'Z70 against the Fujifilm X-T6 and Canon EOS R7')}</li>
-<li>${k.a('articles/fujifilm-x-t6-vs-x-t5-reviews-2026', 'What reviewers say about the Fujifilm X-T6')}</li>
-<li>${k.a('mount/z-mount', 'Every Z-mount body and lens')}</li>
-</ul>
+<p>Depends who you ask. Nikon presents it as the spiritual heir to the D500, its much-loved action DSLR, ${link('pt')} reports. ${k.src(D500_PIECE, 'A PetaPixel follow-up')} says Nikon told them it isn't a replacement, then argues it fills the same role anyway. ${link('dpr')} says it isn't a successor, and ${link('sp')} sees something closer to the mid-range D7500.</p>
+<p>Still shopping around? ${k.a('compare/#cameras=nikon:z70,fujifilm:x-t6,canon:eos-r7', 'Put the Z70 against the X-T6 and EOS R7')}, read ${k.a('articles/fujifilm-x-t6-vs-x-t5-reviews-2026', 'what reviewers say about the X-T6')}, or browse ${k.a('mount/z-mount', 'every Z-mount body and lens')}.</p>
 
 <h2>How we did this</h2>
-<p>We counted ${words(ALL.length).toLowerCase()} early reviews and first impressions published from 2 December 2026: ${who(ALL)}. Perry's is a video, which we read through Fstoppers' write-up.</p>
-<p>Several used pre-production cameras, some for only an hour or a day, and we haven't tested the Z70 ourselves. Verdicts may change with final testing. Table specs and prices come from our database, where the launch prices cite Nikon's own pages, some as archived copies. The like-for-like burst speeds are from Nikon's spec pages. Apart from the quoted lines, each reviewer's points are in our words.</p>`;
+<p>We counted six early reviews and first impressions from December 2026: ${who(ALL)}. Several used pre-production cameras, some only briefly, and we haven't tested the Z70 ourselves.</p>
+<p>Specs and prices come from our database and Nikon's own pages, some archived. Apart from the quotes, reviewers' points are in our words.</p>`;
   },
 };
