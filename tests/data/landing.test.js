@@ -101,8 +101,13 @@ test('site totals: the home share card states the unique lens count, not the per
   assert.match(alt, new RegExp(`\\b${unique.size} lenses\\b`));
 });
 
-test('home promo: one crawlable, click-tracked link to the featured article, just above the picker', () => {
-  const { article } = siteConfig().homePromo;
+test('home promo: one crawlable, click-tracked link to the featured article, just above the picker (none when unset)', () => {
+  const promo = siteConfig().homePromo;
+  if (!promo) {
+    assert.doesNotMatch(root, /class="home-promo/, 'homePromo is unset, so the home page has no promo line');
+    return;
+  }
+  const { article } = promo;
   const promos = root.match(/<p class="home-promo">[\s\S]*?<\/p>/g) || [];
   assert.equal(promos.length, 1);
   assert.ok(promos[0].includes(`<a href="./articles/${article}" data-goatcounter-click="home-promo:${article}"`));
