@@ -20,8 +20,8 @@
     "lastmod": "2026-12-09"
   },
   "canon/": {
-    "hash": "b9eaf8fdc4684207",
-    "lastmod": "2026-12-03"
+    "hash": "59dfe15af9e6e4c3",
+    "lastmod": "2026-12-10"
   },
   "canon/size/eos-r1-vs-eos-r3": {
     "hash": "5d48185cc7618de8",
@@ -60,12 +60,12 @@
     "lastmod": "2026-12-03"
   },
   "canon/size/eos-r8-ii-vs-eos-r8": {
-    "hash": "f600856ac5d1fda8",
-    "lastmod": "2026-12-03"
+    "hash": "757905385166f13a",
+    "lastmod": "2026-12-10"
   },
   "canon/size/eos-r8-vs-eos-r10": {
-    "hash": "ae67a3e1e402c485",
-    "lastmod": "2026-12-03"
+    "hash": "ea8e191e6dd24245",
+    "lastmod": "2026-12-10"
   },
   "canon/vs/eos-r1-vs-eos-r3": {
     "hash": "d168a82709994658",
@@ -104,12 +104,12 @@
     "lastmod": "2026-12-03"
   },
   "canon/vs/eos-r8-ii-vs-eos-r8": {
-    "hash": "22374eda2b99ecea",
-    "lastmod": "2026-12-03"
+    "hash": "1bc66e39d934cc6c",
+    "lastmod": "2026-12-10"
   },
   "canon/vs/eos-r8-vs-eos-r10": {
-    "hash": "c75eac25d2fbefc1",
-    "lastmod": "2026-12-03"
+    "hash": "367537567f557838",
+    "lastmod": "2026-12-10"
   },
   "compare/": {
     "hash": "9454c9d91a221336",

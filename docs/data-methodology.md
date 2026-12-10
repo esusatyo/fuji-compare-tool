@@ -33,10 +33,13 @@ Rules that follow from this:
 - **Two T1 pages from the same maker can disagree.** Then neither is applied
   blindly: look for a third maker source (another regional site, the PDF, the
   manual). Example (2026-11-18): Canon UK lists "Dust/Moisture Resistance: Yes"
-  for the budget RF 75-300 and "Weather-resistant construction" for the EOS R8;
-  Canon Japan claims neither, so both are stored as not sealed. For the RF 16-28
-  f/2.8 IS STM, Canon Japan *also* claims dust- and drip-resistance, so it stays
-  sealed.
+  for the budget RF 75-300; Canon Japan claims nothing, so it is stored as not
+  sealed. For the RF 16-28 f/2.8 IS STM, Canon Japan *also* claims dust- and
+  drip-resistance, so it stays sealed.
+- **Before recording that a maker is silent, read its feature pages too**, not
+  only the main product page. The EOS R8 was held as not sealed from 2026-11-18
+  because Canon Japan's product page made no claim; its feature subpage does
+  (found 2026-12-10, as does the EOS RP's).
 - **Combined spec tables** (one row for "Sony E / Nikon Z / RF / L") usually print
   one mount's figures. Weight and length genuinely differ by mount (L-Mount barrels
   run ~2 mm shorter than E). Use the per-mount tab, or T2. Exception, accepted by
@@ -194,7 +197,12 @@ are in `.claude/skills/verify-specs/SKILL.md` → "Per-brand source recipes". No
   2026-11-18). The now-dead datasheet gave 40.9 and an earlier note read the 8.4 mm
   difference as the screw-on hood; if a Leica source confirms that, the no-hood
   convention means 40.9.
-- **EOS R8 Mark II** sealing is stored `true`; Canon Japan makes no claim for it either.
+- ~~**EOS R8 Mark II** sealing is stored `true`; Canon Japan makes no claim for it either.~~
+  Settled 2026-12-10: Canon Japan's feature page does claim it.
+- **Canon `ibisStops`** are the headline figures, which Canon measures with a
+  stabilised lens (EOS R8 Mark II: 7.5 stops with the RF24-105mm F2.8 L IS USM Z).
+  The body-only rule was decided for makers that publish both figures. Keep Canon's
+  headline figure, or find per-lens figures for a non-stabilised lens?
 - **`launchPrices` on a camera that is later discontinued**: the schema rejects the
   combination, so the change that marks it discontinued must remove the field. Whether
   its figures then replace `prices` (which should be the launch price) is not decided.
@@ -223,3 +231,4 @@ are in `.claude/skills/verify-specs/SKILL.md` → "Per-brand source recipes". No
 | 2026-11-18 | A maker page beats an older stored figure even when it looks odd (OM 40-150 f/4 PRO 19 elements; Laowa 15mm f/2 Ø77.2) | owner | Panasonic / Olympus / Leica runs |
 | 2026-11-18 | `test:links` fails on any persistent error status, not only 404/410 | owner asked for citation URLs to be checked | dead Leica PDFs (502) |
 | 2026-12-08 | Current cameras may record `launchPrices` (cited in `launchPriceSource`, maker-published only) beside today's `prices` | owner | X-T5 launch prices for the X-T6 article |
+| 2026-12-10 | EOS R8 and EOS RP are weather-sealed (supersedes the 2026-11-18 R8 hold). No rule change: Canon Japan's feature pages claim it, which is the second Canon source the hold asked for | verify-specs, applying the existing rule | EOS R8 Mark II vs R8 article |
