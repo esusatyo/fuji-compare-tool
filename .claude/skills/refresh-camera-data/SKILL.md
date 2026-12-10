@@ -38,9 +38,10 @@ before entering specs. If you settle a new convention with the owner, add it the
     weight **with battery and card**; `lcdDots` in thousands, `evfDots` in millions;
     `evfMag` **35mm-equivalent** (divide native by the crop) and, on hybrid finders, the
     **optical** figure; `ibisStops` **body-only**, never Sync IS / Dual I.S.; `sensorMP`
-    effective (Foveon: top layer); battery = CIPA, Fujifilm Normal mode, Nikon Energy-saving
-    OFF, Panasonic the SD-card set, split into `batteryLifeLcd` / `batteryLifeEvf` when the
-    maker gives both (hybrid finders: `batteryLifeEvf` + `batteryLifeOvf`, `batteryLifeLcd:
+    effective (Foveon: top layer); `sensorType` says BSI / Stacked only when the maker does;
+    battery = CIPA-based with **power saving off** (Canon Smooth, Nikon Energy-saving OFF,
+    Fujifilm Normal), blank if the maker gives only the power-saving figure; Panasonic the
+    SD-card set; split into `batteryLifeLcd` / `batteryLifeEvf` when the maker gives both (hybrid finders: `batteryLifeEvf` + `batteryLifeOvf`, `batteryLifeLcd:
     null`); burst split into `maxBurstMech` (electronic first curtain counts as mechanical)
     / `maxBurstElec` (incl. crop modes, `maxBurstElecCrop`; Nikon C30/C60/C120 excluded);
     `weatherSealed` only on a maker claim (silence, a mount gasket, or sealing that needs an

@@ -66,7 +66,8 @@ test('winner on the electronic row compares the numbers, ignoring the crop note'
 
 // ── Split battery (batteryLifeLcd / batteryLifeEvf) — same mechanism ──
 test('battery: split cameras show screen + viewfinder rows; legacy row only when needed', () => {
-  const { window, data } = loadBrand('canon', { engine: true });
+  // Nikon has both kinds; every Canon figure is split now.
+  const { window, data } = loadBrand('nikon', { engine: true });
   const cams = Object.entries(data.CAMERAS);
   const split = cams.filter(([, c]) => 'batteryLifeLcd' in c && c.batteryLifeEvf != null).map(([id]) => id);
   const legacy = cams.filter(([, c]) => !('batteryLifeLcd' in c) && c.batteryLife != null).map(([id]) => id);
