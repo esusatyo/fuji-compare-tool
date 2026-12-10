@@ -134,18 +134,33 @@
         "price": 860,
         "url": "https://www.nikonusa.com/press-room/nikon-z-50"
       },
-      "EUR": null,
-      "GBP": null,
+      "EUR": {
+        "price": 949,
+        "url": "https://web.archive.org/web/20191023150745/https://www.nikon.de/de_DE/product/digital-cameras/mirrorless/enthusiast/z-50"
+      },
+      "GBP": {
+        "price": 849,
+        "url": "https://web.archive.org/web/20191121082455/https://store.nikon.co.uk/mirrorless/z-50-body/VOA050AE/details"
+      },
       "AUD": null,
-      "CAD": null
+      "CAD": {
+        "price": 1169,
+        "url": "https://web.archive.org/web/20191020013050/https://en.nikon.ca/nikon-products/product/mirrorless-cameras/z-50.html"
+      }
     },
     "z50-ii": {
       "USD": {
         "price": 909,
         "url": "https://www.nikonusa.com/press-room/nikon-z50ii"
       },
-      "EUR": null,
-      "GBP": null,
+      "EUR": {
+        "price": 999,
+        "url": "https://web.archive.org/web/20241211154951/https://www.nikon.de/de_DE/product/cameras/z50ii-VOA150AE"
+      },
+      "GBP": {
+        "price": 849,
+        "url": "https://web.archive.org/web/20241116231631/https://www.nikon.co.uk/en_GB/product/cameras/z50ii-VOA150AE"
+      },
       "AUD": null,
       "CAD": {
         "price": 1249,
