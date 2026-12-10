@@ -140,6 +140,8 @@ module.exports = {
         z70.maxBurst === NIKON.z70ElectronicJpeg && NIKON.z70ElectronicRaw > NIKON.z50iiElectronic],
       ['We do not list either camera as weather-sealed', z70.weatherSealed === false && z50ii.weatherSealed === false],
       ['The Z70 records 8K and the Z50 II stops at 4K', /^8K/.test(z70.maxVideoRes) && /^4K/.test(z50ii.maxVideoRes)],
+      ['The Z50 and Zfc have an older processor than the Z50 II and Z70, and top out at 4K/30',
+        [z50, zfc].every(c => c.processor === 'EXPEED 6' && /^4K \/ 30P$/.test(c.maxVideoRes)) && z50ii.processor === 'EXPEED 7' && z70.processor === 'EXPEED 7'],
       ['Nikon USA\'s list price for the Z50 II is $1,009.95, above its launch price', s.z50iiUsdNow === 1010 && s.z50iiUsdNow > was],
       ['The Z70 is not on sale yet', s.z70PreRelease],
       ['Six reviews are counted, three of which praise the detail and four the handling', ALL.length === 6 && SAID.detail.length === 3 && SAID.handling.length === 4],
@@ -204,7 +206,7 @@ ${k.table(['<span class="gcol-price">Body only</span>', 'US$', '€', '£', 'A$'
       launchRow(z50ii, 'z50-ii'),
       launchRow(z70, 'z70'),
     ], { wrap: true })}
-<p><small>A dash: no Australian launch price from Nikon that we could find. Nikon USA's list price for the Z50 II is now ${k.src(s.z50iiUsdNowSource, Z50II_US.list)}, though its page showed ${Z50II_US.shown} on 10 December.</small></p>
+<p><small>The table shows whole units. A dash: no Australian launch price from Nikon that we could find. Nikon USA's list price for the Z50 II is now ${k.src(s.z50iiUsdNowSource, Z50II_US.list)}, though its page showed ${Z50II_US.shown} on 10 December.</small></p>
 <p>Here are the US launch prices on a timeline.</p>
 ${k.line({
       title: 'US launch price of the Nikon Z50, Z50 II and Z70, by launch year',
@@ -232,7 +234,7 @@ ${k.table(['Verdict', '<span class="gcol-main">What they found</span>', 'Who say
 ${k.table(['Question', '<span class="gcol-half">One side</span>', '<span class="gcol-half">The other</span>'], [
       ['Is the price fair?', `${link('pp')}: yes, ${k.usd(2200)} is reasonable.`, `${link('dpr')}: substantially more than its APS-C rivals. ${link('pt')}: poor value, too close to a full-frame Z6 III.`],
       ['Does the stabilization deliver?', `${link('pp')}: it really helps with long lenses.`, `${link('pt')}: disappointing, about ${r.ibisStops} stops against a rated ${z70.ibisStops}.`],
-      ['Can you trust the autofocus?', `${link('pp')}: birds in flight were no issue.`, `${link('pt')}: it struggles with fast, erratic movement. ${link('sp')}: some bursts had few sharp frames, even on fairly still subjects, so he's reserving judgment.`],
+      ['Can you trust the autofocus?', `${link('pp')}: birds in flight were no issue.`, `${link('pt')}: it struggles with fast, erratic movement. ${link('sp')}: some bursts on his pre-production camera had few sharp frames, even on fairly still subjects, so he's reserving judgment.`],
     ], { wrap: true })}
 
 <h2>What have reviewers measured?</h2>
@@ -255,7 +257,7 @@ ${k.table(['Reviewer', '<span class="gcol-main">In their words</span>', 'Score']
       [link('th'), '"Nikon top-level handling, while the image quality is looking good."', 'No score'],
       [link('phb'), 'Opening line: "they\'re putting photographers first."', 'Verdict still to come'],
     ], { wrap: true })}
-<p>${k.src(PIXELMETER.url, "PetaPixel's PixelMeter")}, which averages reviewer scores, had it at ${PIXELMETER.score} out of 100 on ${PIXELMETER.read}.</p>
+<p>${k.src(PIXELMETER.url, "PetaPixel's PixelMeter")}, a weighted average of reviewer scores, had it at ${PIXELMETER.score} out of 100 on ${PIXELMETER.read}.</p>
 
 <h2>Should Z50 II owners upgrade to the Z70?</h2>
 <p>Only for a reason you can name. ${link('sp')} says it's worth considering if you keep running out of pixels on a Z50 or Z50 II. Find your reason below.</p>
@@ -266,7 +268,7 @@ ${k.table(['<span class="gcol-label">You shoot</span>', 'Upgrade if', 'Keep the 
       ['Handheld in low light', 'Your lenses aren\'t stabilized.', 'Your lenses already do the job.'],
       ['Travel and family', 'You like a big grip.', `You'd rather not carry ${grams} g more.`],
     ], { wrap: true })}
-<p>From an older Z50 or Zfc the jump is bigger, since neither has stabilization. ${k.a('nikon/#cameras=z70,zfc,z50', 'See all three side by side')}.</p>
+<p>From an older Z50 or Zfc the jump is bigger still: they also have an older processor and top out at 4K/30. ${k.a('nikon/#cameras=z70,zfc,z50', 'See all three side by side')}.</p>
 
 <h2>Is the Z70 the new D500?</h2>
 <p>Depends who you ask. Nikon presents it as the spiritual heir to the D500, its much-loved action DSLR, ${link('pt')} reports. ${k.src(D500_PIECE, 'A PetaPixel follow-up')} says Nikon told them it isn't a replacement, then argues it fills the same role anyway. ${link('dpr')} says it isn't a successor, and ${link('sp')} sees something closer to the mid-range D7500.</p>
