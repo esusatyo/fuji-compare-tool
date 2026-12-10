@@ -2,8 +2,9 @@
 // months after launch, next to the EOS R8, Dec 2026. Spec and price figures come
 // from the snapshot; what each reviewer said was read on the linked page on
 // 2026-12-10 and is paraphrased, apart from one short quote each.
-// Battery: the site stores Canon's CIPA figures (power-saving mode). Weather
-// sealing is claimed by Canon for both bodies, so it is never listed as a change.
+// Battery: the site stores every maker's CIPA-based shot count with power saving
+// off, so Canon and Nikon compare directly. Weather sealing is claimed by Canon
+// for both bodies, so it is never listed as a change.
 // Draft for the owner, 2026-12-10.
 'use strict';
 
@@ -31,9 +32,6 @@ const SAID = {
 
 // Figures that come from a review, not from our data.
 const FROM_REVIEWS = {
-  // Mark II viewfinder shots without power saving, which Canon labels as its own
-  // test conditions (Canon Japan's spec page).
-  normalEvf: 150,
   videoMinutes: 61, // RTINGS, 4K
   galaxusMinutes: 40, // Galaxus, 4K/50
   stillsReadoutMs: '14.8', // DPReview
@@ -57,6 +55,14 @@ const BLANK_NOTE = 'A dash means Canon gave no body-only launch price that we co
 const FIELDS = ['name', 'year', 'discontinued', 'sensorMP', 'processor', 'width', 'height', 'depth', 'weight',
   'weatherSealed', 'lcdSize', 'lcdDots', 'lcdType', 'evfDots', 'evfMag', 'ibis', 'ibisStops', 'maxBurst',
   'maxBurstMech', 'maxBurstElec', 'maxVideoRes', 'cardSlots', 'bluetooth', 'batteryLifeLcd', 'batteryLifeEvf'];
+
+// The citation for a camera's battery figures: the maker's online manual, which
+// prints the power-saving-off numbers.
+const batterySource = (c, host) => {
+  const hit = c.specSources.find(x => x.url.includes(host));
+  if (!hit) throw new Error(`${c.name}: no battery citation on ${host}`);
+  return hit.url;
+};
 
 const camera = (brandData, brand, id) => {
   const c = brandData[brand].CAMERAS[id];
@@ -85,7 +91,7 @@ module.exports = {
   title: 'Canon EOS R8 Mark II vs R8: What 8 Reviews Agree On (2026)',
   headline: 'Canon EOS R8 Mark II vs R8: what 8 reviews agree on, and who should upgrade',
   dek: 'Stabilization and a joystick, finally. Same little battery.',
-  published: '2026-12-10',
+  published: '2026-12-11',
   query: {
     text: 'canon r8 mark ii vs r8 / is the canon r8 mark ii worth it',
     evidence: 'Owner brief 2026-12-10: R8 owners and first-time full-frame buyers can\'t tell from mixed reviews whether the Mark II fixes enough. Three months after launch. No search-console data yet; review at 4–8 weeks.',
@@ -101,10 +107,8 @@ module.exports = {
       rp: camera(brandData, 'canon', 'eos-rp'),
       r7: camera(brandData, 'canon', 'eos-r7'),
       z5: camera(brandData, 'nikon', 'z5-ii'),
-      mk2SpecSource: mk2.specSources.find(x => x.tier === 'T1').url,
-      // Canon Japan prints both battery modes; the UK page only the CIPA one.
-      mk2BatterySource: mk2.specSources.find(x => x.url.includes('personal.canon.jp') && x.url.endsWith('/spec')).url,
-      z5SpecSource: brandData.nikon.CAMERAS['z5-ii'].specSources.find(x => x.url.includes('nikonusa.com')).url,
+      mk2BatterySource: batterySource(mk2, 'cam.start.canon'),
+      z5BatterySource: batterySource(brandData.nikon.CAMERAS['z5-ii'], 'onlinemanual.nikonimglib.com'),
       r8UsdNow: r8.prices.USD,
       r8UsdNowSource: r8Now ? r8Now.url : null,
       launch: Object.fromEntries(LINE.map(id => [id, launchPrices(brandData, id)])),
@@ -135,9 +139,8 @@ module.exports = {
         s.r8UsdNow > usd('eos-r8') && s.r8UsdNow < usd(NEWEST) && !!s.r8UsdNowSource],
       ['The RP shoots far slower and tops out at 4K/25', rp.maxBurst < 10 && mk2.maxBurst >= 40 && /^4K \/ 25P$/.test(rp.maxVideoRes)],
       ['The Mark II is lighter than the APS-C R7', mk2.weight < r7.weight],
-      // Both without power saving: Nikon's stored figure and Canon's 150.
-      ['The Z5 II is heavier than the Mark II, with a sharper viewfinder, two card slots and a much longer viewfinder battery rating',
-        z5.weight > mk2.weight && z5.evfDots > mk2.evfDots && /^2×/.test(z5.cardSlots) && z5.batteryLifeEvf > FROM_REVIEWS.normalEvf * 2],
+      ['The Z5 II is heavier than the Mark II, with a sharper viewfinder, two card slots and over twice the viewfinder battery rating',
+        z5.weight > mk2.weight && z5.evfDots > mk2.evfDots && /^2×/.test(z5.cardSlots) && z5.batteryLifeEvf > mk2.batteryLifeEvf * 2],
       ['Eight reviews are counted, all of which welcome the stabilization and joystick and criticize the battery',
         ALL.length === 8 && [SAID.ibis, SAID.joystick, SAID.battery].every(list => list.length === 8)],
     ];
@@ -188,7 +191,7 @@ module.exports = {
 <h2>What changed from the R8?</h2>
 <p>The sensor, burst speeds (${mk2.maxBurstMech} fps mechanical, ${mk2.maxBurstElec} fps electronic), ${video(mk2)} video, viewfinder, screen and single card slot all carry over, and Canon claims weather resistance for both. This is what moved.</p>
 ${k.table(['Spec', 'EOS R8', 'R8 Mark II'], changed, { wrap: true })}
-<p>Battery figures are ${k.src(s.mk2SpecSource, "Canon's CIPA ratings")}, in power-saving mode.</p>
+<p>Battery figures are ${k.src(s.mk2BatterySource, "Canon's CIPA-based shot counts")}, with power saving off.</p>
 
 <h2>How much does the EOS R8 Mark II cost?</h2>
 <p>Canon's entry-level full-frame body has cost more with each generation in the US.</p>
@@ -259,7 +262,7 @@ ${k.table(['<span class="gcol-label">You have</span>', 'Get the Mark II if', 'Sk
 <p>Choosing between the two? Advice is split. ${link('pp')} and ${link('tdp')} would pick the Mark II. ${link('cl')} and ${link('tr')} say the cheaper R8 makes sense if you can live without the new features. To see what an RP owner gains, ${k.a('canon/#cameras=eos-r8-ii,eos-rp', 'put the two side by side')}.</p>
 
 <h2>Should you get the Nikon Z5 II instead?</h2>
-<p>If you own no Canon lenses, look before you buy. The Z5 II has two card slots, a ${z5.evfDots}M-dot viewfinder (Canon: ${mk2.evfDots}M) and a far longer viewfinder battery rating: ${k.src(s.z5SpecSource, `${z5.batteryLifeEvf} shots`)} against ${k.src(s.mk2BatterySource, `the Canon's ${r.normalEvf}`)}, both with power saving off (Canon's figure uses its own test conditions). It's also ${z5.weight - mk2.weight} g heavier.</p>
+<p>If you own no Canon lenses, look before you buy. The Z5 II has two card slots, a ${z5.evfDots}M-dot viewfinder (Canon: ${mk2.evfDots}M) and a far longer viewfinder battery rating: ${k.src(s.z5BatterySource, `${z5.batteryLifeEvf} shots`)} against ${k.src(s.mk2BatterySource, `the Canon's ${mk2.batteryLifeEvf}`)}, both with power saving off. It's also ${z5.weight - mk2.weight} g heavier.</p>
 <p>Lenses matter too. ${link('dpr')} and ${link('cl')} both criticize Canon for limiting third-party autofocus lenses on its RF mount. ${rivals('Put the R8 Mark II next to the Z5 II, or any rival, in the comparison tool')}.</p>
 
 <h2>How we did this</h2>

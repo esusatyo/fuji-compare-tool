@@ -23,8 +23,8 @@
     "maxVideoRes": "4K / 60P",
     "cardSlots": "1× SD UHS-II",
     "bluetooth": "5.3",
-    "batteryLifeLcd": 340,
-    "batteryLifeEvf": 220
+    "batteryLifeLcd": 270,
+    "batteryLifeEvf": 150
   },
   "r8": {
     "name": "EOS R8",
@@ -50,8 +50,8 @@
     "maxVideoRes": "4K / 60P",
     "cardSlots": "1× SD UHS-II",
     "bluetooth": "4.2",
-    "batteryLifeLcd": 370,
-    "batteryLifeEvf": 220
+    "batteryLifeLcd": 290,
+    "batteryLifeEvf": 150
   },
   "rp": {
     "name": "EOS RP",
@@ -77,8 +77,8 @@
     "maxVideoRes": "4K / 25P",
     "cardSlots": "1× SD UHS-II",
     "bluetooth": "4.1",
-    "batteryLifeLcd": null,
-    "batteryLifeEvf": null
+    "batteryLifeLcd": 250,
+    "batteryLifeEvf": 210
   },
   "r7": {
     "name": "EOS R7",
@@ -104,8 +104,8 @@
     "maxVideoRes": "4K / 60P",
     "cardSlots": "1× CFexpress/SD UHS-II + 1× SD UHS-II",
     "bluetooth": "5.0",
-    "batteryLifeLcd": 770,
-    "batteryLifeEvf": 500
+    "batteryLifeLcd": 660,
+    "batteryLifeEvf": 380
   },
   "z5": {
     "name": "Z5 II",
@@ -134,9 +134,8 @@
     "batteryLifeLcd": 350,
     "batteryLifeEvf": 330
   },
-  "mk2SpecSource": "https://www.canon.co.uk/cameras/eos-r8-mark-ii/specifications/",
-  "mk2BatterySource": "https://personal.canon.jp/product/camera/eos/r8mk2/spec",
-  "z5SpecSource": "https://www.nikonusa.com/p/z5ii/1680/overview",
+  "mk2BatterySource": "https://cam.start.canon/en/C026/manual/html/UG-11_Reference_0080.html",
+  "z5BatterySource": "https://onlinemanual.nikonimglib.com/z5II/en/battery_endurance_383.html",
   "r8UsdNow": 1649,
   "r8UsdNowSource": "https://www.usa.canon.com/shop/p/eos-r8",
   "launch": {
