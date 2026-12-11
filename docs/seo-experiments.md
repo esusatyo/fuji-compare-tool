@@ -38,3 +38,19 @@ How to use it:
 | 4c | **`WebSite` + `Organization` JSON-LD on `/`** (same PR). Fixes how the site is named in Google results, not where it ranks | on merge (fill in) | The site name Google shows above the homepage result ("Compare Camera Specs" vs the bare domain) | Not recorded before the change: check what Google shows at the first review. | 2027-01-07 | not yet reviewed |
 | 4d | **`BreadcrumbList` JSON-LD** on vs, size, mount, guide and article pages, 347 pages (same PR) | on merge (fill in) | Search Console → Enhancements → Breadcrumbs (valid items); breadcrumbs shown in results; Bing CTR on vs-pages | No breadcrumb markup before the change (0 items). Google: 2 clicks, position 58.6 in 28 days; vs-pages 21 GoatCounter views in 30 days. | 2027-01-07 | not yet reviewed |
 | 4e | **Structured-data validation test** (same PR). A guard, not a traffic lever | on merge (fill in) | Search Console structured-data errors stay at 0 | Rich Results Test, live `vs/nikon-zf-vs-fujifilm-x-t5`, 2026-11-26: 5 valid items, 0 errors, non-critical warnings only (no review/aggregateRating, no Offer availability, no merchant shipping/returns) | 2027-01-07 | not yet reviewed |
+| 5 | **Home page header links to `/size/`** with the anchor text "Camera size comparison"; the footer now links `/guides/` and `/articles/` (PR `seo-quick-wins-2026-12`). Before this, the only link to `/size/` was a card below the brand and mount grids. | on merge (fill in) | Bing impressions and clicks on `/size/`, and which page the size queries land on; GoatCounter `size-hub:header` clicks and `/size/` views | Bing, 4 weeks to 2026-12-11: "camera size comparison" 180 impressions / 0 clicks, position 8.4; "camerasize" 76 / 0; "camera size comparison with lens" 37 / 0. All of it lands on the home page; `/size/` has no impressions. | 2027-01-15 | not yet reviewed |
+| 6 | **Two vs-pages with search evidence pinned**, so they and their size pages are indexable and in the sitemap: `fujifilm/vs/x-t5-vs-x-t4` and `fujifilm/vs/x-e5-vs-x100vi` (same PR) | on merge (fill in) | Google and Bing impressions, clicks and position on the two vs-pages and their two size pages; indexing status in Search Console | Search Console, 2026-07-16 → 12-08, all noindexed since 2026-10-11: X-T5 vs X-T4 4 impressions, 0 clicks, position 65, 3 named queries; X-E5 vs X100VI 5 impressions, 0 clicks, position 50.2, 1 named query. Bing: no impressions on either. | 2027-01-15 | not yet reviewed |
+
+### Considered for experiment 6 and left noindexed (checked 2026-12-11)
+
+Under the pin bar (a search click, ≥5 Google impressions, or ≥2 distinct named queries).
+Google figures are Search Console, 2026-07-16 → 12-08; Bing figures are every week the
+Webmaster API returns, to 2026-11-20. Check them again at the 2027-01-15 review.
+
+| Page | Google | Bing |
+|---|---|---|
+| `nikon/vs/zr-vs-zf` | 3 impressions, 0 clicks, 1 named query ("zf vs zr", position 38) | none |
+| `panasonic/vs/gh6-vs-gh5` | 2 impressions, 0 clicks, 1 named query ("gh5 vs gh6", position 24) | none |
+| `vs/nikon-z5-ii-vs-panasonic-s5-ii` | none (GoatCounter has one visit with a Google referrer, 2026-11-28, that Search Console does not count) | 5 impressions, 0 clicks |
+| `vs/fujifilm-x100vi-vs-sony-a6700` | none | 15 impressions, 0 clicks |
+| `vs/panasonic-g100d-vs-nikon-z30` | none | 6 impressions, 0 clicks |
