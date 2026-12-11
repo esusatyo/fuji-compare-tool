@@ -15,6 +15,16 @@ How to use it:
 - GoatCounter referrer and page counts include interaction events, so use them for shares
   (which page, which source), not as pageview totals.
 
+## Pin bar for comparison pages
+
+Most vs-pages are `noindex`. One is pinned (`PINNED_VS_PAIRS` in `scripts/generate-seo.js`),
+which makes it and its size page indexable, when it has **any one** of:
+
+- a search click from any engine;
+- 5 or more Google impressions;
+- 2 or more distinct named queries;
+- 5 or more Bing impressions in the last 3 months (owner decision, 2026-12-11).
+
 ## Baseline snapshot (pulled 2026-11-26, from the SEO plan of that date)
 
 | Source | Window | Numbers |
@@ -40,10 +50,13 @@ How to use it:
 | 4e | **Structured-data validation test** (same PR). A guard, not a traffic lever | on merge (fill in) | Search Console structured-data errors stay at 0 | Rich Results Test, live `vs/nikon-zf-vs-fujifilm-x-t5`, 2026-11-26: 5 valid items, 0 errors, non-critical warnings only (no review/aggregateRating, no Offer availability, no merchant shipping/returns) | 2027-01-07 | not yet reviewed |
 | 5 | **Home page header links to `/size/`** with the anchor text "Camera size comparison"; the footer now links `/guides/` and `/articles/` (PR `seo-quick-wins-2026-12`). Before this, the only link to `/size/` was a card below the brand and mount grids. | on merge (fill in) | Bing impressions and clicks on `/size/`, and which page the size queries land on; GoatCounter `size-hub:header` clicks and `/size/` views | Bing, 4 weeks to 2026-12-11: "camera size comparison" 180 impressions / 0 clicks, position 8.4; "camerasize" 76 / 0; "camera size comparison with lens" 37 / 0. All of it lands on the home page; `/size/` has no impressions. | 2027-01-15 | not yet reviewed |
 | 6 | **Two vs-pages with search evidence pinned**, so they and their size pages are indexable and in the sitemap: `fujifilm/vs/x-t5-vs-x-t4` and `fujifilm/vs/x-e5-vs-x100vi` (same PR) | on merge (fill in) | Google and Bing impressions, clicks and position on the two vs-pages and their two size pages; indexing status in Search Console | Search Console, 2026-07-16 → 12-08, all noindexed since 2026-10-11: X-T5 vs X-T4 4 impressions, 0 clicks, position 65, 3 named queries; X-E5 vs X100VI 5 impressions, 0 clicks, position 50.2, 1 named query. Bing: no impressions on either. | 2027-01-15 | not yet reviewed |
+| 7 | **Bing impressions count toward the pin bar** (5 or more in 3 months), and the 11 cross-brand vs-pages that meet it are pinned with their size pages (PR `pin-bar-bing-impressions`; list below) | on merge (fill in) | Bing and Google impressions, clicks and position on the 11 vs-pages and their 11 size pages; Search Console indexing status | Bing, 2026-09-11 → 12-04: 107 impressions, 0 clicks across the 11 vs-pages, all noindexed since 2026-10-11. | 2027-01-15 | not yet reviewed |
 
 ### Considered for experiment 6 and left noindexed (checked 2026-12-11)
 
-Under the pin bar (a search click, ≥5 Google impressions, or ≥2 distinct named queries).
+Under the pin bar as it stood then (a search click, ≥5 Google impressions, or ≥2 distinct
+named queries). The three cross-brand pages here were pinned later that day, once Bing
+impressions began to count (experiment 7). The two same-brand pages are still noindexed.
 Google figures are Search Console, 2026-07-16 → 12-08; Bing figures are every week the
 Webmaster API returns, to 2026-11-20. Check them again at the 2027-01-15 review.
 
@@ -54,3 +67,22 @@ Webmaster API returns, to 2026-11-20. Check them again at the 2027-01-15 review.
 | `vs/nikon-z5-ii-vs-panasonic-s5-ii` | none (GoatCounter has one visit with a Google referrer, 2026-11-28, that Search Console does not count) | 5 impressions, 0 clicks |
 | `vs/fujifilm-x100vi-vs-sony-a6700` | none | 15 impressions, 0 clicks |
 | `vs/panasonic-g100d-vs-nikon-z30` | none | 6 impressions, 0 clicks |
+
+### Pages pinned in experiment 7
+
+Bing Webmaster `GetPageStats`, pulled 2026-12-11: weekly rows from 2026-09-11 to 12-04.
+None had a Bing click. These are all the noindexed vs-pages that reached 5.
+
+| Page | Bing impressions |
+|---|---|
+| `vs/sony-a7r-vi-vs-nikon-z8` | 25 |
+| `vs/nikon-z50-ii-vs-canon-eos-r7` | 15 |
+| `vs/fujifilm-x100vi-vs-sony-a6700` | 14 |
+| `vs/canon-eos-r10-vs-sony-a6400` | 10 |
+| `vs/panasonic-s5-ii-vs-canon-eos-r6-ii` | 9 |
+| `vs/nikon-z5-ii-vs-canon-eos-r8` | 7 |
+| `vs/fujifilm-x-e5-vs-nikon-zf` | 6 |
+| `vs/panasonic-g100d-vs-nikon-z30` | 6 |
+| `vs/fujifilm-x-s20-vs-canon-eos-r10` | 5 |
+| `vs/fujifilm-x-t50-vs-sony-a6700` | 5 |
+| `vs/nikon-z5-ii-vs-panasonic-s5-ii` | 5 |
