@@ -426,7 +426,7 @@ const CAMERAS = {
       { url:'https://www.usa.canon.com/shop/p/eos-r5-c', tier:'T1', title:'Canon USA store product page', note:'USD 3899: Canon USA store product page lists 3899 (regular price)', date:'2026-11-23' },
       { url:'https://www.canon.com.au/cameras/eos-r5c', tier:'T1', title:'Canon Australia product page', note:'AUD 5000: Canon Australia product page lists 5000 (RRP)', date:'2026-11-23' },
     ],
-    specSources: [{ url:'https://www.canon.co.uk/cameras/eos-r5c/specifications/', tier:'T1', title:'Canon UK official specifications', note:'verify-specs 2026-11-15: spec fields re-read; mechanical burst includes electronic-1st-curtain rates (owner rule 2026-11-15)', date:'2026-11-15' }, { url:'https://faq.canon.jp/app/answers/detail/a_id/103233/', tier:'T1', title:'Canon Japan specifications: EOS R5 C', note:'batteryLife 290 → blank: this table, Canon UK and Canon\'s video-edition guide give recording times but no still-shot count, so no Canon source says what 290 was or which power mode it used (rule 2026-12-11). sensorType "Full-frame BSI CMOS" → "Full-frame CMOS": this page says only "full-frame CMOS sensor".', date:'2026-12-11' }],
+    specSources: [{ url:'https://www.canon.co.uk/cameras/eos-r5c/specifications/', tier:'T1', title:'Canon UK official specifications', note:'verify-specs 2026-11-15: spec fields re-read; mechanical burst includes electronic-1st-curtain rates (owner rule 2026-11-15)', date:'2026-11-15' }, { url:'https://global.canon/ja/c-museum/wp-content/uploads/2023/03/cesc900-1_ja.pdf', tier:'T1', title:'Canon Camera Museum: EOS R5 C detailed guide, stills edition (Japanese)', note:'batteryLife 290 → 320 screen / 220 viewfinder: p.12, LP-E6NH at 23 °C, the なめらかさ優先 (Smooth, power saving off) column; power saving: 490 / 320 (rule 2026-12-11). sensorType "Full-frame BSI CMOS" → "Full-frame CMOS": the guide says only "CMOSセンサー".', date:'2026-12-11' }],
     sensorMP:45.0, sensorType:'Full-frame CMOS', processor:'DIGIC X',
     width:142, height:101, depth:111, weight:770, weatherSealed:true,
     lcdSize:'3.0"', lcdDots:1620, lcdType:'Vari-angle',
@@ -437,7 +437,7 @@ const CAMERAS = {
     logVideo:true,
     dpafPoints:5940, clogTiers:'C-Log / C-Log 2 / C-Log 3',
     bluetooth:'5.0', wifi:true,
-    cardSlots:'1× CFexpress Type B + 1× SD UHS-II', batteryLife:null, usbCharging:true,
+    cardSlots:'1× CFexpress Type B + 1× SD UHS-II', batteryLife:320, batteryLifeLcd:320, batteryLifeEvf:220, usbCharging:true,
     lensType:'Interchangeable', lensSpec:null,
   },
 

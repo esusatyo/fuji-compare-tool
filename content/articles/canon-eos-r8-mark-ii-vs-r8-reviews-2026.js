@@ -108,6 +108,7 @@ module.exports = {
       r7: camera(brandData, 'canon', 'eos-r7'),
       z5: camera(brandData, 'nikon', 'z5-ii'),
       mk2BatterySource: batterySource(mk2, 'cam.start.canon'),
+      r8BatterySource: batterySource(r8, 'cam.start.canon'),
       z5BatterySource: batterySource(brandData.nikon.CAMERAS['z5-ii'], 'onlinemanual.nikonimglib.com'),
       r8UsdNow: r8.prices.USD,
       r8UsdNowSource: r8Now ? r8Now.url : null,
@@ -191,7 +192,7 @@ module.exports = {
 <h2>What changed from the R8?</h2>
 <p>The sensor, burst speeds (${mk2.maxBurstMech} fps mechanical, ${mk2.maxBurstElec} fps electronic), ${video(mk2)} video, viewfinder, screen and single card slot all carry over, and Canon claims weather resistance for both. This is what moved.</p>
 ${k.table(['Spec', 'EOS R8', 'R8 Mark II'], changed, { wrap: true })}
-<p>Battery figures are ${k.src(s.mk2BatterySource, "Canon's CIPA-based shot counts")}, with power saving off.</p>
+<p>Battery figures are Canon's CIPA-based shot counts, with power saving off, from the ${k.src(s.r8BatterySource, 'EOS R8 manual')} and the ${k.src(s.mk2BatterySource, 'R8 Mark II manual')}.</p>
 
 <h2>How much does the EOS R8 Mark II cost?</h2>
 <p>Canon's entry-level full-frame body has cost more with each generation in the US.</p>

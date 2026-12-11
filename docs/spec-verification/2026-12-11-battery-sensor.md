@@ -29,7 +29,7 @@ Canon prints Power saving and Smooth side by side. Smooth is power saving off.
 | eos-r50 | 440 / 310 | 370 / 230 | 440 / 310 | manual C011, "using 50% flash" columns |
 | eos-r50v | 480 / – | 390 / – | 480 | manual C021 |
 | eos-r100 | 390 (single) | 320 / 320 | 400 / 320 | manual C015, "using 50% flash" columns |
-| eos-r5c | 290 (single) | blank | not published | Canon Japan spec FAQ 103233, Canon UK spec page (archived), video-edition guide: recording times only |
+| eos-r5c | 290 (single) | 320 / 220 | 490 / 320 | stills-edition guide, p.12: https://global.canon/ja/c-museum/wp-content/uploads/2023/03/cesc900-1_ja.pdf (the video edition gives recording times only) |
 | nikon:z5-ii | 350 / 330 | unchanged | 390 / 380 | Nikon manual, Battery Endurance |
 
 Also read, unchanged: Sony a7C II 560 / 530 (Sony Japan prints one CIPA set),
@@ -43,7 +43,7 @@ Panasonic S9 470 (panasonic.jp).
 | eos-r6-ii | BSI CMOS | CMOS | "Full-frame CMOS sensor" (manual C012, Canon Japan spec and feature pages) |
 | eos-r6 | BSI CMOS | CMOS | "CMOS sensor" (manual C004) |
 | eos-r5 | BSI CMOS | CMOS | "CMOS sensor" (manual C003; Canon Camera Museum Japanese guide) |
-| eos-r5c | BSI CMOS | CMOS | "35mm full-frame CMOS sensor" (Canon Japan FAQ 103233; video-edition guide) |
+| eos-r5c | BSI CMOS | CMOS | "CMOSセンサー" (stills-edition guide); video-edition guide agrees |
 | eos-r1, eos-r3 | Stacked BSI CMOS | unchanged | "back-illuminated stacked CMOS sensor" |
 | eos-r5-ii | BSI CMOS | Stacked BSI CMOS (follow-up below) | "back-illuminated stacked CMOS sensor" |
 | nikon:z5-ii | BSI CMOS | unchanged | "back-illuminated CMOS sensor" (imaging.nikon.com) |
@@ -57,8 +57,8 @@ No stored figure outside Canon was found to be a power-saving one.
 
 | brand | cameras with a figure | would change | would go blank | how far checked |
 |---|---|---|---|---|
-| Canon (fixed here) | 18 | 18: 15 new figures, 2 gain a viewfinder figure (R, RP), 1 blank (R5 C) | 0 for "only the other mode"; the R5 C is blank for no source | every body read |
-| Nikon | 17 | 0 | 0 | Z5 II, Z9, Z8, Z f manuals show the stored figure is the OFF one; Z6 III, Z5IIC, Z50 II, Z70, ZR per earlier ledgers; Z5, Z50, Z30, Z fc manuals show no such setting; Z7, Z7 II, Z6, Z6 II not read |
+| Canon (fixed here) | 18 | 18: 16 new figures, 2 gain a viewfinder figure (R, RP) | 0 | every body read |
+| Nikon | 17 | 0 | 0 | Z5 II, Z9, Z8, Z f, Z7 II, Z6 II manuals show the stored figure is the OFF one; Z6 III, Z5IIC, Z50 II, Z70, ZR per earlier ledgers; the Z7, Z6, Z5, Z50, Z30, Z fc battery tables give no separate energy-saving figures (the Z30 and Z fc menus do have an Energy saving (photo mode) item) |
 | Panasonic | 22 | 0 | 0 | 19 match the normal figure on panasonic.jp today; S1H, GH6, GH5 II pages showed no figure to this read |
 | Fujifilm | 41 | 0 | 0 | Normal-mode rule applied 2026-11-14 / 16; not re-read |
 | OM System | 42 | 0 | 0 | standard-figure rule applied 2026-11-17; not re-read |
@@ -81,10 +81,32 @@ and US pages list it as the supplied battery, and Nikon Japan lists "EN-EL25a or
 EN-EL25" in the box but prints the EN-EL25 counts (310 / 360). Nikon USA's product
 page still prints a single 300.
 
+## Review follow-up, same day
+
+| item | field | before | now | maker source |
+|---|---|---|---|---|
+| canon:eos-r5c | battery, screen / viewfinder | blank | 320 / 220 | https://global.canon/ja/c-museum/wp-content/uploads/2023/03/cesc900-1_ja.pdf |
+| nikon:z8 | battery, screen / viewfinder | 340 (single) | 340 / 330, energy saving off | https://onlinemanual.nikonimglib.com/z8/en/battery_endurance_389.html |
+| nikon:z7 | battery, screen / viewfinder | 330 (single; the viewfinder figure) | 400 / 330 | https://onlinemanual.nikonimglib.com/z7_z6/en/14_technical_notes_11.html |
+| nikon:z6 | battery, screen / viewfinder | 310 (single; the viewfinder figure) | 380 / 310 | same page |
+
+Nikon sensor labels, under the same rule as Canon's:
+
+| item | before | now | maker wording |
+|---|---|---|---|
+| nikon:z9 | Stacked BSI CMOS | unchanged, cited | "BSI stacked CMOS sensor" (https://www.nikonusa.com/press-room/z-9-wwa) |
+| nikon:z8 | Stacked BSI CMOS | unchanged, cited | "BSI stacked sensor" (https://www.nikonusa.com/press-room/z8-wwa) |
+| nikon:z7-ii | BSI CMOS | unchanged, cited | "backside-illuminated (BSI) CMOS sensor" (https://www.nikonusa.com/press-room/z7ii-z6ii) |
+| nikon:z6-ii | BSI CMOS | unchanged, cited | "BSI CMOS sensor" (same release) |
+| nikon:zf | BSI CMOS | unchanged, cited | "BSI CMOS sensor" (https://www.nikonusa.com/press-room/z-f-wwa) |
+| nikon:z6-iii | Partially-Stacked BSI CMOS | Partially-Stacked CMOS | "partially-stacked CMOS sensor" (https://www.nikon.com/company/news/2024/0617_imaging_01/) |
+| nikon:zr | Partially-Stacked BSI CMOS | Partially-Stacked CMOS | "partially-stacked CMOS" (https://www.nikon.com.au/news/nikon-zr-vs-z6iii) |
+
 ## Noticed, not changed
 
-- Other Nikon bodies still carry one `batteryLife` figure with no screen / viewfinder
-  split (Z8 340 and Z5 470 are screen figures).
-- The dated article `canon-eos-r8-mark-ii-vs-r8-reviews-2026` renders from its
-  snapshot and still quotes the power-saving figures (340 / 220, 370 / 220), labelled
-  as such.
+- The Z7 II (420), Z6 II (410), Z5 (470) and Z50 (320) still carry one `batteryLife`
+  figure. Each is the screen figure, but the tool shows it in a different row from a
+  split camera, so both are highlighted. Nikon's manuals give viewfinder figures:
+  Z7 II 360, Z6 II 340 (https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_12.html),
+  Z5 390 (https://onlinemanual.nikonimglib.com/z5/en/15_technical_notes_12.html),
+  Z50 280 (https://onlinemanual.nikonimglib.com/z50/en/90_technical_notes_11.html).

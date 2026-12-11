@@ -84,7 +84,7 @@ values compare fairly across brands.
 | `weight` | grams **with battery and card** | original. Where a page gives body-only, the with-battery figure from the maker for the identical body is used (owner, 2026-11-18: OM-3 ASTRO 413 → 496, same body as the OM-3) |
 | `width` × `height` × `depth` | maker's headline figures (Sony: headline depth, not grip-to-monitor) | original |
 | `sensorMP` | effective megapixels | original |
-| `sensorType` design labels (BSI, Stacked) | written only when the maker says so for this body. Otherwise the plain form, `Full-frame CMOS`. The plain form means the design is not stated, not that the sensor is front-illuminated | **owner, 2026-12-11**. Reason: an unsourced "BSI" reads as an advantage over a rival. Canon says only "CMOS" for the EOS R5, R5 C, R6, R6 Mark II and R8, so "BSI" was removed from all five. Checked on 2026-12-11: every Canon body, the Nikon Z5 II and the Sony a7C II (the last two are confirmed back-illuminated) |
+| `sensorType` design labels (BSI, Stacked) | written only when the maker says so for this body. Otherwise the plain form, `Full-frame CMOS`. The plain form means the design is not stated, not that the sensor is front-illuminated | **owner, 2026-12-11**. Reason: an unsourced "BSI" reads as an advantage over a rival. Canon says only "CMOS" for the EOS R5, R5 C, R6, R6 Mark II and R8, so "BSI" was removed from all five. Nikon says only "partially-stacked CMOS" for the Z6 III and ZR, so "BSI" was removed from both. Checked on 2026-12-11: every Canon body; the Nikon Z9, Z8, Z7 II, Z6 II, Z f, Z5 II and the Sony a7C II (all confirmed back-illuminated by the maker); the Nikon Z6 III and ZR |
 | `sensorMP` on **Foveon** (Sigma sd Quattro) | the **top-layer** figure (19.6 / 25.5), not Sigma's all-layer "effective" 29.5 / 38.6 | **owner, 2026-11-18**. Reason: the top layer sets the output resolution; the all-layer count is not comparable with Bayer sensors |
 | `lcdDots` | thousands of dots (1840) | original; Leica stored raw dots until 2026-11-17 (fixed) |
 | `evfDots` | millions of dots (3.69) | original; same Leica fix |
@@ -117,12 +117,14 @@ Z5 II 330, power saving off). The stored figure is the one with **power saving o
 | Fujifilm | **Normal** | Economy |
 | Panasonic | the normal monitor / viewfinder figures | Power-save LVF shooting (省電力ファインダー撮影) |
 | OM System | the standard figure | low-power shooting |
-| Sony, Sigma, Leica | the one set they print | |
+| Sony, Sigma | the one set they print | |
+| Leica | the standard CIPA figure | the "adapted" (or "adjusted") shooting cycle figure printed beside it on the SL3, SL3-S, SL3-P and Q3 Monochrom |
 
 - Where the maker publishes **only** the power-saving figure, the field is left blank
   and the item's citation says why. Nothing is estimated from the other mode.
-- The Canon EOS R5 C is blank for a different reason: no Canon source found gives a
-  still-shot count at all, so the old 290 could not be tied to any mode.
+- The Canon EOS R5 C's counts (320 screen / 220 viewfinder) come from the stills
+  edition of its guide. Its video edition and spec pages give recording times only,
+  which is why the figure was briefly left blank on 2026-12-11.
 - **A known limit:** Canon calls its power-saving figures CIPA-compliant and, on
   most bodies, its Smooth figures its own measurement based on the CIPA standard.
   Canon Japan also says power saving is the factory setting on the EOS R50 and R100.
@@ -269,4 +271,4 @@ are in `.claude/skills/verify-specs/SKILL.md` → "Per-brand source recipes". No
 | 2026-12-08 | Current cameras may record `launchPrices` (cited in `launchPriceSource`, maker-published only) beside today's `prices` | owner | X-T5 launch prices for the X-T6 article |
 | 2026-12-10 | EOS R8 and EOS RP are weather-sealed (supersedes the 2026-11-18 R8 hold). No rule change: Canon Japan's feature pages claim it, which is the second Canon source the hold asked for | verify-specs, applying the existing rule | EOS R8 Mark II vs R8 article |
 | 2026-12-11 | Battery figures are like for like: every brand stores the figure with power saving / energy saving off; blank where the maker publishes only the power-saving one. Supersedes storing Canon's Power saving figures (2026-11-15 split run, kept on 2026-12-10) | owner asked for like-for-like battery figures | EOS R8 Mark II (220, saving on) shown beside Nikon Z5 II (330, saving off) |
-| 2026-12-11 | Sensor design labels (BSI, Stacked) only when the maker says so; otherwise plain `CMOS`. Removed from EOS R5, R5 C, R6, R6 Mark II, R8 | owner | unsourced "BSI" on the EOS R8 |
+| 2026-12-11 | Sensor design labels (BSI, Stacked) only when the maker says so; otherwise plain `CMOS`. Removed from EOS R5, R5 C, R6, R6 Mark II, R8, and the same day from Nikon Z6 III and ZR | owner | unsourced "BSI" on the EOS R8 |
