@@ -92,6 +92,11 @@ module.exports = {
   headline: 'Canon EOS R8 Mark II vs R8: what 8 reviews agree on, and who should upgrade',
   dek: 'Stabilization and a joystick, finally. Same little battery.',
   published: '2026-12-11',
+  // The vs-page (and its size page) that links back here.
+  covers: {
+    pairs: ['canon/vs/eos-r8-ii-vs-eos-r8'],
+    linkText: 'What 8 reviewers say: Canon EOS R8 Mark II vs R8',
+  },
   query: {
     text: 'canon r8 mark ii vs r8 / is the canon r8 mark ii worth it',
     evidence: 'Owner brief 2026-12-10: R8 owners and first-time full-frame buyers can\'t tell from mixed reviews whether the Mark II fixes enough. Three months after launch. No search-console data yet; review at 4–8 weeks.',
