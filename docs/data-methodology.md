@@ -135,10 +135,16 @@ which launched at $1,699 and listed at $1,999 in December 2026).
 - A price refresh never changes it: it is history, not the current price.
 - The comparison tool and the generated pages do not show it. A dated article may
   quote it (first: the X-T6 vs X-T5 piece's price table).
+- **In articles**, an older or discontinued camera is shown at its launch price,
+  labelled as launch, and a discontinued one keeps its "Discontinued" label (owner,
+  2026-12-08). Vs-pages and brand tables stay as they are (owner, 2026-12-11).
+  The X-T6 article predates this wording and does not label the X-T3 and X-T4 as
+  discontinued.
 
 Discontinued cameras do not need it, because their `prices` is already the launch
 price. The X-T4 and X-T3 figures found on 2026-12-08 under the same source rule went
-there; their AUD, JPY and SGD are still empty.
+there; their AUD, JPY and SGD are still empty. Most other discontinued prices predate
+that rule: on 2026-12-11 only those 2 of 134 discontinued cameras cited the maker.
 
 ### Weather sealing (cameras and lenses)
 

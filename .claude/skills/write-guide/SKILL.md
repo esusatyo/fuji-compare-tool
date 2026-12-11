@@ -116,6 +116,9 @@ Body order (design G4):
   honest aside about it is welcome where relevant (never invent other gear, trips or opinions).
   The byline is the site name, added by the shell.
 - US spelling, matching the site ("stabilization", "colored").
+- An older or discontinued camera's price is its **launch price**: maker-published only, never
+  converted, blank where not published. Label it as launch, and keep the "Discontinued" label on a
+  discontinued camera (`docs/data-methodology.md` → "Launch prices").
 - Words people search with, varied naturally. No keyword stuffing, no "click here".
 - **Only say what the data or a cited source supports.** A sentence about history ("until 2024 …")
   needs a source or must be narrowed to what our data shows ("every one of them arrived in 2024 or
