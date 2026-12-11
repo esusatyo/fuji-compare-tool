@@ -36,6 +36,7 @@
 //   mount-filter:<brand>:<mount|all>  theme:<light|dark|system>
 //   currency:<CUR>                    spec-section:<id>:<open|close>
 //   vs-to-interactive:<brand|cross>:<pair>   vs-related:<brand|cross>:<pair>
+//   vs-to-article:<article-slug>      size-to-article:<article-slug>   (the article line above a comparison)
 //   share-link:<brand|compare|kit>:<cameras|lenses|kit>:<native|copy>
 //   engaged-30s:<pathname>  engaged-120s:<pathname>  specs-seen:<pathname>
 (function () {
