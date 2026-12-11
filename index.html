@@ -10,6 +10,26 @@
   <style>
     .landing { max-width: 1000px; margin: 0 auto; padding: 4px 20px 48px; }
     .landing section { margin-top: 36px; }
+
+    /* Article promo: one quiet line between the hero and the picker. It takes
+       over most of the picker's top margin, so the picker barely moves. The link
+       colour is the accent pulled toward the text colour: the light theme's raw
+       lavender is too faint for text this small. */
+    .home-promo { max-width: 1000px; margin: 14px auto 0; padding: 0 20px;
+                  text-align: center; text-wrap: balance; font-size: 14px; line-height: 1.5;
+                  --promo-ink: color-mix(in srgb, var(--accent-primary) 65%, var(--text-primary)); }
+    .home-promo-label { display: inline-block; margin-right: 4px; padding: 0 7px; border-radius: 999px;
+                        background: color-mix(in srgb, var(--accent-primary) 18%, transparent);
+                        color: var(--text-primary); font-size: 11px; font-weight: 700;
+                        letter-spacing: .06em; line-height: 18px; text-transform: uppercase; }
+    .home-promo a { color: var(--promo-ink); text-underline-offset: 3px;
+                    text-decoration-color: color-mix(in srgb, var(--promo-ink) 45%, transparent); }
+    .home-promo a:hover { text-decoration-color: currentColor; }
+    .home-promo + .quick-compare { margin-top: 14px; }
+    @media (max-width: 599px) {
+      .home-promo { margin-top: 10px; padding: 0 12px; font-size: 13px; }
+      .home-promo + .quick-compare { margin-top: 10px; }
+    }
     .landing h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em;
                   color: var(--text-secondary); margin-bottom: 16px; font-weight: 700; }
 
@@ -142,6 +162,7 @@
     <h1 class="hero-title">Compare Camera Specs</h1>
     <p class="hero-subtitle">Search for any mirrorless camera and compare up to four, side by side.</p>
   </div>
+  <p class="home-promo"><span class="home-promo-label">New</span> <a href="./articles/fujifilm-x-t6-vs-x-t5-reviews-2026" data-goatcounter-click="home-promo:fujifilm-x-t6-vs-x-t5-reviews-2026" data-goatcounter-title="Home promo: Is the Fujifilm X-T6 worth the upgrade? We read 7 reviews so you don't have to">Is the Fujifilm X-T6 worth the upgrade? We read 7 reviews so you don't have to&nbsp;&rarr;</a></p>
   <section class="quick-compare" aria-label="Compare cameras">
     <div id="app"></div>
     <noscript><p class="quick-compare-noscript">The comparison tool needs JavaScript. The pages linked below work without it.</p></noscript>
