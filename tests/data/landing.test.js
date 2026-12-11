@@ -12,6 +12,15 @@ const { buildAll, orderLandingBrands, allBrandsPhotoHTML, uniqueItemCount, LANDI
 const { brandDirs, loadBrand } = require('../helpers/load-brand');
 
 const root = buildAll().get('index.html');
+test('home page: crawlable links to /size/ (above the tool, with that anchor text) and to the guide and article indexes', () => {
+  const header = (root.match(/<header id="site-header">[\s\S]*?<\/header>/) || [])[0] || '';
+  assert.match(header, /<a [^>]*href="\.\/size\/"[^>]*>Camera size comparison<\/a>/);
+  const footer = (root.match(/<footer>[\s\S]*?<\/footer>/) || [])[0] || '';
+  for (const href of ['./guides/', './articles/']) {
+    assert.ok(footer.includes(`<a href="${href}">`), `home footer should link ${href}`);
+  }
+});
+
 const cards = (root.match(/<li class="brand-card"[\s\S]*?<\/li>/g) || []);
 const slugOf = card => (card.match(/href="\.\/([a-z0-9-]+)\/"/) || [])[1];
 

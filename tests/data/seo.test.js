@@ -202,7 +202,7 @@ test('known pages land on the expected side of the indexability split', () => {
   const NOINDEXED = [
     'canon/vs/eos-r7-vs-eos-r6', 'canon/vs/eos-r8-vs-eos-r7',  // successor-rule false matches
     'canon/vs/eos-r3-vs-eos-r5', 'canon/vs/eos-r50-vs-eos-r10',
-    'sony/vs/a7-iv-vs-a7-iii', 'fujifilm/vs/x-t5-vs-x-t4',      // pre-2025 successors, unpinned
+    'sony/vs/a7-iv-vs-a7-iii', 'fujifilm/vs/x-s20-vs-x-s10',     // pre-2025 successors, unpinned
     'sony/vs/a7r-v-vs-a7r-iv',                                   // ...with 3 impressions, under the bar
     'canon/vs/eos-r10-vs-eos-rp',                                // price neighbour
     'vs/canon-eos-r1-vs-nikon-z9',                               // unpinned cross-brand

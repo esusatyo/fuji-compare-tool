@@ -180,6 +180,8 @@ const PINNED_VS_PAIRS = [
   'canon/vs/eos-r6-iii-vs-eos-r5',
   'canon/vs/eos-r6-iii-vs-eos-r5c',
   'canon/vs/eos-r8-vs-eos-r10',
+  'fujifilm/vs/x-e5-vs-x100vi',   // 5 Google impressions
+  'fujifilm/vs/x-t5-vs-x-t4',     // 3 named Google queries
   'fujifilm/vs/x-t50-vs-x100v',   // restored
   'nikon/vs/zr-vs-z5-ii',
   'panasonic/vs/g9-ii-vs-g9',
@@ -2513,6 +2515,7 @@ function rootBodyBlock(site, brands, crossSample = [], favourites = [], index = 
     <div class="header-brand">
       ${lockupHTML('./?brands')}
     </div>
+    <a class="header-link" href="./size/" data-goatcounter-click="size-hub:header" data-goatcounter-title="Size comparison page (header link)">Camera size comparison</a>
   </header>
   <div class="page-hero">
     <h1 class="hero-title">${esc(site.siteName)}</h1>
@@ -2591,7 +2594,11 @@ ${cluster}
     <p>Specs sourced from manufacturer documentation.</p>
     <p>Specs &amp; prices last verified: ${esc(site.dataVerified)}</p>
     <div id="affiliate-disclosure"></div>
-    <p>
+    <p>${guides.length ? `
+      <a href="./guides/">Guides</a>
+      &middot;` : ''}${articles.length ? `
+      <a href="./articles/">Articles</a>
+      &middot;` : ''}
       <a href="./kit/">Kit builder</a>
       &middot;
       <a href="./about">About</a>
