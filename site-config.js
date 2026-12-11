@@ -57,4 +57,11 @@ const SITE_CONFIG = {
     ],
     lenses: [],
   },
+  // The one-line article promo above the home page's camera picker. To feature
+  // another article, edit these two, then run node scripts/generate-seo.js.
+  // `null` removes the line.
+  homePromo: {
+    article: 'fujifilm-x-t6-vs-x-t5-reviews-2026', // slug in content/articles/
+    hook: "Is the Fujifilm X-T6 worth the upgrade? We read 7 reviews so you don't have to",
+  },
 };
