@@ -7,9 +7,11 @@
 // from several brands' showcase cameras rather than the logo.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { buildAll, orderLandingBrands, allBrandsPhotoHTML, uniqueItemCount, LANDING_CARD_ORDER, ALL_BRANDS_MOSAIC } =
+const fs = require('fs');
+const path = require('path');
+const { buildAll, siteConfig, homePromoHTML, orderLandingBrands, allBrandsPhotoHTML, uniqueItemCount, LANDING_CARD_ORDER, ALL_BRANDS_MOSAIC } =
   require('../../scripts/generate-seo');
-const { brandDirs, loadBrand } = require('../helpers/load-brand');
+const { ROOT, brandDirs, loadBrand } = require('../helpers/load-brand');
 
 const root = buildAll().get('index.html');
 test('home page: crawlable links to /size/ (above the tool, with that anchor text) and to the guide and article indexes', () => {
@@ -107,3 +109,24 @@ test('site totals: the home share card states the unique lens count, not the per
   const alt = (about.match(/<meta property="og:image:alt" content="([^"]*)"/) || [])[1] || '';
   assert.match(alt, new RegExp(`\\b${unique.size} lenses\\b`));
 });
+
+test('home promo: one crawlable, click-tracked link to the featured article, just above the picker (none when unset)', () => {
+  const promo = siteConfig().homePromo;
+  if (!promo) {
+    assert.doesNotMatch(root, /class="home-promo/, 'homePromo is unset, so the home page has no promo line');
+    return;
+  }
+  const { article } = promo;
+  const promos = root.match(/<p class="home-promo">[\s\S]*?<\/p>/g) || [];
+  assert.equal(promos.length, 1);
+  assert.ok(promos[0].includes(`<a href="./articles/${article}" data-goatcounter-click="home-promo:${article}"`));
+  assert.doesNotMatch(promos[0], /nofollow/);
+  assert.ok(fs.existsSync(path.join(ROOT, 'articles', `${article}.html`)), 'the linked article exists');
+  assert.match(root, /<p class="home-promo">[^\n]*<\/p>\s*<section class="quick-compare"/);
+});
+
+test('home promo: no setting means no line; a slug with no article fails the build', () => {
+  assert.equal(homePromoHTML(null, []), '');
+  assert.throws(() => homePromoHTML({ article: 'no-such-article', hook: 'x' }, [{ slug: 'other' }]), /no-such-article/);
+});
+
