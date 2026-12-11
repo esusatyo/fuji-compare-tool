@@ -31,15 +31,14 @@ const SAID = {
   lenses: ['dpr', 'pt'],
 };
 
-// Nikon's own burst figures, read 2026-12-10. Our data holds one top figure per
-// camera, which for the Z50 II is its mechanical one, so the like-for-like
-// comparison is cited to Nikon's spec pages. The high-speed frame capture modes
-// (C15 and up) are left out for both.
+// Burst, like for like. The Z50 II's mechanical and electronic (silent mode)
+// rates are in our data; the Z70 holds one top figure there, so its split is
+// cited to Nikon's spec pages, read 2026-12-10. The high-speed frame capture
+// modes (C15 and up) are left out for both.
 const NIKON = {
   z50iiBurst: 'https://www.nikon.co.uk/en_GB/product/cameras/mirrorless/z50ii', // 11 fps; 15 in silent mode
   z70BurstUk: 'https://www.nikon.co.uk/en_GB/product/cameras/mirrorless/z70', // 10 fps; 20 electronic without RAW
   z70BurstJapan: 'https://nij.nikon.com/products/lineup/mirrorless/z70/spec.html', // 11 mechanical; 17 electronic, 20 without RAW
-  z50iiMech: 11, z50iiElectronic: 15,
   z70MechUk: 10, z70MechJapan: 11, z70ElectronicJpeg: 20, z70ElectronicRaw: 17,
 };
 // The Z70's on-sale month, from Nikon USA's launch release.
@@ -59,7 +58,7 @@ const FROM_REVIEWS = {
 const CODES = ['USD', 'EUR', 'GBP', 'AUD', 'CAD'];
 
 const FIELDS = ['name', 'year', 'discontinued', 'sensorMP', 'sensorType', 'processor', 'width', 'height', 'depth', 'weight', 'weatherSealed',
-  'lcdSize', 'lcdDots', 'lcdType', 'evfDots', 'evfMag', 'ibis', 'ibisStops', 'maxBurst', 'maxVideoRes', 'subjectDetection', 'cardSlots', 'batteryLife'];
+  'lcdSize', 'lcdDots', 'lcdType', 'evfDots', 'evfMag', 'ibis', 'ibisStops', 'maxBurst', 'maxBurstMech', 'maxBurstElec', 'maxVideoRes', 'subjectDetection', 'cardSlots', 'batteryLife'];
 
 // A camera's launch prices, each with the Nikon citation that states it: a
 // current camera records them in launchPrices, otherwise `prices` is the launch
@@ -135,9 +134,9 @@ module.exports = {
       ['The Z70 adds a second card slot, CFexpress', /^1× CFexpress.*\+ 1× SD/.test(z70.cardSlots) && /^1× SD/.test(z50ii.cardSlots) && !/\+/.test(z50ii.cardSlots)],
       ['The Z70 has the longer battery rating', z70.batteryLife > z50ii.batteryLife],
       ['With the mechanical shutter the two are within 1 fps of each other',
-        z50ii.maxBurst === NIKON.z50iiMech && [NIKON.z70MechUk, NIKON.z70MechJapan].every(v => Math.abs(v - NIKON.z50iiMech) <= 1)],
+        [NIKON.z70MechUk, NIKON.z70MechJapan].every(v => Math.abs(v - z50ii.maxBurstMech) <= 1)],
       ['With the electronic shutter the Z70 is faster than the Z50 II, in JPEG and in RAW',
-        z70.maxBurst === NIKON.z70ElectronicJpeg && NIKON.z70ElectronicRaw > NIKON.z50iiElectronic],
+        z70.maxBurst === NIKON.z70ElectronicJpeg && NIKON.z70ElectronicRaw > z50ii.maxBurstElec],
       ['We do not list either camera as weather-sealed', z70.weatherSealed === false && z50ii.weatherSealed === false],
       ['The Z70 records 8K and the Z50 II stops at 4K', /^8K/.test(z70.maxVideoRes) && /^4K/.test(z50ii.maxVideoRes)],
       ['The Z50 and Zfc have an older processor than the Z50 II and Z70, and top out at 4K/30',
@@ -177,7 +176,7 @@ module.exports = {
     const changed = [
       ['Resolution', `${z50ii.sensorMP} MP`, `${z70.sensorMP} MP`],
       ['Stabilization (rated)', ibis(z50ii), ibis(z70)],
-      ['Burst, electronic shutter', `${NIKON.z50iiElectronic} fps`, `${NIKON.z70ElectronicJpeg} fps JPEG, ${NIKON.z70ElectronicRaw} RAW`],
+      ['Burst, electronic shutter', `${z50ii.maxBurstElec} fps`, `${NIKON.z70ElectronicJpeg} fps JPEG, ${NIKON.z70ElectronicRaw} RAW`],
       ['Top video', video(z50ii), video(z70)],
       ['Viewfinder', evf(z50ii), evf(z70)],
       ['Memory cards', cards(z50ii), cards(z70)],
@@ -196,7 +195,7 @@ module.exports = {
 <h2>What changed from the Z50 II</h2>
 <p>The processor and screen carry over, in a bigger body. Here's what moved on ${k.src(s.z70SpecSource, 'the spec sheet')}.</p>
 ${k.table(['Spec', 'Z50 II', 'Z70'], changed, { wrap: true })}
-<p>With the mechanical shutter there's nothing in it: ${k.src(NIKON.z50iiBurst, `${NIKON.z50iiMech} fps on the Z50 II`)}, and ${k.src(NIKON.z70BurstUk, `${NIKON.z70MechUk}`)} or ${k.src(NIKON.z70BurstJapan, `${NIKON.z70MechJapan}`)} on the Z70, depending on which Nikon site you read. Both also have faster JPEG-only capture modes, not counted here.</p>
+<p>With the mechanical shutter there's nothing in it: ${k.src(NIKON.z50iiBurst, `${z50ii.maxBurstMech} fps on the Z50 II`)}, and ${k.src(NIKON.z70BurstUk, `${NIKON.z70MechUk}`)} or ${k.src(NIKON.z70BurstJapan, `${NIKON.z70MechJapan}`)} on the Z70, depending on which Nikon site you read. Both also have faster JPEG-only capture modes, not counted here.</p>
 <p>Nikon publishes no weather-sealing claim for the Z70, so we don't list it as sealed. ${link('dpr')} reports that Nikon told them it's sealed like its other enthusiast bodies.</p>
 
 <h2>How much does the Nikon Z70 cost?</h2>
