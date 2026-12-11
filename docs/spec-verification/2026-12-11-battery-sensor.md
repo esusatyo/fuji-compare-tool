@@ -89,6 +89,10 @@ page still prints a single 300.
 | nikon:z8 | battery, screen / viewfinder | 340 (single) | 340 / 330, energy saving off | https://onlinemanual.nikonimglib.com/z8/en/battery_endurance_389.html |
 | nikon:z7 | battery, screen / viewfinder | 330 (single; the viewfinder figure) | 400 / 330 | https://onlinemanual.nikonimglib.com/z7_z6/en/14_technical_notes_11.html |
 | nikon:z6 | battery, screen / viewfinder | 310 (single; the viewfinder figure) | 380 / 310 | same page |
+| nikon:z7-ii | battery, screen / viewfinder | 420 (single) | 420 / 360, energy saving off | https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_12.html |
+| nikon:z6-ii | battery, screen / viewfinder | 410 (single) | 410 / 340, energy saving off | same page |
+| nikon:z5 | battery, screen / viewfinder | 470 (single) | 470 / 390 | https://onlinemanual.nikonimglib.com/z5/en/15_technical_notes_12.html |
+| nikon:z50 | battery, screen / viewfinder | 320 (single) | 320 / 280, EN-EL25 | https://onlinemanual.nikonimglib.com/z50/en/90_technical_notes_11.html |
 
 Nikon sensor labels, under the same rule as Canon's:
 
@@ -104,9 +108,7 @@ Nikon sensor labels, under the same rule as Canon's:
 
 ## Noticed, not changed
 
-- The Z7 II (420), Z6 II (410), Z5 (470) and Z50 (320) still carry one `batteryLife`
-  figure. Each is the screen figure, but the tool shows it in a different row from a
-  split camera, so both are highlighted. Nikon's manuals give viewfinder figures:
-  Z7 II 360, Z6 II 340 (https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_12.html),
-  Z5 390 (https://onlinemanual.nikonimglib.com/z5/en/15_technical_notes_12.html),
-  Z50 280 (https://onlinemanual.nikonimglib.com/z50/en/90_technical_notes_11.html).
+- The ZR (350) and Z30 (330) have no viewfinder and still carry only `batteryLife`,
+  so the tool shows them in a different row from a split camera and highlights both.
+  The Z5IIC and the Canon R6 V avoid this with `batteryLifeLcd` set and
+  `batteryLifeEvf: null`.
