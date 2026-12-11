@@ -40,7 +40,7 @@ test('/kit/ is in the sitemap', () => {
 
 test('homepage: the kit card sits after the size card and before the intro', () => {
   const html = files.get('index.html');
-  const pos = ['class="brand-grid"', 'href="./size/"', 'class="size-hub-card" href="./kit/"', 'class="landing-intro"'].map(n => {
+  const pos = ['class="brand-grid"', 'class="size-hub-card" href="./size/"', 'class="size-hub-card" href="./kit/"', 'class="landing-intro"'].map(n => {
     const i = html.indexOf(n);
     assert.ok(i !== -1, `missing: ${n}`);
     return i;
