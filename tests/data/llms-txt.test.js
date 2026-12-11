@@ -1,0 +1,43 @@
+// Tier 1 — /llms.txt, the plain-text site summary for AI assistants
+// (https://llmstxt.org). Generated, so what's checked is that it follows the
+// format, covers the key pages, links only to indexable ones, and is served.
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const { buildAll, siteConfig } = require('../../scripts/generate-seo');
+const { loadContent } = require('../../scripts/articles');
+const { ROOT, brandDirs } = require('../helpers/load-brand');
+
+const files = buildAll();
+const site = siteConfig();
+const txt = files.get('llms.txt');
+const links = [...txt.matchAll(/^- \[[^\]]+\]\(([^)]+)\): \S.*$/gm)].map(m => m[1]);
+const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+
+test('llms.txt: an H1, a one-paragraph blockquote, then H2 sections of links', () => {
+  const [h1, summary, ...rest] = txt.trim().split('\n\n');
+  assert.equal(h1, `# ${site.siteName}`);
+  assert.match(summary, /^> [^\n]+$/);
+  for (const block of rest) {
+    assert.ok(/^## [^\n]+$/.test(block) || block.split('\n').every(l => l.startsWith('- [')), `unexpected block: ${block}`);
+  }
+  assert.equal((txt.match(/^- /gm) || []).length, links.length, 'every list item is "- [name](url): note"');
+});
+
+test('llms.txt links the key pages, every brand, guide and article', () => {
+  const expected = ['', 'compare/', 'size/', 'about', 'guides/', 'articles/',
+    ...brandDirs().map(b => `${b}/`), ...loadContent().map(p => p.url)];
+  for (const p of expected) assert.ok(links.includes(`${site.baseUrl}/${p}`), `llms.txt should link /${p}`);
+});
+
+test('llms.txt links only pages that are in the sitemap', () => {
+  const sitemap = files.get('sitemap.xml');
+  for (const url of links) assert.ok(sitemap.includes(`<loc>${url}</loc>`), `${url} is not an indexable page`);
+});
+
+test('llms.txt is uploaded, served as UTF-8 plain text, and not blocked', () => {
+  assert.doesNotMatch(read('.assetsignore'), /llms/);
+  assert.match(read('_headers'), /^\/llms\.txt\n {2}Content-Type: text\/plain; charset=utf-8$/m);
+  assert.doesNotMatch(files.get('robots.txt'), /Disallow/);
+});

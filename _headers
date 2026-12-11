@@ -27,6 +27,11 @@
 /apple-touch-icon.png
   Cache-Control: public, max-age=86400, stale-if-error=604800
 
+# Plain-text site summary for AI assistants. The charset matters: article
+# headlines carry non-ASCII characters.
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
 # Share cards (og:image). Fetched by social-platform crawlers, never by
 # page loads; a card only changes when its page's data does.
 /og/*
