@@ -153,7 +153,14 @@ module.exports = {
     const who = keys => keys.map(link).join(', ');
     const num = v => v.toLocaleString('en-US');
     // Price table: one column per currency, a dash where we have no sourced price.
-    const launchRow = (c, id) => [`${c.name} at launch (${c.year})`, ...CODES.map(code => {
+    // A discontinued camera keeps the site's "Discontinued" tag (the one the mount pages use).
+    const disc = c => (c.discontinued ? ' <span class="mount-disc">Discontinued</span>' : '');
+    // "The X-T3 and X-T4 are discontinued", from the snapshot's flags.
+    const gone = (...cams) => {
+      const names = cams.filter(c => c.discontinued).map(c => c.name);
+      return names.length ? `The ${names.join(' and ')} ${names.length > 1 ? 'are' : 'is'} discontinued` : '';
+    };
+    const launchRow = (c, id) => [`${c.name} at launch (${c.year})${disc(c)}`, ...CODES.map(code => {
       const v = s.launch[id][code];
       if (!v) return '–';
       return k.src(v.url, num(v.price));
@@ -201,12 +208,12 @@ ${k.table(['<span class="gcol-price">Body only</span>', 'US$', '€', '£', 'A$'
       launchRow(t6, 'x-t6'),
     ], { wrap: true })}
 <p><strong>${vsLink('Compare the X-T5 and X-T6 side by side')}</strong>. For prices in your currency, ${k.a('fujifilm/#cameras=x-t6,x-t5', 'open the pair in the comparison tool')}.</p>
-<p><small>A dash: we found no Fujifilm-published Australian launch price. The X-T4 and X-T5 UK launch figures are from Fujifilm's UK store a few months after release.</small></p>
+<p><small>${gone(t3, t4)}, so these are the prices they launched at, not what they cost now. A dash: we found no Fujifilm-published Australian launch price. The X-T4 and X-T5 UK launch figures are from Fujifilm's UK store a few months after release.</small></p>
 <p>Here are the four US launch prices on a timeline, with the years to scale.</p>
 ${k.line({
       title: 'US launch price of each X-T, by launch year',
       desc: `Line chart of US launch prices: ${launches.map(c => `${c.name} ${usd(c.price).replace('$', 'US$')} in ${c.year}`).join(', ')}.`,
-      caption: `US launch price, body only, by launch year. The price axis runs from ${usd(fitted.yMin)} to ${usd(fitted.yMax)}, not from $0, and the years are spaced to scale.`,
+      caption: `US launch price, body only, by launch year. ${gone(t3, t4)}. The price axis runs from ${usd(fitted.yMin)} to ${usd(fitted.yMax)}, not from $0, and the years are spaced to scale.`,
       points: launches.map(c => ({ x: c.year, y: c.price, label: c.name, value: usd(c.price).replace('$', 'US$') })),
       ...fitted,
     })}
