@@ -320,14 +320,9 @@ render — a wrong-product photo is worse than the placeholder card.
 - **USD = the current US list price (RRP/MSRP)**, from tier 1 or a tier-3
   retailer's list — *not* a sale/deal price. A discount post is a sale, not a
   new RRP.
-- Then fill the six regional prices: `node scripts/compute-prices.js <brand> lenses`.
-  It derives approximate launch RRPs from USD via regional ratios, anchored to
-  any confirmed figures in `scripts/price-overrides/<brand>.json`. Add real
-  RRPs there whenever a maker publishes them (AU/UK/JP pages often do).
-- **`priceIncomplete: true` is an opt-out, not a default.** `compute-prices.js`
-  *skips* every item carrying the flag, so setting it reflexively is what
-  leaves a lens showing a lone USD figure forever. Set it only when the item
-  should deliberately stay USD-only. Discontinued lenses keep their historical
+- Regional prices: add one only from the maker's regional store or a trusted local
+  retailer, cited with the currency code and figure. Owner rule 2026-12-12: regional prices are never estimated from USD; a currency with no cited maker or shop price stays `null` and the item carries `priceIncomplete: true` (`scripts/compute-prices.js` was removed).
+- **`priceIncomplete: true`** marks an item with an empty currency. Discontinued lenses keep their historical
   USD launch RRP and need no flag.
 - Depth backfill (ASINs, regional refresh across the whole dataset) belongs to
   [`check-prices-and-buy-links`](../check-prices-and-buy-links/SKILL.md).
@@ -386,8 +381,7 @@ render — a wrong-product photo is worse than the placeholder card.
       per the Step 2 table (no cross-file copying)
 - [ ] every lens in exactly one `── <Maker> ──` dropdown group
 - [ ] images: Commons + `imageCredit`, or maker image, or allowlisted with a reason
-- [ ] all 7 currencies filled via `compute-prices.js`; `priceIncomplete` only
-      where deliberate
+- [ ] regional prices only where cited; empty currencies `null` + `priceIncomplete: true`
 - [ ] `npm test` green; `verify-images.js` clean; preview eyeballed in lenses mode
 - [ ] `generate-seo.js` re-run (and `dataVerified` deliberately left alone)
 - [ ] OpenSpec change archived after the PR merges

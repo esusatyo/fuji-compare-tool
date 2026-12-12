@@ -224,7 +224,8 @@ const CAMERAS = {
     productUrl:'https://explore.omsystem.com/us/en/om-3-astro',
     imageUrl:null,
     asin:'B0H291G8J5',
-    prices:{USD:2499,AUD:3399,EUR:2199,GBP:1899,JPY:330000,CAD:2999,SGD:3699},
+    prices:{USD:2499,AUD:3399,EUR:2199,GBP:1899,JPY:null,CAD:2999,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://explore.omsystem.com/us/en/om-3-astro', tier:'T1', note:'US $2,499.99, EUR €2,199.00 (explore.omsystem.com/ie), GBP £1,899.00, CAD $2,999.99 all explore.omsystem.com direct. AUD corrected from a wrong direct-fetch read ($2,659, identical to regular OM-3\'s price and clearly a stale/cached page) to the real $3,399 RRP confirmed by two independent AU photography press outlets (Australian Photography, Photo Review) covering the official announcement. JPY and SGD have no findable official/retail figures this early (launched March 2026, limited-availability specialty product not yet confirmed sold in Japan or Singapore) -- both are ratio-derived from the regular OM-3\'s own confirmed JPY/USD and SGD/USD ratios (¥264,000/$1,999 and $2,969/$1,999 respectively) rather than left null, since current cameras have no priceIncomplete escape. Flagged for a real-source pass whenever this item is next touched.', date:'2026-09-12' },
       { url:'https://thecamerastore.com/products/om-system-om-3-astro-mirrorless-body', tier:'T3', title:'The Camera Store (Canada)', note:'CAD 2999 confirmed: The Camera Store (Canada) regular price 2999.99 for OM System OM-3 Astro Mirrorless Body (read 2026-11-22)', date:'2026-11-22' },
@@ -1734,7 +1735,7 @@ const LENSES = {
     imageSource: { url:'https://explore.omsystem.com/us/en/m-zuiko-14-42mm-f3-5-5-6-iii-black', tier:'T1', note:'official OM System explore.omsystem.com product page main image (black)', date:'2026-09-26' },
     specSources: [{ url:'https://jp.omsystem.com/product/lens/zoom/mzuiko/14-42_35-56_3/spec.html', tier:'T1', title:'OM SYSTEM Japan lens spec page (Japanese)', note:'verify-specs 2026-11-17: weight, size, filter, close focus, magnification (native), elements/groups, blades re-read; 0.53 was the 35mm-equivalent figure (native 0.26 at 14 mm)', date:'2026-11-17' }, { url:'https://petapixel.com/2026/09/08/om-systems-updated-14-42mm-kit-lens-is-splashproof-and-focuses-closer/', tier:'NEWS', note:'announcement dated 2026-09-08 -- used for year only', date:'2026-09-26', title:'PetaPixel: OM System updated 14-42mm kit lens' }],
     asin:'B0HHQTFMTH',
-    prices:{USD:350,AUD:479,EUR:399,GBP:349,JPY:46200,CAD:499,SGD:null},
+    prices:{USD:350,AUD:null,EUR:399,GBP:null,JPY:46200,CAD:499,SGD:null},
     priceSource: [
       { url:'https://explore.omsystem.com/de/de/m-zuiko-14-42mm-f3-5-5-6-iii-black', tier:'T1', title:'OM System Germany store', note:'EUR 399: OM System Germany store regular price', date:'2026-11-21' },
       { url:'https://jp.omsystem.com/product/lens/zoom/mzuiko/14-42_35-56_3/index.html', tier:'T1', title:'OM System Japan online store', note:'JPY 46200: OM System Japan official online store price, tax included; the lens is open price in Japan', date:'2026-11-21' },
@@ -1999,7 +2000,7 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:null, year:2017, discontinued:false,
     imageUrl:'https://shop.panasonic.com/cdn/shop/products/lywykq5ti5tovd6gbfes.jpg',
     imageSource: { url:'https://shop.panasonic.com/products/g-series-200mm-f2-8-asph-leica-1-4x-teleconverter', tier:'T1', note:'official Panasonic shop.panasonic.com product page; barrel reads "LEICA...ELMARIT 1:2.8/200" with tripod-collar foot matching the spec sheet', date:'2026-08-17' },
-    prices:{USD:2997,AUD:4699,EUR:null,GBP:null,JPY:462000,CAD:4049,SGD:null},
+    prices:{USD:2997,AUD:null,EUR:null,GBP:null,JPY:462000,CAD:null,SGD:null},
     priceSource: [
       { url:'https://panasonic.jp/dc/products/H-ES200.html', tier:'T1', title:'Panasonic Japan product page', note:'JPY 462000: メーカー希望小売価格 (manufacturer\'s suggested retail price), tax included', date:'2026-11-21' },
     ],
@@ -2037,7 +2038,7 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:null, year:2014, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Leica_DG_Nocticron_42.5mm_F1.2_01.jpg/500px-Leica_DG_Nocticron_42.5mm_F1.2_01.jpg',
     imageCredit:{author:"456 Photo", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Leica_DG_Nocticron_42.5mm_F1.2_01.jpg"},
-    prices:{USD:1999,AUD:3099,EUR:1599,GBP:1399,JPY:220000,CAD:2599,SGD:null},
+    prices:{USD:1999,AUD:null,EUR:1599,GBP:1399,JPY:220000,CAD:null,SGD:null},
     priceSource: [
       { url:'https://www.panasonic.com/uk/consumer/cameras-camcorders/lumix-camera-lenses/lumix-g-lenses/h-ns043.html', tier:'T1', title:'Panasonic UK store', note:'GBP 1399: Panasonic UK store regular price (H-NS043E)', date:'2026-11-21' },
       { url:'https://www.panasonic.com/de/consumer/foto-video/lumix-g-objektive.html', tier:'T1', title:'Panasonic Germany store', note:'EUR 1599: Panasonic Germany store regular price (matches retailer UVP where checked); reduced price 1289.99 not used', date:'2026-11-21' },
@@ -2056,7 +2057,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2016, discontinued:false,
     imageUrl:'https://shop.panasonic.com/cdn/shop/products/hx0g3ng8xutaewiyc6nu.jpg',
     imageSource: { url:'https://shop.panasonic.com/products/g-series-12mm-f1-4-asph-leica-lens', tier:'T1', note:'official Panasonic shop.panasonic.com product page; barrel reads "DG SUMMILUX 1:1.4/12 ASPH." and "12"', date:'2026-08-17' },
-    prices:{USD:1297,AUD:1999,EUR:1399,GBP:1099,JPY:198000,CAD:1749,SGD:1809},
+    prices:{USD:1297,AUD:null,EUR:1399,GBP:1099,JPY:198000,CAD:null,SGD:1809},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.panasonic.com/uk/consumer/cameras-camcorders/lumix-camera-lenses/lumix-g-lenses/h-x012.html', tier:'T1', title:'Panasonic UK store', note:'GBP 1099: Panasonic UK store regular price (H-X012E)', date:'2026-11-21' },
       { url:'https://www.panasonic.com/de/consumer/foto-video/lumix-g-objektive.html', tier:'T1', title:'Panasonic Germany store', note:'EUR 1399: Panasonic Germany store regular price (matches retailer UVP where checked); reduced price 1049.25 not used', date:'2026-11-21' },
@@ -2075,7 +2077,7 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2014, discontinued:false,
     imageUrl:'https://shop.panasonic.com/cdn/shop/products/jzx7khpjpfmkrzua36kj.jpg',
     imageSource: { url:'https://shop.panasonic.com/products/g-series-15mm-f1-7-asph-leica-lens', tier:'T1', note:'official Panasonic shop.panasonic.com product page; barrel reads "DG SUMMILUX 1:1.7/15" and "15"', date:'2026-08-17' },
-    prices:{USD:647,AUD:999,EUR:599,GBP:529,JPY:77000,CAD:799,SGD:null},
+    prices:{USD:647,AUD:null,EUR:599,GBP:529,JPY:77000,CAD:null,SGD:null},
     priceSource: [
       { url:'https://www.panasonic.com/uk/consumer/cameras-camcorders/lumix-camera-lenses/lumix-g-lenses.html', tier:'T1', title:'Panasonic UK store', note:'GBP 529: Panasonic UK store regular price (H-X015E9-K)', date:'2026-11-21' },
       { url:'https://www.panasonic.com/de/consumer/foto-video/lumix-g-objektive.html', tier:'T1', title:'Panasonic Germany store', note:'EUR 599: Panasonic Germany store regular price (matches retailer UVP where checked)', date:'2026-11-21' },
@@ -2094,7 +2096,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2019, discontinued:false,
     imageUrl:'https://shop.panasonic.com/cdn/shop/products/fikloew2rdelrl5if804.jpg',
     imageSource: { url:'https://shop.panasonic.com/products/g-series-25mm-f1-4-aph-leica-lens', tier:'T1', note:'official Panasonic shop.panasonic.com product page (page title explicitly "LEICA 25mm F1.4 II DG SUMMILUX"); barrel reads "DG SUMMILUX 1:1.4/25 ASPH." and "25"', date:'2026-08-17' },
-    prices:{USD:849,AUD:1299,EUR:649,GBP:579,JPY:82500,CAD:1099,SGD:818},
+    prices:{USD:849,AUD:null,EUR:649,GBP:579,JPY:82500,CAD:null,SGD:818},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://shop.panasonic.com/products/g-series-25mm-f1-4-aph-leica-lens', tier:'T1', note:'"Regular price $849.99" on shop.panasonic.com (Aug 2026, currently on promo at $649.99), confirming the stored $849 unchanged', date:'2026-08-23' },
       { url:'https://www.panasonic.com/uk/consumer/cameras-camcorders/lumix-camera-lenses/lumix-g-lenses/h-xa025.html', tier:'T1', title:'Panasonic UK store', note:'GBP 579: Panasonic UK store regular price (H-XA025E)', date:'2026-11-21' },
@@ -2114,7 +2117,7 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2022, discontinued:false,
     imageUrl:'https://shop.panasonic.com/cdn/shop/products/tzyq5lso4alpj7babg1w.jpg',
     imageSource: { url:'https://shop.panasonic.com/products/g-series-9mm-f1-7-asph-leica-lens', tier:'T1', note:'official Panasonic shop.panasonic.com product page; barrel reads "LEICA DG SUMMILUX 1:1.7/9 ASPH." and "9"', date:'2026-08-17' },
-    prices:{USD:549,AUD:899,EUR:499,GBP:449,JPY:60940,CAD:699,SGD:null},
+    prices:{USD:549,AUD:null,EUR:499,GBP:449,JPY:60940,CAD:null,SGD:null},
     priceSource: [
       { url:'https://www.panasonic.com/uk/consumer/cameras-camcorders/lumix-camera-lenses/lumix-g-lenses/h-x09.html', tier:'T1', title:'Panasonic UK store', note:'GBP 449: Panasonic UK store regular price (H-X09E)', date:'2026-11-21' },
       { url:'https://www.panasonic.com/de/consumer/foto-video/lumix-g-objektive/h-x09.html', tier:'T1', title:'Panasonic Germany store', note:'EUR 499: Panasonic Germany store regular price (matches retailer UVP where checked); reduced price 409 not used', date:'2026-11-21' },
@@ -2133,7 +2136,8 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:null, year:2023, discontinued:false,
     imageUrl:'https://shop.panasonic.com/cdn/shop/products/ql9hlokang9ykvjxhd3p.jpg',
     imageSource: { url:'https://shop.panasonic.com/products/g-series-100-400mm-f4-0-6-3-asph-leica-lens', tier:'T1', note:'official Panasonic shop.panasonic.com product page; barrel reads "1:4.0-6.3/100-400 ASPH." and filter size 72mm, matching the stored filterThread; page text and SKU (H-RS100400) carry no explicit "II" marking (Panasonic prints no generation badge on this barrel or product title), flagging in case the II-vs-original distinction needs a closer check', date:'2026-08-17' },
-    prices:{USD:1797,AUD:2799,EUR:1699,GBP:1499,JPY:220000,CAD:2399,SGD:2279},
+    prices:{USD:1797,AUD:null,EUR:1699,GBP:1499,JPY:220000,CAD:null,SGD:2279},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.panasonic.com/uk/consumer/cameras-camcorders/lumix-camera-lenses/lumix-g-lenses/h-rsa100400.html', tier:'T1', title:'Panasonic UK store', note:'GBP 1499: Panasonic UK store regular price (H-RSA100400E)', date:'2026-11-21' },
       { url:'https://www.panasonic.com/de/consumer/foto-video/lumix-g-objektive/h-rsa100400.html', tier:'T1', title:'Panasonic Germany store', note:'EUR 1699: Panasonic Germany store regular price (matches retailer UVP where checked); reduced price 1499 not used', date:'2026-11-21' },
@@ -2152,7 +2156,7 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:null, year:2017, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Panasonic.Lumix.DC-GH5.Leica.12-60.front_view.jpg/500px-Panasonic.Lumix.DC-GH5.Leica.12-60.front_view.jpg',
     imageCredit:{author:"Bautsch", licence:"CC0", licenceUrl:"http://creativecommons.org/publicdomain/zero/1.0/deed.en", source:"https://commons.wikimedia.org/wiki/File:Panasonic.Lumix.DC-GH5.Leica.12-60.front_view.jpg"},
-    prices:{USD:1049,AUD:1599,EUR:999,GBP:879,JPY:137500,CAD:1399,SGD:null},
+    prices:{USD:1049,AUD:null,EUR:999,GBP:879,JPY:137500,CAD:null,SGD:null},
     priceIncomplete:true,
     priceSource: [
       { url:'https://shop.panasonic.com/products/g-series-12-60mm-f2-8-4-0-asph-leica-lens', tier:'T1', note:'"Regular price $1,049.99" on shop.panasonic.com (Aug 2026, currently on promo at $899.99), confirming the stored $1,049 unchanged', date:'2026-08-23' },
@@ -2194,7 +2198,7 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:null, year:2023, discontinued:false,
     imageUrl:'https://shop.panasonic.com/cdn/shop/files/H-ES35100.jpg',
     imageSource: { url:'https://shop.panasonic.com/products/g-series-35-100mm-f2-8-asph-lens-1', tier:'T1', note:'official Panasonic shop.panasonic.com product page (the current replacement for the discontinued LUMIX G X Vario 35-100mm F2.8 II — see that entry\'s own comment); barrel reads "DG VARIO-ELMARIT 1:2.8/35-100" with a "POWER O.I.S." switch', date:'2026-08-17' },
-    prices:{USD:1199,AUD:1899,EUR:1249,GBP:1099,JPY:154000,CAD:1599,SGD:null},
+    prices:{USD:1199,AUD:null,EUR:1249,GBP:1099,JPY:154000,CAD:null,SGD:null},
     priceSource: [
       { url:'https://www.panasonic.com/uk/consumer/cameras-camcorders/lumix-camera-lenses/lumix-g-lenses/h-es35100.html', tier:'T1', title:'Panasonic UK store', note:'GBP 1099: Panasonic UK store regular price (H-ES35100E)', date:'2026-11-21' },
       { url:'https://www.panasonic.com/de/consumer/foto-video/lumix-g-objektive.html', tier:'T1', title:'Panasonic Germany store', note:'EUR 1249: Panasonic Germany store regular price (matches retailer UVP where checked); reduced price 1049 not used', date:'2026-11-21' },
@@ -2213,7 +2217,8 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:null, year:2018, discontinued:false,
     imageUrl:'https://shop.panasonic.com/cdn/shop/products/uvakbmtjmohu7ebdklmx.jpg',
     imageSource: { url:'https://shop.panasonic.com/products/g-series-50-200mm-f2-8-4-0-leica-lens', tier:'T1', note:'official Panasonic shop.panasonic.com product page; barrel reads "LEICA DG VARIO-ELMARIT 1:2.8-4.0/50-200 ASPH." and "50-200"', date:'2026-08-17' },
-    prices:{USD:1899,AUD:2999,EUR:1799,GBP:1599,JPY:280500,CAD:2499,SGD:2299},
+    prices:{USD:1899,AUD:null,EUR:1799,GBP:1599,JPY:280500,CAD:null,SGD:2299},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.panasonic.com/uk/consumer/cameras-camcorders/lumix-camera-lenses/lumix-g-lenses/h-es50200.html', tier:'T1', title:'Panasonic UK store', note:'GBP 1599: Panasonic UK store regular price (H-ES50200E9)', date:'2026-11-21' },
       { url:'https://www.panasonic.com/de/consumer/foto-video/lumix-g-objektive/h-es50200.html', tier:'T1', title:'Panasonic Germany store', note:'EUR 1799: Panasonic Germany store regular price (matches retailer UVP where checked)', date:'2026-11-21' },
@@ -2232,7 +2237,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2017, discontinued:false,
     imageUrl:'https://shop.panasonic.com/cdn/shop/products/tfmi7imzuwwvhdsnqqpe.jpg',
     imageSource: { url:'https://shop.panasonic.com/products/g-series-8-18mm-f2-8-4-0-leica-lens', tier:'T1', note:'official Panasonic shop.panasonic.com product page; barrel reads "LEICA DG VARIO-ELMARIT 1:2.8-4.0/8-18 ASPH." and "8-18"', date:'2026-08-17' },
-    prices:{USD:1299,AUD:1999,EUR:1199,GBP:1049,JPY:173800,CAD:1699,SGD:1409},
+    prices:{USD:1299,AUD:null,EUR:1199,GBP:1049,JPY:173800,CAD:null,SGD:1409},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.panasonic.com/uk/consumer/cameras-camcorders/lumix-camera-lenses/lumix-g-lenses/h-e08018.html', tier:'T1', title:'Panasonic UK store', note:'GBP 1049: Panasonic UK store regular price (H-E08018E)', date:'2026-11-21' },
       { url:'https://www.panasonic.com/de/consumer/foto-video/lumix-g-objektive.html', tier:'T1', title:'Panasonic Germany store', note:'EUR 1199: Panasonic Germany store regular price (matches retailer UVP where checked); reduced price 949 not used', date:'2026-11-21' },
@@ -2251,7 +2257,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2019, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Leica.DG.10-25.jpg/500px-Leica.DG.10-25.jpg',
     imageCredit:{author:"Bautsch", licence:"CC0", licenceUrl:"http://creativecommons.org/publicdomain/zero/1.0/deed.en", source:"https://commons.wikimedia.org/wiki/File:Leica.DG.10-25.jpg"},
-    prices:{USD:1997,AUD:2799,EUR:1999,GBP:1799,JPY:297000,CAD:2399,SGD:2379},
+    prices:{USD:1997,AUD:null,EUR:1999,GBP:1799,JPY:297000,CAD:null,SGD:2379},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://shop.panasonic.com/products/g-series-10-25mm-f1-7-asph-leica-lens', tier:'T1', title:'Panasonic US store listing', note:'USD $1999 -> $1997: shop.panasonic.com lists price $1,997.99 (out of stock), no promo (Shopify catalog JSON, 2026-10-10). Single official source; non-USD not examined', date:'2026-10-10' },
       { url:'https://www.panasonic.com/uk/consumer/cameras-camcorders/lumix-camera-lenses/lumix-g-lenses/h-x1025.html', tier:'T1', title:'Panasonic UK store', note:'GBP 1799: Panasonic UK store regular price (H-X1025E)', date:'2026-11-21' },
@@ -2271,7 +2278,7 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2021, discontinued:false,
     imageUrl:'https://shop.panasonic.com/cdn/shop/products/wmnrp3rcr5234tkhgeas.jpg',
     imageSource: { url:'https://shop.panasonic.com/products/g-series-25-50mm-f1-7-asph-leica-lens', tier:'T1', note:'official Panasonic shop.panasonic.com product page; barrel reads "DG VARIO-SUMMILUX 1:1.7/25-50 ASPH." and "25-50"', date:'2026-08-17' },
-    prices:{USD:1999,AUD:2799,EUR:1999,GBP:1799,JPY:242000,CAD:2399,SGD:null},
+    prices:{USD:1999,AUD:null,EUR:1999,GBP:1799,JPY:242000,CAD:null,SGD:null},
     priceSource: [
       { url:'https://www.panasonic.com/uk/consumer/cameras-camcorders/lumix-camera-lenses/lumix-g-lenses/h-x2550.html', tier:'T1', title:'Panasonic UK store', note:'GBP 1799: Panasonic UK store regular price (H-X2550E)', date:'2026-11-21' },
       { url:'https://www.panasonic.com/de/consumer/foto-video/lumix-g-objektive.html', tier:'T1', title:'Panasonic Germany store', note:'EUR 1999: Panasonic Germany store regular price (matches retailer UVP where checked); reduced price 1648.99 not used', date:'2026-11-21' },
@@ -2308,7 +2315,7 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2013, discontinued:false,
     imageUrl:'https://shop.panasonic.com/cdn/shop/products/sx6hwr5tsry5otc2wi8i.jpg',
     imageSource: { url:'https://shop.panasonic.com/products/g-series-20mm-f1-7-asph-lens', tier:'T1', note:'official Panasonic shop.panasonic.com product page; barrel reads "LUMIX G 1:1.7/20 ASPH." and "20" — page description text explicitly confirms "20mm F1.7 II ASPH", matching this entry (Panasonic sells only the II now, current SKU listing carries no separate "II" marking on the product title itself)', date:'2026-08-17' },
-    prices:{USD:399,AUD:649,EUR:299,GBP:289,JPY:55000,CAD:549,SGD:null},
+    prices:{USD:399,AUD:null,EUR:299,GBP:289,JPY:55000,CAD:null,SGD:null},
     priceSource: [
       { url:'https://www.panasonic.com/uk/consumer/cameras-camcorders/lumix-camera-lenses/lumix-g-lenses/h-h020a.html', tier:'T1', title:'Panasonic UK store', note:'GBP 289: Panasonic UK store regular price (H-H020AE-S)', date:'2026-11-21' },
       { url:'https://www.panasonic.com/de/consumer/foto-video/lumix-g-objektive.html', tier:'T1', title:'Panasonic Germany store', note:'EUR 299: Panasonic Germany store regular price (matches retailer UVP where checked)', date:'2026-11-21' },
@@ -2327,7 +2334,7 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2015, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Panasonic_Lumix_G_25mm_F1.7_ASPH_lens.jpg/500px-Panasonic_Lumix_G_25mm_F1.7_ASPH_lens.jpg',
     imageCredit:{author:"AlbertGy", licence:"CC BY 4.0", licenceUrl:"https://creativecommons.org/licenses/by/4.0", source:"https://commons.wikimedia.org/wiki/File:Panasonic_Lumix_G_25mm_F1.7_ASPH_lens.jpg"},
-    prices:{USD:299,AUD:499,EUR:199,GBP:159,JPY:40700,CAD:399,SGD:null},
+    prices:{USD:299,AUD:null,EUR:199,GBP:159,JPY:40700,CAD:null,SGD:null},
     priceSource: [
       { url:'https://www.panasonic.com/uk/consumer/cameras-camcorders/lumix-camera-lenses/lumix-g-lenses/h-h025.html', tier:'T1', title:'Panasonic UK store', note:'GBP 159: Panasonic UK store regular price (H-H025E-K)', date:'2026-11-21' },
       { url:'https://www.panasonic.com/de/consumer/foto-video/lumix-g-objektive.html', tier:'T1', title:'Panasonic Germany store', note:'EUR 199: Panasonic Germany store regular price (matches retailer UVP where checked); reduced price 161.89 not used', date:'2026-11-21' },
@@ -2346,7 +2353,7 @@ const LENSES = {
     weatherSealed:false, ois:true, oisStops:null, year:2015, discontinued:false,
     imageUrl:'https://shop.panasonic.com/cdn/shop/products/mjzlp4ogyr7exxu10m0k.jpg',
     imageSource: { url:'https://shop.panasonic.com/products/g-series-42-5mm-f1-7-asph-lens', tier:'T1', note:'official Panasonic shop.panasonic.com product page; barrel reads "LUMIX G 1:1.7/42.5 ASPH." and "42.5"', date:'2026-08-17' },
-    prices:{USD:499,AUD:799,EUR:399,GBP:349,JPY:55000,CAD:599,SGD:null},
+    prices:{USD:499,AUD:null,EUR:399,GBP:349,JPY:55000,CAD:null,SGD:null},
     priceSource: [
       { url:'https://www.panasonic.com/uk/consumer/cameras-camcorders/lumix-camera-lenses/lumix-g-lenses/h-hs043.html', tier:'T1', title:'Panasonic UK store', note:'GBP 349: Panasonic UK store regular price (H-HS043E-K)', date:'2026-11-21' },
       { url:'https://www.panasonic.com/de/consumer/foto-video/lumix-g-objektive.html', tier:'T1', title:'Panasonic Germany store', note:'EUR 399: Panasonic Germany store regular price (matches retailer UVP where checked); reduced price 319 not used', date:'2026-11-21' },
@@ -2406,7 +2413,8 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:null, year:2016, discontinued:false,
     imageUrl:'https://shop.panasonic.com/cdn/shop/products/bplm0qt8kujpg0aic8ah.jpg',
     imageSource: { url:'https://shop.panasonic.com/products/g-series-100-300mm-f4-0-5-6-asph-lens', tier:'T1', note:'official Panasonic shop.panasonic.com product page; barrel reads "G VARIO 1:4.0-5.6/100-300 ASPH." and "100-300" — Panasonic only ever sold this focal range as the "II" (H-FSA100300), so the single current listing is this entry', date:'2026-08-17' },
-    prices:{USD:849,AUD:949,EUR:649,GBP:569,JPY:90200,CAD:899,SGD:869},
+    prices:{USD:849,AUD:null,EUR:649,GBP:569,JPY:90200,CAD:899,SGD:869},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.panasonic.com/ca/consumer/cameras-camcorders/interchangeable-lenses/micro-four-thirds/h-fsa100300.html', tier:'T1', title:'Panasonic Canada - H-FSA100300', note:'CAD 799 -> 899: Panasonic Canada price $899.99 ("suggested retail price applicable to all provinces except for Quebec"), no sale price set.', date:'2026-11-07' },
       { url:'https://www.panasonic.com/uk/consumer/cameras-camcorders/lumix-camera-lenses/lumix-g-lenses/h-fsa100300.html', tier:'T1', title:'Panasonic UK store', note:'GBP 569: Panasonic UK store regular price (H-FSA100300E)', date:'2026-11-21' },
@@ -2432,7 +2440,7 @@ const LENSES = {
     // per this project's rule (schema.js: "T3/T4/NEWS never establish that a
     // given photo depicts the product") — so left as imageUrl:null.
     imageUrl:null,
-    prices:{USD:277,AUD:449,EUR:349,GBP:null,JPY:46200,CAD:379,SGD:null},
+    prices:{USD:277,AUD:null,EUR:349,GBP:null,JPY:46200,CAD:null,SGD:null},
     priceSource: [
       { url:'https://www.panasonic.com/de/consumer/foto-video/lumix-g-objektive.html', tier:'T1', title:'Panasonic Germany store', note:'EUR 349: Panasonic Germany store regular price (matches retailer UVP where checked); reduced price 289 not used', date:'2026-11-21' },
       { url:'https://panasonic.jp/dc/products/H-FS12032.html', tier:'T1', title:'Panasonic Japan product page', note:'JPY 46200: メーカー希望小売価格 (manufacturer\'s suggested retail price), tax included', date:'2026-11-21' },
@@ -2452,7 +2460,7 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:null, year:2016, discontinued:false,
     imageUrl:'https://shop.panasonic.com/cdn/shop/products/lcrtyltrfmiewlf1sail.jpg',
     imageSource: { url:'https://shop.panasonic.com/products/g-series-12-60mm-f3-5-5-6-asph-lens', tier:'T1', note:'official Panasonic shop.panasonic.com product page; barrel reads "G VARIO 1:3.5-5.6/12-60 ASPH. POWER O.I.S." and "12-60"', date:'2026-08-17' },
-    prices:{USD:549,AUD:899,EUR:449,GBP:399,JPY:74800,CAD:699,SGD:null},
+    prices:{USD:549,AUD:null,EUR:449,GBP:399,JPY:74800,CAD:null,SGD:null},
     priceSource: [
       { url:'https://shop.panasonic.com/products/g-series-12-60mm-f3-5-5-6-asph-lens', tier:'T1', title:'Panasonic US store listing', note:'USD $547 -> $549: shop.panasonic.com lists regular price $549.99 (promo $497.99) (Shopify catalog JSON, 2026-10-10). Single official source; non-USD not examined', date:'2026-10-10' },
       { url:'https://www.panasonic.com/uk/consumer/cameras-camcorders/lumix-camera-lenses/lumix-g-lenses/h-fs12060.html', tier:'T1', title:'Panasonic UK store', note:'GBP 399: Panasonic UK store regular price (H-FS12060E)', date:'2026-11-21' },
@@ -2472,7 +2480,7 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:null, year:2013, discontinued:false,
     imageUrl:'https://shop.panasonic.com/cdn/shop/products/wu6owo2wcpginjsfskwe.jpg',
     imageSource: { url:'https://shop.panasonic.com/products/g-series-14-140mm-f4-0-5-6-asph-lens', tier:'T1', note:'official Panasonic shop.panasonic.com product page; page description text explicitly reads "LUMIX G VARIO 14-140mm F3.5-5.6 II ASPH. POWER O.I.S.", matching this entry; barrel reads "G VARIO 1:3.5-5.6/14-140 ASPH." and "14-140"', date:'2026-08-17' },
-    prices:{USD:649,AUD:999,EUR:699,GBP:619,JPY:104500,CAD:799,SGD:null},
+    prices:{USD:649,AUD:null,EUR:699,GBP:619,JPY:104500,CAD:null,SGD:null},
     priceSource: [
       { url:'https://www.panasonic.com/uk/consumer/cameras-camcorders/lumix-camera-lenses/lumix-g-lenses/h-fsa14140.html', tier:'T1', title:'Panasonic UK store', note:'GBP 619: Panasonic UK store regular price (H-FSA14140E)', date:'2026-11-21' },
       { url:'https://www.panasonic.com/de/consumer/foto-video/lumix-g-objektive.html', tier:'T1', title:'Panasonic Germany store', note:'EUR 699: Panasonic Germany store regular price (matches retailer UVP where checked); reduced price 549 not used', date:'2026-11-21' },
@@ -2532,7 +2540,7 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:null, year:2017, discontinued:false,
     imageUrl:'https://shop.panasonic.com/cdn/shop/products/afazwfriehu0vedtvrya.jpg',
     imageSource: { url:'https://shop.panasonic.com/products/g-series-12-35mm-f2-8-asph-leica-lens', tier:'T1', note:'official Panasonic shop.panasonic.com product page, SKU H-ES12035 (the Mark II SKU — the original H-HS12035 lacked a barrel Power O.I.S. switch, which this photo clearly shows, corroborating the II identification); barrel reads "DG VARIO-ELMARIT 1:2.8/12-35 ASPH." and "12-35"', date:'2026-08-17' },
-    prices:{USD:1099,AUD:1699,EUR:null,GBP:null,JPY:130900,CAD:1399,SGD:null},
+    prices:{USD:1099,AUD:null,EUR:null,GBP:null,JPY:130900,CAD:null,SGD:null},
     priceSource: [
       { url:'https://panasonic.jp/dc/products/H-HSA12035.html', tier:'T1', title:'Panasonic Japan product page', note:'JPY 130900: メーカー希望小売価格 (manufacturer\'s suggested retail price), tax included', date:'2026-11-21' },
     ],

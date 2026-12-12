@@ -60,9 +60,15 @@ clean them up with verify-specs. Never write public copy that says all the data 
 follows a rule without counting first.
 
 **Prices:** the regular price reputable stores agree on, each cited. Empty currencies are
-filled from the official regional store, else a trusted local retailer. New lenses get no
-ratio estimate; current cameras (all seven currencies required) and older entries may
-still hold `compute-prices.js` estimates.
+filled from the official regional store, else a trusted local retailer. **No price is ever
+worked out from another currency** (owner, 2026-12-12): a non-USD price is stored only when a
+`priceSource` note names its currency code and figure, otherwise it is `null` and the item
+carries `priceIncomplete: true`. The site then shows the US price tagged "USD" (or "—").
+`tests/data/prices-sourced.test.js` enforces this; `compute-prices.js` and its
+`price-overrides/` were removed. On 2026-12-12 the 2,654 uncited regional prices were
+blanked: 1,451 of them matched the script's ratios exactly, the other 1,203 were uncited
+(older estimates at earlier ratios, or hand-entered figures nobody had cited). They are in
+git history (the parent of the 2026-12-12 commit) for anyone who wants to re-source one.
 
 ## 2. Which number we store (normalisation conventions)
 
@@ -227,7 +233,7 @@ Rows before 2026-11-14 were reconstructed on 2026-11-21 and 22 from git history 
 
 | Date | Decision | By | Trigger |
 |---|---|---|---|
-| 2026-06-20 | Missing regional prices = USD × regional ratio. **Superseded for new lenses 2026-10-24** | convention | compute-prices.js (6b9824c) |
+| 2026-06-20 | Missing regional prices = USD × regional ratio. **Superseded for new lenses 2026-10-24, for everything 2026-12-12** | convention | compute-prices.js (6b9824c) |
 | 2026-06-22 | Prices labeled RRP; regional gaps were ratio estimates from USD (row corrected 2026-11-22) | convention | currency mislabeling fix (8c0af58) |
 | 2026-06-25 | Two reputable sources per datum, retailers allowed. **Superseded 2026-08-05 / 2026-11-15** | convention | Sony onboarding (#2) |
 | 2026-07-03 | `focalLengthEquiv` crops: 1.5 X / Sony APS-C / DX, 1.6 RF-S, 2.0 MFT | convention | CLAUDE.md conventions (fc44c57) |
@@ -245,7 +251,7 @@ Rows before 2026-11-14 were reconstructed on 2026-11-21 and 22 from git history 
 | 2026-09-09 | Lens dimensions per mount; 19 Sigma L-Mount lenses fixed | convention | Sigma brand (#51) |
 | 2026-09-27 | `evfMag` = 35mm-equivalent | convention | Sept 2026 refresh follow-ups (#69) |
 | 2026-10-22 | Samyang / Rokinon store the current selling price | owner | third-party price audit |
-| 2026-10-24 | Price = agreed regular price across stores; new lenses get no ratio estimates, current cameras still may (row corrected 2026-11-22) | owner | third-party price audit |
+| 2026-10-24 | Price = agreed regular price across stores; new lenses get no ratio estimates, current cameras still may (row corrected 2026-11-22; the camera exception **superseded 2026-12-12**) | owner | third-party price audit |
 | 2026-11-13 | Announced items added as `preRelease`; price only if announced | owner | Sept–Nov releases (#87) |
 | 2026-11-13 | No cine lenses, for now | owner | Fujifilm GF19-35mm T3.5 |
 | 2026-11-13 | Sealing requires a maker claim; X-T50 → not sealed | convention | X-T50 (#92) |
@@ -273,3 +279,4 @@ Rows before 2026-11-14 were reconstructed on 2026-11-21 and 22 from git history 
 | 2026-11-21 | Fill empty currencies from the official regional store, else a trusted local retailer, cited | owner | November price check (#106) |
 | 2026-11-21 | 7Artisans UK: selling price when compare-at is more than 15% above it | owner | November price check (#106) |
 | 2026-12-08 | Current cameras may record `launchPrices` (cited in `launchPriceSource`, maker-published only) beside today's `prices` | owner | X-T5 launch prices for the X-T6 article |
+| 2026-12-12 | Estimated regional prices removed: every non-USD price needs a citation naming its currency and figure, else it is blank (`null` + `priceIncomplete`); no conversion from USD, for cameras or lenses. Supersedes 2026-06-20, 2026-06-22 and the camera exception in 2026-10-24 | owner | home page FAQ review (#117) |

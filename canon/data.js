@@ -60,9 +60,8 @@ const SERIES_COLORS = {
 // All weights include battery + card (Canon operational weight spec).
 // dpafPoints = Canon-stated AF positions (Dual Pixel CMOS AF).
 // clogTiers  = C-Log tiers supported, or null.
-// Pricing: USD is the exact launch RRP. Non-USD figures are APPROXIMATE launch
-// RRPs derived from USD via regional ratios (see scripts/compute-prices.js),
-// anchored to confirmed figures where available; refine as real RRP surfaces.
+// Pricing: USD is the exact launch RRP. A non-USD price is stored only when a
+// priceSource citation names it; otherwise it is null (never estimated from USD).
 // ─────────────────────────────────────────────
 const CAMERAS = {
 
@@ -74,7 +73,8 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Canon_EOS_R1_12_apr_2025c.jpg/500px-Canon_EOS_R1_12_apr_2025c.jpg',
     imageCredit:{author:"昼落ち", licence:"CC0", licenceUrl:"http://creativecommons.org/publicdomain/zero/1.0/deed.en", source:"https://commons.wikimedia.org/wiki/File:Canon_EOS_R1_12_apr_2025c.jpg"},
     asin:'B0D9KM72T9',
-    prices:{USD:6799,AUD:9799,EUR:7199,GBP:5699,JPY:951000,CAD:8199,SGD:9099},
+    prices:{USD:6799,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08200', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $6799.00 with no price changes logged since July. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/eos-r1', tier:'T1', title:'Canon USA store product page', note:'USD 6799: Canon USA store product page lists 6799 (regular price)', date:'2026-11-23' },
@@ -101,7 +101,8 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Canon_EOS_R5_Mark_II_%28front%2C_no_body_cap%29.jpg/500px-Canon_EOS_R5_Mark_II_%28front%2C_no_body_cap%29.jpg',
     imageCredit:{author:"D. Benjamin Miller", licence:"CC0", licenceUrl:"http://creativecommons.org/publicdomain/zero/1.0/deed.en", source:"https://commons.wikimedia.org/wiki/File:Canon_EOS_R5_Mark_II_(front,_no_body_cap).jpg"},
     asin:'B0D9KNWMZH',
-    prices:{USD:4399,AUD:6699,EUR:4465,GBP:4399,JPY:654500,CAD:5899,SGD:6049},
+    prices:{USD:4399,AUD:6699,EUR:null,GBP:null,JPY:654500,CAD:5899,SGD:6049},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08243', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $4399.00 (its pre-sale "was" price on 2026-09-07); on sale at $4099.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=EOS_R5_Mark_II', tier:'T1', title:'Canon Canada product page', note:'CAD 5899: Canon Canada lists MSRP $5899.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -133,7 +134,8 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Canon_EOS_R6_Mark_III_26_nov_2025g.jpg/500px-Canon_EOS_R6_Mark_III_26_nov_2025g.jpg',
     imageCredit:{author:"昼落ち", licence:"CC0", licenceUrl:"http://creativecommons.org/publicdomain/zero/1.0/deed.en", source:"https://commons.wikimedia.org/wiki/File:Canon_EOS_R6_Mark_III_26_nov_2025g.jpg"},
     asin:'B0FZVVLR9D',
-    prices:{USD:2799,AUD:4399,EUR:3199,GBP:2499,JPY:431000,CAD:3599,SGD:4099},
+    prices:{USD:2799,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08495', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $2799.00 with no price changes logged since July. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/eos-r6-mark-iii', tier:'T1', title:'Canon USA store product page', note:'USD 2799: Canon USA store product page lists 2799 (regular price)', date:'2026-11-23' },
@@ -160,7 +162,8 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Canon_EOS_R6_V_with_RF_20-50mm_F4L_IS_USM_PZ_20260516100729.jpg/500px-Canon_EOS_R6_V_with_RF_20-50mm_F4L_IS_USM_PZ_20260516100729.jpg',
     imageCredit:{author:"TurnOnTheNight", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_EOS_R6_V_with_RF_20-50mm_F4L_IS_USM_PZ_20260516100729.jpg"},
     asin:'B0H1F3N1H9',
-    prices:{USD:2499,AUD:3599,EUR:2899,GBP:2199,JPY:375000,CAD:3199,SGD:3599},
+    prices:{USD:2499,AUD:3599,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08576', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $2499.00 with no price changes logged since July. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/eos-r6-v-body', tier:'T1', title:'Canon USA store product page', note:'USD 2499: Canon USA store product page lists 2499 (regular price)', date:'2026-11-23' },
@@ -187,7 +190,8 @@ const CAMERAS = {
     productUrl:'https://www.usa.canon.com/shop/p/eos-r8-mark-ii-camera-body',
     imageUrl:null,
     asin:'B0HJF6FP9N',
-    prices:{USD:1899,AUD:2999,EUR:2199,GBP:1699,JPY:296000,CAD:2499,SGD:2799},
+    prices:{USD:1899,AUD:null,EUR:null,GBP:null,JPY:null,CAD:2499,SGD:null},
+    priceIncomplete:true,
     specSources: [{ url:'https://www.canon.co.uk/cameras/eos-r8-mark-ii/specifications/', tier:'T1', title:'Canon UK official specifications', note:'verify-specs 2026-11-15: spec fields re-read; battery = Canon UK With LCD / With Viewfinder figures', date:'2026-11-15' }, { url:'https://www.usa.canon.com/newsroom/2026/20260915-consumer', tier:'T1', title:'Canon USA official press release', date:'2026-09-23' }],
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08861', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $1899.00 with no price changes logged since July. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
@@ -216,7 +220,8 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Canon_EOS_R8_27_may_2023c.jpg/500px-Canon_EOS_R8_27_may_2023c.jpg',
     imageCredit:{author:"昼落ち", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_EOS_R8_27_may_2023c.jpg"},
     asin:'B0BTTTH5G6',
-    prices:{USD:1649,AUD:2199,EUR:1615,GBP:1629,JPY:242000,CAD:2099,SGD:2349},
+    prices:{USD:1649,AUD:2199,EUR:null,GBP:1629,JPY:242000,CAD:2099,SGD:2349},
+    priceIncomplete:true,
     specSources: [{ url:'https://www.canon.co.uk/cameras/eos-r8/specifications/', tier:'T1', title:'Canon UK official specifications', note:'verify-specs 2026-11-15: spec fields re-read; battery = Canon UK With LCD / With Viewfinder figures; mechanical burst includes electronic-1st-curtain rates (owner rule 2026-11-15); weatherSealed true per page: Weather-resistant construction | 2026-11-18: weatherSealed back to false (held): Canon UK says "Weather-resistant construction" but Canon UK\'s sealing field is unreliable (it also says Yes for the RF 75-300), and Canon Japan\'s R8 page makes no dust/drip claim. Owner decision 2026-11-18; needs a second Canon source to flip', date:'2026-11-15' }, { url:'https://www.canon.com.au/cameras/eos-r8', tier:'T1', note:'AUD $2,199 RRP "according to Canon Australia"', date:'2026-08-09' }],
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07796', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $1649.00 (its pre-sale "was" price on 2026-09-07); on sale at $1399.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
@@ -247,7 +252,8 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Canon_EOS_R50_%2852694437103%29.jpg/500px-Canon_EOS_R50_%2852694437103%29.jpg',
     imageCredit:{author:"Henry Söderlund from Helsinki, Finland", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Canon_EOS_R50_(52694437103).jpg"},
     asin:'B0BTTVH7VF',
-    prices:{USD:779,AUD:1099,EUR:745,GBP:729,JPY:111100,CAD:899,SGD:1029},
+    prices:{USD:779,AUD:null,EUR:null,GBP:null,JPY:111100,CAD:null,SGD:1029},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08207', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $779.99 (its pre-sale "was" price on 2026-09-07); on sale at $729.99 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://store.canon.jp/online/g/g5811C001/', tier:'T1', title:'Canon Online Shop Japan (Canon Marketing Japan)', note:'JPY 111100: Canon Online Shop lists ¥101,000 excl. tax = ¥111,100 incl. 10% tax', date:'2026-11-23' },
@@ -276,7 +282,8 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Canon_EOS_R100_19_aug_2023a.jpg/500px-Canon_EOS_R100_19_aug_2023a.jpg',
     imageCredit:{author:"昼落ち", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_EOS_R100_19_aug_2023a.jpg"},
     asin:'B0C5PM5YH6',
-    prices:{USD:559,AUD:699,EUR:549,GBP:559,JPY:88000,CAD:599,SGD:739},
+    prices:{USD:559,AUD:null,EUR:null,GBP:null,JPY:88000,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07858', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $559.99 (its pre-sale "was" price on 2026-09-07); on sale at $429.99 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://store.canon.jp/online/g/g6052C001/', tier:'T1', title:'Canon Online Shop Japan (Canon Marketing Japan)', note:'JPY 88000: Canon Online Shop lists ¥80,000 excl. tax = ¥88,000 incl. 10% tax', date:'2026-11-23' },
@@ -305,7 +312,8 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Canon_EOS_R6_Mark_II_-_by_Henry_S%C3%B6derlund_%2852546794891%29.jpg/500px-Canon_EOS_R6_Mark_II_-_by_Henry_S%C3%B6derlund_%2852546794891%29.jpg',
     imageCredit:{author:"Henry Söderlund from Helsinki, Finland", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Canon_EOS_R6_Mark_II_-_by_Henry_S%C3%B6derlund_(52546794891).jpg"},
     asin:'B0BL7ZVY78',
-    prices:{USD:2299,AUD:3299,EUR:2185,GBP:2199,JPY:319000,CAD:3199,SGD:3199},
+    prices:{USD:2299,AUD:null,EUR:null,GBP:2199,JPY:319000,CAD:3199,SGD:3199},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07756', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $2299.00 (its pre-sale "was" price on 2026-09-07); on sale at $1999.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=EOS_R6_Mark_II', tier:'T1', title:'Canon Canada product page', note:'CAD 3199: Canon Canada lists MSRP $3199.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -336,7 +344,8 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Canon_EOS_R7_9_Jul_2022a.jpg/500px-Canon_EOS_R7_9_Jul_2022a.jpg',
     imageCredit:{author:"昼落ち", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_EOS_R7_9_Jul_2022a.jpg"},
     asin:'B0B27KKNZV',
-    prices:{USD:1649,AUD:2299,EUR:1375,GBP:1379,JPY:220000,CAD:2099,SGD:1949},
+    prices:{USD:1649,AUD:null,EUR:null,GBP:null,JPY:220000,CAD:2099,SGD:1949},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07649', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $1649.00 on 2026-10-12; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=EOS_R7', tier:'T1', title:'Canon Canada product page', note:'CAD 2099: Canon Canada lists MSRP $2099.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -367,7 +376,8 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Canon_EOS_R10_22_nov_2022a.jpg/500px-Canon_EOS_R10_22_nov_2022a.jpg',
     imageCredit:{author:"昼落ち", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_EOS_R10_22_nov_2022a.jpg"},
     asin:'B0B27NSHB4',
-    prices:{USD:1099,AUD:1699,EUR:1299,GBP:999,JPY:171000,CAD:1399,SGD:1599},
+    prices:{USD:1099,AUD:null,EUR:null,GBP:999,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07650', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $1099.00 on 2026-10-12. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/eos-r10', tier:'T1', title:'Canon USA store product page', note:'USD 1099: Canon USA store product page lists 1099 (regular price)', date:'2026-11-23' },
@@ -395,7 +405,8 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Canon_EOS_R5C_%2851973388828%29.jpg/500px-Canon_EOS_R5C_%2851973388828%29.jpg',
     imageCredit:{author:"Henry Söderlund", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Canon_EOS_R5C_(51973388828).jpg"},
     asin:'B0B1935YM9',
-    prices:{USD:3899,AUD:5000,EUR:3699,GBP:3299,JPY:517000,CAD:4299,SGD:6399},
+    prices:{USD:3899,AUD:5000,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07597', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $3899.00 (its pre-sale "was" price on 2026-09-07); on sale at $3199.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/eos-r5-c', tier:'T1', title:'Canon USA store product page', note:'USD 3899: Canon USA store product page lists 3899 (regular price)', date:'2026-11-23' },
@@ -424,7 +435,8 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Canon_EOS_R3.jpg/500px-Canon_EOS_R3.jpg',
     imageCredit:{author:"Harrison Jones", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_EOS_R3.jpg"},
     asin:'B09FFTM3F6',
-    prices:{USD:5399,AUD:8199,EUR:5699,GBP:5499,JPY:686000,CAD:6999,SGD:6399},
+    prices:{USD:5399,AUD:8199,EUR:5699,GBP:5499,JPY:null,CAD:6999,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07437', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $5399.00 (its pre-sale "was" price on 2026-09-07); on sale at $4399.00 at the time (fall instant rebate), not used. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=EOS_R3', tier:'T1', title:'Canon Canada product page', note:'CAD 6999: Canon Canada lists MSRP $6999.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -456,7 +468,8 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Canon_EOS_R5.jpg/500px-Canon_EOS_R5.jpg',
     imageCredit:{author:"Harrison Jones", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_EOS_R5.jpg"},
     asin:'B08C68F2DX',
-    prices:{USD:3299,AUD:4799,EUR:3135,GBP:2839,JPY:468000,CAD:3899,SGD:5299},
+    prices:{USD:3299,AUD:4799,EUR:3135,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07161', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $3299.00 (its pre-sale "was" price on 2026-09-07); on sale at $2999.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/eos-r5', tier:'T1', title:'Canon USA store product page', note:'USD 3299: Canon USA store product page lists 3299 (regular price)', date:'2026-11-23' },
@@ -508,7 +521,8 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Canon_EOS_RP_27_Mar_2019a.jpg/500px-Canon_EOS_RP_27_Mar_2019a.jpg',
     imageCredit:{author:"昼落ち", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_EOS_RP_27_Mar_2019a.jpg"},
     asin:'B07N9KDCGV',
-    prices:{USD:1149,AUD:1599,EUR:1099,GBP:1019,JPY:156000,CAD:1399,SGD:1399},
+    prices:{USD:1149,AUD:null,EUR:null,GBP:null,JPY:null,CAD:1399,SGD:1399},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=06833', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $1149.00 (its pre-sale "was" price on 2026-09-07); on sale at $899.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=EOS_RP', tier:'T1', title:'Canon Canada product page', note:'CAD 1399: Canon Canada lists MSRP $1399.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -559,7 +573,8 @@ const CAMERAS = {
     productUrl:'https://www.usa.canon.com/cameras/eos-r50v',
     imageUrl:'https://www.canon.com.au/-/media/images/canon/products/mirrorless-cameras/eos-r50-v/carousel-1-eosr50v-1400x960.jpg',
     imageSource: { url:'https://www.canon.com.au/cameras/eos-r50v', tier:'T1', note:'official Canon Australia product page (usa.canon.com geo-blocks non-US traffic), body-only front view showing RF mount, filename and Canon/EOS R badges confirm model', date:'2026-08-17' },
-    prices:{USD:719,AUD:1169,EUR:759,GBP:729,JPY:102300,CAD:799,SGD:899},
+    prices:{USD:719,AUD:1169,EUR:null,GBP:729,JPY:102300,CAD:null,SGD:899},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08391', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $719.99 (its pre-sale "was" price on 2026-09-07); on sale at $619.99 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://store.canon.jp/online/g/g6895C001/', tier:'T1', title:'Canon Online Shop Japan (Canon Marketing Japan)', note:'JPY 102300: Canon Online Shop lists ¥93,000 excl. tax = ¥102,300 incl. 10% tax', date:'2026-11-23' },
@@ -624,7 +639,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2026, discontinued:false,
     imageUrl:'https://www.canon.com.au/-/media/images/canon/products/lenses/wide-angle-lenses/rf-14mm-f1-4l-vcm/carousel-1-rf14mm-f14lvcm-1400x960.jpg',
     imageSource: { url:'https://www.canon.com.au/camera-lenses/rf-14mm-f1-4l-vcm', tier:'T1', note:'official Canon Australia product page (usa.canon.com geo-blocks non-US traffic), barrel reads "CANON LENS RF14mm F1.4 L VCM"', date:'2026-08-17' },
-    prices:{USD:2599,AUD:3899,EUR:2999,GBP:2299,JPY:406000,CAD:3200,SGD:3799},
+    prices:{USD:2599,AUD:3899,EUR:null,GBP:null,JPY:null,CAD:3200,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08539', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $2599.00 with no price changes logged since July; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF14mm_F1.4_L_VCM', tier:'T1', title:'Canon Canada product page', note:'CAD 3200: Canon Canada lists MSRP $3199.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -668,7 +684,8 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2025, discontinued:false,
     imageUrl:'https://www.canon.com.au/-/media/images/canon/products/lenses/prime-lenses/rf-45mm-f1-2-stm/carousel-1-rf45mmrf12stm-1400x960.jpg',
     imageSource: { url:'https://www.canon.com.au/camera-lenses/rf-45mm-f1-2-stm', tier:'T1', note:'official Canon Australia product page (usa.canon.com geo-blocks non-US traffic), barrel reads "CANON LENS RF45mm F1.2 STM"', date:'2026-08-17' },
-    prices:{USD:469,AUD:699,EUR:499,GBP:479,JPY:66000,CAD:569,SGD:599},
+    prices:{USD:469,AUD:699,EUR:null,GBP:479,JPY:66000,CAD:569,SGD:599},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08499', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $469.99 (its pre-sale "was" price on 2026-09-07); on sale at $429.99 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF45mm_F1.2_STM', tier:'T1', title:'Canon Canada product page', note:'CAD 569: Canon Canada lists MSRP $569.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -692,7 +709,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Canon_RF_16mm_F2.8_STM.jpg/500px-Canon_RF_16mm_F2.8_STM.jpg',
     imageCredit:{author:"Henry Söderlund", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_16mm_F2.8_STM.jpg"},
     asin:'B09FFTB9V6',
-    prices:{USD:349,AUD:519,EUR:299,GBP:319,JPY:44550,CAD:429,SGD:469},
+    prices:{USD:349,AUD:519,EUR:null,GBP:319,JPY:44550,CAD:429,SGD:469},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07508', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $349.99 (its pre-sale "was" price on 2026-09-07); on sale at $299.99 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF16mm_F2.8_STM', tier:'T1', title:'Canon Canada product page', note:'CAD 429: Canon Canada lists MSRP $429.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -716,7 +734,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Canon_RF_24mm_F1.8_MACRO_IS_STM.jpg/500px-Canon_RF_24mm_F1.8_MACRO_IS_STM.jpg',
     imageCredit:{author:"Henry Söderlund", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_24mm_F1.8_MACRO_IS_STM.jpg"},
     asin:'B0B69QZ1DJ',
-    prices:{USD:689,AUD:1049,EUR:645,GBP:669,JPY:103400,CAD:849,SGD:949},
+    prices:{USD:689,AUD:1049,EUR:null,GBP:669,JPY:103400,CAD:849,SGD:949},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07670', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $689.99 (its pre-sale "was" price on 2026-09-07); on sale at $639.99 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF24mm_F1.8_MACRO_IS_STM', tier:'T1', title:'Canon Canada product page', note:'CAD 849: Canon Canada lists MSRP $849.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -740,7 +759,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/f/f3/Canon_RF_28mm_F2.8-8795.jpg',
     imageCredit:{author:"GodeNehler", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_28mm_F2.8-8795.jpg"},
     asin:'B0C66JMX91',
-    prices:{USD:349,AUD:549,EUR:319,GBP:344,JPY:51700,CAD:429,SGD:459},
+    prices:{USD:349,AUD:549,EUR:null,GBP:344,JPY:51700,CAD:429,SGD:459},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07861', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $349.99 (its pre-sale "was" price on 2026-09-07); on sale at $299.99 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF28mm_F2.8_STM', tier:'T1', title:'Canon Canada product page', note:'CAD 429: Canon Canada lists MSRP $429.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -764,7 +784,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/a/ab/Canon_R5_R%C3%BCck_mit_RF_35_1.8-8053.jpg',
     imageCredit:{author:"GodeNehler", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_R5_R%C3%BCck_mit_RF_35_1.8-8053.jpg"},
     asin:'B07H4SFG4G',
-    prices:{USD:589,AUD:799,EUR:619,GBP:559,JPY:88000,CAD:699,SGD:799},
+    prices:{USD:589,AUD:null,EUR:619,GBP:null,JPY:88000,CAD:699,SGD:799},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=06709', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $589.99 (its pre-sale "was" price on 2026-09-07); on sale at $539.99 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF35mm_F1.8_Macro_IS_STM', tier:'T1', title:'Canon Canada product page', note:'CAD 699: Canon Canada lists MSRP $699.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -785,7 +806,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/a/a0/Canon_RF_50mm_F1.2L_USM%2C_with_lens_hood.jpg',
     imageCredit:{author:"Bobulous", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_50mm_F1.2L_USM,_with_lens_hood.jpg"},
     asin:'B07H4G9ZKW',
-    prices:{USD:2599,AUD:4099,EUR:2699,GBP:2449,JPY:368500,CAD:3399,SGD:3519},
+    prices:{USD:2599,AUD:4099,EUR:2699,GBP:null,JPY:368500,CAD:null,SGD:null},
+    priceIncomplete:true,
     specSources: [{ url:'https://www.canon.co.uk/lenses/rf-50mm-f-1-2l-usm-lens/specifications/', tier:'T1', title:'Canon UK official specifications', note:'verify-specs 2026-11-15: optical, size, weight, AF, IS and sealing re-read', date:'2026-11-15' }, { url:'https://www.dxomark.com/canon-rf-50mm-f-1-2l-usm-review/', tier:'T2', note:'"groups" corrected from a stored value of 10 to the confirmed optical formula "15 elements in 9 groups" (elements was already correct); also corroborated by B&H and Photography Life', date:'2026-08-23' }],
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=06706', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $2599.00 (its pre-sale "was" price on 2026-09-07); on sale at $2499.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
@@ -808,7 +830,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/8/80/Canon_RF_50mm_F1.8_STM.jpg',
     imageCredit:{author:"Henry Söderlund", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_50mm_F1.8_STM.jpg"},
     asin:'B08MFVH7SV',
-    prices:{USD:239,AUD:389,EUR:239,GBP:219,JPY:32780,CAD:289,SGD:319},
+    prices:{USD:239,AUD:389,EUR:null,GBP:null,JPY:32780,CAD:289,SGD:319},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07324', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $239.99 (its pre-sale "was" price on 2026-09-07); on sale at $199.99 at the time (fall instant rebate), not used. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF50mm_F1.8_STM', tier:'T1', title:'Canon Canada product page', note:'CAD 289: Canon Canada lists MSRP $289.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -831,7 +854,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/9/93/Canon_R5_mit_RF_85_1.2-8049.jpg',
     imageCredit:{author:"GodeNehler", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_R5_mit_RF_85_1.2-8049.jpg"},
     asin:'B07RB7SHD7',
-    prices:{USD:3099,AUD:4829,EUR:3199,GBP:2999,JPY:424600,CAD:3999,SGD:4509},
+    prices:{USD:3099,AUD:4829,EUR:3199,GBP:null,JPY:424600,CAD:null,SGD:4509},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=06900', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $3099.00 (its pre-sale "was" price on 2026-09-07); on sale at $2999.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://store.canon.jp/online/g/g3447C001/', tier:'T1', title:'Canon Online Shop Japan (Canon Marketing Japan)', note:'JPY 424600: Canon Online Shop lists ¥386,000 excl. tax = ¥424,600 incl. 10% tax', date:'2026-11-23' },
@@ -853,7 +877,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2025, discontinued:false,
     imageUrl:'https://www.canon.com.au/-/media/images/canon/products/lenses/hybrid-lenses/rf-85mm-f1-4l-vcm/carousel-1-rf85mmf14lvcm-1400x960.jpg',
     imageSource: { url:'https://www.canon.com.au/camera-lenses/rf-85mm-f1-4l-vcm', tier:'T1', note:'official Canon Australia product page, front view — barrel reads "CANON LENS RF85mm F1.4 L VCM"', date:'2026-08-17' },
-    prices:{USD:1649,AUD:2599,EUR:1899,GBP:1499,JPY:254000,CAD:2099,SGD:2399},
+    prices:{USD:1649,AUD:null,EUR:null,GBP:null,JPY:null,CAD:2099,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08479', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $1649.00 with no price changes logged since July. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF85mm_F1.4_L_VCM', tier:'T1', title:'Canon Canada product page', note:'CAD 2099: Canon Canada lists MSRP $2099.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -873,7 +898,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/e/e6/Canon_R6_und_RF_85_2%2C0-8067.jpg',
     imageCredit:{author:"GodeNehler", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_R6_und_RF_85_2,0-8067.jpg"},
     asin:'B08C6Y8KS3',
-    prices:{USD:689,AUD:1099,EUR:799,GBP:599,JPY:107000,CAD:899,SGD:999},
+    prices:{USD:689,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07209', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $689.99 (its pre-sale "was" price on 2026-09-07); on sale at $639.99 at the time (fall instant rebate), not used. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/rf85mm-f2-macro-is-stm', tier:'T1', title:'Canon USA store product page', note:'USD 689: Canon USA store product page lists 689.99 (regular price)', date:'2026-11-23' },
@@ -892,7 +918,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Canon_RF_100mm.jpg/500px-Canon_RF_100mm.jpg',
     imageCredit:{author:"GodeNehler", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_100mm.jpg"},
     asin:'B08M91FQW6',
-    prices:{USD:1349,AUD:2099,EUR:1599,GBP:1199,JPY:210000,CAD:1799,SGD:1999},
+    prices:{USD:1349,AUD:2099,EUR:null,GBP:null,JPY:null,CAD:1799,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07434', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $1349.00 with no price changes logged since July. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF100mm_F2.8_L_MACRO_IS_USM', tier:'T1', title:'Canon Canada product page', note:'CAD 1799: Canon Canada lists MSRP $1799.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -913,7 +940,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Canon_RF_135mm_f1.8L_IS_USM.jpg/500px-Canon_RF_135mm_f1.8L_IS_USM.jpg',
     imageCredit:{author:"Dinkun Chen", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_135mm_f1.8L_IS_USM.jpg"},
     asin:'B0BL7XX45D',
-    prices:{USD:2399,AUD:3599,EUR:2499,GBP:2399,JPY:348700,CAD:2999,SGD:3429},
+    prices:{USD:2399,AUD:3599,EUR:2499,GBP:2399,JPY:348700,CAD:null,SGD:3429},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07757', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $2399.00 (its pre-sale "was" price on 2026-09-07); on sale at $2099.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://store.canon.jp/online/g/g5776C001/', tier:'T1', title:'Canon Online Shop Japan (Canon Marketing Japan)', note:'JPY 348700: Canon Online Shop lists ¥317,000 excl. tax = ¥348,700 incl. 10% tax', date:'2026-11-23' },
@@ -937,7 +965,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/f/f8/Canon_R5_und_RF_800_11-8061.jpg',
     imageCredit:{author:"GodeNehler", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_R5_und_RF_800_11-8061.jpg"},
     asin:'B08CL2KWCC',
-    prices:{USD:1199,AUD:1649,EUR:999,GBP:1099,JPY:152900,CAD:1400,SGD:1529},
+    prices:{USD:1199,AUD:null,EUR:null,GBP:1099,JPY:152900,CAD:1400,SGD:1529},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/blog/2026/10/hot-canon-rf-rf-s-lenses-from-89-99-other-deals-at-woot/', tier:'T4', title:'Canon Price Watch (Canon Store instant savings)', note:'USD $999 -> $1199: Canon\'s own store lists it at a regular ("was") price of $1,199.00 during its instant-savings promotion, per Canon Price Watch (Oct 2026); B&H lists the RF 800mm f/11 IS STM at a regular (struck-through) price of $1,199, currently $899 with instant savings (2026-10-11). usa.canon.com is geo-blocked from the research environment, so Canon\'s own list price could not be read directly; the stored figure matched a rebate/street price. Regional prices from Canon\'s own regional sites/stores, read 2026-10-11 (body-only where a body is sold): EUR 999 (Canon Deutschland store), GBP 1099 (Canon UK store), JPY 152900 (Canon Online Shop Japan), SGD 1529 (sg.canon RRP). AUD/CAD not listed body-only on that region\'s Canon site, left as before.', date:'2026-10-11' },
       { url:'https://www.canon.ca/en/product?name=RF_800mm_F11_IS_STM', tier:'T1', title:'Canon Canada product page', note:'CAD 1400: Canon Canada lists MSRP $1399.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -960,7 +989,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Canon_RF_600_11-8055.jpg/500px-Canon_RF_600_11-8055.jpg',
     imageCredit:{author:"GodeNehler", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_600_11-8055.jpg"},
     asin:'B08CL3V63G',
-    prices:{USD:929,AUD:1349,EUR:789,GBP:879,JPY:123200,CAD:1099,SGD:1299},
+    prices:{USD:929,AUD:null,EUR:null,GBP:879,JPY:123200,CAD:1099,SGD:1299},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.canon.ca/en/product?name=RF_600mm_F11_IS_STM', tier:'T1', title:'Canon Canada - RF 600mm F11 IS STM', note:'CAD 899 -> 1099: Canon Canada "MSRP: $1,099.99", item code 3986C002.', date:'2026-11-07' },
       { url:'https://www.cpricewatch.com/price-changes/?p=07205', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $929.99 (its pre-sale "was" price on 2026-09-07); on sale at $729.99 at the time (fall instant rebate), not used. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
@@ -983,7 +1013,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Canon_RF_400mm_F2.8L_IS_USM.jpg/500px-Canon_RF_400mm_F2.8L_IS_USM.jpg',
     imageCredit:{author:"Henry Söderlund", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_400mm_F2.8L_IS_USM.jpg"},
     asin:'B091R4HCG4',
-    prices:{USD:13399,AUD:20999,EUR:15399,GBP:12099,JPY:1715000,CAD:17399,SGD:19399},
+    prices:{USD:13399,AUD:20999,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07435', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $13399.00 with no price changes logged since July. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/rf400mm-f2-8-l-is-usm', tier:'T1', title:'Canon USA store product page', note:'USD 13399: Canon USA store product page lists 13399 (regular price)', date:'2026-11-23' },
@@ -1003,7 +1034,8 @@ const LENSES = {
     imageUrl:'https://www.canon.com.au/-/media/images/canon/products/lenses/telephoto-lenses/rf-600mm-f4-l-is-usm/profile-front-rf600mmf4lisusm-1400x960.jpg',
     imageSource: { url:'https://www.canon.com.au/camera-lenses/rf-600mm-f4-l-is-usm', tier:'T1', note:'official Canon Australia product page, dedicated profile shot for this exact model (not a generic supertele stock photo)', date:'2026-08-17' },
     asin:'B091RL6FL3',
-    prices:{USD:14499,AUD:22799,EUR:16699,GBP:12999,JPY:1856000,CAD:18799,SGD:20999},
+    prices:{USD:14499,AUD:22799,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07436', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $14499.00 with no price changes logged since July. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/rf600mm-f4-l-is-usm', tier:'T1', title:'Canon USA store product page', note:'USD 14499: Canon USA store product page lists 14499 (regular price)', date:'2026-11-23' },
@@ -1023,7 +1055,8 @@ const LENSES = {
     imageUrl:'https://www.canon.com.au/-/media/images/canon/products/lenses/prime-lenses/rf-85mm-f1-2l-usm-ds/profile-1-rf-85mm-f1-2l-usm-ds-1400x960.jpg',
     imageSource: { url:'https://www.canon.com.au/camera-lenses/rf-85mm-f1-2l-usm-ds', tier:'T1', note:'official Canon Australia product page, barrel reads "CANON LENS RF-85mm F1.2 L" and "DEFOCUS SMOOTHING" — confirms the DS variant specifically', date:'2026-08-17' },
     asin:'B07Z5M2MDJ',
-    prices:{USD:3399,AUD:5499,EUR:3899,GBP:3099,JPY:530000,CAD:4399,SGD:4899},
+    prices:{USD:3399,AUD:5499,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=06983', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $3399.00 (its pre-sale "was" price on 2026-09-07); on sale at $3299.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/rf85mm-f1-2-l-usm-ds', tier:'T1', title:'Canon USA store product page', note:'USD 3399: Canon USA store product page lists 3399 (regular price)', date:'2026-11-23' },
@@ -1043,7 +1076,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Canon_RF_24mm_F1.4L_VCM.jpg/500px-Canon_RF_24mm_F1.4L_VCM.jpg',
     imageCredit:{author:"Dinkun Chen", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_24mm_F1.4L_VCM.jpg"},
     asin:'B0DKZTZX3Q',
-    prices:{USD:1649,AUD:2700,EUR:1799,GBP:1399,JPY:242000,CAD:1999,SGD:2199},
+    prices:{USD:1649,AUD:2700,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08288', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $1649.00 (its pre-sale "was" price on 2026-09-07); on sale at $1499.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/rf24mm-f1-4-l-vcm', tier:'T1', title:'Canon USA store product page', note:'USD 1649: Canon USA store product page lists 1649 (regular price)', date:'2026-11-23' },
@@ -1063,7 +1097,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Canon_RF_35mm_F1.4L_VCM.jpg/500px-Canon_RF_35mm_F1.4L_VCM.jpg',
     imageCredit:{author:"Dinkun Chen", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_35mm_F1.4L_VCM.jpg"},
     asin:'B0D5ZJ2XJ9',
-    prices:{USD:1649,AUD:2699,EUR:1799,GBP:1399,JPY:249000,CAD:2099,SGD:2299},
+    prices:{USD:1649,AUD:2699,EUR:null,GBP:null,JPY:null,CAD:2099,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08209', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $1649.00 (its pre-sale "was" price on 2026-09-07); on sale at $1549.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF35mm_F1.4_L_VCM', tier:'T1', title:'Canon Canada product page', note:'CAD 2099: Canon Canada lists MSRP $2099.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -1084,7 +1119,8 @@ const LENSES = {
     imageUrl:'https://www.canon.com.au/-/media/images/canon/products/lenses/prime-lenses/rf-50mm-f1-4l-vcm/carousel-1-rf50mmf14lvcm-1400x960.jpg',
     imageSource: { url:'https://www.canon.com.au/camera-lenses/rf-50mm-f1-4l-vcm', tier:'T1', note:'official Canon Australia product page, barrel reads "CANON LENS" with L-series red ring and "50" focal marking', date:'2026-08-17' },
     asin:'B0DKZMPS67',
-    prices:{USD:1549,AUD:2429,EUR:1699,GBP:1299,JPY:234000,CAD:1899,SGD:2199},
+    prices:{USD:1549,AUD:2429,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08289', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $1549.00 (its pre-sale "was" price on 2026-09-07); on sale at $1449.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/rf50mm-f1-4-l-vcm', tier:'T1', title:'Canon USA store product page', note:'USD 1549: Canon USA store product page lists 1549 (regular price)', date:'2026-11-23' },
@@ -1104,7 +1140,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Canon_RF_800mm_f5.6L_IS_USM.jpg/500px-Canon_RF_800mm_f5.6L_IS_USM.jpg',
     imageCredit:{author:"Dinkun Chen", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_800mm_f5.6L_IS_USM.jpg"},
     asin:'B09TL8224F',
-    prices:{USD:18799,AUD:29799,EUR:21599,GBP:16899,JPY:2933000,CAD:24399,SGD:27299},
+    prices:{USD:18799,AUD:29799,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07613', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $18799.00 with no price changes logged since July. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/rf800mm-f5-6-l-is-usm-lens', tier:'T1', title:'Canon USA store product page', note:'USD 18799: Canon USA store product page lists 18799 (regular price)', date:'2026-11-23' },
@@ -1124,7 +1161,8 @@ const LENSES = {
     imageUrl:'https://www.canon.com.au/-/media/images/canon/products/lenses/telephoto-lenses/rf-1200mm-f8-l-is-usm/profile-banner-rf-1200mm-f_8-l-is-usm-slant-left.jpg',
     imageSource: { url:'https://www.canon.com.au/camera-lenses/rf-1200mm-f8-l-is-usm', tier:'T1', note:'official Canon Australia product page, dedicated profile shot for this exact model (not a generic supertele stock photo) — resolves the earlier Commons rejection for this lens (no legible barrel text there)', date:'2026-08-17' },
     asin:'B09TL71BNG',
-    prices:{USD:22699,AUD:35099,EUR:26099,GBP:20399,JPY:3541000,CAD:29499,SGD:32899},
+    prices:{USD:22699,AUD:35099,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07614', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $22699.00 with no price changes logged since July. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/rf1200mm-f8-l-is-usm-lens', tier:'T1', title:'Canon USA store product page', note:'USD 22699: Canon USA store product page lists 22699 (regular price)', date:'2026-11-23' },
@@ -1144,7 +1182,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Canon_RF_5%2C2mm_f2.8L_DUAL_FISHEYE.jpg/500px-Canon_RF_5%2C2mm_f2.8L_DUAL_FISHEYE.jpg',
     imageCredit:{author:"Bernatargentona", licence:"CC0", licenceUrl:"http://creativecommons.org/publicdomain/zero/1.0/deed.en", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_5,2mm_f2.8L_DUAL_FISHEYE.jpg"},
     asin:'B09HVBDKFY',
-    prices:{USD:2299,AUD:3099,EUR:2299,GBP:1799,JPY:256000,CAD:2599,SGD:2899},
+    prices:{USD:2299,AUD:null,EUR:2299,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07528', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $2299.00 (its pre-sale "was" price on 2026-09-07); on sale at $1999.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/rf5-2mm-f2-8-l-dual-fisheye', tier:'T1', title:'Canon USA store product page', note:'USD 2299: Canon USA store product page lists 2299 (regular price)', date:'2026-11-23' },
@@ -1164,7 +1203,8 @@ const LENSES = {
     imageUrl:'https://www.canon.com.au/-/media/images/canon/products/lenses/fisheye-lenses/rf-s-3-9mm-f3-5-stm-dual-fisheye/carousel-1-rfs39mmf35stm-1400x960.jpg',
     imageSource: { url:'https://www.canon.com.au/camera-lenses/rf-s-3-9mm-f3-5-stm-dual-fisheye', tier:'T1', note:'official Canon Australia product page, barrel reads "CANON LENS RF-S 3.9mm F3.5 STM" and "DUAL FISHEYE"', date:'2026-08-17' },
     asin:'B0D6NKM451',
-    prices:{USD:1299,AUD:1999,EUR:1299,GBP:999,JPY:166000,CAD:1599,SGD:1599},
+    prices:{USD:1299,AUD:1999,EUR:1299,GBP:null,JPY:null,CAD:1599,SGD:1599},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.canon.ca/en/product?name=RF-S3.9mm_F3.5_STM_DUAL_FISHEYE', tier:'T1', title:'Canon Canada - RF-S3.9mm F3.5 STM DUAL FISHEYE', note:'CAD 1399 -> 1599: Canon Canada "MSRP: $1,599.99", item code 6578C002.', date:'2026-11-07' },
       { url:'https://www.cpricewatch.com/price-changes/?p=08212', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $1299.00 (its pre-sale "was" price on 2026-09-07); on sale at $1099.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
@@ -1186,7 +1226,8 @@ const LENSES = {
     imageUrl:'https://www.canon.com.au/-/media/images/canon/products/lenses/vr-lenses/rf-s-7-8mm-f4-stm-dual/carousel-1-rfs78mmf4stmdual-1400x960.jpg',
     imageSource: { url:'https://www.canon.com.au/camera-lenses/rf-s-7-8mm-f4-stm-dual', tier:'T1', note:'official Canon Australia product page, barrel reads "Canon RF-S ... DUAL LENS", compact dual-fisheye VR body shape matches', date:'2026-08-17' },
     asin:'B0DKZCXF78',
-    prices:{USD:509,AUD:799,EUR:499,GBP:399,JPY:64000,CAD:649,SGD:599},
+    prices:{USD:509,AUD:799,EUR:null,GBP:null,JPY:null,CAD:649,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.canon.ca/en/product?name=RF-S7.8mm_F4_STM_DUAL', tier:'T1', title:'Canon Canada - RF-S7.8mm F4 STM DUAL', note:'CAD 499 -> 649: Canon Canada "MSRP: $649.99", item code 6795C002.', date:'2026-11-07' },
       { url:'https://www.cpricewatch.com/price-changes/?p=08290', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $509.99 (its pre-sale "was" price on 2026-09-07); on sale at $409.99 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
@@ -1207,7 +1248,8 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:6.0, year:2026, discontinued:false,
     imageUrl:'https://www.canon.com.au/-/media/images/canon/products/lenses/standard-zoom-lenses/rf-20-50mm-f4l-is-usm-pz/carousel-1-rf20-50f4lisusmpz-1400x960.jpg',
     imageSource: { url:'https://www.canon.com.au/camera-lenses/rf-20-50mm-f4l-is-usm-pz', tier:'T1', note:'official Canon Australia product page (usa.canon.com geo-blocks non-US traffic), barrel reads "Canon 20-50" with L-series red ring', date:'2026-08-17' },
-    prices:{USD:1399,AUD:2099,EUR:1599,GBP:1299,JPY:218000,CAD:1799,SGD:1999},
+    prices:{USD:1399,AUD:null,EUR:null,GBP:null,JPY:null,CAD:1799,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08577', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $1399.00 with no price changes logged since July. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF20-50mm_F4_L_IS_USM_PZ', tier:'T1', title:'Canon Canada product page', note:'CAD 1799: Canon Canada lists MSRP $1799.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -1226,7 +1268,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2026, discontinued:false,
     imageUrl:'https://www.canon.com.au/-/media/images/canon/products/lenses/fisheye-lenses/rf-7-14mm-f2-8-3-5l-fisheye-stm/carousel-1-rf714mmf2835lfisheyestm-1400x960.jpg',
     imageSource: { url:'https://www.canon.com.au/camera-lenses/rf-7-14mm-f-2-8-3-5l-fisheye-stm', tier:'T1', note:'official Canon Australia product page (usa.canon.com geo-blocks non-US traffic), barrel reads "CANON LENS RF7-14mm F2.8-3.5 L FISHEYE STM"', date:'2026-08-17' },
-    prices:{USD:1899,AUD:2799,EUR:2199,GBP:1699,JPY:296000,CAD:2300,SGD:2799},
+    prices:{USD:1899,AUD:2799,EUR:null,GBP:null,JPY:null,CAD:2300,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08540', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $1899.00 with no price changes logged since July. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF7-14mm_F2.8-3.5_L_Fisheye_STM', tier:'T1', title:'Canon Canada product page', note:'CAD 2300: Canon Canada lists MSRP $2299.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -1246,7 +1289,8 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:5.5, year:2025, discontinued:false,
     imageUrl:'https://www.canon.com.au/-/media/images/canon/products/lenses/wide-angle-lenses/rf-16-28mm-f2-8-is-stm/carousel-1-rf1628mmf28isstm-1400x960.jpg',
     imageSource: { url:'https://www.canon.com.au/camera-lenses/rf-16-28mm-f2-8-is-stm', tier:'T1', note:'official Canon Australia product page, barrel reads "Canon 16-28"', date:'2026-08-17' },
-    prices:{USD:1249,AUD:1599,EUR:1199,GBP:899,JPY:164000,CAD:1399,SGD:1499},
+    prices:{USD:1249,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08362', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $1249.00 (its pre-sale "was" price on 2026-09-07); on sale at $999.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/rf16-28mm-f2-8-is-stm-lens', tier:'T1', title:'Canon USA store product page', note:'USD 1249: Canon USA store product page lists 1249 (regular price)', date:'2026-11-23' },
@@ -1264,7 +1308,8 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2025, discontinued:false,
     imageUrl:'https://www.canon.com.au/-/media/images/canon/products/lenses/telephoto-lenses/rf-75-300mm-f4-5-6/carousel-1-rf-75-300mm-f4-5-6-1400x960.jpg',
     imageSource: { url:'https://www.canon.com.au/camera-lenses/rf-75-300mm-f4-5-6', tier:'T1', note:'official Canon Australia product page (usa.canon.com geo-blocks non-US traffic), barrel reads "CANON LENS RF75-300mm F4-5.6"', date:'2026-08-17' },
-    prices:{USD:219,AUD:399,EUR:299,GBP:199,JPY:34000,CAD:310,SGD:299},
+    prices:{USD:219,AUD:399,EUR:299,GBP:null,JPY:null,CAD:310,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08642', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $219.99 (its pre-sale "was" price on 2026-10-05); on sale at $199.99 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF75-300mm_F4-5.6', tier:'T1', title:'Canon Canada product page', note:'CAD 310: Canon Canada lists MSRP $309.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -1285,7 +1330,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/a/a5/Canon_RF_14-35mm_F4L_IS_USM.jpg',
     imageCredit:{author:"Henry Söderlund", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_14-35mm_F4L_IS_USM.jpg"},
     asin:'B097Z21LGH',
-    prices:{USD:1499,AUD:2199,EUR:1599,GBP:1299,JPY:218000,CAD:1799,SGD:1999},
+    prices:{USD:1499,AUD:null,EUR:1599,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07478', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $1499.00 (its pre-sale "was" price on 2026-09-07); on sale at $1399.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/rf14-35mm-f4-l-is-usm', tier:'T1', title:'Canon USA store product page', note:'USD 1499: Canon USA store product page lists 1499 (regular price)', date:'2026-11-23' },
@@ -1305,7 +1351,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/2/22/Canon_RF_15-35mm_F2.8L_IS_USM.jpg',
     imageCredit:{author:"Christoffer Hjeltnes Støle", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_15-35mm_F2.8L_IS_USM.jpg"},
     asin:'B07WFQYJYP',
-    prices:{USD:2599,AUD:3699,EUR:2799,GBP:2199,JPY:374000,CAD:3099,SGD:3499},
+    prices:{USD:2599,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=06960', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $2599.00 (its pre-sale "was" price on 2026-09-07); on sale at $2399.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/rf15-35mm-f2-8-l-is-usm', tier:'T1', title:'Canon USA store product page', note:'USD 2599: Canon USA store product page lists 2599 (regular price)', date:'2026-11-23' },
@@ -1324,7 +1371,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/1/16/Canon_RF_24-50mm_F4.5-6.3_IS_STM_(52853984559).jpg',
     imageCredit:{author:"Henry Söderlund from Helsinki, Finland", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_24-50mm_F4.5-6.3_IS_STM_(52853984559).jpg"},
     asin:'B0BTTVKVBW',
-    prices:{USD:349,AUD:549,EUR:349,GBP:299,JPY:44000,CAD:420,SGD:549},
+    prices:{USD:349,AUD:549,EUR:null,GBP:null,JPY:null,CAD:420,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07802', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $349.99 with no price changes logged since July. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF24-50mm_F4.5-6.3_IS_STM', tier:'T1', title:'Canon Canada product page', note:'CAD 420: Canon Canada lists MSRP $419.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -1345,7 +1393,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/3/31/Canon_EOS_R5_with_Canon_RF_24-70mm_F2.8L_IS_USM_(50170662581).jpg',
     imageCredit:{author:"Henry Söderlund from Helsinki, Finland", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Canon_EOS_R5_with_Canon_RF_24-70mm_F2.8L_IS_USM_(50170662581).jpg"},
     asin:'B07WQ54BL8',
-    prices:{USD:2599,AUD:3899,EUR:2899,GBP:2199,JPY:390000,CAD:3199,SGD:3599},
+    prices:{USD:2599,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=06961', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $2599.00 (its pre-sale "was" price on 2026-09-07); on sale at $2399.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/rf24-70mm-f2-8l-is-usm', tier:'T1', title:'Canon USA store product page', note:'USD 2599: Canon USA store product page lists 2599 (regular price)', date:'2026-11-23' },
@@ -1363,7 +1412,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/3/35/CanonR5_24-105.jpg',
     imageCredit:{author:"Yerpo", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:CanonR5_24-105.jpg"},
     asin:'B07H489XDQ',
-    prices:{USD:1399,AUD:1999,EUR:1499,GBP:1199,JPY:203000,CAD:1699,SGD:1899},
+    prices:{USD:1399,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: { url:'https://www.cpricewatch.com/price-changes/?p=06708', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $1399.00 on 2026-09-21; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
     productUrl:'https://www.usa.canon.com/shop/p/rf24-105mmf4lisusm',
   },
@@ -1379,7 +1429,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/a/a5/Canon_RF_24-105mm_f4-7.1_IS_STM.jpg',
     imageCredit:{author:"Bernatargentona", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_24-105mm_f4-7.1_IS_STM.jpg"},
     asin:'B084BKXDLD',
-    prices:{USD:459,AUD:699,EUR:499,GBP:399,JPY:72000,CAD:599,SGD:699},
+    prices:{USD:459,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07084', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $459.99 with no price changes logged since July. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/rf24-105mm-f4-7-1-is-stm', tier:'T1', title:'Canon USA store product page', note:'USD 459: Canon USA store product page lists 459.99 (regular price)', date:'2026-11-23' },
@@ -1398,7 +1449,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/f/f0/Canon_RF_70-200_2%2C8-8063.jpg',
     imageCredit:{author:"GodeNehler", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_70-200_2,8-8063.jpg"},
     asin:'B07Z5M9M7M',
-    prices:{USD:2999,AUD:4399,EUR:3199,GBP:2499,JPY:437000,CAD:3599,SGD:4099},
+    prices:{USD:2999,AUD:null,EUR:3199,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=06982', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $2999.00 (its pre-sale "was" price on 2026-09-07); on sale at $2799.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/rf70-200mm-f2-8-l-is-usm', tier:'T1', title:'Canon USA store product page', note:'USD 2999: Canon USA store product page lists 2999 (regular price)', date:'2026-11-23' },
@@ -1418,7 +1470,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/1/13/Canon_RF_70-200mm_F4L_IS_USM_-_by_Henry_S%C3%B6derlund_(50914145648).jpg',
     imageCredit:{author:"Henry Söderlund from Helsinki, Finland", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_70-200mm_F4L_IS_USM_-_by_Henry_S%C3%B6derlund_(50914145648).jpg"},
     asin:'B08M8QPS1V',
-    prices:{USD:1699,AUD:2699,EUR:2099,GBP:1799,JPY:231000,CAD:2300,SGD:2499},
+    prices:{USD:1699,AUD:null,EUR:null,GBP:null,JPY:null,CAD:2300,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07325', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $1699.00 (its pre-sale "was" price on 2026-09-07); on sale at $1599.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF70-200mm_F4_L_IS_USM', tier:'T1', title:'Canon Canada product page', note:'CAD 2300: Canon Canada lists MSRP $2299.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -1438,7 +1491,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Canon_RF_100%E2%80%93400mm_F5.6%E2%80%938_IS_USM.jpg/500px-Canon_RF_100%E2%80%93400mm_F5.6%E2%80%938_IS_USM.jpg',
     imageCredit:{author:"TheFredST", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_100%E2%80%93400mm_F5.6%E2%80%938_IS_USM.jpg"},
     asin:'B09FFV6WF5',
-    prices:{USD:749,AUD:1199,EUR:899,GBP:699,JPY:117000,CAD:999,SGD:1099},
+    prices:{USD:749,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07509', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $749.99 on 2026-09-21. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/rf100-400mm-f5-6-8-is-usm', tier:'T1', title:'Canon USA store product page', note:'USD 749: Canon USA store product page lists 749.99 (regular price)', date:'2026-11-23' },
@@ -1457,7 +1511,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Canon_EOS_R5%2BRF_100-500mm_f4.5-7.1L_IS_USM%282%29.jpg/500px-Canon_EOS_R5%2BRF_100-500mm_f4.5-7.1L_IS_USM%282%29.jpg',
     imageCredit:{author:"Dinkun Chen", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_EOS_R5+RF_100-500mm_f4.5-7.1L_IS_USM(2).jpg"},
     asin:'B08C6ZRVC5',
-    prices:{USD:3099,AUD:4899,EUR:3249,GBP:3159,JPY:427900,CAD:3899,SGD:4659},
+    prices:{USD:3099,AUD:4899,EUR:null,GBP:3159,JPY:427900,CAD:null,SGD:4659},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07204', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $3099.00 (its pre-sale "was" price on 2026-09-07); on sale at $2899.00 at the time (fall instant rebate), not used. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://store.canon.jp/online/g/g4112C001/', tier:'T1', title:'Canon Online Shop Japan (Canon Marketing Japan)', note:'JPY 427900: Canon Online Shop lists ¥389,000 excl. tax = ¥427,900 incl. 10% tax', date:'2026-11-23' },
@@ -1480,7 +1535,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Canon_RF_10-20mm_f4_L_STM_lens.jpg/500px-Canon_RF_10-20mm_f4_L_STM_lens.jpg',
     imageCredit:{author:"D. Benjamin Miller", licence:"CC0", licenceUrl:"http://creativecommons.org/publicdomain/zero/1.0/deed.en", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_10-20mm_f4_L_STM_lens.jpg"},
     asin:'B0CKWFB5ZN',
-    prices:{USD:2599,AUD:3599,EUR:2599,GBP:2099,JPY:338000,CAD:2999,SGD:3299},
+    prices:{USD:2599,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: { url:'https://www.cpricewatch.com/price-changes/?p=08011', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $2599.00 (its pre-sale "was" price on 2026-09-07); on sale at $2399.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
     productUrl:'https://www.canon.com.au/camera-lenses/rf-10-20mm-f4l-is-stm',
   },
@@ -1496,7 +1552,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Canon_RF_15-30mm_F4.5-6.3_IS_STM.jpg/500px-Canon_RF_15-30mm_F4.5-6.3_IS_STM.jpg',
     imageCredit:{author:"Henry Söderlund", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_15-30mm_F4.5-6.3_IS_STM.jpg"},
     asin:'B0B69P2LJG',
-    prices:{USD:639,AUD:899,EUR:599,GBP:499,JPY:77000,CAD:799,SGD:799},
+    prices:{USD:639,AUD:null,EUR:null,GBP:null,JPY:null,CAD:799,SGD:799},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.canon.ca/en/product?name=RF15-30mm_F4.5-6.3_IS_STM', tier:'T1', title:'Canon Canada - RF15-30mm F4.5-6.3 IS STM', note:'CAD 699 -> 799: Canon Canada "MSRP: $799.99", item code 5775C002.', date:'2026-11-07' },
       { url:'https://www.cpricewatch.com/price-changes/?p=07671', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $639.99 (its pre-sale "was" price on 2026-09-07); on sale at $539.99 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
@@ -1516,7 +1573,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Canon_RF28-70mm_F2_L_USM_07_sep_2018.jpg/500px-Canon_RF28-70mm_F2_L_USM_07_sep_2018.jpg',
     imageCredit:{author:"昼落ち", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF28-70mm_F2_L_USM_07_sep_2018.jpg"},
     asin:'B07H4F64XL',
-    prices:{USD:3399,AUD:5299,EUR:3899,GBP:3099,JPY:530000,CAD:4399,SGD:4899},
+    prices:{USD:3399,AUD:5299,EUR:null,GBP:null,JPY:null,CAD:4399,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=06707', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $3399.00 (its pre-sale "was" price on 2026-09-07); on sale at $3199.00 at the time (fall instant rebate), not used. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF28-70mm_F2_L_USM', tier:'T1', title:'Canon Canada product page', note:'CAD 4399: Canon Canada lists MSRP $4399.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -1537,7 +1595,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Canon_RF_28%E2%80%9370mm_F2%2C8_IS_STM-.jpg/500px-Canon_RF_28%E2%80%9370mm_F2%2C8_IS_STM-.jpg',
     imageCredit:{author:"GodeNehler", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_28%E2%80%9370mm_F2,8_IS_STM-.jpg"},
     asin:'B0DGQT91R8',
-    prices:{USD:1249,AUD:1919,EUR:1299,GBP:999,JPY:179000,CAD:1499,SGD:1699},
+    prices:{USD:1249,AUD:1919,EUR:null,GBP:null,JPY:null,CAD:null,SGD:1699},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08258', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $1249.00 (its pre-sale "was" price on 2026-09-07); on sale at $1049.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/rf28-70mm-f2-8-is-stm', tier:'T1', title:'Canon USA store product page', note:'USD 1249: Canon USA store product page lists 1249 (regular price)', date:'2026-11-23' },
@@ -1558,7 +1617,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Canon_RF_24-105mm_F2.8L_IS_USM_Z.jpg/500px-Canon_RF_24-105mm_F2.8L_IS_USM_Z.jpg',
     imageCredit:{author:"Dinkun Chen", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_24-105mm_F2.8L_IS_USM_Z.jpg"},
     asin:'B0CMDFX1G9',
-    prices:{USD:3299,AUD:5399,EUR:3799,GBP:2999,JPY:515000,CAD:4299,SGD:4799},
+    prices:{USD:3299,AUD:5399,EUR:null,GBP:null,JPY:null,CAD:4299,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08048', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $3299.00 (its pre-sale "was" price on 2026-09-07); on sale at $3199.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF24-105mm_F2.8_L_IS_USM_Z', tier:'T1', title:'Canon Canada product page', note:'CAD 4299: Canon Canada lists MSRP $4299.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -1579,7 +1639,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Canon_RF_24%E2%80%93240mm.jpg/500px-Canon_RF_24%E2%80%93240mm.jpg',
     imageCredit:{author:"GodeNehler", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_24%E2%80%93240mm.jpg"},
     asin:'B07TPYK34N',
-    prices:{USD:1049,AUD:1719,EUR:1099,GBP:899,JPY:156000,CAD:1299,SGD:1399},
+    prices:{USD:1049,AUD:1719,EUR:null,GBP:null,JPY:null,CAD:1299,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=06919', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $1049.00 (its pre-sale "was" price on 2026-09-07); on sale at $949.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF_24-240mm_F4-6.3_IS_USM', tier:'T1', title:'Canon Canada product page', note:'CAD 1299: Canon Canada lists MSRP $1299.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -1600,7 +1661,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Canon_RF_70-200mm_F2.8L_IS_USM_Z.jpg/500px-Canon_RF_70-200mm_F2.8L_IS_USM_Z.jpg',
     imageCredit:{author:"Dinkun Chen", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF_70-200mm_F2.8L_IS_USM_Z.jpg"},
     asin:'B0DKZHGC6D',
-    prices:{USD:3299,AUD:5399,EUR:3799,GBP:2999,JPY:515000,CAD:4299,SGD:4799},
+    prices:{USD:3299,AUD:5399,EUR:null,GBP:null,JPY:null,CAD:4299,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08286', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $3299.00 (its pre-sale "was" price on 2026-09-07); on sale at $3099.00 at the time (fall instant rebate), not used. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF70-200mm_F2.8_L_IS_USM_Z', tier:'T1', title:'Canon Canada product page', note:'CAD 4299: Canon Canada lists MSRP $4299.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -1621,7 +1683,8 @@ const LENSES = {
     imageUrl:'https://www.canon.com.au/-/media/images/canon/products/lenses/telephoto-lenses/rf-100-300mm-f2-8l-is-usm/carousel-front-rf100-300mm-f2-8l-is-usm-1400x960px.png',
     imageSource: { url:'https://www.canon.com.au/camera-lenses/rf-100-300mm-f2-8l-is-usm', tier:'T1', note:'official Canon Australia product page, barrel legibly reads "CANON LENS RF100-300mm F2.8 L IS USM"', date:'2026-08-17' },
     asin:'B0C3498X6T',
-    prices:{USD:10599,AUD:16499,EUR:12199,GBP:9499,JPY:1653000,CAD:13799,SGD:15399},
+    prices:{USD:10599,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07834', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $10599.00 with no price changes logged since July. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/rf100-300mm-f2-8-l-is-usm', tier:'T1', title:'Canon USA store product page', note:'USD 10599: Canon USA store product page lists 10599 (regular price)', date:'2026-11-23' },
@@ -1640,7 +1703,8 @@ const LENSES = {
     imageUrl:'https://www.canon.com.au/-/media/images/canon/products/lenses/telephoto-lenses/rf-200-800mm-f6-3-9-is-usm/carousel-1-rf-200-800mm-f6-3-9-is-usm-1400x960.jpg',
     imageSource: { url:'https://www.canon.com.au/camera-lenses/rf-200-800mm-f6-3-9-is-usm', tier:'T1', note:'official Canon Australia product page, dedicated profile shot for this exact model', date:'2026-08-17' },
     asin:'B0CMDDY3D1',
-    prices:{USD:2249,AUD:3499,EUR:2499,GBP:1899,JPY:335000,CAD:2799,SGD:3099},
+    prices:{USD:2249,AUD:3499,EUR:2499,GBP:null,JPY:null,CAD:2799,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08049', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $2249.00 (its pre-sale "was" price on 2026-09-07); on sale at $2049.00 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF200-800mm_F6.3-9_IS_USM', tier:'T1', title:'Canon Canada product page', note:'CAD 2799: Canon Canada lists MSRP $2799.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -1662,7 +1726,8 @@ const LENSES = {
     weatherSealed:false, ois:true, oisStops:5.0, year:2025, discontinued:false,
     imageUrl:'https://www.canon.com.au/-/media/images/canon/products/lenses/standard-zoom-lenses/rf-s-14-30mm-f4-6-3-is-stm-pz/carousel-1-rf-s-14-30mm-f4-6-3-is-stm-pz-1400x960.jpg',
     imageSource: { url:'https://www.canon.com.au/camera-lenses/rf-s-14-30mm-f4-6-3-is-stm-pz', tier:'T1', note:'official Canon Australia product page (usa.canon.com geo-blocks non-US traffic), barrel reads "Canon RF-S 14-30"', date:'2026-08-17' },
-    prices:{USD:369,AUD:499,EUR:399,GBP:299,JPY:54000,CAD:499,SGD:499},
+    prices:{USD:369,AUD:499,EUR:399,GBP:null,JPY:null,CAD:499,SGD:499},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08394', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $369.99 (its pre-sale "was" price on 2026-09-07); on sale at $349.99 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF-S14-30mm_F4-6.3_IS_STM_PZ', tier:'T1', title:'Canon Canada product page', note:'CAD 499: Canon Canada lists MSRP $499.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -1683,7 +1748,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/5/54/Canon_RF-S_10-18mm_F4.5-6.3_IS_STM_by_Henry_S%C3%B6derlund.jpg',
     imageCredit:{author:"Henry Söderlund", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF-S_10-18mm_F4.5-6.3_IS_STM_by_Henry_S%C3%B6derlund.jpg"},
     asin:'B0CMDC61MZ',
-    prices:{USD:369,AUD:499,EUR:399,GBP:299,JPY:53000,CAD:479,SGD:499},
+    prices:{USD:369,AUD:null,EUR:null,GBP:null,JPY:null,CAD:479,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.canon.ca/en/product?name=RF-S10-18mm_F4.5-6.3_IS_STM', tier:'T1', title:'Canon Canada - RF-S10-18mm F4.5-6.3 IS STM', note:'CAD 399 -> 479: Canon Canada "MSRP: $479.99", item code 6262C002.', date:'2026-11-07' },
       { url:'https://www.cpricewatch.com/price-changes/?p=08050', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $369.99 (its pre-sale "was" price on 2026-09-07); on sale at $319.99 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
@@ -1703,7 +1769,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/a/a2/Canon_RF-S18-45mm_F4.5-6.3_IS_STM_Lens.jpg',
     imageCredit:{author:"Avalyn0x45", licence:"CC0", licenceUrl:"http://creativecommons.org/publicdomain/zero/1.0/deed.en", source:"https://commons.wikimedia.org/wiki/File:Canon_RF-S18-45mm_F4.5-6.3_IS_STM_Lens.jpg"},
     asin:'B0B2KTYBPM',
-    prices:{USD:349,AUD:499,EUR:399,GBP:299,JPY:54000,CAD:499,SGD:499},
+    prices:{USD:349,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07652', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $349.99 with no price changes logged since July. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/rf-s18-45mm-f4-5-6-3-is-stm', tier:'T1', title:'Canon USA store product page', note:'USD 349: Canon USA store product page lists 349.99 (regular price)', date:'2026-11-23' },
@@ -1722,7 +1789,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/4/4b/Canon_EOS_R7%2BRF-S_18-150mm_f3.5-6.3_IS_STM.jpg',
     imageCredit:{author:"Dinkun Chen", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_EOS_R7+RF-S_18-150mm_f3.5-6.3_IS_STM.jpg"},
     asin:'B0B2KSJBR4',
-    prices:{USD:569,AUD:899,EUR:699,GBP:499,JPY:89000,CAD:699,SGD:799},
+    prices:{USD:569,AUD:899,EUR:null,GBP:null,JPY:null,CAD:699,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07651', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $569.99 with no price changes logged since July. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF-S18-150mm_F3.5-6.3_IS_STM', tier:'T1', title:'Canon Canada product page', note:'CAD 699: Canon Canada lists MSRP $699.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -1743,7 +1811,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/e/e0/Canon_RF-S_55-210mm_F5-7.1_IS_STM_(52792902905).jpg',
     imageCredit:{author:"Henry Söderlund from Helsinki, Finland", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Canon_RF-S_55-210mm_F5-7.1_IS_STM_(52792902905).jpg"},
     asin:'B0BTTTHPXS',
-    prices:{USD:409,AUD:599,EUR:499,GBP:399,JPY:64000,CAD:499,SGD:599},
+    prices:{USD:409,AUD:null,EUR:null,GBP:null,JPY:null,CAD:499,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07801', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $409.99 (its pre-sale "was" price on 2026-10-05); on sale at $379.99 at the time (fall instant rebate), not used. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.canon.ca/en/product?name=RF-S_55-210mm_F5-7.1_IS_STM', tier:'T1', title:'Canon Canada product page', note:'CAD 499: Canon Canada lists MSRP $499.99 (whole-dollar figure stored)', date:'2026-11-23' },
@@ -1765,7 +1834,8 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2025, discontinued:false,
     imageUrl:'https://www.sigma-global.com/lenses/c017_16_14_product_img01.png',
     asin:'B0DNLPJQLW',
-    prices:{USD:539,AUD:617,EUR:599,GBP:399,JPY:75000,CAD:649,SGD:699},
+    prices:{USD:539,AUD:617,EUR:null,GBP:null,JPY:null,CAD:649,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sigmaphoto.com/16mm-f1-4-dc-dn-c', tier:'T1', title:'Sigma Corporation of America store (Canon RF variant)', note:'USD $489 -> $539: $489 was the RF version\'s launch price; Sigma\'s own US store now lists the Canon RF variant at a regular price of $539 (on promo at $414); B&H\'s Canon RF listing (https://www.bhphotovideo.com/c/product/1825072-REG/sigma_16mm_f_1_4_dc_dn.html) shows the same $539 regular price. Same post-tariff figure as the Sony E variant. Non-USD not examined', date:'2026-10-10' },
       { url:'https://www.sigmacanada.ca/products/16mm-f1-4-dc-dn-contemporary', tier:'T1', title:'Sigma Canada store', note:'CAD 649: Sigma Canada store regular price for the Canon RF Mount variant; replaces an earlier uncited figure of 599', date:'2026-11-21' },
@@ -1784,7 +1854,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2025, discontinued:false,
     imageUrl:'https://www.sigma-global.com/lenses/c025_12_14_product_img01.png',
     asin:'B0FML65PRM',
-    prices:{USD:629,AUD:1100,EUR:699,GBP:599,JPY:97000,CAD:829,SGD:899},
+    prices:{USD:629,AUD:1100,EUR:null,GBP:null,JPY:null,CAD:829,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sigmaphoto.com/12mm-f1-4-dc-c', tier:'T1', title:'Sigma America official store', note:'Canon RF variant regular price $629 (on sale at $579 at the time, not used)', date:'2026-10-19' },
       { url:'https://www.sigmacanada.ca/products/12mm-f1-4-dc-contemporary', tier:'T1', title:'Sigma Canada store', note:'CAD 829: Sigma Canada store regular price for the Canon RF Mount variant (on sale at 629.95, not used); replaces an earlier uncited figure of 799', date:'2026-11-21' },
@@ -1803,7 +1874,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2026, discontinued:false,
     imageUrl:'https://www.sigma-global.com/lenses/images/c026_15_14_product_img01.png',
     asin:'B0GQJ2Y8MR',
-    prices:{USD:579,AUD:899,EUR:699,GBP:499,JPY:90000,CAD:699,SGD:799},
+    prices:{USD:579,AUD:null,EUR:null,GBP:null,JPY:null,CAD:699,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sigmaphoto.com/15mm-f1-4-dc-c', tier:'T1', title:'Sigma America official store', note:'Canon RF variant regular price $579 (on sale at $529 at the time, not used)', date:'2026-10-19' },
       { url:'https://www.sigmacanada.ca/products/15mm-f1-4-dc-contemporary', tier:'T1', title:'Sigma Canada store', note:'CAD 699: Sigma Canada store regular price for the Canon RF Mount variant (on sale at 539.95, not used); replaces an earlier uncited figure of 799', date:'2026-11-21' },
@@ -1821,7 +1893,8 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2025, discontinued:false,
     imageUrl:'https://www.sigma-global.com/lenses/c023_23_14_product_img01.png',
     asin:'B0DNLBDKFG',
-    prices:{USD:659,AUD:817,EUR:699,GBP:499,JPY:92000,CAD:799,SGD:899},
+    prices:{USD:659,AUD:817,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sigmaphoto.com/23mm-f1-4-dc-dn-c', tier:'T1', title:'Sigma Corporation of America store (Canon RF variant)', note:'USD $599 -> $659: $599 was the RF version\'s launch price; Sigma\'s own US store now lists the Canon RF variant at a regular price of $659 (on promo at $609); B&H\'s Canon RF listing (https://www.bhphotovideo.com/c/product/1825073-REG/sigma_23mm_f_1_4_dc_dn.html) showed $643, read as a discount off the same $659 regular price B&H shows for the Sony E variant; single clean source, approved by the owner. Same post-tariff figure as the Sony E variant. Non-USD not examined', date:'2026-10-10' },
       { url:'https://sigmaphoto.com.au/products/4348972/sigma-23mm-f-1-4-dc-dn-contemporary-lens-for-canon-rf-mount', tier:'T1', title:'Sigma Australia store', note:'AUD 817: Sigma Australia (official distributor) store price, no sale shown (Sigma 23mm f/1.4 DC DN Contemporary Lens for Canon RF Mount); replaces an earlier uncited figure of 899', date:'2026-11-21' },
@@ -1839,7 +1912,8 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2024, discontinued:false,
     imageUrl:'https://www.sigma-global.com/lenses/c016_30_14_product_img01.png',
     asin:'B0DNLQ7K4V',
-    prices:{USD:419,AUD:494,EUR:399,GBP:299,JPY:56000,CAD:499,SGD:499},
+    prices:{USD:419,AUD:494,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sigmaphoto.com/30mm-f1-4-dc-dn-c', tier:'T1', title:'Sigma Corporation of America store (Canon RF variant)', note:'USD $369 -> $419: $369 was the RF version\'s launch price; Sigma\'s own US store now lists the Canon RF variant at a regular price of $419 (on promo at $344); B&H\'s Canon RF listing (https://www.bhphotovideo.com/c/product/1825074-REG/sigma_30mm_f_1_4_dc_dn.html) shows the same $419 regular price. Same post-tariff figure as the Sony E variant. Non-USD not examined', date:'2026-10-10' },
       { url:'https://sigmaphoto.com.au/products/4302972/sigma-30mm-f-1-4-dc-dn-contemporary-lens-for-canon-rf-mount', tier:'T1', title:'Sigma Australia store', note:'AUD 494: Sigma Australia (official distributor) store price, no sale shown (Sigma 30mm f/1.4 DC DN Contemporary Lens for Canon RF Mount); replaces an earlier uncited figure of 599', date:'2026-11-21' },
@@ -1857,7 +1931,8 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2024, discontinued:false,
     imageUrl:'https://www.sigma-global.com/lenses/c018_56_14_product_img01.png',
     asin:'B0DNKF79MC',
-    prices:{USD:579,AUD:646,EUR:599,GBP:499,JPY:80000,CAD:699,SGD:799},
+    prices:{USD:579,AUD:646,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sigmaphoto.com/56mm-f1-4-dc-dn-c', tier:'T1', title:'Sigma Corporation of America store (Canon RF variant)', note:'USD $529 -> $579: $529 was the RF version\'s launch price; Sigma\'s own US store now lists the Canon RF variant at a regular price of $579 (on promo at $454); B&H\'s Canon RF listing (https://www.bhphotovideo.com/c/product/1825075-REG/sigma_56mm_f_1_4_dc_dn.html) shows the same $579 regular price. Same post-tariff figure as the Sony E variant. Non-USD not examined', date:'2026-10-10' },
       { url:'https://sigmaphoto.com.au/products/4351972/sigma-56mm-f-1-4-dc-dn-contemporary-lens-for-canon-rf-mount', tier:'T1', title:'Sigma Australia store', note:'AUD 646: Sigma Australia (official distributor) store price, no sale shown (Sigma 56mm f/1.4 DC DN Contemporary Lens for Canon RF Mount); replaces an earlier uncited figure of 799', date:'2026-11-21' },
@@ -1875,7 +1950,8 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2024, discontinued:false,
     imageUrl:'https://www.sigma-global.com/lenses/c023_10_18_28_product_img01.png',
     asin:'B0GYFLG5HG',
-    prices:{USD:729,AUD:1240,EUR:799,GBP:599,JPY:100000,CAD:949,SGD:999},
+    prices:{USD:729,AUD:1240,EUR:null,GBP:null,JPY:null,CAD:949,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sigmaphoto.com/10-18mm-f2-8-dc-dn-c', tier:'T1', title:'Sigma Corporation of America store (Canon RF variant)', note:'USD $659 -> $729: $659 was the RF version\'s launch price; Sigma\'s own US store now lists the Canon RF variant at a regular price of $729; B&H\'s Canon RF listing (https://www.bhphotovideo.com/c/product/1825071-REG/sigma_10_18mm_f_2_8_dc_dn.html) shows the same $729 regular price. Same post-tariff figure as the Sony E variant. Non-USD not examined', date:'2026-10-10' },
       { url:'https://www.sigmacanada.ca/products/10-18mm-f2-8-dc-dn-contemporary', tier:'T1', title:'Sigma Canada store', note:'CAD 949: Sigma Canada store regular price for the Canon RF Mount variant (on sale at 849.95, not used); replaces an earlier uncited figure of 899', date:'2026-11-21' },
@@ -1894,7 +1970,8 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2024, discontinued:false,
     imageUrl:'https://www.sigma-global.com/lenses/c021_18_50_28_product_img01.png',
     asin:'B0D81586GK',
-    prices:{USD:659,AUD:807,EUR:699,GBP:499,JPY:90000,CAD:829,SGD:899},
+    prices:{USD:659,AUD:807,EUR:null,GBP:null,JPY:null,CAD:829,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sigmaphoto.com/18-50mm-f2-8-dc-dn-c', tier:'T1', title:'Sigma Corporation of America store (Canon RF variant)', note:'USD $599 -> $659: $599 was the RF version\'s launch price; Sigma\'s own US store now lists the Canon RF variant at a regular price of $659; B&H\'s Canon RF listing (https://www.bhphotovideo.com/c/product/1825070-REG/sigma_18_50mm_f_2_8_dc_dn.html) shows $659. Same post-tariff figure as the Sony E variant. Non-USD not examined', date:'2026-10-10' },
       { url:'https://www.sigmacanada.ca/products/18-50mm-f2-8-dc-dn-contemporary', tier:'T1', title:'Sigma Canada store', note:'CAD 829: Sigma Canada store regular price for the Canon RF Mount variant (on sale at 699.95, not used); replaces an earlier uncited figure of 799', date:'2026-11-21' },
@@ -1936,7 +2013,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2025, discontinued:false,
     imageUrl:'https://www.sigma-global.com/lenses/a025_17_40_18_product_img01.png',
     asin:'B0FDH65ZJD',
-    prices:{USD:919,AUD:1650,EUR:1099,GBP:799,JPY:142000,CAD:1249,SGD:1299},
+    prices:{USD:919,AUD:1650,EUR:null,GBP:null,JPY:null,CAD:1249,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sigmaphoto.com/17-40mm-f1-8-dc-a', tier:'T1', title:'Sigma America official store', note:'Canon RF variant regular price $919', date:'2026-10-19' },
       { url:'https://www.sigmacanada.ca/products/17-40mm-f1-8-dc-art', tier:'T1', title:'Sigma Canada store', note:'CAD 1249: Sigma Canada store regular price for the Canon RF Mount variant; replaces an earlier uncited figure of 1199', date:'2026-11-21' },
@@ -1955,7 +2033,8 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:6, year:2025, discontinued:false,
     imageUrl:'https://www.sigma-global.com/lenses/c025_16_300_35_67_product_img01.png',
     asin:'B0DY97V8YH',
-    prices:{USD:769,AUD:1400,EUR:899,GBP:699,JPY:118000,CAD:999,SGD:1099},
+    prices:{USD:769,AUD:1400,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sigmaphoto.com/16-300mm-f3-5-6-7-dc-os-c', tier:'T1', title:'Sigma America official store', note:'Canon RF variant regular price $769 (on sale at $694 at the time, not used)', date:'2026-10-19' },
       { url:'https://sigmaphoto.com.au/products/4887972/sigma-16-300mm-f-3-5-6-7-dc-os-contemporary-lens-for-canon-rf-mount', tier:'T1', title:'Sigma Australia store', note:'AUD 1400: Sigma Australia (official distributor) store price, no sale shown (Sigma 16-300mm f/3.5-6.7 DC OS Contemporary Lens for Canon RF Mount); replaces an earlier uncited figure of 1199', date:'2026-11-21' },
@@ -1975,7 +2054,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2024, discontinued:false,
     imageUrl:'https://www.tamron.com/global/consumer/pc_file/file/b060rf_ogp.webp',
     asin:'B0DPLL4P3Q',
-    prices:{USD:659,AUD:999,EUR:799,GBP:599,JPY:100000,CAD:899,SGD:999},
+    prices:{USD:659,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: { url:'https://tamron-americas.com/product/11-20mm-f-2-8-di-iii-a-rxd/', tier:'T1', title:'Tamron Americas', note:'Canon RF option data-us-price $659.00, no sale price', date:'2026-10-19' },
     productUrl:'https://www.tamron.com/global/consumer/lenses/b060/',
   },
@@ -1989,7 +2069,8 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:null, year:2026, discontinued:false,
     imageUrl:'https://www.tamron.com/global/consumer/pc_file/file/b070_thumb.webp',
     asin:'B0H6Y347BF',
-    prices:{USD:749,AUD:1199,EUR:899,GBP:699,JPY:117000,CAD:949,SGD:1099},
+    prices:{USD:749,AUD:null,EUR:null,GBP:null,JPY:null,CAD:949,SGD:null},
+    priceIncomplete:true,
     priceSource: { url:'https://tamron-americas.com/product/17-70mm-f-2-8-di-iii-a-vc-rxd/', tier:'T1', title:'Tamron Americas store', note:'CAD 999 -> 949: Tamron Americas lists the Canon rf version at US $749 / CA $949 regular. Read 2026-10-11', date:'2026-10-11' },
     productUrl:'https://www.tamron.com/global/consumer/lenses/b070/',
     specSources: [
@@ -2008,7 +2089,8 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:null, year:2025, discontinued:false,
     imageUrl:'https://www.tamron.com/global/consumer/pc_file/file/b061_ogp_new.jpg',
     asin:'B0FLPDSK1S',
-    prices:{USD:629,AUD:999,EUR:699,GBP:599,JPY:97000,CAD:849,SGD:899},
+    prices:{USD:629,AUD:null,EUR:null,GBP:null,JPY:null,CAD:849,SGD:null},
+    priceIncomplete:true,
     priceSource: { url:'https://tamron-americas.com/product/18-300mm-f-3-5-6-3-di-iii-a-vc-vxd/', tier:'T1', title:'Tamron Americas store', note:'CAD 799 -> 849: Tamron Americas lists the Canon rf version at US $629 / CA $849 regular. Read 2026-10-11', date:'2026-10-11' },
     productUrl:'https://www.tamron.com/global/consumer/lenses/b061/',
   },
@@ -2047,7 +2129,7 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2021, discontinued:true,
     imageUrl:null,
     asin:null,
-    prices:{USD:399,AUD:599,EUR:499,GBP:399,JPY:51000,CAD:499,SGD:599},
+    prices:{USD:399,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
     productUrl:null,
   },
 
@@ -2062,7 +2144,7 @@ const LENSES = {
     imageUrl:'https://yongnuo.eu/wp-content/uploads/2025/03/YN35mm_F2R_DF_DSM.jpg',
     imageSource: { url:'https://yongnuo.eu/lenses/eos-rf-ef/yn35mm-f2r-df-dsm/', tier:'T1', note:'official Yongnuo EU product page; image itself carries an explicit "R mount / Full Frame / Auto Focus" badge overlay confirming Canon RF mount, and page text states \'the "R" in the name indicates...Canon RF-mount\'', date:'2026-08-17' },
     asin:'B09C5FZ38X',
-    prices:{USD:289,AUD:499,EUR:299,GBP:299,JPY:37000,CAD:399,SGD:399},
+    prices:{USD:289,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
     productUrl:'https://yongnuo.eu/lenses/eos-rf-ef/yn35mm-f2r-df-dsm/',
   },
 
@@ -2076,7 +2158,7 @@ const LENSES = {
     imageUrl:'https://yongnuo.eu/wp-content/uploads/2025/03/85F1.8R_DF_DSM_1.jpg',
     imageSource: { url:'https://yongnuo.eu/lenses/eos-rf-ef/85f1-8r-df-dsm/', tier:'T1', note:'official Yongnuo EU product page; the page copy is a template error describing Fujifilm X-mount, but the image itself carries an explicit "R mount / Full Frame / Auto Focus" badge overlay and "YONGNUO 85" barrel markings confirming this is genuinely the Canon RF full-frame version', date:'2026-08-17' },
     asin:'B097CVSK8K',
-    prices:{USD:398,AUD:599,EUR:499,GBP:399,JPY:51000,CAD:499,SGD:599},
+    prices:{USD:398,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
     productUrl:'https://yongnuo.eu/lenses/eos-rf-ef/85f1-8r-df-dsm/',
   },
 
@@ -2094,7 +2176,8 @@ const LENSES = {
     ],
     priceSource: { url:'https://www.bhphotovideo.com/c/search?q=Rokinon%20MF%2014mm%20F2.8%20RF%20Canon%20RF', tier:'T3', title:'B&H - Samyang MF 14mm F2.8 RF (Canon RF)', note:'USD $499 -> $379: B&H\'s current price for the Canon RF version (lowest new listing, B&H search results for this mount; crossed-out $579). Owner rule 2026-10-22 for Samyang: use the selling price - Samyang/Rokinon list prices are discounted almost permanently at Samyang\'s US store and at B&H, and B&H\'s two listings of one lens often show different "regular" prices. Previously: regular price $499 = compare-at; on sale at $443.29 at the time, not used (samyangus.com); non-USD not examined', date:'2026-10-22' },
     asin:'B07Q47QQDT',
-    prices:{USD:379,AUD:599,EUR:399,GBP:299,JPY:59000,CAD:499,SGD:499},
+    prices:{USD:379,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     productUrl:'https://samyangus.com/products/14mm-f2-8-full-frame-ultra-wide-angle-canon-rf',
   },
 
@@ -2111,7 +2194,8 @@ const LENSES = {
     ],
     priceSource: { url:'https://www.bhphotovideo.com/c/search?q=Rokinon%20AF%2012mm%20F2%20RF-S%20Canon%20RF', tier:'T3', title:'B&H - Samyang AF 12mm F2 RF-S (Canon RF)', note:'USD $499 -> $449: B&H\'s current price for the Canon RF version (lowest new listing, B&H search results for this mount). Owner rule 2026-10-22 for Samyang: use the selling price - Samyang/Rokinon list prices are discounted almost permanently at Samyang\'s US store and at B&H, and B&H\'s two listings of one lens often show different "regular" prices. Previously: regular price $499 = compare-at; on sale at $449 at the time, not used (samyangus.com); non-USD not examined', date:'2026-10-22' },
     asin:'B0DYBPBSSF',
-    prices:{USD:449,AUD:699,EUR:499,GBP:399,JPY:70000,CAD:599,SGD:699},
+    prices:{USD:449,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     productUrl:'https://samyangus.com/products/samyang-af-12mm-f2-0-rf-s-ultra-wide-angle-lens',
   },
 
@@ -2146,7 +2230,8 @@ const LENSES = {
     imageUrl:'https://laowa.com.au/wp-content/uploads/2022/06/DSC_6447-768x512.png',
     imageSource: { url:'https://laowa.com.au/product/90mm/', tier:'T1', title:'Laowa Australia (official regional site)', note:'lens alone, front three-quarter view. Replaced the venuslens.net image 2026-10-19: its Cloudflare serves a bot challenge instead of the image, so embedded requests fail in real browsers too', date:'2026-10-19' },
     asin:'B0B347B7CJ',
-    prices:{USD:499,AUD:939,EUR:599,GBP:399,JPY:70000,CAD:599,SGD:699},
+    prices:{USD:499,AUD:939,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.venuslens.net/product/laowa-90mm-f-2-8-2x-macro-apo/', tier:'T1', title:'Laowa (Venus Optics) official store', note:'Canon RF variation regular $499 (store API, read in a browser)', date:'2026-10-19' },
       { url:'https://laowa.com.au/product/90mm/', tier:'T1', title:'Laowa Australia store', note:'AUD 939: Laowa Australia store regular price (Laowa 90mm f/2.8 2x Ultra Macro APO); on sale at 798, not used; replaces an earlier uncited figure of 799', date:'2026-11-21' },
@@ -2164,7 +2249,8 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2022, discontinued:false,
     imageUrl:'https://laowa.com.au/wp-content/uploads/2022/09/5828_CanonR_1.png',
     asin:'B0BH8HWWFT',
-    prices:{USD:499,AUD:799,EUR:599,GBP:399,JPY:70000,CAD:599,SGD:699},
+    prices:{USD:499,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: { url:'https://www.venuslens.net/product/5828-2x-ultra-macro-apo/', tier:'T1', title:'Laowa (Venus Optics) official store', note:'Canon RF variation regular $499 (store API, read in a browser)', date:'2026-10-19' },
     productUrl:'https://www.venuslens.net/product/5828-2x-ultra-macro-apo/',
   },
@@ -2179,7 +2265,8 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2020, discontinued:false,
     imageUrl:'https://laowa.com.au/wp-content/uploads/2019/05/LAOWA-100mm-Macro.jpg',
     asin:'B0851QX7X5',
-    prices:{USD:499,AUD:939,EUR:599,GBP:399,JPY:60000,CAD:599,SGD:699},
+    prices:{USD:499,AUD:939,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.venuslens.net/product/laowa-100mm-f-2-8-2x-macro-apo/', tier:'T1', title:'Laowa (Venus Optics) official store', note:'Canon RF variation regular $499 (store API, read in a browser)', date:'2026-10-19' },
       { url:'https://laowa.com.au/product/100mmapo/', tier:'T1', title:'Laowa Australia store', note:'AUD 939: Laowa Australia store regular price (LAOWA 100mm f2.8 2:1 APO Ultra-Macro Lens); on sale at 798, not used; replaces an earlier uncited figure of 799', date:'2026-11-21' },
@@ -2198,7 +2285,8 @@ const LENSES = {
     imageUrl:'https://laowa.com.au/wp-content/uploads/2017/12/15-2-4-768x529.jpg',
     imageSource: { url:'https://laowa.com.au/product/laowa15f2/', tier:'T1', title:'Laowa Australia (official regional site)', note:'lens alone, front three-quarter view; no mount name visible (other gallery shots read "E-mount", so they were not used). Replaced the venuslens.net image 2026-10-19: its Cloudflare serves a bot challenge instead of the image, so embedded requests fail in real browsers too', date:'2026-10-19' },
     asin:'B09SJ23319',
-    prices:{USD:649,AUD:1299,EUR:999,GBP:799,JPY:109000,CAD:1099,SGD:1199},
+    prices:{USD:649,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: { url:'https://www.venuslens.net/product/laowa-15mm-f2/', tier:'T1', title:'Laowa (Venus Optics) store listing', note:'USD $849 -> $649: Laowa\'s own store lists the 15mm f/2 Zero-D at $649.00 (no markdown shown), with Sony FE / Nikon Z / Canon RF / L / M mount options (2026-10-10); B&H\'s L-mount listing also shows $649. Matches the Nikon Z copy, already $649. Non-USD not examined', date:'2026-10-10' },
     productUrl:'https://www.venuslens.net/product/laowa-15mm-f2/',
   },
@@ -2214,7 +2302,8 @@ const LENSES = {
     imageUrl:'https://laowa.com.au/wp-content/uploads/2022/07/1040-RF-04-510x340.png',
     imageSource: { url:'https://laowa.com.au/product/cookie/', tier:'T1', note:'official Laowa Australia (Venus Optics) product page, "Canon RF" is a selectable mount option (SKU VE1040) and this default gallery image shows the lens mounted on an actual Canon EOS R6 body with "Canon" branding legible', date:'2026-08-17' },
     asin:'B0B7BG44XP',
-    prices:{USD:299,AUD:555,EUR:299,GBP:299,JPY:42000,CAD:399,SGD:399},
+    prices:{USD:299,AUD:555,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.venuslens.net/product/laowa-10mm-f-4-cookie/', tier:'T1', title:'Laowa (Venus Optics) official store', note:'Canon RF / Black variation regular $299 (store API, read in a browser)', date:'2026-10-19' },
       { url:'https://laowa.com.au/product/cookie/', tier:'T1', title:'Laowa Australia store', note:'AUD 555: Laowa Australia store regular price (Laowa 10mm f/4 Cookie); replaces an earlier uncited figure of 499', date:'2026-11-21' },
@@ -2233,7 +2322,8 @@ const LENSES = {
     imageUrl:'https://ttartisan.store/cdn/shop/files/5014.jpg',
     imageSource: { url:'https://ttartisan.store/products/50mm-f1-4-asph', tier:'T1', note:'official TTArtisan store page (titled "50mm F1.4 Multi mount"), barrel reads "TTARTISAN" and "50"; Canon RF is a selectable mount option. No mount-specific marking is visible in the photo itself (manual lenses share an identical front barrel across mounts, only the rear bayonet differs) — accepted since nothing in the image contradicts the confirmed RF availability', date:'2026-08-17' },
     asin:'B09BQXHWSQ',
-    prices:{USD:282,AUD:399,EUR:299,GBP:299,JPY:44000,CAD:399,SGD:399},
+    prices:{USD:282,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: { url:'https://ttartisan.store/products/50mm-f1-4-asph', tier:'T1', title:'TTArtisan official store', note:'Canon RF / Black variant $282, no sale; was $235 in the data', date:'2026-10-19' },
     productUrl:'https://www.ttartisan.com/?full-frame-lenses%2F55.html=',
   },
@@ -2249,7 +2339,8 @@ const LENSES = {
     imageUrl:'https://ttartisan.store/cdn/shop/files/50mmf1.4.jpg',
     imageSource: { url:'https://ttartisan.store/products/tilt50mm', tier:'T1', note:'official TTArtisan store page, barrel reads "TTARTISAN" and "Tilt 50"; Canon RF is a selectable mount option. No mount-specific marking visible (front barrel is mount-agnostic for this manual lens), accepted since nothing in the image contradicts confirmed RF availability', date:'2026-08-17' },
     asin:'B0BPCG9XML',
-    prices:{USD:229,AUD:399,EUR:299,GBP:199,JPY:32000,CAD:299,SGD:299},
+    prices:{USD:229,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: { url:'https://ttartisan.store/products/tilt50mm', tier:'T1', title:'TTArtisan official store', note:'Canon RF / Black variant $229, no sale', date:'2026-10-19' },
     productUrl:'https://www.ttartisan.com/?full-frame-lenses%2F60.html=',
   },
@@ -2265,7 +2356,8 @@ const LENSES = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Canon_EOS_R10_with_TTArtisan_500mm_F6.3_20250517103824.jpg/500px-Canon_EOS_R10_with_TTArtisan_500mm_F6.3_20250517103824.jpg',
     imageCredit:{author:"TurnOnTheNight", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_EOS_R10_with_TTArtisan_500mm_F6.3_20250517103824.jpg"},
     asin:'B0CWVFSNLD',
-    prices:{USD:369,AUD:599,EUR:399,GBP:299,JPY:54000,CAD:499,SGD:499},
+    prices:{USD:369,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: { url:'https://ttartisan.store/products/500mm', tier:'T1', title:'TTArtisan official store', note:'Canon RF / Black variant $369, no sale', date:'2026-10-19' },
     productUrl:'https://www.ttartisan.com/?full-frame-lenses%2F500-F6-3.html=',
   },
@@ -2306,7 +2398,8 @@ const LENSES = {
     imageUrl:'https://ttartisan.store/cdn/shop/files/APS-C-50mmF0.95.jpg',
     imageSource: { url:'https://ttartisan.store/products/aps-c-50mm-f0-95', tier:'T1', note:'official TTArtisan store page, barrel reads "TTARTISAN"; Canon RF is a selectable mount option. No mount-specific marking visible (front barrel is mount-agnostic for this manual lens), accepted since nothing in the image contradicts confirmed RF availability', date:'2026-08-17' },
     asin:'B0C4V8R4HQ',
-    prices:{USD:218,AUD:299,EUR:299,GBP:199,JPY:31000,CAD:299,SGD:299},
+    prices:{USD:218,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: { url:'https://ttartisan.store/products/aps-c-50mm-f0-95', tier:'T1', title:'TTArtisan official store', note:'Canon RF / Zebra Design variant $218, no sale', date:'2026-10-19' },
     productUrl:'https://www.ttartisan.com/?aps-c-lenses%2F77.html=',
   },
@@ -2327,7 +2420,8 @@ const LENSES = {
     ],
     priceSource: { url:'https://ttartisan.store/products/aps-c-35mm-f1-4', tier:'T1', title:'TTArtisan official store', note:'Canon RF / Black variant $80, no sale', date:'2026-10-19' },
     asin:'B0BC3QMRK6',
-    prices:{USD:80,AUD:99,EUR:99,GBP:99,JPY:10000,CAD:99,SGD:99},
+    prices:{USD:80,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     productUrl:'https://ttartisan.store/products/aps-c-35mm-f1-4',
   },
 
@@ -2372,7 +2466,8 @@ const LENSES = {
     ],
     priceSource: { url:'https://ttartisan.store/products/102', tier:'T1', title:'TTArtisan official store', note:'Canon RF / Black variant $169, no sale', date:'2026-10-19' },
     asin:'B0CPSVY71Q',
-    prices:{USD:169,AUD:299,EUR:199,GBP:199,JPY:25000,CAD:199,SGD:199},
+    prices:{USD:169,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     productUrl:'https://ttartisan.store/products/102',
   },
 
@@ -2393,7 +2488,8 @@ const LENSES = {
     ],
     priceSource: { url:'https://ttartisan.store/products/tilt-35mm-f1-4', tier:'T1', title:'TTArtisan official store', note:'Canon RF / Black variant $169, no sale', date:'2026-10-19' },
     asin:'B0F671MLJY',
-    prices:{USD:169,AUD:299,EUR:199,GBP:199,JPY:26000,CAD:199,SGD:199},
+    prices:{USD:169,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     productUrl:'https://ttartisan.store/products/tilt-35mm-f1-4',
   },
 
@@ -2415,7 +2511,8 @@ const LENSES = {
     ],
     priceSource: { url:'https://ttartisan.store/products/tilt-shift-17mm-f4-asph', tier:'T1', title:'TTArtisan official store', note:'Canon RF / Black variant $550, no sale', date:'2026-10-19' },
     asin:'B0GQH1NMNX',
-    prices:{USD:550,AUD:899,EUR:599,GBP:499,JPY:86000,CAD:699,SGD:799},
+    prices:{USD:550,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     productUrl:'https://ttartisan.store/products/tilt-shift-17mm-f4-asph',
   },
 
@@ -2436,7 +2533,8 @@ const LENSES = {
     ],
     priceSource: { url:'https://ttartisan.store/products/14mm-f2-8', tier:'T1', title:'TTArtisan official store', note:'Canon RF / Black variant $196, no sale', date:'2026-10-19' },
     asin:'B0FMF9BNG7',
-    prices:{USD:196,AUD:299,EUR:199,GBP:199,JPY:30000,CAD:299,SGD:299},
+    prices:{USD:196,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     productUrl:'https://ttartisan.store/products/14mm-f2-8',
   },
 
@@ -2457,7 +2555,8 @@ const LENSES = {
     ],
     priceSource: { url:'https://ttartisan.store/products/100mm-f2-8macro', tier:'T1', title:'TTArtisan official store', note:'Canon RF / Black variant $339, no sale', date:'2026-10-19' },
     asin:'B0DFPZDPC5',
-    prices:{USD:339,AUD:499,EUR:399,GBP:299,JPY:51000,CAD:399,SGD:499},
+    prices:{USD:339,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     productUrl:'https://ttartisan.store/products/100mm-f2-8macro',
   },
 
@@ -2538,7 +2637,8 @@ const LENSES = {
     imageUrl:'https://7artisans.store/cdn/shop/files/1_db9d8e0b-ae96-4b07-96e3-bcc94c217e33.jpg',
     imageSource: { url:'https://7artisans.store/products/9mm-f-5-6-full-frame-wide-angle-lens-for-e-l-r-z', tier:'T1', note:'official 7Artisans store page ("MF 9mm f/5.6...for E/L/R/Z"), barrel reads "7Artisans 9mm F5.6"; "Canon EOS-R" is a selectable mount option. No mount-specific marking visible (front barrel is mount-agnostic for this manual lens), accepted since nothing in the image contradicts confirmed RF availability', date:'2026-08-17' },
     asin:'B0CHNR1GH2',
-    prices:{USD:335,AUD:499,EUR:399,GBP:380,JPY:52000,CAD:399,SGD:499},
+    prices:{USD:335,AUD:null,EUR:null,GBP:380,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.bhphotovideo.com/c/product/1861712-REG/x.html', tier:'T3', title:'B&H - 7Artisans 9mm f/5.6 Lens (Canon RF, Rear ND Filter)', note:'USD $479 -> $335: B&H price $335 with no strikethrough. Previously the 7artisans.store compare-at (Canon EOS-R / ND64 variant regular price $479 = compare-at (sold only with an ND filter; no lens-only variant); on sale at $335.30 at the time. Was $335 (the sale price) in the data; regular price used per the owner\'s 2026-10-19 rule). USD is the price a dealer actually charges (owner rule 2026-10-22); the maker store\'s compare-at is not used; non-USD not examined', date:'2026-10-22' },
       { url:'https://7artisans.co.uk/products/9mm-5-6', tier:'T3', title:'7Artisans UK store', note:'GBP 380: 7Artisans UK store regular price (9mm f/5.6 Wide-Angle Lens, Canon EOS-R); store lists a compare-at price of 450 that it does not charge (more than 15% above the selling price), not used; replaces an earlier figure of 299', date:'2026-11-21' },
@@ -2556,7 +2656,8 @@ const LENSES = {
     imageUrl:'https://7artisans.store/cdn/shop/files/1_2b22d3ad-5e41-4177-a47f-2c8bbbc19d6a.jpg',
     imageSource: { url:'https://7artisans.store/products/10mm-f-2-8-ii-ultra-wide-angle-full-frame-fisheye-lens-for-e-l-r-z-1', tier:'T1', note:'official 7Artisans store page ("MF 10mm f/2.8 Mark II...for E/L/R/Z"), barrel reads "10mm 1:2.8 Fish-Eye ED / 7Artisans"; "Canon EOS-R" is a selectable mount option. No mount-specific marking visible (front barrel is mount-agnostic for this manual lens), accepted since nothing in the image contradicts confirmed RF availability', date:'2026-08-17' },
     asin:'B0DK1SJ4Q6',
-    prices:{USD:278,AUD:399,EUR:299,GBP:265,JPY:42000,CAD:399,SGD:399},
+    prices:{USD:278,AUD:null,EUR:null,GBP:265,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://7artisans.store/products/10mm-f-2-8-ii-ultra-wide-angle-full-frame-fisheye-lens-for-e-l-r-z-1', tier:'T1', title:'7Artisans official store', note:'Canon EOS-R variant $278, no sale', date:'2026-10-19' },
       { url:'https://7artisans.co.uk/products/10mm-f-2-8-mk-ii', tier:'T3', title:'7Artisans UK store', note:'GBP 265: 7Artisans UK store regular price (10mm f/2.8 MK II, Canon EOS-R Mount); replaces an earlier figure of 299', date:'2026-11-21' },

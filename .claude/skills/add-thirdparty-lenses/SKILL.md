@@ -360,8 +360,8 @@ Owner rules 2026-10-22 and 2026-10-24; full text in
   the local official store or a reputable local retailer (makers' AU/UK/JP
   pages often publish one), with its own citation. Every other currency stays
   `null` and the lens carries `priceIncomplete: true`; the site shows the price
-  tagged as USD. Don't run `compute-prices.js` fill mode on new lenses — ratio
-  estimates drifted up to 35% from real local prices when checked (Sony AU,
+  tagged as USD. Never estimate one from the USD price (`compute-prices.js` was
+  removed 2026-12-12) — ratio estimates drifted up to 35% from real local prices when checked (Sony AU,
   2026-10), and the Tamron 16-50mm's estimated JPY was 28% under Tamron Japan's
   own figure. Discontinued lenses keep their historical USD launch RRP and need
   no flag.
