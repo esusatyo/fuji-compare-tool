@@ -66,7 +66,8 @@ test('winner on the electronic row compares the numbers, ignoring the crop note'
 
 // ── Split battery (batteryLifeLcd / batteryLifeEvf) — same mechanism ──
 test('battery: split cameras show screen + viewfinder rows; legacy row only when needed', () => {
-  const { window, data } = loadBrand('canon', { engine: true });
+  // Sony still has both kinds (Nikon and Canon are fully split now).
+  const { window, data } = loadBrand('sony', { engine: true });
   const cams = Object.entries(data.CAMERAS);
   const split = cams.filter(([, c]) => 'batteryLifeLcd' in c && c.batteryLifeEvf != null).map(([id]) => id);
   const legacy = cams.filter(([, c]) => !('batteryLifeLcd' in c) && c.batteryLife != null).map(([id]) => id);
@@ -80,6 +81,27 @@ test('battery: split cameras show screen + viewfinder rows; legacy row only when
   [split[0], split[1], legacy[0]].forEach((id, i) => setSlot(window, i, id));
   r = rows(window);
   assert.ok('Battery (Screen, CIPA)' in r && 'Battery Life (CIPA)' in r);
+});
+
+// A body with no viewfinder (Nikon ZR, Z30) must keep its one figure on the
+// screen row, next to the split bodies' screen figures. Stored as a legacy
+// single figure it landed on its own row, was compared with nothing, and was
+// highlighted as the winner against the Z7 II's higher 420.
+test('battery: viewfinder-less Nikon bodies compete on the screen row', () => {
+  const { window, engine, data } = loadBrand('nikon', { engine: true });
+  const spec = engine.SPEC_SECTIONS.flatMap(s => s.specs).find(s => s.key === 'batteryLcd');
+  for (const body of ['zr', 'z30']) {
+    const c = data.CAMERAS[body];
+    assert.equal(c.evfType, null, body + ' has no viewfinder');
+    assert.equal(c.batteryLifeLcd, c.batteryLife);
+    assert.equal(c.batteryLifeEvf, null);
+    const ids = [body, 'z7-ii'];
+    assert.ok(data.CAMERAS['z7-ii'].batteryLifeLcd > c.batteryLifeLcd);
+    ids.forEach((id, i) => setSlot(window, i, id));
+    const r = rows(window);
+    assert.ok('Battery (Screen, CIPA)' in r && !('Battery Life (CIPA)' in r), 'one shared screen row');
+    assert.deepEqual(Array.from(window.computeWinners(spec)).slice(0, 2), [false, true], body + ' must not beat the Z7 II');
+  }
 });
 
 test('battery: hybrid-finder bodies add an optical-viewfinder row', () => {
