@@ -61,9 +61,31 @@ function collectUrls() {
 //                          ~30 dead spec-sheet citations passed silently
 //                          until 2026-11-18 because only 404/410 failed.)
 //   images: must also return Content-Type image/*
+//   BLOCKS_CHECKER (below) -> WARN: a host reviewed by hand in a real browser
+//                          that answers this script with an error while
+//                          serving readers fine.
 const FAIL_STATUSES = new Set([404, 410]);
 const WARN_STATUSES = new Set([403, 429, 503]);
 const RETRY_PAUSE_MS = 3000;
+
+/**
+ * Hosts that fail this script but work for a reader. Every entry was opened in
+ * a real browser (page loaded, right product) on the `checked` date, and
+ * only the listed status codes / socket errors are excused, so a real 404 on
+ * the same host still fails. Add an entry only after that manual check, and
+ * re-check when its date gets old: a host can start serving errors for real.
+ */
+const BLOCKS_CHECKER = [
+  { host: 'www.venuslens.net', statuses: [520], checked: '2026-12-12',
+    note: 'Laowa store behind Cloudflare: 520 to scripts. All 43 cited product pages load in Chrome (HTTP 200, right product, no redirect).' },
+  { host: 'web.archive.org', codes: ['ECONNREFUSED'], checked: '2026-12-12',
+    note: 'The Wayback Machine refuses connections when this check runs 5 at a time; the same 5 captures returned 200 on a retry and load in Chrome.' },
+];
+const blockedBy = (url, { status, code } = {}) => {
+  const host = new URL(url).host;
+  return BLOCKS_CHECKER.find(b => b.host === host &&
+    ((status !== undefined && (b.statuses || []).includes(status)) || (code !== undefined && (b.codes || []).includes(code))));
+};
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 ' +
            '(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
@@ -121,6 +143,15 @@ test('URL collector finds links across all brands', () => {
   assert.ok(kinds.has('buy') || kinds.has('image'), 'expected buy/image URLs');
 });
 
+test('every BLOCKS_CHECKER entry names a host, what it excuses, a check date and why', () => {
+  for (const b of BLOCKS_CHECKER) {
+    assert.ok(b.host && !b.host.includes('/'), `bad host ${b.host}`);
+    assert.ok((b.statuses || []).length || (b.codes || []).length, `${b.host} excuses nothing`);
+    assert.match(b.checked, /^\d{4}-\d{2}-\d{2}$/, `${b.host} needs the date it was checked by hand`);
+    assert.ok(b.note && b.note.length > 20, `${b.host} needs a note`);
+  }
+});
+
 test('all product/image links are reachable', { skip: !ENABLED }, async () => {
   const urls = collectUrls();
   const failures = [];
@@ -132,12 +163,17 @@ test('all product/image links are reachable', { skip: !ENABLED }, async () => {
         await new Promise(r => setTimeout(r, RETRY_PAUSE_MS));
         ({ status, contentType } = await checkUrl(url, meta.kind));
       }
-      if (FAIL_STATUSES.has(status) || (status >= 400 && !WARN_STATUSES.has(status))) failures.push(`${status} ${url} (${meta.refs.join(', ')})`);
+      if (status >= 400 && blockedBy(url, { status })) warnings.push(`${status} ${url} (known to block this checker, see BLOCKS_CHECKER)`);
+      else if (FAIL_STATUSES.has(status) || (status >= 400 && !WARN_STATUSES.has(status))) failures.push(`${status} ${url} (${meta.refs.join(', ')})`);
       else if (WARN_STATUSES.has(status)) warnings.push(`${status} ${url}`);
       else if (meta.kind === 'image' && !/^image\//.test(contentType || '')) {
         failures.push(`non-image content-type (${contentType}) for ${url} (${meta.refs.join(', ')})`);
       }
     } catch (err) {
+      if (blockedBy(url, { code: err.cause && err.cause.code })) {
+        warnings.push(`error ${url} (known to block this checker, see BLOCKS_CHECKER)`);
+        return;
+      }
       failures.push(`error ${url}: ${err.cause ? err.cause.code || err.cause.message : err.message} (${meta.refs.join(', ')})`);
     }
   });
@@ -145,4 +181,4 @@ test('all product/image links are reachable', { skip: !ENABLED }, async () => {
   assert.deepEqual(failures, [], `\nDead links:\n${failures.join('\n')}`);
 });
 
-module.exports = { collectUrls, FAIL_STATUSES, WARN_STATUSES };
+module.exports = { collectUrls, FAIL_STATUSES, WARN_STATUSES, BLOCKS_CHECKER };

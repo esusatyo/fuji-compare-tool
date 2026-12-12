@@ -4910,19 +4910,18 @@ const LENSES = {
     elements:9, groups:5, blades:14, afType:'Manual',
     weatherSealed:false, ois:false, oisStops:null, year:2025, discontinued:false,
     imageUrl:'https://cdn.shopify.com/s/files/1/0756/5937/8928/files/Simera-35mm-f-1.4-Z-M-E-RF-Mount-Full-Frame-Manual-Lens-Thypoch-103835225.png',
-    imageSource: { url:'https://store.thypoch.com/products/simera-35mm-camera-lens-f1-4', tier:'T1', title:'Thypoch official store', note:'black lens with hood, mount not visible; the listing\'s main product shots all show the shorter Leica M barrel (one was used until 2026-10-21)', date:'2026-10-21' },
+    imageSource: { url:'https://thypoch.com/en/simera/35mm', tier:'T1', title:'Thypoch official page', note:'black lens with hood, mount not visible; the listing\'s main product shots all show the shorter Leica M barrel (one was used until 2026-10-21) The store listing this photo came from (store.thypoch.com, simera-35mm-camera-lens-f1-4) was removed by 2026-12-12; the image file is still served from Thypoch\'s store CDN, and the maker\'s product page for the lens is cited instead.', date:'2026-10-21' },
     asin:null,
     prices:{USD:369,AUD:null,EUR:626,GBP:358,JPY:69750,CAD:null,SGD:null},
     specSources: [{ url:'https://thypoch.com/en/simera/35mm', tier:'T1', title:'Thypoch Simera 35mm f/1.4 - Thypoch official page', note:'per-mount spec table (columns M/Z/RF/E), E column: 64.6mm long without hood, ≈296g; shared: front ø54mm, 9/5, 14 blades, 0.45m from the sensor plane, ø49 filter, f/1.4-16', date:'2026-10-21' }],
     priceSource: [
-      { url:'https://store.thypoch.com/products/simera-35mm-camera-lens-f1-4', tier:'T1', title:'Thypoch official store', note:'USD $549 -> $369: the "Black / Sony E Mount / Type ii (with focus tab)" variant sells at $369; the $549 compare-at is not charged (checked 2026-10-24; the Leica M version is stored at its $499 selling price on the same basis); read from the store\'s product JSON', date:'2026-10-24' },
-      { url:'https://www.bhphotovideo.com/c/product/1826039-REG/x.html', tier:'T3', title:'B&H - Thypoch Simera 35mm f/1.4 (Sony E, Black)', note:'$369 against a struck-through $549, the same as Thypoch\'s own store (checked 2026-10-24)', date:'2026-10-24' },
+      { url:'https://www.bhphotovideo.com/c/product/1826039-REG/x.html', tier:'T3', title:'B&H - Thypoch Simera 35mm f/1.4 (Sony E, Black)', note:'$369 against a struck-through $549, the same as Thypoch\'s own store (checked 2026-10-24) Thypoch\'s own store listing (store.thypoch.com), read 2026-10-24, sold this variant at $369 against a $549 compare-at; that listing was removed from the store by 2026-12-12, so its citation was dropped and the B&H figure remains.', date:'2026-10-24' },
       { url:'https://www.wexphotovideo.com/thypoch-simera-35mm-f1-4-photography-ff-lens-for-sony-e-black-3195221/', tier:'T3', title:'Wex Photo Video (UK)', note:'GBP 358: Wex Photo Video price, no sale shown (thypoch-simera-35mm-f1-4-photography-ff-lens-for-sony-e-black)', date:'2026-11-21' },
       { url:'https://www.stkb.jp/shopdetail/000000002322/', tier:'T1', title:'Shoten Kobo online store (Japanese importer)', note:'JPY 69750 tax-included: Shoten Kobo (焦点工房, the Japanese importer) store price for Thypoch Simera 35mm f/1.4 ASPH. ソニーE、ニコンZ、キヤノンRF（ブラック / シルバー）; no sale shown', date:'2026-11-21' },
       { url:'https://www.kamera-express.nl/products/thypoch-full-frame-simera-35mm-f-1-4-voor-sony-e-mount-zwart', tier:'T3', title:'Kamera Express (Netherlands)', note:'EUR 626: Kamera Express (Netherlands) regular price (listing: Thypoch Full-frame Simera 35mm f/1.4 for Sony E mount, )', date:'2026-11-21' },
     ],
     priceIncomplete:true,
-    productUrl:'https://store.thypoch.com/products/simera-35mm-camera-lens-f1-4',
+    productUrl:'https://thypoch.com/en/simera/35mm',
   },
 
   'sgimage-25mm-f18': {
