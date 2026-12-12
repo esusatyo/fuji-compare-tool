@@ -61,9 +61,8 @@ const SERIES_COLORS = {
 // ─────────────────────────────────────────────
 // CAMERA DATABASE
 // Sony E-mount bodies (full-frame Alpha, APS-C Alpha, Cinema Line, ZV).
-// Pricing: USD is the launch RRP. Non-USD figures derived via
-// scripts/compute-prices.js unless a confirmed regional RRP is available;
-// discontinued bodies may carry null for non-USD currencies.
+// Pricing: USD is the launch RRP. A non-USD price is stored only when a priceSource
+// citation names it, otherwise it is null (never estimated from USD).
 // Sony-specific fields: logProfile (Log/colour profiles), aiAf (dedicated AI
 // Processing Unit), realtimeTracking (Real-time Tracking AF).
 // ─────────────────────────────────────────────
@@ -126,7 +125,8 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/2026-07-25_Frontansicht_der_Sony_a7R_VI_ohne_Focus_Stacking_HOF6862_RAW-Export.png/500px-2026-07-25_Frontansicht_der_Sony_a7R_VI_ohne_Focus_Stacking_HOF6862_RAW-Export.png',
     imageCredit:{author:"PantheraLeo1359531", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:2026-07-25_Frontansicht_der_Sony_a7R_VI_ohne_Focus_Stacking_HOF6862_RAW-Export.png"},
     asin:'B0H1NB7D3W',
-    prices:{USD:4499,AUD:6499,EUR:5099,GBP:4399,JPY:700000,CAD:5998,SGD:5999},
+    prices:{USD:4499,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7rm6b', tier:'T1', note:'official Sony US shop, Alpha 7R VI product page, active price $4,499.99 with no strikethrough/sale — corrects the stale $4,498 previously stored; also fixes the stored productUrl, whose old "ilce7rm6-b" slug 404s (the live page resolves at "ilce7rm6b", no hyphen)', date:'2026-08-23' },
     specSources: [{ url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7rm6b', tier:'T1', title:'Sony USA specifications', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder, IBIS, Bluetooth, battery life (Viewfinder / LCD monitor, CIPA) re-read from the embedded spec sheet', date:'2026-11-15' }],
     sensorMP:66.8, sensorType:'Full-frame Stacked BSI CMOS', processor:'BIONZ XR2',
@@ -150,7 +150,8 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Sony_a7R_V_20230616_162554.jpg/500px-Sony_a7R_V_20230616_162554.jpg',
     imageCredit:{author:"PantheraLeo1359531", licence:"CC BY 4.0", licenceUrl:"https://creativecommons.org/licenses/by/4.0", source:"https://commons.wikimedia.org/wiki/File:Sony_a7R_V_20230616_162554.jpg"},
     asin:'B0BKLQFFSF',
-    prices:{USD:3798,AUD:5999,EUR:4500,GBP:4000,JPY:560000,CAD:5200,SGD:5400},
+    prices:{USD:3798,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7rm5-b', tier:'T1', title:'Sony Electronics store listing', note:'USD 3798 confirmed: Sony US store page data originalPrice 3799.99 (currently 3299.99 on promotion; regular price used)', date:'2026-11-22' },
     ],
@@ -176,7 +177,8 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Sony_a1_II.jpg/500px-Sony_a1_II.jpg',
     imageCredit:{author:"BobSmith810", licence:"CC BY 4.0", licenceUrl:"https://creativecommons.org/licenses/by/4.0", source:"https://commons.wikimedia.org/wiki/File:Sony_a1_II.jpg"},
     asin:'B0DNLVHJ74',
-    prices:{USD:6999,AUD:9999,EUR:7300,GBP:6300,JPY:990000,CAD:8500,SGD:8800},
+    prices:{USD:6999,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce1m2b', tier:'T1', note:'official Sony US shop, Alpha 1 II product page; Original Price $6,999.99 (current sale price $6,799.99, item Out Of Stock) — treating the un-discounted Original Price as list price, consistent with this dataset\'s MSRP convention', date:'2026-08-23' },
     specSources: [{ url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce1m2b', tier:'T1', title:'Sony USA specifications', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder, IBIS, Bluetooth, battery life (Viewfinder / LCD monitor, CIPA) re-read from the embedded spec sheet', date:'2026-11-15' }],
     sensorMP:50.1, sensorType:'Full-frame Stacked Exmor RS CMOS', processor:'BIONZ XR',
@@ -200,7 +202,8 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Sony_ILCE-9M3_9_mar_2024a.jpg/500px-Sony_ILCE-9M3_9_mar_2024a.jpg',
     imageCredit:{author:"昼落ち", licence:"CC0", licenceUrl:"http://creativecommons.org/publicdomain/zero/1.0/deed.en", source:"https://commons.wikimedia.org/wiki/File:Sony_ILCE-9M3_9_mar_2024a.jpg"},
     asin:'B0CMV98DP2',
-    prices:{USD:6799,AUD:9499,EUR:6999,GBP:6100,JPY:880000,CAD:7900,SGD:8200},
+    prices:{USD:6799,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce9m3b', tier:'T1', note:'official Sony US shop, Alpha 9 III product page ("Only 5 left"), active price $6,799.99 with no strikethrough/sale — corrects the stale $6,798 previously stored; also fixes the stored productUrl, whose old "full-frame/p/ilce9m3-b" 404s (the live page redirects to the all-interchangeable-lens-cameras category, slug "ilce9m3b" without the hyphen)', date:'2026-08-23' },
     specSources: [{ url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce9m3b', tier:'T1', title:'Sony USA specifications', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder, IBIS, Bluetooth, battery life (Viewfinder / LCD monitor, CIPA) re-read from the embedded spec sheet', date:'2026-11-15' }],
     sensorMP:24.6, sensorType:'Full-frame Global Shutter Exmor RS CMOS', processor:'BIONZ XR',
@@ -224,7 +227,8 @@ const CAMERAS = {
     imageUrl:'https://d1ncau8tqf99kp.cloudfront.net/PDP/DI/Interchangeable-Lens-Cameras/ILCE/ILCE-7M5/desktop/2.jpg',
     imageSource: { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce7m5-b', tier:'T1', note:'official Sony US shop product gallery, front 3/4 view with kit lens, "SONY"/"α7 V" badges both legible, resolves the earlier generic-badge rejection', date:'2026-08-17' },
     asin:'B0G4SC4R2P',
-    prices:{USD:2898,AUD:4999,EUR:3299,GBP:2899,JPY:430000,CAD:3699,SGD:3899},
+    prices:{USD:2898,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7m5-b', tier:'T1', title:'Sony Electronics store listing', note:'USD 2898 confirmed: Sony US store page data originalPrice 2899.99 (currently 2699.99 on promotion; regular price used)', date:'2026-11-22' },
     ],
@@ -250,7 +254,8 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Sony_ILCE-7CR_8_nov_2023a.jpg/500px-Sony_ILCE-7CR_8_nov_2023a.jpg',
     imageCredit:{author:"昼落ち", licence:"CC0", licenceUrl:"http://creativecommons.org/publicdomain/zero/1.0/deed.en", source:"https://commons.wikimedia.org/wiki/File:Sony_ILCE-7CR_8_nov_2023a.jpg"},
     asin:'B0CGTVF6HS',
-    prices:{USD:3399,AUD:5099,EUR:3400,GBP:3000,JPY:450000,CAD:3900,SGD:4100},
+    prices:{USD:3399,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce7crs', tier:'T1', note:'official Sony US shop, Alpha 7CR product page (Silver, ILCE-7CR/S), active price $3,399.99 with no strikethrough/sale — this is the current list price, up from the stale $2,999 previously stored', date:'2026-08-23' },
       { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce7crb', tier:'T1', title:'Sony Electronics store listing', note:'USD 3399 confirmed: Sony US store page data originalPrice 3399.99 (currently 2999.99 on promotion; regular price used)', date:'2026-11-22' },
@@ -301,7 +306,8 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Sony_A1_-_front_view_-_by_Henry_S%C3%B6derlund_%2850993589248%29.jpg/500px-Sony_A1_-_front_view_-_by_Henry_S%C3%B6derlund_%2850993589248%29.jpg',
     imageCredit:{author:"Henry Söderlund from Helsinki, Finland", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Sony_A1_-_front_view_-_by_Henry_S%C3%B6derlund_(50993589248).jpg"},
     asin:'B0BMKQ4PN3',
-    prices:{USD:6199,AUD:6999,EUR:7099,GBP:5599,JPY:793000,CAD:8099,SGD:8999},
+    prices:{USD:6199,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce1-b', tier:'T1', title:'Sony Electronics store listing', note:'USD 6199 confirmed: Sony US store page data originalPrice 6199.99 (currently 5699.99 on promotion; regular price used)', date:'2026-11-22' },
     ],
@@ -350,7 +356,8 @@ const CAMERAS = {
     productUrl:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce9m2-b',
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Sony_Alpha_9_II_--_2024_--_8081.jpg/500px-Sony_Alpha_9_II_--_2024_--_8081.jpg',
     imageCredit:{author:"Anil Öztas", licence:"CC BY 4.0", licenceUrl:"https://creativecommons.org/licenses/by/4.0", source:"https://commons.wikimedia.org/wiki/File:Sony_Alpha_9_II_--_2024_--_8081.jpg"}, asin:'B07YP4MTJD',
-    prices:{USD:4499,AUD:5790,EUR:5199,GBP:3999,JPY:508000,CAD:5799,SGD:6499},
+    prices:{USD:4499,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce9m2-b', tier:'T1', title:'Sony Electronics store listing', note:'USD 4499 confirmed: Sony US store page data originalPrice 4499.99 (no promotion)', date:'2026-11-22' },
     ],
@@ -374,7 +381,8 @@ const CAMERAS = {
     productUrl:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7rm4a-b',
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Sony_Alpha_7R_IV_body_with_Sony_Zeiss_55mm_lens.jpg/500px-Sony_Alpha_7R_IV_body_with_Sony_Zeiss_55mm_lens.jpg',
     imageCredit:{author:"Franz van Duns", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Sony_Alpha_7R_IV_body_with_Sony_Zeiss_55mm_lens.jpg"}, asin:'B07VGHW91J',
-    prices:{USD:3699,AUD:4099,EUR:4299,GBP:3299,JPY:418000,CAD:4799,SGD:5399},
+    prices:{USD:3699,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7rm4a-b', tier:'T1', title:'Sony Electronics store listing', note:'USD 3699 confirmed: Sony US store page data originalPrice 3699.99 (no promotion)', date:'2026-11-22' },
     ],
@@ -398,7 +406,8 @@ const CAMERAS = {
     productUrl:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7m3-b',
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/2/2c/Sony_Alpha7_III_20_apr_2018f.jpg',
     imageCredit:{author:"昼落ち", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Sony_Alpha7_III_20_apr_2018f.jpg"}, asin:'B07B43WPVK',
-    prices:{USD:1999,AUD:1849,EUR:2299,GBP:1799,JPY:226000,CAD:2599,SGD:2899},
+    prices:{USD:1999,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7m3-b', tier:'T1', title:'Sony Electronics store listing', note:'USD 1999 confirmed: Sony US store page data originalPrice 1999.99 (currently 1399.99 on promotion; regular price used)', date:'2026-11-22' },
     ],
@@ -592,7 +601,8 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Sony_A6700_by_Henry_S%C3%B6derlund.jpg/500px-Sony_A6700_by_Henry_S%C3%B6derlund.jpg',
     imageCredit:{author:"Henry Söderlund", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Sony_A6700_by_Henry_S%C3%B6derlund.jpg"},
     asin:'B0CBN8Y77Z',
-    prices:{USD:1499,AUD:2399,EUR:1700,GBP:1450,JPY:230000,CAD:1900,SGD:2100},
+    prices:{USD:1499,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/aps-c/p/ilce6700-b', tier:'T1', note:'official Sony US shop, Alpha 6700 product page, Style: Body Only, active price $1,499.99 with no strikethrough/sale — corrects the stale $1,498 previously stored', date:'2026-08-23' },
     specSources: [{ url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/aps-c/p/ilce6700-b', tier:'T1', title:'Sony USA specifications', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder, IBIS, Bluetooth, battery life (Viewfinder / LCD monitor, CIPA) re-read from the embedded spec sheet', date:'2026-11-15' }],
     sensorMP:26.0, sensorType:'APS-C BSI CMOS', processor:'BIONZ XR',
@@ -657,7 +667,8 @@ const CAMERAS = {
     productUrl:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/aps-c/p/ilce6400-b',
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/2022-02-17_Sony_alpha_6400_IMG20220217210008.jpg/500px-2022-02-17_Sony_alpha_6400_IMG20220217210008.jpg',
     imageCredit:{author:"Eckhard Henkel", licence:"CC BY-SA 3.0 de", licenceUrl:"https://creativecommons.org/licenses/by-sa/3.0/de/deed.en", source:"https://commons.wikimedia.org/wiki/File:2022-02-17_Sony_alpha_6400_IMG20220217210008.jpg"}, asin:'B07MTWVN3M',
-    prices:{USD:1099,AUD:1699,EUR:1299,GBP:999,JPY:171000,CAD:1399,SGD:1599},
+    prices:{USD:1099,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/aps-c/p/ilce6400-b', tier:'T1', title:'Sony Electronics store listing', note:'USD 1099 confirmed: Sony US store page data originalPrice 1099.99 (currently 899.99 on promotion; regular price used)', date:'2026-11-22' },
     ],
@@ -747,7 +758,8 @@ const CAMERAS = {
     productUrl:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilmefx5b',
     imageUrl:null,
     asin:null,
-    prices:{USD:4899,AUD:7849,EUR:5399,GBP:4700,JPY:812900,CAD:6299,SGD:6499},
+    prices:{USD:4899,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilmefx5b', tier:'T1', title:'Sony Electronics store listing', note:'USD $4898 -> $4899: Sony US lists the FX5 body (ilmefx5b) at $4,899.99, not on sale (the ilmefx5 SKU at $5,499.99 is the set with the handle). productUrl moved from sony.com.au to the US store page. Regional prices not re-checked. Read 2026-10-11', date:'2026-10-11' },
     sensorMP:16.6, sensorType:'Full-frame Stacked Exmor RS CMOS', processor:'BIONZ XR2',
     width:132.0, height:79.0, depth:87.0, weight:734, weatherSealed:true,
@@ -768,7 +780,8 @@ const CAMERAS = {
     productUrl:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilmefx3a',
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Sony_FX3_with_Sony_FE_24mm_F1.4_GM_-_by_Henry_S%C3%B6derlund_%2851061907312%2C_cropped%29.jpg/500px-Sony_FX3_with_Sony_FE_24mm_F1.4_GM_-_by_Henry_S%C3%B6derlund_%2851061907312%2C_cropped%29.jpg',
     imageCredit:{author:"Henry Söderlund from Helsinki, Finland", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Sony_FX3_with_Sony_FE_24mm_F1.4_GM_-_by_Henry_S%C3%B6derlund_(51061907312,_cropped).jpg"}, asin:'B08WJKKD47',
-    prices:{USD:4298,AUD:6699,EUR:4899,GBP:3899,JPY:670000,CAD:5599,SGD:6199},
+    prices:{USD:4298,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilmefx3a', tier:'T1', title:'Sony Electronics store listing', note:'USD 4298 confirmed: Sony US store page data originalPrice 4299.99 (currently 3899.99 on promotion; regular price used)', date:'2026-11-22' },
     ],
@@ -792,7 +805,8 @@ const CAMERAS = {
     productUrl:'https://electronics.sony.com/imaging/cinema-line-cameras/p/ilmefx30b',
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Sony_FX30_with_Sony_E_10-20mm_F4_PZ_G_-_by_Henry_S%C3%B6derlund_%2852445895581%29.jpg/500px-Sony_FX30_with_Sony_E_10-20mm_F4_PZ_G_-_by_Henry_S%C3%B6derlund_%2852445895581%29.jpg',
     imageCredit:{author:"Henry Söderlund from Helsinki, Finland", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Sony_FX30_with_Sony_E_10-20mm_F4_PZ_G_-_by_Henry_S%C3%B6derlund_(52445895581).jpg"}, asin:'B0BR8BKFPK',
-    prices:{USD:2099,AUD:3299,EUR:2399,GBP:1899,JPY:327000,CAD:2699,SGD:2999},
+    prices:{USD:2099,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://electronics.sony.com/imaging/cinema-line-cameras/p/ilmefx30b', tier:'T1', title:'Sony Electronics store listing', note:'USD 2099 confirmed: Sony US store page data originalPrice 2099.99 (no promotion)', date:'2026-11-22' },
     ],
@@ -816,7 +830,8 @@ const CAMERAS = {
     productUrl:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilmefx2b',
     imageUrl:null,
     asin:'B0FB9PWP2Q',
-    prices:{USD:2699,AUD:5299,EUR:2899,GBP:2700,JPY:417000,CAD:3750,SGD:4099},
+    prices:{USD:2699,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilmefx2b', tier:'T1', title:'Sony Electronics store listing', note:'USD unchanged: Sony US gives the FX2 body (ilmefx2b) MSRP as $2,699.99 (currently $2,499.99 on promotion; ilmefx2 at $3,099.99 is the set with the XLR handle). productUrl moved from sony.com.au to the US store page. Read 2026-10-11', date:'2026-10-11' },
     specSources: [{ url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilmefx2b', tier:'T1', title:'Sony USA specifications', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder, IBIS, Bluetooth re-read from the embedded spec sheet', date:'2026-11-15' }],
     sensorMP:33.0, sensorType:'Full-frame BSI CMOS', processor:'BIONZ XR',
@@ -839,7 +854,8 @@ const CAMERAS = {
     productUrl:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilczve1-b',
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Sony_ZV-E1_with_Sony_FE_28-60mm_F4-5.6_-_by_Henry_S%C3%B6derlund_%2852854053098%29.jpg/500px-Sony_ZV-E1_with_Sony_FE_28-60mm_F4-5.6_-_by_Henry_S%C3%B6derlund_%2852854053098%29.jpg',
     imageCredit:{author:"Henry Söderlund", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Sony_ZV-E1_with_Sony_FE_28-60mm_F4-5.6_-_by_Henry_S%C3%B6derlund_(52854053098).jpg"}, asin:'B0BZWNWCZ9',
-    prices:{USD:2199,AUD:3499,EUR:2700,GBP:2300,JPY:298000,CAD:2900,SGD:3000},
+    prices:{USD:2199,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilczve1-b', tier:'T1', title:'Sony Electronics store listing', note:'USD $2498 -> $2199: Sony US lists the ZV-E1 body (ilczve1-b) at $2,199.99, not on sale. productUrl moved from sony.com.au to the US store page. Regional prices not re-checked. Read 2026-10-11', date:'2026-10-11' },
     specSources: [{ url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilczve1-b', tier:'T1', title:'Sony USA specifications', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder, IBIS, Bluetooth re-read from the embedded spec sheet', date:'2026-11-15' }],
     sensorMP:12.1, sensorType:'Full-frame BSI CMOS', processor:'BIONZ XR',
@@ -861,7 +877,8 @@ const CAMERAS = {
     productUrl:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/aps-c/p/zve10m2b',
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Sony_ZV-E10_Mark_II.tiff/lossy-page1-960px-Sony_ZV-E10_Mark_II.tiff.jpg',
     imageCredit:{author:"PJ", licence:"CC BY 4.0", licenceUrl:"https://creativecommons.org/licenses/by/4.0", source:"https://commons.wikimedia.org/wiki/File:Sony_ZV-E10_Mark_II.tiff"}, asin:'B0D92W8GYV',
-    prices:{USD:1199,AUD:1699,EUR:1100,GBP:1000,JPY:150000,CAD:1400,SGD:1500},
+    prices:{USD:1199,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/aps-c/p/zve10m2b', tier:'T1', note:'official Sony US shop, Alpha ZV-E10 II product page, Style: Body Only, active price $1,199.99 with no strikethrough/sale — up from the stale $999 previously stored (a further increase past the ~$1,098-1,099 figure found in an earlier pass)', date:'2026-08-23' },
     specSources: [{ url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/aps-c/p/zve10m2b', tier:'T1', title:'Sony USA specifications', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder, IBIS, Bluetooth, battery life (Viewfinder / LCD monitor, CIPA) re-read from the embedded spec sheet', date:'2026-11-15' }],
     sensorMP:26.0, sensorType:'APS-C BSI CMOS', processor:'BIONZ XR',
@@ -960,7 +977,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2021, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Sony_FE_14mm_F1.8_GM_%2851276812733%29.jpg/500px-Sony_FE_14mm_F1.8_GM_%2851276812733%29.jpg',
     imageCredit:{author:"Henry Söderlund from Helsinki, Finland, Finland", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Sony_FE_14mm_F1.8_GM_(51276812733).jpg"},
-    prices:{USD:1698,AUD:2499,EUR:1219,GBP:1199,JPY:216700,CAD:1999,SGD:2239},
+    prices:{USD:1698,AUD:null,EUR:1219,GBP:1199,JPY:216700,CAD:null,SGD:2239},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sony.co.uk/store/product/sel14f18gm.syx/FE-14mm-F1-8-GM', tier:'T1', title:'Sony UK store', note:'GBP 1199: Sony UK store regular (base) price, not the promotional price', date:'2026-11-21' },
       { url:'https://www.sony.de/store/product/sel14f18gm.syx/FE-14mm-F1-8-GM', tier:'T1', title:'Sony Germany store', note:'EUR 1219: Sony Germany store regular price, not the promotional price', date:'2026-11-21' },
@@ -1002,7 +1020,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2021, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Sony_FE_35mm_F1.4_GM_-_by_Henry_S%C3%B6derlund_%2851090047026%29.jpg/500px-Sony_FE_35mm_F1.4_GM_-_by_Henry_S%C3%B6derlund_%2851090047026%29.jpg',
     imageCredit:{author:"Henry Söderlund from Helsinki, Finland", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Sony_FE_35mm_F1.4_GM_-_by_Henry_S%C3%B6derlund_(51090047026).jpg"},
-    prices:{USD:1498,AUD:2199,EUR:1299,GBP:1429,JPY:215600,CAD:1799,SGD:2139},
+    prices:{USD:1498,AUD:null,EUR:1299,GBP:1429,JPY:215600,CAD:null,SGD:2139},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sony.co.uk/store/product/sel35f14gm.syx/FE-35mm-F1-4-GM', tier:'T1', title:'Sony UK store', note:'GBP 1429: Sony UK store regular (base) price, not the promotional price', date:'2026-11-21' },
       { url:'https://www.sony.de/store/product/sel35f14gm.syx/FE-35mm-F1-4-GM', tier:'T1', title:'Sony Germany store', note:'EUR 1299: Sony Germany store regular price, not the promotional price', date:'2026-11-21' },
@@ -1023,7 +1042,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2021, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Sony_FE_50mm_F1.2_GM_-_by_Henry_S%C3%B6derlund_%2851170539376%29.jpg/500px-Sony_FE_50mm_F1.2_GM_-_by_Henry_S%C3%B6derlund_%2851170539376%29.jpg',
     imageCredit:{author:"Henry Söderlund from Helsinki, Finland", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Sony_FE_50mm_F1.2_GM_-_by_Henry_S%C3%B6derlund_(51170539376).jpg"},
-    prices:{USD:2299,AUD:3099,EUR:2299,GBP:1999,JPY:315700,CAD:2599,SGD:3059},
+    prices:{USD:2299,AUD:null,EUR:2299,GBP:1999,JPY:315700,CAD:null,SGD:3059},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://electronics.sony.com/imaging/lenses/all-e-mount/p/sel50f12gm', tier:'T1', note:'official Sony US shop, FE 50mm F1.2 GM product page; Original Price $2,299.99 (current sale price $2,199.99, "Save $100.00") — treating the un-discounted Original Price as list price, resolving the conflicting $2,198/$2,300 figures from an earlier pass', date:'2026-08-23' },
       { url:'https://www.sony.co.uk/store/product/sel50f12gm.syx/FE-50mm-F1-2-GM', tier:'T1', title:'Sony UK store', note:'GBP 1999: Sony UK store regular (base) price, not the promotional price', date:'2026-11-21' },
@@ -1184,7 +1204,8 @@ const LENSES = {
     imageUrl:null,
     specSources: [{ url:'https://www.dpreview.com/products/uncategorized/lenses/sony-fe-400mm-f4-5-gm-oss/specifications', tier:'T2', note:'full spec table (MFD, max mag, min aperture F32, filter thread, elements/groups, AF motor)', date:'2026-09-23' }],
     priceSource: { url:'https://alphauniverse.com/stories/sony-electronics-announces-new-400mm-and-600mm-g-master-supertelephoto-prime-lenses-the-lightest-in-their-class/', tier:'T1', note:'USD $2,699.99 launch price; announced 2026-09-15, ships Oct 2026; AUD/EUR/GBP/JPY/CAD/SGD ratio-derived, no regional RRP published yet', date:'2026-09-23' },
-    prices:{USD:2699,AUD:4199,EUR:3099,GBP:2399,JPY:421000,CAD:3499,SGD:3899},
+    prices:{USD:2699,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     productUrl:'https://electronics.sony.com/imaging/lenses/prime-lenses/p/sel400f45gmw',
   },
 
@@ -1201,7 +1222,8 @@ const LENSES = {
       { url:'https://alphauniverse.com/stories/sony-electronics-announces-new-400mm-and-600mm-g-master-supertelephoto-prime-lenses-the-lightest-in-their-class/', tier:'T1', note:'USD $3,699.99 launch price; announced 2026-09-15, ships Oct 2026; AUD/EUR/GBP/JPY/CAD/SGD ratio-derived, no regional RRP published yet', date:'2026-09-23' },
       { url:'https://electronics.sony.com/imaging/lenses/prime-lenses/p/sel600f63gmw', tier:'T1', title:'Sony Electronics store listing', note:'USD 3699 confirmed: Sony US store page data originalPrice 3699.99 (no promotion)', date:'2026-11-22' },
     ],
-    prices:{USD:3699,AUD:5799,EUR:4299,GBP:3299,JPY:577000,CAD:4799,SGD:5399},
+    prices:{USD:3699,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     productUrl:'https://electronics.sony.com/imaging/lenses/prime-lenses/p/sel600f63gmw',
   },
 
@@ -1277,7 +1299,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2021, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Sony_FE_24mm_F2.8_G_-_by_Henry_S%C3%B6derlund_%2851147651085%29.jpg/500px-Sony_FE_24mm_F2.8_G_-_by_Henry_S%C3%B6derlund_%2851147651085%29.jpg',
     imageCredit:{author:"Henry Söderlund from Helsinki, Finland", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Sony_FE_24mm_F2.8_G_-_by_Henry_S%C3%B6derlund_(51147651085).jpg"},
-    prices:{USD:798,AUD:949,EUR:599,GBP:629,JPY:94600,CAD:799,SGD:919},
+    prices:{USD:798,AUD:null,EUR:599,GBP:629,JPY:94600,CAD:799,SGD:919},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sony.ca/en/imaging/lenses/all-e-mount/p/sel24f28g', tier:'T1', title:'Sony Canada store - FE 24mm F2.8 G', note:'CAD 749 -> 799: Sony Canada list price $799.99; on sale at $749.99 (not used).', date:'2026-11-07' },
       { url:'https://www.sony.co.uk/store/product/sel24f28g.syx/FE-24mm-F2-8-G', tier:'T1', title:'Sony UK store', note:'GBP 629: Sony UK store regular (base) price, not the promotional price', date:'2026-11-21' },
@@ -1298,7 +1321,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2021, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Sony_FE_40mm_F2.5_G_-_by_Henry_S%C3%B6derlund_%2851147623105%29.jpg/500px-Sony_FE_40mm_F2.5_G_-_by_Henry_S%C3%B6derlund_%2851147623105%29.jpg',
     imageCredit:{author:"Henry Söderlund", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Sony_FE_40mm_F2.5_G_-_by_Henry_S%C3%B6derlund_(51147623105).jpg"},
-    prices:{USD:798,AUD:949,EUR:599,GBP:629,JPY:94600,CAD:799,SGD:919},
+    prices:{USD:798,AUD:null,EUR:599,GBP:629,JPY:94600,CAD:799,SGD:919},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sony.ca/en/imaging/lenses/all-e-mount/p/sel40f25g', tier:'T1', title:'Sony Canada store - FE 40mm F2.5 G', note:'CAD 749 -> 799: Sony Canada list price $799.99; on sale at $749.99 (not used).', date:'2026-11-07' },
       { url:'https://www.sony.co.uk/store/product/sel40f25g.syx/FE-40mm-F2-5-G', tier:'T1', title:'Sony UK store', note:'GBP 629: Sony UK store regular (base) price, not the promotional price', date:'2026-11-21' },
@@ -1319,7 +1343,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2021, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Sony_FE_50mm_F2.5_G_-_by_Henry_S%C3%B6derlund_%2851147326969%29.jpg/500px-Sony_FE_50mm_F2.5_G_-_by_Henry_S%C3%B6derlund_%2851147326969%29.jpg',
     imageCredit:{author:"Henry Söderlund from Helsinki, Finland", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Sony_FE_50mm_F2.5_G_-_by_Henry_S%C3%B6derlund_(51147326969).jpg"},
-    prices:{USD:698,AUD:949,EUR:599,GBP:629,JPY:94600,CAD:799,SGD:919},
+    prices:{USD:698,AUD:null,EUR:599,GBP:629,JPY:94600,CAD:799,SGD:919},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sony.ca/en/imaging/lenses/all-e-mount/p/sel50f25g', tier:'T1', title:'Sony Canada store - FE 50mm F2.5 G', note:'CAD 749 -> 799: Sony Canada list price $799.99; on sale at $749.99 (not used).', date:'2026-11-07' },
       { url:'https://www.sony.co.uk/store/product/sel50f25g.syx/FE-50mm-F2-5-G', tier:'T1', title:'Sony UK store', note:'GBP 629: Sony UK store regular (base) price, not the promotional price', date:'2026-11-21' },
@@ -1360,7 +1385,8 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:null, year:2025, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/SONY_FE_100mm_F2.8_macro_lens_-_2025-11-17_%28focus_stack%29.jpg/500px-SONY_FE_100mm_F2.8_macro_lens_-_2025-11-17_%28focus_stack%29.jpg',
     imageCredit:{author:"Franz van Duns", licence:"CC BY 4.0", licenceUrl:"https://creativecommons.org/licenses/by/4.0", source:"https://commons.wikimedia.org/wiki/File:SONY_FE_100mm_F2.8_macro_lens_-_2025-11-17_(focus_stack).jpg"},
-    prices:{USD:1499,AUD:2599,EUR:1599,GBP:1399,JPY:199500,CAD:1799,SGD:1799},
+    prices:{USD:1499,AUD:null,EUR:1599,GBP:1399,JPY:199500,CAD:null,SGD:1799},
+    priceIncomplete:true,
     specSources: [{ url:'https://electronics.sony.com/imaging/lenses/all-e-mount/p/sel100m28gm', tier:'T1', title:'Sony Electronics (US) - FE 100mm F2.8 Macro GM OSS specifications', note:'Minimum Focus Distance 0.26 m; 1.4x; 17 elements / 13 groups, 11 blades, f/22, 67mm filter, 81.4 x 147.9 mm, 646 g, four XD Linear motors, Optical SteadyShot, dust and moisture resistant. minFocusDist corrected 260 -> 26 cm (was stored 10x too large); the other fields were already correct.', date:'2026-11-07' }],
     priceSource: [
       { url:'https://electronics.sony.com/imaging/lenses/all-e-mount/p/sel100m28gm', tier:'T1', title:'Sony Electronics (US) store', note:'"MSRP is listed as $1,499.99" (read 2026-11-07); USD only, AUD/CAD not re-checked here.', date:'2026-11-07' },
@@ -1403,7 +1429,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2019, discontinued:false,
     imageUrl:'https://cdn.cs.1worldsync.com/syndication/feeds/sony/inline-content/BF/998D784EFC58E7CE3C370950E724E76CCCAC9B1E_8043F1140EA587950AA49CBBAF210178FMTPNGALPHASCL1_gallery.jpg',
     imageSource: { url:'https://electronics.sony.com/imaging/lenses/full-frame-e-mount/p/sel35f18f', tier:'T1', note:'official Sony US shop product gallery slide, alt "slide 1 of 5...fe 35 mm f1.8"; barrel visually confirmed reading "FE 1.8/35"', date:'2026-08-17' },
-    prices:{USD:798,AUD:1199,EUR:699,GBP:549,JPY:88000,CAD:949,SGD:1019},
+    prices:{USD:798,AUD:null,EUR:699,GBP:549,JPY:88000,CAD:null,SGD:1019},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sony.co.uk/store/product/sel35f18f.syx/FE-35mm-F1-8', tier:'T1', title:'Sony UK store', note:'GBP 549: Sony UK store regular (base) price, not the promotional price', date:'2026-11-21' },
       { url:'https://www.sony.com.sg/electronics/camera-lenses/sel35f18f', tier:'T1', title:'Sony Singapore store', note:'SGD 1019: Sony Singapore "Original Price" (on promotion at 919)', date:'2026-11-20' },
@@ -1531,7 +1558,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2022, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Sony_FE_24-70mm_F2.8_GM_II_20240211_HOF07355_RAW-Export_000106cens.png/500px-Sony_FE_24-70mm_F2.8_GM_II_20240211_HOF07355_RAW-Export_000106cens.png',
     imageCredit:{author:"PantheraLeo1359531", licence:"CC BY 4.0", licenceUrl:"https://creativecommons.org/licenses/by/4.0", source:"https://commons.wikimedia.org/wiki/File:Sony_FE_24-70mm_F2.8_GM_II_20240211_HOF07355_RAW-Export_000106cens.png"},
-    prices:{USD:2449,AUD:3399,EUR:2399,GBP:1699,JPY:319000,CAD:2900,SGD:3059},
+    prices:{USD:2449,AUD:null,EUR:2399,GBP:1699,JPY:319000,CAD:null,SGD:3059},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://electronics.sony.com/imaging/lenses/full-frame-e-mount/p/sel2470gm2', tier:'T1', note:'official Sony US shop, FE 24-70mm F2.8 GM II product page, active price $2,449.99 with no strikethrough/sale — up from the stale $2,298 previously stored', date:'2026-08-23' },
       { url:'https://www.sony.co.uk/store/product/sel2470gm2.syx/FE-24-70mm-F2-8-GM-II', tier:'T1', title:'Sony UK store', note:'GBP 1699: Sony UK store regular (base) price, not the promotional price', date:'2026-11-21' },
@@ -1552,7 +1580,8 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:null, year:2021, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Sony_FE_70-200mm_F2.8_GM_OSS_II_-_by_Henry_S%C3%B6derlund_%2851707233845%29.jpg/500px-Sony_FE_70-200mm_F2.8_GM_OSS_II_-_by_Henry_S%C3%B6derlund_%2851707233845%29.jpg',
     imageCredit:{author:"Henry Söderlund from Helsinki, Finland, Finland", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Sony_FE_70-200mm_F2.8_GM_OSS_II_-_by_Henry_S%C3%B6derlund_(51707233845).jpg"},
-    prices:{USD:3099,AUD:4299,EUR:2999,GBP:2199,JPY:385000,CAD:3600,SGD:3769},
+    prices:{USD:3099,AUD:null,EUR:2999,GBP:2199,JPY:385000,CAD:null,SGD:3769},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://electronics.sony.com/imaging/lenses/full-frame-e-mount/p/sel70200gm2', tier:'T1', note:'official Sony US shop, FE 70-200mm F2.8 GM OSS II product page, active price $3,099.99 with no strikethrough/sale — up from the stale $2,798 previously stored', date:'2026-08-23' },
       { url:'https://www.sony.co.uk/store/product/sel70200gm2.syx/FE-70-200mm-F2-8-GM-OSS-II', tier:'T1', title:'Sony UK store', note:'GBP 2199: Sony UK store regular (base) price, not the promotional price', date:'2026-11-21' },
@@ -1594,7 +1623,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2023, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/2026-01-16_Sony_FE_16%E2%80%9335_mm_F2.8_GM_II_HOF4929-HDR_RAW-Export.png/500px-2026-01-16_Sony_FE_16%E2%80%9335_mm_F2.8_GM_II_HOF4929-HDR_RAW-Export.png',
     imageCredit:{author:"PantheraLeo1359531", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:2026-01-16_Sony_FE_16%E2%80%9335_mm_F2.8_GM_II_HOF4929-HDR_RAW-Export.png"},
-    prices:{USD:2599,AUD:3599,EUR:2699,GBP:2099,JPY:358600,CAD:2999,SGD:3329},
+    prices:{USD:2599,AUD:null,EUR:2699,GBP:2099,JPY:358600,CAD:null,SGD:3329},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://electronics.sony.com/imaging/lenses/all-e-mount/p/sel1635gm2', tier:'T1', note:'official Sony US shop, FE 16-35mm F2.8 GM II product page, active price $2,599.99 with no strikethrough/sale — up from the stale $2,298 previously stored', date:'2026-08-23' },
       { url:'https://www.sony.co.uk/store/product/sel1635gm2.syx/FE-16-35mm-F2-8-GM-II', tier:'T1', title:'Sony UK store', note:'GBP 2099: Sony UK store regular (base) price, not the promotional price', date:'2026-11-21' },
@@ -1690,7 +1720,8 @@ const LENSES = {
     elements:28, groups:20, blades:11, afType:'XD Linear',
     weatherSealed:true, ois:true, oisStops:null, year:2026, discontinued:false,
     imageUrl:null,
-    prices:{USD:4299,AUD:6899,EUR:4999,GBP:4399,JPY:726000,CAD:5599,SGD:5699},
+    prices:{USD:4299,AUD:null,EUR:4999,GBP:4399,JPY:726000,CAD:null,SGD:5699},
+    priceIncomplete:true,
     specSources: [{ url:'https://electronics.sony.com/imaging/lenses/all-e-mount/p/sel100400mc', tier:'T1', title:'Sony Electronics (US) - FE 100-400mm F4.5 GM OSS specifications', note:'Minimum focus distance 0.64-1.5 m; 0.25x; 28 elements / 20 groups (incl. one filter), 11 blades, f/32, 95mm front filter (40.5mm drop-in), 119.8 x 328 mm, 1840 g, XD Linear Motor, Optical SteadyShot. minFocusDist corrected 640 -> 64 cm (was stored 10x too large); the other fields were already correct.', date:'2026-11-07' },
       { url:'https://www.the-digital-picture.com/News/Sony-Announces-FE-100-400mm-F4-5-GM-OSS-GM-Lens', tier:'NEWS', title:'The-Digital-Picture - Sony Announces FE 100-400mm F4.5 GM OSS', note:'Announced May 2026 (year confirmed); dust and moisture resistant design (the US spec table does not list sealing).', date:'2026-11-07' }],
     priceSource: [
@@ -1711,7 +1742,8 @@ const LENSES = {
     elements:15, groups:10, blades:9, afType:'Linear',
     weatherSealed:true, ois:true, oisStops:null, year:2026, discontinued:false,
     imageUrl:null,
-    prices:{USD:849,AUD:1399,EUR:899,GBP:799,JPY:139700,CAD:1080,SGD:1099},
+    prices:{USD:849,AUD:null,EUR:899,GBP:799,JPY:139700,CAD:null,SGD:1099},
+    priceIncomplete:true,
     specSources: [{ url:'https://electronics.sony.com/imaging/lenses/all-e-mount/p/sel100400', tier:'T1', title:'Sony Electronics (US) - FE 100-400mm F5.6-8 OSS specifications', note:'Minimum Focus Distance 1.13 m (W) - 0.86 m (T); 0.41x; 15 elements / 10 groups, 9 blades, f/32-45, 67mm filter, 78.2 x 164.5 mm, 654 g, linear motor, Optical SteadyShot, dust and moisture resistant design. minFocusDist corrected 860 -> 86 cm (was stored 10x too large); the other fields were already correct.', date:'2026-11-07' }],
     priceSource: [
       { url:'https://electronics.sony.com/imaging/lenses/all-e-mount/p/sel100400', tier:'T1', title:'Sony Electronics (US) store', note:'$849.99 (read 2026-11-07); USD 850 -> 849 to match the .99 convention used for Sony prices. AUD/CAD not re-checked here.', date:'2026-11-07' },
@@ -1733,7 +1765,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2017, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Sony_FE_12-24_zoom_lens.jpg/500px-Sony_FE_12-24_zoom_lens.jpg',
     imageCredit:{author:"A.Savin", licence:"FAL", licenceUrl:"http://artlibre.org/licence/lal/en", source:"https://commons.wikimedia.org/wiki/File:Sony_FE_12-24_zoom_lens.jpg"},
-    prices:{USD:2299,AUD:2699,EUR:1349,GBP:1299,JPY:272800,CAD:2299,SGD:2499},
+    prices:{USD:2299,AUD:null,EUR:1349,GBP:1299,JPY:272800,CAD:2299,SGD:2499},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sony.ca/en/imaging/lenses/all-e-mount/p/sel1224g', tier:'T1', title:'Sony Canada store - FE 12-24mm F4 G', note:'CAD 2199 -> 2299: Sony Canada list price $2,299.99, no sale price set.', date:'2026-11-07' },
       { url:'https://electronics.sony.com/imaging/lenses/full-frame-e-mount/p/sel1224g', tier:'T1', title:'Sony Electronics store listing', note:'USD $1698 -> $2299: Sony US product page states "MSRP is listed as $2,299.99" for SEL1224G (raised from the $1,699 launch price); the page resolves again. Regional prices not re-checked. Read 2026-10-11', date:'2026-10-11' },
@@ -1775,7 +1808,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2022, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Sony_FE_PZ_16-35mm_F4_G_-_by_Henry_S%C3%B6derlund_%2852131354813%29.jpg/500px-Sony_FE_PZ_16-35mm_F4_G_-_by_Henry_S%C3%B6derlund_%2852131354813%29.jpg',
     imageCredit:{author:"Henry Söderlund from Helsinki, Finland", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Sony_FE_PZ_16-35mm_F4_G_-_by_Henry_S%C3%B6derlund_(52131354813).jpg"},
-    prices:{USD:1298,AUD:1899,EUR:1129,GBP:1299,JPY:185900,CAD:1549,SGD:1789},
+    prices:{USD:1298,AUD:null,EUR:1129,GBP:1299,JPY:185900,CAD:null,SGD:1789},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sony.co.uk/store/product/selp1635g.syx/FE-PZ-16-35mm-F4-G', tier:'T1', title:'Sony UK store', note:'GBP 1299: Sony UK store regular (base) price, not the promotional price', date:'2026-11-21' },
       { url:'https://www.sony.de/store/product/selp1635g.syx/FE-PZ-16-35mm-F4-G', tier:'T1', title:'Sony Germany store', note:'EUR 1129: Sony Germany store regular price, not the promotional price', date:'2026-11-21' },
@@ -1796,7 +1830,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2023, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Sony_FE_20-70mm_F4_G_-_by_Henry_S%C3%B6derlund_%2852736173346%29.jpg/500px-Sony_FE_20-70mm_F4_G_-_by_Henry_S%C3%B6derlund_%2852736173346%29.jpg',
     imageCredit:{author:"Henry Söderlund from Helsinki, Finland", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Sony_FE_20-70mm_F4_G_-_by_Henry_S%C3%B6derlund_(52736173346).jpg"},
-    prices:{USD:1198,AUD:1699,EUR:1134,GBP:1233,JPY:191400,CAD:1399,SGD:1689},
+    prices:{USD:1198,AUD:null,EUR:1134,GBP:1233,JPY:191400,CAD:null,SGD:1689},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sony.co.uk/store/product/sel2070g.syx/FE-20-70mm-F4-G', tier:'T1', title:'Sony UK store', note:'GBP 1233: Sony UK store regular (base) price, not the promotional price', date:'2026-11-21' },
       { url:'https://www.sony.de/store/product/sel2070g.syx/FE-20-70mm-F4-G', tier:'T1', title:'Sony Germany store', note:'EUR 1134: Sony Germany store regular price, not the promotional price', date:'2026-11-21' },
@@ -1837,7 +1872,8 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:null, year:2017, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Sony_a7_III_Full-Frame_Mirror_less_camera_with_Sony_-_FE_24-105mm_F4_G_OSS_lens_01.jpg/500px-Sony_a7_III_Full-Frame_Mirror_less_camera_with_Sony_-_FE_24-105mm_F4_G_OSS_lens_01.jpg',
     imageCredit:{author:"Amitabha Gupta", licence:"CC BY 4.0", licenceUrl:"https://creativecommons.org/licenses/by/4.0", source:"https://commons.wikimedia.org/wiki/File:Sony_a7_III_Full-Frame_Mirror_less_camera_with_Sony_-_FE_24-105mm_F4_G_OSS_lens_01.jpg"},
-    prices:{USD:1399,AUD:1999,EUR:879,GBP:929,JPY:170500,CAD:1699,SGD:1989},
+    prices:{USD:1399,AUD:null,EUR:879,GBP:929,JPY:170500,CAD:null,SGD:1989},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://electronics.sony.com/imaging/lenses/all-e-mount/p/sel24105g-2', tier:'T1', title:'Sony Electronics store listing', note:'USD $1398 -> $1399: still sold by Sony US under the new SKU page sel24105g-2 at $1,399.99, not on sale (the old sel24105g page 404s, which is why PR #71 flagged it as possibly discontinued). Sony UK also still sells it (GBP 929); Sony Australia no longer lists it, so AUD is left as before. Read 2026-10-11', date:'2026-10-11' },
       { url:'https://www.sony.co.uk/store/product/sel24105g.syx/FE-24-105mm-F4-G-OSS-Lens', tier:'T1', title:'Sony UK store', note:'GBP 929: Sony UK store regular (base) price, not the promotional price', date:'2026-11-21' },
@@ -1914,7 +1950,8 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:null, year:2019, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/f/fb/Sony_SEL200600G_sample_at_Taipei_101_Store%2C_Sony_Taiwan_20230108.jpg',
     imageCredit:{author:"Solomon203", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Sony_SEL200600G_sample_at_Taipei_101_Store,_Sony_Taiwan_20230108.jpg"},
-    prices:{USD:2098,AUD:3099,EUR:1499,GBP:1599,JPY:301400,CAD:2599,SGD:2749},
+    prices:{USD:2098,AUD:null,EUR:1499,GBP:1599,JPY:301400,CAD:null,SGD:2749},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sony.co.uk/store/product/sel200600g.syx/FE-200-600mm-F5-6-6-3-G-OSS', tier:'T1', title:'Sony UK store', note:'GBP 1599: Sony UK store regular (base) price, not the promotional price', date:'2026-11-21' },
       { url:'https://www.sony.de/store/product/sel200600g.syx/FE-200-600mm-F5-6-6-3-G-OSS', tier:'T1', title:'Sony Germany store', note:'EUR 1499: Sony Germany store regular price, not the promotional price', date:'2026-11-21' },
@@ -2004,7 +2041,7 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2020, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Sony_A7C_with_Sony_FE_28-60mm_F4-5.6_-_by_Henry_S%C3%B6derlund_%2850558516523%29.jpg/500px-Sony_A7C_with_Sony_FE_28-60mm_F4-5.6_-_by_Henry_S%C3%B6derlund_%2850558516523%29.jpg',
     imageCredit:{author:"Henry Söderlund from Helsinki, Finland", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Sony_A7C_with_Sony_FE_28-60mm_F4-5.6_-_by_Henry_S%C3%B6derlund_(50558516523).jpg"},
-    prices:{USD:498,AUD:799,EUR:399,GBP:449,JPY:52800,CAD:649,SGD:null},
+    prices:{USD:498,AUD:null,EUR:399,GBP:449,JPY:52800,CAD:null,SGD:null},
     priceSource: [
       { url:'https://www.sony.co.uk/store/product/sel2860.syx/FE-28-60mm-F4-5-6', tier:'T1', title:'Sony UK store', note:'GBP 449: Sony UK store regular (base) price, not the promotional price', date:'2026-11-21' },
       { url:'https://www.sony.de/store/product/sel2860.syx/FE-28-60mm-F4-5-6', tier:'T1', title:'Sony Germany store', note:'EUR 399: Sony Germany store regular price, not the promotional price', date:'2026-11-21' },
@@ -2115,7 +2152,8 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2013, discontinued:false,
     imageUrl:'https://cdn.cs.1worldsync.com/syndication/feeds/sony/inline-content/D0/197545EC37831E547AA7E1D47A329884E15C2A95_5C12366EAE0051B6FD91362FBD4B6297FMTPNGALPHASCL1_w_400_hero.jpg',
     imageSource: { url:'https://electronics.sony.com/imaging/lenses/aps-c-e-mount/p/sel20f28b', tier:'T1', note:'official Sony US shop product hero image, alt "E 20 mm F2.8"; productUrl redirects here from the older sel20f28 slug (Sony renamed the SKU page to SEL20F28B, same product/name)', date:'2026-08-17' },
-    prices:{USD:379,AUD:549,EUR:329,GBP:265,JPY:38500,CAD:449,SGD:359},
+    prices:{USD:379,AUD:null,EUR:329,GBP:265,JPY:38500,CAD:null,SGD:359},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://electronics.sony.com/imaging/lenses/aps-c-e-mount/p/sel20f28b', tier:'T1', title:'Sony Electronics store listing', note:'USD $348 -> $379: still sold by Sony US at $379.99, not on sale, under the SKU page sel20f28b (the old sel20f28 slug no longer resolves to a product, which is why PR #71 flagged it as possibly discontinued). Regional prices not re-checked. Read 2026-10-11', date:'2026-10-11' },
       { url:'https://www.sony.co.uk/store/product/sel20f28.ae/E-20mm-F2-8', tier:'T1', title:'Sony UK store', note:'GBP 265: Sony UK store regular (base) price, not the promotional price', date:'2026-11-21' },
@@ -2185,7 +2223,8 @@ const LENSES = {
     weatherSealed:false, ois:true, oisStops:null, year:2011, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Sony_E_50mm_F1.8_OSS.jpg/500px-Sony_E_50mm_F1.8_OSS.jpg',
     imageCredit:{author:"Tiia Monto", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Sony_E_50mm_F1.8_OSS.jpg"},
-    prices:{USD:448,AUD:549,EUR:279,GBP:249,JPY:39600,CAD:399,SGD:459},
+    prices:{USD:448,AUD:null,EUR:279,GBP:249,JPY:39600,CAD:399,SGD:459},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sony.ca/en/imaging/lenses/all-e-mount/p/sel50f18', tier:'T1', title:'Sony Canada store - E 50mm F1.8 OSS', note:'CAD 449 -> 399: Sony Canada list price $399.99, no sale price set.', date:'2026-11-07' },
       { url:'https://www.sony.co.uk/store/product/sel50f18b.ae/E-50mm-F1-8-OSS', tier:'T1', title:'Sony UK store', note:'GBP 249: Sony UK store regular (base) price, not the promotional price', date:'2026-11-21' },
@@ -2207,7 +2246,7 @@ const LENSES = {
     weatherSealed:false, ois:true, oisStops:null, year:2012, discontinued:true,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Sony_E_10-18mm_F4_OSS_%28bottom%29.jpg/500px-Sony_E_10-18mm_F4_OSS_%28bottom%29.jpg',
     imageCredit:{author:"Benlisquare", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Sony_E_10-18mm_F4_OSS_(bottom).jpg"},
-    prices:{USD:848,AUD:1349,EUR:null,GBP:null,JPY:null,CAD:1099,SGD:null},
+    prices:{USD:848,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
     specSources:[
       { url:'https://www.sony.jp/ichigan/products/SEL1018/', tier:'T1', title:'Sony Japan: E 10-18mm F4 OSS', note:'status: Sony Japan marks SEL1018 生産完了 (production ended) and its Sony Store says sales have ended; the product page is also gone from the Sony US, UK and Australia sites. Read 2026-10-11', date:'2026-10-11' },
     ],
@@ -2225,7 +2264,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2022, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Sony_E_10-20mm_F4_PZ_G_-_by_Henry_S%C3%B6derlund_%2852177409524%29.jpg/500px-Sony_E_10-20mm_F4_PZ_G_-_by_Henry_S%C3%B6derlund_%2852177409524%29.jpg',
     imageCredit:{author:"Henry Söderlund from Helsinki, Finland", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Sony_E_10-20mm_F4_PZ_G_-_by_Henry_S%C3%B6derlund_(52177409524).jpg"},
-    prices:{USD:948,AUD:1199,EUR:599,GBP:686,JPY:102300,CAD:949,SGD:1119},
+    prices:{USD:948,AUD:null,EUR:599,GBP:686,JPY:102300,CAD:949,SGD:1119},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sony.ca/en/imaging/lenses/all-e-mount/p/selp1020g', tier:'T1', title:'Sony Canada store - E PZ 10-20mm F4 G', note:'CAD 949 confirmed: Sony Canada list price $949.99; on sale at $849.99 (not used).', date:'2026-11-07' },
       { url:'https://www.sony.co.uk/store/product/selp1020g.syx/E-PZ-10-20mm-F4-G', tier:'T1', title:'Sony UK store', note:'GBP 686: Sony UK store regular (base) price, not the promotional price', date:'2026-11-21' },
@@ -2260,7 +2300,8 @@ const LENSES = {
     elements:9, groups:8, blades:7, afType:'Linear',
     weatherSealed:false, ois:true, oisStops:null, year:2024, discontinued:false,
     imageUrl:null,
-    prices:{USD:349,AUD:549,EUR:329,GBP:274,JPY:35300,CAD:449,SGD:449},
+    prices:{USD:349,AUD:null,EUR:329,GBP:274,JPY:35300,CAD:null,SGD:449},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sony.co.uk/store/product/selp16502b.syx/E-PZ-16-50mm-F3-5-5-6-OSS-II', tier:'T1', title:'Sony UK store', note:'GBP 274: Sony UK store regular (base) price, not the promotional price', date:'2026-11-21' },
       { url:'https://www.sony.com.sg/electronics/camera-lenses/selp16502', tier:'T1', title:'Sony Singapore store', note:'SGD 449: Sony Singapore "Original Price"', date:'2026-11-20' },
@@ -2282,7 +2323,8 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2019, discontinued:false,
     imageUrl:'https://cdn.cs.1worldsync.com/syndication/feeds/sony/inline-content/6A/DD3EE0A3771F14AA0A0DB1B41515A273A908D492_C4CD155B3984159AC8050FD24AEF8281FMTPNGALPHASCL1_gallery.jpg',
     imageSource: { url:'https://electronics.sony.com/imaging/lenses/aps-c-e-mount/p/sel1655g', tier:'T1', note:'official Sony US shop product gallery slide, alt "slide 1 of 3...e 16–55mm f2.8 g"', date:'2026-08-17' },
-    prices:{USD:1698,AUD:2199,EUR:849,GBP:1049,JPY:162800,CAD:1449,SGD:1839},
+    prices:{USD:1698,AUD:null,EUR:849,GBP:1049,JPY:162800,CAD:1449,SGD:1839},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sony.ca/en/imaging/lenses/all-e-mount/p/sel1655g', tier:'T1', title:'Sony Canada store - E 16-55mm F2.8 G', note:'CAD 1799 -> 1449: Sony Canada list price $1,449.99; on sale at $1,249.99 (not used).', date:'2026-11-07' },
       { url:'https://www.sony.co.uk/store/product/sel1655g.syx/E-16-55mm-F2-8-G', tier:'T1', title:'Sony UK store', note:'GBP 1049: Sony UK store regular (base) price, not the promotional price', date:'2026-11-21' },
@@ -2729,7 +2771,8 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2022, discontinued:false,
     imageUrl:'https://www.sigma-global.com/lenses/c022_20_2_product_img01.png',
     asin:'B09RY58YVS',
-    prices:{USD:769,AUD:1199,EUR:899,GBP:699,JPY:108000,CAD:999,SGD:1099},
+    prices:{USD:769,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sigmaphoto.com/20mm-f2-dg-dn-c', tier:'T1', title:'Sigma America store', note:'USD 769: Sigma America store price for the Sony E option, no sale shown', date:'2026-11-23' },
     ],
@@ -2746,7 +2789,8 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2021, discontinued:false,
     imageUrl:'https://www.sigma-global.com/lenses/c021_24_2_product_img01.png',
     asin:'B09FRVTZG6',
-    prices:{USD:719,AUD:1099,EUR:799,GBP:599,JPY:92000,CAD:899,SGD:999},
+    prices:{USD:719,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sigmaphoto.com/24mm-f2-dg-dn-c', tier:'T1', title:'Sigma America store', note:'USD 719: Sigma America store price for the Sony E option, no sale shown', date:'2026-11-23' },
     ],
@@ -2763,7 +2807,8 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2020, discontinued:false,
     imageUrl:'https://www.sigma-global.com/lenses/c020_35_2_product_img01.png',
     asin:'B08QH5LD33',
-    prices:{USD:719,AUD:1099,EUR:799,GBP:599,JPY:86000,CAD:899,SGD:999},
+    prices:{USD:719,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sigmaphoto.com/35mm-f2-dg-dn-c', tier:'T1', title:'Sigma America store', note:'USD 719: Sigma America store price for the Sony E option, no sale shown', date:'2026-11-23' },
     ],
@@ -2780,7 +2825,8 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2020, discontinued:false,
     imageUrl:'https://www.sigma-global.com/lenses/c020_65_2_product_img01.png',
     asin:'B08QH13YYC',
-    prices:{USD:769,AUD:1199,EUR:899,GBP:699,JPY:92000,CAD:999,SGD:1099},
+    prices:{USD:769,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sigmaphoto.com/65mm-f2-dg-dn-c', tier:'T1', title:'Sigma America store', note:'USD 769: Sigma America store price for the Sony E option, no sale shown', date:'2026-11-23' },
     ],
@@ -2798,7 +2844,8 @@ const LENSES = {
     imageUrl:'https://www.sigma-global.com/lenses/images/c021_90_28_product_img01.png',
     imageSource: { url:'https://www.sigma-global.com/en/lenses/c021_90_28/', tier:'T1', note:'official Sigma Global product page; barrel explicitly reads "90mm 1:2.8 DG DN" and "SIGMA"; page lists both L-Mount and Sony E-mount as available', date:'2026-08-17' },
     asin:'B09FRQDFQF',
-    prices:{USD:719,AUD:1099,EUR:799,GBP:599,JPY:92000,CAD:899,SGD:999},
+    prices:{USD:719,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     productUrl:'https://www.sigma-global.com/en/lenses/c021_90_28/',
   },
 
@@ -7832,7 +7879,8 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2023, discontinued:false,
     imageUrl:'https://www.sigma-global.com/lenses/c023_17_4_product_img01.png',
     asin:'B0BZWN38MN',
-    prices:{USD:659,AUD:999,EUR:799,GBP:599,JPY:97000,CAD:899,SGD:999},
+    prices:{USD:659,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sigmaphoto.com/17mm-f4-dg-dn-c', tier:'T1', title:'Sigma America store', note:'USD 659: Sigma America store price for the Sony E option, no sale shown', date:'2026-11-23' },
     ],
@@ -7849,7 +7897,8 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2019, discontinued:false,
     imageUrl:'https://www.sigma-global.com/lenses/c019_45_28_product_img01.png',
     asin:'B07V592WZK',
-    prices:{USD:619,AUD:999,EUR:699,GBP:599,JPY:70000,CAD:799,SGD:899},
+    prices:{USD:619,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sigmaphoto.com/45mm-f2-8-dg-dn-c', tier:'T1', title:'Sigma America store', note:'USD 619: Sigma America store price for the Sony E option, no sale shown', date:'2026-11-23' },
     ],
@@ -7866,7 +7915,8 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2023, discontinued:false,
     imageUrl:'https://www.sigma-global.com/lenses/c023_50_2_product_img01.png',
     asin:null,
-    prices:{USD:719,AUD:1099,EUR:799,GBP:599,JPY:106000,CAD:949,SGD:999},
+    prices:{USD:719,AUD:null,EUR:null,GBP:null,JPY:null,CAD:949,SGD:null},
+    priceIncomplete:true,
     priceSource: [
       { url:'https://www.sigmacanada.ca/products/50mm-f2-dg-dn-contemporary', tier:'T1', title:'Sigma Canada store', note:'CAD 949: Sigma Canada store regular price for the Sony E-Mount variant (on sale at 499.95, not used); replaces an earlier uncited figure of 899', date:'2026-11-21' },
     ],

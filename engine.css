@@ -632,6 +632,25 @@ button.cam-image-wrap--empty:hover { border-color: var(--col-accent, var(--accen
   text-align: center;
 }
 
+/* No price published in the selected currency: muted text like other missing
+   data, with the US figure as a small line under it. */
+.slot-price--blank {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--text-secondary);
+}
+.price-us {
+  display: block;
+  font-size: 10px;
+  line-height: 1.3;
+  color: var(--text-secondary);
+  opacity: 0.85;
+}
+.price-blank { color: var(--text-secondary); }
+.slot-price.discontinued .price-us { display: inline; margin-left: 4px; }
+
 /* Pill buttons: accent/0.18 fill + accent text (handoff badge treatment);
    hover inverts to a solid accent with dark text. */
 .slot-link {

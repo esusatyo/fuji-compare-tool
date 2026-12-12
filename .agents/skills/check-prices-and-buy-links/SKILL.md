@@ -107,8 +107,7 @@ so they stay in lockstep.
 - **USD = the current US list price** (RRP/MSRP). This dataset tracks the *list*
   price, **not** transient street/sale prices. Use the official store or B&H
   "list price", not Canon Price Watch / CamelCamelCamel street figures.
-- **Non-USD** values are approximate, derived from USD by regional ratios
-  (see `scripts/compute-prices.js`) **unless a real local RRP is confirmed**
+- **Non-USD** values: only a confirmed, cited local price. Owner rule 2026-12-12: regional prices are never estimated from USD; a currency with no cited maker or shop price stays `null` and the item carries `priceIncomplete: true` (`scripts/compute-prices.js` was removed).
   (see step 2 for how to catch these opportunistically without a dedicated
   per-currency pass).
 - US tariff-driven price changes are **US-only** — change `USD` and leave the
@@ -218,9 +217,8 @@ so they stay in lockstep.
      launch at the exact same price point). Before editing, confirm the
      match is unique to your target; if not, widen the edit to include a
      line that is unique to it (e.g. `name:` or `asin:`).
-   - For a brand-new model where only USD is known, you may run
-     `node scripts/compute-prices.js <brand>` or hand-fill ratio-derived
-     non-USD figures following neighbouring magnitudes. Note what's derived.
+   - For a brand-new model where only USD is known, leave the other currencies
+     `null` with `priceIncomplete: true`; never fill them by ratio.
 
 5. **Update tests if needed.** The data tests assert *shape*, not specific price
    values, so routine price edits don't require test changes. Add/adjust a test
