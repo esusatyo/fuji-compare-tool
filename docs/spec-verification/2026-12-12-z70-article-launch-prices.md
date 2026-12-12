@@ -20,7 +20,7 @@ X-T5 GBP; a year was not). Read 2026-12-12.
 | EOS R7 | `launchPrices.CAD` | 1999 | canon.ca press release 2022-05-24, "$1,999.99 CAD" |
 | EOS R7 | `launchPrices.GBP` | 1349 | Canon UK store, archive 20220817020217 (about 2 months after sale), £1,349.99 |
 | EOS R7 | `launchPrices.JPY` | 197780 | Canon Online Shop Japan, archive 20220524042226 (announcement day), 197,780円 incl. tax |
-| EOS R7 | `launchPrices.SGD` | 2049 | shop.sg.canon archive 20220706103729 ($2,049.00) and sg.canon archive 20220818083413 ("RRP SGD 2,049.00") |
+| EOS R7 | `launchPrices.SGD` | 2049 | shop.sg.canon archive 20220706103729 ($2,049.00). A second citation, the sg.canon product page, was dropped on review: its archive link serves a 2022-12-05 capture, not the 2022-08-18 first stated |
 | Z70 | `prices.SGD` (pre-release, so `prices`, not `launchPrices`) | 2999 | nikon.com.sg/z70-body, "Z70 BODY ONLY" SGD 2,999.00, read 2026-12-12 (empty on 2026-12-10) |
 
 Whole-dollar rule as for the Z50 II: $3,999.95 stores 3999, $1,999.99 stores 1999, £1,349.99 stores 1349.

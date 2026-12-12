@@ -229,9 +229,9 @@ ${k.table(['Spec', 'Z70', 'Canon EOS R7', 'Fujifilm X-T6', 'Fujifilm X-H2S'], [
 <h2>What do the Z70 reviews agree on?</h2>
 <p>These points came up more than once, good and bad.</p>
 ${k.table(['Verdict', '<span class="gcol-main">What they found</span>', 'Who says so'], [
-      ['Great detail', `Lots of room to crop. ${link('sp')} wants side-by-side tests first.`, who(SAID.detail)],
+      ['Great detail', `Excellent detail, and ${REVIEWS.pp[0]} and ${REVIEWS.pt[0]} see lots of room to crop. ${link('sp')} wants side-by-side tests first.`, who(SAID.detail)],
       ['Handles like a bigger Nikon', 'Deep grip, good controls.', who(SAID.handling)],
-      ['Capable autofocus', 'Subject detection works well. Reliability is debated below.', who(SAID.autofocus)],
+      ['Capable autofocus', `Subject detection works well. Reliability is debated below. ${REVIEWS.phb[0]} tried it for about an hour.`, who(SAID.autofocus)],
       ['Strong for video', `${video(z70)}, plus 4K from the full sensor width.`, who(SAID.video)],
       ['Fastest modes are JPEG only', 'So is pre-capture.', who(SAID.jpegOnly)],
       ['Rolling shutter in stills', 'The electronic shutter can skew fast-moving shots. Steve Perry saw only a little.', who(SAID.rolling)],
