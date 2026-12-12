@@ -1,23 +1,27 @@
 {
   "": {
-    "hash": "3eb2f19d506af9dd",
-    "lastmod": "2026-12-11"
+    "hash": "350f418b075f52f1",
+    "lastmod": "2026-12-12"
   },
   "about": {
-    "hash": "c2573790f897d369",
-    "lastmod": "2026-12-11"
+    "hash": "47310f599c8f3275",
+    "lastmod": "2026-12-12"
   },
   "articles/": {
-    "hash": "fe5a840c8775ddff",
-    "lastmod": "2026-12-11"
+    "hash": "c580311785b9d3aa",
+    "lastmod": "2026-12-12"
   },
   "articles/camera-specs-we-got-wrong-2026": {
-    "hash": "5ac151016763ee70",
-    "lastmod": "2026-12-11"
+    "hash": "4ca4d9202e63369b",
+    "lastmod": "2026-12-12"
   },
   "articles/fujifilm-x-t6-vs-x-t5-reviews-2026": {
     "hash": "3c2146f9afc941cb",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
+  },
+  "articles/small-site-vs-spec-databases-2026": {
+    "hash": "54564c1d5578775e",
+    "lastmod": "2026-12-12"
   },
   "cameras/": {
     "hash": "18b00d64804ae041",
@@ -25,7 +29,7 @@
   },
   "cameras/cheapest-full-frame": {
     "hash": "2540127ee4342336",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "cameras/fixed-lens-compacts": {
     "hash": "e25651421c413e93",
@@ -33,19 +37,19 @@
   },
   "cameras/highest-resolution": {
     "hash": "2104c49fb4c0a119",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "cameras/lightest-aps-c": {
     "hash": "ecee3646946bf882",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "cameras/lightest-full-frame": {
     "hash": "fa4a28699c7ece76",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "cameras/weather-sealed-under-1500": {
     "hash": "8d352b787837b80a",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "canon/": {
     "hash": "b9eaf8fdc4684207",
@@ -53,91 +57,91 @@
   },
   "canon/size/eos-r1-vs-eos-r3": {
     "hash": "009ff30b444d4b5b",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "canon/size/eos-r5-ii-vs-eos-r5": {
     "hash": "b7964d9089a7cc0d",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "canon/size/eos-r50-vs-eos-r100": {
     "hash": "cb3b3fbae65d43ed",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "canon/size/eos-r50v-vs-eos-r10": {
     "hash": "3d65856dc3e768cb",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "canon/size/eos-r50v-vs-eos-r50": {
     "hash": "44cc24d05e5db6d9",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "canon/size/eos-r6-iii-vs-eos-r5": {
     "hash": "2161bcabdfbcd93f",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "canon/size/eos-r6-iii-vs-eos-r5c": {
     "hash": "e6bcc95a3776197f",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "canon/size/eos-r6-iii-vs-eos-r6-ii": {
     "hash": "33f2225fa818b421",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "canon/size/eos-r6-v-vs-eos-r6-iii": {
     "hash": "5b3a89191960338b",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "canon/size/eos-r8-ii-vs-eos-r8": {
     "hash": "47de646f4bbf9323",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "canon/size/eos-r8-vs-eos-r10": {
     "hash": "c91ba9da15f01e1f",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "canon/vs/eos-r1-vs-eos-r3": {
     "hash": "90acc606416e0b85",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "canon/vs/eos-r5-ii-vs-eos-r5": {
     "hash": "d3ca091eadd1c259",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "canon/vs/eos-r50-vs-eos-r100": {
     "hash": "4f680d0855ed88fe",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "canon/vs/eos-r50v-vs-eos-r10": {
     "hash": "23917952c3fdea36",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "canon/vs/eos-r50v-vs-eos-r50": {
     "hash": "13743468a62e9bc4",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "canon/vs/eos-r6-iii-vs-eos-r5": {
     "hash": "b667c75ffb71ef75",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "canon/vs/eos-r6-iii-vs-eos-r5c": {
     "hash": "3c3381d76460e76a",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "canon/vs/eos-r6-iii-vs-eos-r6-ii": {
     "hash": "a40459402e3a741e",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "canon/vs/eos-r6-v-vs-eos-r6-iii": {
     "hash": "01ccac3238975e28",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "canon/vs/eos-r8-ii-vs-eos-r8": {
     "hash": "ad6b3ec6ab41ba79",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "canon/vs/eos-r8-vs-eos-r10": {
     "hash": "0010f73d1f305fc6",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "compare/": {
     "hash": "9454c9d91a221336",
@@ -149,55 +153,55 @@
   },
   "fujifilm/size/x-e5-vs-x100vi": {
     "hash": "0d0485c7aba60d0a",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "fujifilm/size/x-t30iii-vs-x-t30ii": {
     "hash": "e953ef0d31d1030b",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "fujifilm/size/x-t5-vs-x-t4": {
     "hash": "67435a9baf7e4aa5",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "fujifilm/size/x-t50-vs-x100v": {
     "hash": "f869acf7eaf77015",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "fujifilm/size/x-t6-vs-x-t5": {
-    "hash": "112f089222fbac93",
-    "lastmod": "2026-12-11"
+    "hash": "59f4ab847009b7ed",
+    "lastmod": "2026-12-12"
   },
   "fujifilm/vs/x-e5-vs-x100vi": {
     "hash": "21e452246747cc25",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "fujifilm/vs/x-t30iii-vs-x-t30ii": {
     "hash": "bbe35a05c4299b09",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "fujifilm/vs/x-t5-vs-x-t4": {
     "hash": "ded74f449cdcd1fb",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "fujifilm/vs/x-t50-vs-x100v": {
     "hash": "02017daf254cfd62",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "fujifilm/vs/x-t6-vs-x-t5": {
-    "hash": "de5c9e36b2535ae0",
-    "lastmod": "2026-12-11"
+    "hash": "241ebe991f56020d",
+    "lastmod": "2026-12-12"
   },
   "guides/": {
     "hash": "4ee32d33bd92ab79",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "guides/lightest-aps-c-cameras": {
     "hash": "ab6d78236cad67c1",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "guides/lightest-aps-c-zoom-lenses": {
     "hash": "a6e5d5035bb481a3",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "kit/": {
     "hash": "fae5948048e80e88",
@@ -211,41 +215,45 @@
     "hash": "a97fee116536cd36",
     "lastmod": "2026-12-12"
   },
+  "methodology": {
+    "hash": "5c40eeb43609fb01",
+    "lastmod": "2026-12-12"
+  },
   "mount/": {
     "hash": "c7cb6745624c13a8",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "mount/e-mount": {
     "hash": "d62d226c460d0a37",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "mount/g-mount": {
     "hash": "b5094e59bb120b80",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "mount/l-mount": {
     "hash": "43ecc1f017bf0406",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "mount/m-mount": {
     "hash": "4788f9ead9b212ed",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "mount/micro-four-thirds-mount": {
     "hash": "9eb92794eb0e68cf",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "mount/rf-mount": {
     "hash": "d94dc653f958e2ca",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "mount/x-mount": {
     "hash": "ee1bb0d7367c3c01",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "mount/z-mount": {
     "hash": "9523438acea8ee7f",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "nikon/": {
     "hash": "7b3af310b3320ba4",
@@ -253,19 +261,19 @@
   },
   "nikon/size/z5-ii-vs-z5": {
     "hash": "b1901b4b28b71fb1",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "nikon/size/zr-vs-z5-ii": {
     "hash": "f68e76516026bfa2",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "nikon/vs/z5-ii-vs-z5": {
     "hash": "02c20c618286b92d",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "nikon/vs/zr-vs-z5-ii": {
     "hash": "56f9fa3c0850d2ed",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "olympus/": {
     "hash": "026304b6030acc99",
@@ -273,19 +281,19 @@
   },
   "olympus/size/om-3-vs-om-1": {
     "hash": "67a20ef4aa388376",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "olympus/size/om-5-ii-vs-om-5": {
     "hash": "7b63ee0c771b52c1",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "olympus/vs/om-3-vs-om-1": {
     "hash": "ad6ba9174c2b3eb2",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "olympus/vs/om-5-ii-vs-om-5": {
     "hash": "a41f25ac68ef09b8",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/": {
     "hash": "c783e622883c3db2",
@@ -293,111 +301,111 @@
   },
   "panasonic/size/g9-ii-vs-g9": {
     "hash": "848c6b47ae09a478",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/size/g97-vs-g95": {
     "hash": "eabfb1dd81c238dd",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/size/gh7-vs-gh6": {
     "hash": "2d2afb3623aaef3d",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/size/l10-vs-s9": {
     "hash": "83ae9df5ed150dda",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/size/s1-ii-vs-s1": {
     "hash": "2528feff974ad718",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/size/s1-ii-vs-s1h": {
     "hash": "595194797d465c84",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/size/s1r-ii-vs-s1-ii": {
     "hash": "11b313eb7bccfc31",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/size/s1r-ii-vs-s1h": {
     "hash": "5fa44a0e33b64587",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/size/s1r-ii-vs-s1r": {
     "hash": "b483bd07319df929",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/size/s5-iix-vs-s5-ii": {
     "hash": "95923472d42f4677",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/size/s9-vs-g100d": {
     "hash": "4979dfa5394d2b65",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/size/s9-vs-g9-ii": {
     "hash": "0212345c29619ee6",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/size/s9-vs-s5": {
     "hash": "25e7f47dd0185fff",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/vs/g9-ii-vs-g9": {
     "hash": "c433b1714c7a9ada",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/vs/g97-vs-g95": {
     "hash": "0121c6b05841d4b0",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/vs/gh7-vs-gh6": {
     "hash": "e9d6dc2042c75bda",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/vs/l10-vs-s9": {
     "hash": "7503c258223552c4",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/vs/s1-ii-vs-s1": {
     "hash": "35dd9ae165d269e4",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/vs/s1-ii-vs-s1h": {
     "hash": "4914d50fc1b7ece4",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/vs/s1r-ii-vs-s1-ii": {
     "hash": "ad1b3e7a4bbf9e9e",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/vs/s1r-ii-vs-s1h": {
     "hash": "86befbff1278a605",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/vs/s1r-ii-vs-s1r": {
     "hash": "ea9a70427f0d1381",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/vs/s5-iix-vs-s5-ii": {
     "hash": "bfd1cf36298a4a27",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/vs/s9-vs-g100d": {
     "hash": "ba8735cab7cd2c34",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/vs/s9-vs-g9-ii": {
     "hash": "939b9aa80b9f2112",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "panasonic/vs/s9-vs-s5": {
     "hash": "e4f93c42a06df31d",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "privacy": {
-    "hash": "3923305d7c672827",
-    "lastmod": "2026-12-11"
+    "hash": "754b520fdb75cad0",
+    "lastmod": "2026-12-12"
   },
   "sigma/": {
     "hash": "7178b160e2bc8f8a",
@@ -409,95 +417,95 @@
   },
   "size/canon-eos-r10-vs-sony-a6400": {
     "hash": "15853de6c3e9f152",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "size/canon-eos-r5-ii-vs-sony-a7r-v": {
     "hash": "4fecbe81893c4bad",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "size/fujifilm-x-e5-vs-nikon-zf": {
     "hash": "1dea63bad30cac6f",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "size/fujifilm-x-m5-vs-canon-eos-r50": {
     "hash": "bdd7ec6c77b89d33",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "size/fujifilm-x-s20-vs-canon-eos-r10": {
     "hash": "8ea81024668960e3",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "size/fujifilm-x-t50-vs-nikon-zfc": {
     "hash": "167ad28131723930",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "size/fujifilm-x-t50-vs-sony-a6700": {
     "hash": "ec3f27fd81e472e4",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "size/fujifilm-x100vi-vs-sony-a6700": {
     "hash": "dae9db1db0747314",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "size/nikon-z5-ii-vs-canon-eos-r8": {
     "hash": "23be415afa117ce3",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "size/nikon-z5-ii-vs-panasonic-s5-ii": {
     "hash": "ada719f7f04b8054",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "size/nikon-z5-ii-vs-sony-a7c-ii": {
     "hash": "a3d13179610c65a1",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "size/nikon-z50-ii-vs-canon-eos-r7": {
     "hash": "ba2f590d3747c859",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "size/nikon-zf-vs-fujifilm-x-t5": {
     "hash": "53e28484b773ed3e",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "size/nikon-zr-vs-sony-zv-e1": {
     "hash": "0b9ead79030d8e64",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "size/panasonic-g100d-vs-nikon-z30": {
     "hash": "c9272a7931ba1b09",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "size/panasonic-s5-ii-vs-canon-eos-r6-ii": {
     "hash": "fcae7d9874c6bf08",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "size/sony-a1-ii-vs-canon-eos-r1": {
     "hash": "2f545b4c7203569d",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "size/sony-a1-ii-vs-canon-eos-r5-ii": {
     "hash": "633486cea07a8ca6",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "size/sony-a1-ii-vs-nikon-z9": {
     "hash": "3f35f2aaa7f64056",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "size/sony-a7-v-vs-nikon-z6-iii": {
     "hash": "300c97693b13483b",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "size/sony-a7r-vi-vs-canon-eos-r5-ii": {
     "hash": "793b3f0d966ab8cc",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "size/sony-a7r-vi-vs-nikon-z8": {
     "hash": "0a6f41db1704e980",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "size/sony-zv-e10-ii-vs-fujifilm-x-m5": {
     "hash": "2c9d1a0d5e41e1f6",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "sony/": {
     "hash": "0a747d8522b4a2f7",
@@ -505,134 +513,134 @@
   },
   "sony/size/a7-v-vs-a7-iv": {
     "hash": "4d000c20975e4702",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "sony/size/a7r-vi-vs-a7r-v": {
     "hash": "70feebe745f9dbb7",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "sony/size/fx2-vs-fx3": {
     "hash": "24ac36085dbf7337",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "sony/size/fx3-vs-a7s-iii": {
     "hash": "945ec31bdf15b21f",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "sony/size/fx5-vs-fx3": {
     "hash": "2a29d1486f03736c",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "sony/vs/a7-v-vs-a7-iv": {
     "hash": "d46d07bafeab6450",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "sony/vs/a7r-vi-vs-a7r-v": {
     "hash": "63bad5ab6ba77b7b",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "sony/vs/fx2-vs-fx3": {
     "hash": "f5ed29559abe7b9c",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "sony/vs/fx3-vs-a7s-iii": {
     "hash": "d6ffda4afa336b20",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "sony/vs/fx5-vs-fx3": {
     "hash": "f65040b186443b19",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/canon-eos-r10-vs-sony-a6400": {
     "hash": "ed92c863afea9d21",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/canon-eos-r5-ii-vs-sony-a7r-v": {
     "hash": "63241e364405f2ed",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/fujifilm-x-e5-vs-nikon-zf": {
     "hash": "f77160e158d7c6f8",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/fujifilm-x-m5-vs-canon-eos-r50": {
     "hash": "298f40001b94d4eb",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/fujifilm-x-s20-vs-canon-eos-r10": {
     "hash": "e3e9079c1706e960",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/fujifilm-x-t50-vs-nikon-zfc": {
     "hash": "f0ff2f7138e00148",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/fujifilm-x-t50-vs-sony-a6700": {
     "hash": "d527f7878afb1871",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/fujifilm-x100vi-vs-sony-a6700": {
     "hash": "18eebf1ed6f5dce3",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/nikon-z5-ii-vs-canon-eos-r8": {
     "hash": "8c6b7bf12423ebb0",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/nikon-z5-ii-vs-panasonic-s5-ii": {
     "hash": "5123da4edcb75ed8",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/nikon-z5-ii-vs-sony-a7c-ii": {
     "hash": "7c7372a467befbd4",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/nikon-z50-ii-vs-canon-eos-r7": {
     "hash": "6e2298e3f5b2fad9",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/nikon-zf-vs-fujifilm-x-t5": {
     "hash": "9b35cf0c28417021",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/nikon-zr-vs-sony-zv-e1": {
     "hash": "e7224eb0162abdad",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/panasonic-g100d-vs-nikon-z30": {
     "hash": "ce40f3e3b2622d31",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/panasonic-s5-ii-vs-canon-eos-r6-ii": {
     "hash": "e345ead2d8e316c7",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/sony-a1-ii-vs-canon-eos-r1": {
     "hash": "e6aa81bcc292e262",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/sony-a1-ii-vs-canon-eos-r5-ii": {
     "hash": "78ad7efe77b9d4e2",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/sony-a1-ii-vs-nikon-z9": {
     "hash": "ed56486661a5b098",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/sony-a7-v-vs-nikon-z6-iii": {
     "hash": "2452a81ff75f930b",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/sony-a7r-vi-vs-canon-eos-r5-ii": {
     "hash": "79f8464af873e3e9",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/sony-a7r-vi-vs-nikon-z8": {
     "hash": "aefe74aa4fba990c",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "vs/sony-zv-e10-ii-vs-fujifilm-x-m5": {
     "hash": "597229ffe577a03d",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   }
 }
