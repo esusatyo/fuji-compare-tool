@@ -12,3 +12,27 @@ published at `/articles/<slug>` with the period in the slug. Unlike a guide
    the first article.
 
 The only later edit is a link to the newer edition.
+
+## Linking the comparison pages back to the article
+
+If the article is about a comparison, declare it:
+
+```js
+covers: {
+  pairs: ['fujifilm/vs/x-t6-vs-x-t5'],
+  linkText: 'What 7 reviewers say: Fujifilm X-T6 vs X-T5',
+},
+```
+
+Each of those comparison pages, and its size page when it has one, then shows `linkText` as a
+link to the article, above the comparison. Nothing else to edit.
+
+- `pairs`: the vs-page's path without a leading slash or `.html`: `<brand>/vs/<a>-vs-<b>`, or
+  `vs/<brandA>-<a>-vs-<brandB>-<b>` across brands. Slug order matters. List only pairs the
+  article is really about, not every comparison it mentions.
+- `linkText`: one short line. The page adds the "Article" label and the arrow.
+- The page must exist. If the generator says it doesn't, add the path to `PINNED_VS_PAIRS` in
+  `scripts/generate-seo.js` (that also makes it indexable and gives it a size page; run
+  `node scripts/render-share-images.js` for its share card).
+- Two articles covering one pair both show, newest first. A draft saved as `<slug>.js.draft` is
+  ignored.

@@ -89,6 +89,8 @@ Copy an example and keep its order. Exports:
 - `dek` — one witty line under the H1.
 - `published` — `YYYY-MM-DD` of first publication.
 - `query` — `{ text, evidence }` from Step 1.
+- `covers` — articles about a comparison only: `{ pairs, linkText }`, so those vs-pages and size
+  pages link back to the article. The rules are in `content/articles/README.md`.
 - `snapshot(brandData)` — every number the page uses, as plain JSON. Nothing else reads data.
 - `description(snap)` — **140–160 characters**: the answer with its number, plus a reason to click.
 - `claims(snap)` — `[[sentence, boolean]]` for every statement that can stop being true
