@@ -1,22 +1,26 @@
 {
   "": {
-    "hash": "b4a598165f332d53",
+    "hash": "762fe83ae55e3436",
     "lastmod": "2026-12-11"
   },
   "about": {
-    "hash": "139924e85be09877",
-    "lastmod": "2026-12-03"
+    "hash": "18068c1f06302c92",
+    "lastmod": "2026-12-04"
   },
   "articles/": {
-    "hash": "fdafe0aefb928be4",
+    "hash": "f7af716cfd0aa903",
     "lastmod": "2026-12-09"
   },
   "articles/camera-specs-we-got-wrong-2026": {
-    "hash": "bb17d388b729ef86",
-    "lastmod": "2026-11-26"
+    "hash": "34d6caeefb450f32",
+    "lastmod": "2026-12-09"
   },
   "articles/fujifilm-x-t6-vs-x-t5-reviews-2026": {
     "hash": "bf9bac09f393776f",
+    "lastmod": "2026-12-09"
+  },
+  "articles/small-site-vs-spec-databases-2026": {
+    "hash": "45649df89cc928d6",
     "lastmod": "2026-12-09"
   },
   "canon/": {
@@ -178,6 +182,10 @@
   "leica/": {
     "hash": "c371f1730ab4bfd0",
     "lastmod": "2026-12-03"
+  },
+  "methodology": {
+    "hash": "3628c6e0f35ccbe0",
+    "lastmod": "2026-12-11"
   },
   "mount/": {
     "hash": "3a367bd357bfed0c",
@@ -364,7 +372,7 @@
     "lastmod": "2026-11-26"
   },
   "privacy": {
-    "hash": "6601c8e960bcd9e4",
+    "hash": "999d198e97e91648",
     "lastmod": "2026-12-11"
   },
   "sigma/": {
