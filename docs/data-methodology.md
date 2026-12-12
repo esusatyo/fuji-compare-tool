@@ -109,7 +109,7 @@ values compare fairly across brands.
 | battery, **Panasonic** with CFexpress/XQD + SD | the **SD-card** CIPA set | owner, confirmed 2026-11-18 |
 | burst split | `maxBurstMech` = top mechanical rate; `maxBurstElec` = top electronic rate *including* crop modes; `maxBurstElecCrop` = that rate's crop; `maxBurst` = the faster (schema-enforced) | owner, 2026-11-14 |
 | burst: electronic first curtain | counts as **mechanical** (it uses the mechanical rear curtain) | owner, 2026-11-15 |
-| burst, **Nikon** | the low-resolution high-speed frame capture modes (C30 / C60 / C120) are **excluded** from `maxBurstElec` | owner, confirmed 2026-11-18. Reason: they are reduced-resolution JPEG modes, closer to video frame grabs |
+| burst, **Nikon** | the high-speed frame capture modes (C30 / C60 / C120) are **excluded** from `maxBurstElec`, including a C30 that records at full resolution (Z70: stored as 20 fps, not 30) | owner, confirmed 2026-11-18. Reason: they are reduced-resolution JPEG modes, closer to video frame grabs. Full-resolution C30: owner, 2026-12-11 |
 | burst when the maker lists only some rates | store what the maker lists; a widely quoted figure that no maker source contains is not used (owner, 2026-11-18: Leica Q2 / Q2 Monochrom 20 → 10, Leica lists 10/5/3 fps) | |
 
 ### Launch prices (cameras)
@@ -273,3 +273,4 @@ Rows before 2026-11-14 were reconstructed on 2026-11-21 and 22 from git history 
 | 2026-11-21 | Fill empty currencies from the official regional store, else a trusted local retailer, cited | owner | November price check (#106) |
 | 2026-11-21 | 7Artisans UK: selling price when compare-at is more than 15% above it | owner | November price check (#106) |
 | 2026-12-08 | Current cameras may record `launchPrices` (cited in `launchPriceSource`, maker-published only) beside today's `prices` | owner | X-T5 launch prices for the X-T6 article |
+| 2026-12-11 | Nikon C30 stays excluded even where it records full resolution (Z70 stays 20 fps); Z50 II burst split into 11 mechanical / 15 silent mode | owner | Z70 vs Z50 II article |

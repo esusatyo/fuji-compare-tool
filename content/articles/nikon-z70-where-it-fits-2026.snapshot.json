@@ -1,0 +1,257 @@
+{
+  "cameras": {
+    "z50ii": {
+      "name": "Z50 II",
+      "year": 2024,
+      "sensorMP": 20.9,
+      "sensorType": "APS-C (DX) CMOS",
+      "processor": "EXPEED 7",
+      "weight": 550,
+      "weatherSealed": false,
+      "lcdDots": 1040,
+      "lcdType": "Vari-angle",
+      "evfDots": 2.36,
+      "evfMag": 0.68,
+      "ibis": false,
+      "ibisStops": null,
+      "maxBurst": 15,
+      "maxBurstElec": 15,
+      "maxBurstElecCrop": null,
+      "maxVideoRes": "4K / 60P",
+      "cardSlots": "1× SD UHS-II"
+    },
+    "z70": {
+      "name": "Z70",
+      "year": 2026,
+      "sensorMP": 41,
+      "sensorType": "APS-C (DX) BSI CMOS",
+      "processor": "EXPEED 7",
+      "weight": 682,
+      "weatherSealed": false,
+      "lcdDots": 1040,
+      "lcdType": "Vari-angle",
+      "evfDots": 3.69,
+      "evfMag": 0.8,
+      "ibis": true,
+      "ibisStops": 7.5,
+      "maxBurst": 20,
+      "maxBurstElec": null,
+      "maxBurstElecCrop": null,
+      "maxVideoRes": "8K / 60P RAW",
+      "cardSlots": "1× CFexpress Type B + 1× SD UHS-II"
+    },
+    "z8": {
+      "name": "Z8",
+      "year": 2023,
+      "sensorMP": 45.7,
+      "sensorType": "Full-frame Stacked BSI CMOS",
+      "processor": "EXPEED 7",
+      "weight": 910,
+      "weatherSealed": true,
+      "lcdDots": 2100,
+      "lcdType": "4-axis Tilting",
+      "evfDots": 3.69,
+      "evfMag": 0.8,
+      "ibis": true,
+      "ibisStops": 6,
+      "maxBurst": 20,
+      "maxBurstElec": null,
+      "maxBurstElecCrop": null,
+      "maxVideoRes": "8.3K / 60P RAW",
+      "cardSlots": "1× CFexpress Type B + 1× SD UHS-II"
+    },
+    "r7": {
+      "name": "EOS R7",
+      "year": 2022,
+      "sensorMP": 32.5,
+      "sensorType": "APS-C CMOS",
+      "processor": "DIGIC X",
+      "weight": 612,
+      "weatherSealed": true,
+      "lcdDots": 1620,
+      "lcdType": "Vari-angle",
+      "evfDots": 2.36,
+      "evfMag": 0.72,
+      "ibis": true,
+      "ibisStops": 7,
+      "maxBurst": 30,
+      "maxBurstElec": 30,
+      "maxBurstElecCrop": null,
+      "maxVideoRes": "4K / 60P",
+      "cardSlots": "2× SD UHS-II"
+    },
+    "xt6": {
+      "name": "X-T6",
+      "year": 2026,
+      "sensorMP": 40.2,
+      "sensorType": "X-Trans CMOS 6 HR",
+      "processor": "X-Processor 6",
+      "weight": 578,
+      "weatherSealed": true,
+      "lcdDots": 1840,
+      "lcdType": "3-way Tilt",
+      "evfDots": 3.69,
+      "evfMag": 0.8,
+      "ibis": true,
+      "ibisStops": 8,
+      "maxBurst": 20,
+      "maxBurstElec": 20,
+      "maxBurstElecCrop": 1.29,
+      "maxVideoRes": "8K / 30P",
+      "cardSlots": "2× SD UHS-II"
+    },
+    "xh2s": {
+      "name": "X-H2S",
+      "year": 2022,
+      "sensorMP": 26.1,
+      "sensorType": "X-Trans CMOS 5 HS (Stacked BSI)",
+      "processor": "X-Processor 5",
+      "weight": 660,
+      "weatherSealed": true,
+      "lcdDots": 1620,
+      "lcdType": "Vari-angle",
+      "evfDots": 5.76,
+      "evfMag": 0.8,
+      "ibis": true,
+      "ibisStops": 7,
+      "maxBurst": 40,
+      "maxBurstElec": 40,
+      "maxBurstElecCrop": null,
+      "maxVideoRes": "6.2K / 30P",
+      "cardSlots": "2× SD UHS-II + CFexpress B"
+    }
+  },
+  "z70PreRelease": true,
+  "launch": {
+    "z50ii": {
+      "USD": {
+        "price": 909,
+        "url": "https://www.nikonusa.com/press-room/nikon-z50ii"
+      },
+      "EUR": {
+        "price": 999,
+        "url": "https://web.archive.org/web/20241211154951/https://www.nikon.de/de_DE/product/cameras/z50ii-VOA150AE"
+      },
+      "GBP": {
+        "price": 849,
+        "url": "https://web.archive.org/web/20241116231631/https://www.nikon.co.uk/en_GB/product/cameras/z50ii-VOA150AE"
+      },
+      "AUD": null,
+      "CAD": {
+        "price": 1249,
+        "url": "https://en.nikon.ca/press-room/nikon-z50ii"
+      },
+      "JPY": {
+        "price": 145200,
+        "url": "https://web.archive.org/web/20241114030926/https://shop.nikon-image.com/front/ProductVOA150AJ"
+      },
+      "SGD": null
+    },
+    "z70": {
+      "USD": {
+        "price": 2199,
+        "url": "https://www.nikonusa.com/p/z70/2029/overview"
+      },
+      "EUR": {
+        "price": 2499,
+        "url": "https://www.nikon.de/de_DE/product/cameras/mirrorless/z70-VOA160AE"
+      },
+      "GBP": {
+        "price": 2199,
+        "url": "https://www.nikon.co.uk/en_GB/product/cameras/mirrorless/z70-VOA160AE"
+      },
+      "AUD": {
+        "price": 3499,
+        "url": "https://www.nikon.com.au/products/cameras/mirrorless/z70-camera-kits"
+      },
+      "CAD": {
+        "price": 2999,
+        "url": "https://en.nikon.ca/p/z70/2029/overview"
+      },
+      "JPY": {
+        "price": 349800,
+        "url": "https://nij.nikon.com/shop/g/g4960759921222/"
+      },
+      "SGD": {
+        "price": 2999,
+        "url": "https://www.nikon.com.sg/z70-body"
+      }
+    },
+    "z8": {
+      "USD": {
+        "price": 3999,
+        "url": "https://www.nikonusa.com/press-room/z8-wwa"
+      },
+      "EUR": {
+        "price": 4599,
+        "url": "https://web.archive.org/web/20230519073525/https://www.nikon.de/de_DE/product/cameras/z-8"
+      },
+      "GBP": {
+        "price": 3999,
+        "url": "https://web.archive.org/web/20230516165507/https://www.nikon.co.uk/en_GB/product/cameras/z-8"
+      },
+      "AUD": null,
+      "CAD": {
+        "price": 5399,
+        "url": "https://en.nikon.ca/press-room/z8-wwa"
+      },
+      "JPY": {
+        "price": 599500,
+        "url": "https://web.archive.org/web/20230525022044/https://shop.nikon-image.com/front/ProductVOA100AJ"
+      },
+      "SGD": {
+        "price": 5999,
+        "url": "https://web.archive.org/web/20230604231849/https://www.nikon.com.sg/products/cameras"
+      }
+    },
+    "r7": {
+      "USD": {
+        "price": 1499,
+        "url": "https://web.archive.org/web/20221206110031/https://www.usa.canon.com/newsroom/2022/20220524-product"
+      },
+      "EUR": null,
+      "GBP": {
+        "price": 1349,
+        "url": "https://web.archive.org/web/20220817020217/https://store.canon.co.uk/canon-eos-r7-mirrorless-camera-body/5137C025/"
+      },
+      "AUD": null,
+      "CAD": {
+        "price": 1999,
+        "url": "https://canon.ca/en/About-Canon/News/Press-Releases/2022/2022-MAY-24-EOS-R7-R10-APS-C"
+      },
+      "JPY": {
+        "price": 197780,
+        "url": "https://web.archive.org/web/20220524042226/https://store.canon.jp/online/g/g5137C001/"
+      },
+      "SGD": {
+        "price": 2049,
+        "url": "https://web.archive.org/web/20220706103729/https://shop.sg.canon/cameras/canon-eos-r7-body.html"
+      }
+    },
+    "xt6": {
+      "USD": {
+        "price": 2099,
+        "url": "https://newsroom-us.fujifilm.com/press-releases/press-release-details/2026/Where-Tradition-Moves-Forward-Fujifilm-Introduces-FUJIFILM-X-T6-Mirrorless-Digital-Camera/default.aspx"
+      },
+      "EUR": {
+        "price": 2099,
+        "url": "https://www.fujifilm-x.com/de-de/news/pressemitteilung-fujifilm-x-t6/"
+      },
+      "GBP": {
+        "price": 1849,
+        "url": "https://eshop.fujifilm-x.com/uk/fujifilm-x-t6-body.html"
+      },
+      "AUD": {
+        "price": 3479,
+        "url": "https://www.fujifilm.com/au/en/news/Mirrorless-digital-camera-FUJIFILM-X-T6"
+      },
+      "CAD": {
+        "price": 2729,
+        "url": "https://newsroom-us.fujifilm.com/press-releases/press-release-details/2026/Where-Tradition-Moves-Forward-Fujifilm-Introduces-FUJIFILM-X-T6-Mirrorless-Digital-Camera/default.aspx"
+      },
+      "JPY": null,
+      "SGD": null
+    }
+  },
+  "z70SpecSource": "https://www.nikonusa.com/p/z70/2029/overview"
+}

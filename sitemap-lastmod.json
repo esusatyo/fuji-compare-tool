@@ -1,15 +1,15 @@
 {
   "": {
-    "hash": "762fe83ae55e3436",
-    "lastmod": "2026-12-11"
+    "hash": "edd77b27007ba853",
+    "lastmod": "2026-12-12"
   },
   "about": {
     "hash": "18068c1f06302c92",
     "lastmod": "2026-12-04"
   },
   "articles/": {
-    "hash": "f7af716cfd0aa903",
-    "lastmod": "2026-12-09"
+    "hash": "47c7fc81e43bb93b",
+    "lastmod": "2026-12-12"
   },
   "articles/camera-specs-we-got-wrong-2026": {
     "hash": "34d6caeefb450f32",
@@ -19,13 +19,17 @@
     "hash": "bf9bac09f393776f",
     "lastmod": "2026-12-09"
   },
+  "articles/nikon-z70-where-it-fits-2026": {
+    "hash": "1c862413acedbbc6",
+    "lastmod": "2026-12-12"
+  },
   "articles/small-site-vs-spec-databases-2026": {
     "hash": "45649df89cc928d6",
     "lastmod": "2026-12-09"
   },
   "canon/": {
-    "hash": "b9eaf8fdc4684207",
-    "lastmod": "2026-12-03"
+    "hash": "26d81ea50b15b566",
+    "lastmod": "2026-12-12"
   },
   "canon/size/eos-r1-vs-eos-r3": {
     "hash": "5d48185cc7618de8",
@@ -184,8 +188,8 @@
     "lastmod": "2026-12-03"
   },
   "methodology": {
-    "hash": "3628c6e0f35ccbe0",
-    "lastmod": "2026-12-11"
+    "hash": "a5c59c959e28cb04",
+    "lastmod": "2026-12-12"
   },
   "mount/": {
     "hash": "3a367bd357bfed0c",
@@ -224,12 +228,20 @@
     "lastmod": "2026-12-04"
   },
   "nikon/": {
-    "hash": "7b3af310b3320ba4",
-    "lastmod": "2026-12-04"
+    "hash": "dd6ef0412d4aebd8",
+    "lastmod": "2026-12-12"
   },
   "nikon/size/z5-ii-vs-z5": {
     "hash": "bbc7ef6438075821",
     "lastmod": "2026-12-03"
+  },
+  "nikon/size/z70-vs-z50-ii": {
+    "hash": "cb057b624afb5769",
+    "lastmod": "2026-12-12"
+  },
+  "nikon/size/z70-vs-z8": {
+    "hash": "2a392378a0cfa36d",
+    "lastmod": "2026-12-12"
   },
   "nikon/size/zr-vs-z5-ii": {
     "hash": "885d95acdc7af16d",
@@ -238,6 +250,14 @@
   "nikon/vs/z5-ii-vs-z5": {
     "hash": "eba34da9bed52464",
     "lastmod": "2026-12-04"
+  },
+  "nikon/vs/z70-vs-z50-ii": {
+    "hash": "116b4257b99ecd7d",
+    "lastmod": "2026-12-12"
+  },
+  "nikon/vs/z70-vs-z8": {
+    "hash": "e02a56a2413155aa",
+    "lastmod": "2026-12-12"
   },
   "nikon/vs/zr-vs-z5-ii": {
     "hash": "8a4b8181cf056cd3",
@@ -380,8 +400,8 @@
     "lastmod": "2026-12-03"
   },
   "size/": {
-    "hash": "2f73669a877b4197",
-    "lastmod": "2026-12-11"
+    "hash": "7381a13c470ba80a",
+    "lastmod": "2026-12-12"
   },
   "size/canon-eos-r10-vs-sony-a6400": {
     "hash": "12e1100b3b64f858",
@@ -428,8 +448,8 @@
     "lastmod": "2026-12-11"
   },
   "size/nikon-z50-ii-vs-canon-eos-r7": {
-    "hash": "59563db1740fc727",
-    "lastmod": "2026-12-11"
+    "hash": "fabe38f3752491d4",
+    "lastmod": "2026-12-12"
   },
   "size/nikon-zf-vs-fujifilm-x-t5": {
     "hash": "4ea71b3efc7750da",
@@ -468,8 +488,8 @@
     "lastmod": "2026-12-11"
   },
   "size/sony-a7r-vi-vs-nikon-z8": {
-    "hash": "2e29a1671723b26d",
-    "lastmod": "2026-12-11"
+    "hash": "1bbc7b8aae8e2c8c",
+    "lastmod": "2026-12-12"
   },
   "size/sony-zv-e10-ii-vs-fujifilm-x-m5": {
     "hash": "04ca16ed5ba30771",
@@ -564,8 +584,8 @@
     "lastmod": "2026-12-03"
   },
   "vs/nikon-z50-ii-vs-canon-eos-r7": {
-    "hash": "06a50d85feb8aa91",
-    "lastmod": "2026-12-11"
+    "hash": "f2cda20ef573e107",
+    "lastmod": "2026-12-12"
   },
   "vs/nikon-zf-vs-fujifilm-x-t5": {
     "hash": "2df64771cae1ad79",
@@ -604,8 +624,8 @@
     "lastmod": "2026-12-03"
   },
   "vs/sony-a7r-vi-vs-nikon-z8": {
-    "hash": "5ab30ce492315f14",
-    "lastmod": "2026-12-11"
+    "hash": "78817e6ca1966e6a",
+    "lastmod": "2026-12-12"
   },
   "vs/sony-zv-e10-ii-vs-fujifilm-x-m5": {
     "hash": "8b55595bed15ebfb",
