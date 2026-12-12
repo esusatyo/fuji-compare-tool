@@ -20,7 +20,7 @@
     "lastmod": "2026-12-09"
   },
   "articles/nikon-z70-where-it-fits-2026": {
-    "hash": "33215b4b3a0ee199",
+    "hash": "598dba16a6bcb326",
     "lastmod": "2026-12-12"
   },
   "articles/small-site-vs-spec-databases-2026": {
@@ -228,12 +228,20 @@
     "lastmod": "2026-12-04"
   },
   "nikon/": {
-    "hash": "bab506baddb54d7d",
+    "hash": "914dcacd2ea892e7",
     "lastmod": "2026-12-12"
   },
   "nikon/size/z5-ii-vs-z5": {
     "hash": "bbc7ef6438075821",
     "lastmod": "2026-12-03"
+  },
+  "nikon/size/z70-vs-z50-ii": {
+    "hash": "cb057b624afb5769",
+    "lastmod": "2026-12-12"
+  },
+  "nikon/size/z70-vs-z8": {
+    "hash": "451fed365c3a40f9",
+    "lastmod": "2026-12-12"
   },
   "nikon/size/zr-vs-z5-ii": {
     "hash": "885d95acdc7af16d",
@@ -242,6 +250,14 @@
   "nikon/vs/z5-ii-vs-z5": {
     "hash": "eba34da9bed52464",
     "lastmod": "2026-12-04"
+  },
+  "nikon/vs/z70-vs-z50-ii": {
+    "hash": "116b4257b99ecd7d",
+    "lastmod": "2026-12-12"
+  },
+  "nikon/vs/z70-vs-z8": {
+    "hash": "f2b672d1efa0a76d",
+    "lastmod": "2026-12-12"
   },
   "nikon/vs/zr-vs-z5-ii": {
     "hash": "8a4b8181cf056cd3",
@@ -384,8 +400,8 @@
     "lastmod": "2026-12-03"
   },
   "size/": {
-    "hash": "2f73669a877b4197",
-    "lastmod": "2026-12-11"
+    "hash": "7381a13c470ba80a",
+    "lastmod": "2026-12-12"
   },
   "size/canon-eos-r10-vs-sony-a6400": {
     "hash": "12e1100b3b64f858",

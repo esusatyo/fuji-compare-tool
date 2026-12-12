@@ -78,7 +78,7 @@
       "maxBurstElec": 30,
       "maxBurstElecCrop": null,
       "maxVideoRes": "4K / 60P",
-      "cardSlots": "1× CFexpress/SD UHS-II + 1× SD UHS-II"
+      "cardSlots": "2× SD UHS-II"
     },
     "xt6": {
       "name": "X-T6",
@@ -172,25 +172,61 @@
         "price": 349800,
         "url": "https://nij.nikon.com/shop/g/g4960759921222/"
       },
-      "SGD": null
+      "SGD": {
+        "price": 2999,
+        "url": "https://www.nikon.com.sg/z70-body"
+      }
     },
     "z8": {
-      "USD": null,
-      "EUR": null,
-      "GBP": null,
+      "USD": {
+        "price": 3999,
+        "url": "https://www.nikonusa.com/press-room/z8-wwa"
+      },
+      "EUR": {
+        "price": 4599,
+        "url": "https://web.archive.org/web/20230519073525/https://www.nikon.de/de_DE/product/cameras/z-8"
+      },
+      "GBP": {
+        "price": 3999,
+        "url": "https://web.archive.org/web/20230516165507/https://www.nikon.co.uk/en_GB/product/cameras/z-8"
+      },
       "AUD": null,
-      "CAD": null,
-      "JPY": null,
-      "SGD": null
+      "CAD": {
+        "price": 5399,
+        "url": "https://en.nikon.ca/press-room/z8-wwa"
+      },
+      "JPY": {
+        "price": 599500,
+        "url": "https://web.archive.org/web/20230525022044/https://shop.nikon-image.com/front/ProductVOA100AJ"
+      },
+      "SGD": {
+        "price": 5999,
+        "url": "https://web.archive.org/web/20230604231849/https://www.nikon.com.sg/products/cameras"
+      }
     },
     "r7": {
-      "USD": null,
+      "USD": {
+        "price": 1499,
+        "url": "https://web.archive.org/web/20221206110031/https://www.usa.canon.com/newsroom/2022/20220524-product"
+      },
       "EUR": null,
-      "GBP": null,
+      "GBP": {
+        "price": 1349,
+        "url": "https://web.archive.org/web/20220817020217/https://store.canon.co.uk/canon-eos-r7-mirrorless-camera-body/5137C025/"
+      },
       "AUD": null,
-      "CAD": null,
-      "JPY": null,
-      "SGD": null
+      "CAD": {
+        "price": 1999,
+        "url": "https://canon.ca/en/About-Canon/News/Press-Releases/2022/2022-MAY-24-EOS-R7-R10-APS-C"
+      },
+      "JPY": {
+        "price": 197780,
+        "url": "https://web.archive.org/web/20220524042226/https://store.canon.jp/online/g/g5137C001/"
+      },
+      "SGD": {
+        "price": 2049,
+        "url": "https://web.archive.org/web/20220706103729/https://shop.sg.canon/cameras/canon-eos-r7-body.html"
+      }
     },
     "xt6": {
       "USD": {

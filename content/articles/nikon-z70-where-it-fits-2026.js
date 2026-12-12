@@ -99,6 +99,10 @@ module.exports = {
   dek: 'A slice of Z8, a lot of reach, and a few things left behind.',
   published: '2026-12-12',
   flushTables: true,
+  covers: {
+    pairs: ['nikon/vs/z70-vs-z50-ii', 'nikon/vs/z70-vs-z8'],
+    linkText: 'What 6 reviewers say: Nikon Z70 vs Z50 II and Z8',
+  },
   query: {
     text: 'nikon z70 vs z8 / z70 vs canon r7 / z70 vs fujifilm x-t6',
     evidence: 'Owner brief 2026-12-11: the Z70 differs too much from the Z50 II to frame as an upgrade, so place it between the Z50 II and Z8 and against its rivals. Launch-week question; no search-console data yet, review at 4–8 weeks.',
@@ -141,6 +145,7 @@ module.exports = {
       ['The Z70 is not on sale yet', s.z70PreRelease],
       ['Six reviews are counted, three of which praise the detail and four the handling', ALL.length === 6 && SAID.detail.length === 3 && SAID.handling.length === 4],
       ['The Z70 and Z50 II have a US launch price to show', ['z70', 'z50ii'].every(key => s.launch[key].USD)],
+      ['The R7 launched cheaper than the Z70 in US dollars', s.launch.r7.USD && s.launch.r7.USD.price < s.launch.z70.USD.price],
     ];
   },
 
@@ -163,13 +168,14 @@ module.exports = {
       const v = s.launch[key][code];
       return v ? k.src(v.url, num(v.price)) : '–';
     })];
-    const trio = text => k.a('compare/#cameras=nikon:z50-ii,nikon:z70,nikon:z8', text);
+    const vsZ50ii = text => k.a('nikon/vs/z70-vs-z50-ii', text);
+    const vsZ8 = text => k.a('nikon/vs/z70-vs-z8', text);
     const rivals = text => k.a('compare/#cameras=nikon:z70,canon:eos-r7,fujifilm:x-t6,fujifilm:x-h2s', text);
     return `
 <p class="guide-answer">The Z70 sits between the Z50 II and the Z8: an APS-C camera with Z8-class autofocus and viewfinder, but no stacked sensor. It fills a gap for wildlife and sports shooters who want <strong>${Math.round(z70.sensorMP)} megapixels of reach in a big, stabilized body</strong>. If speed matters most, Canon's EOS R7 and Fujifilm's X-H2S shoot faster.</p>
 
 <h2>How is the Z70 different from the Z50 II and Z8?</h2>
-<p>It's less a bigger Z50 II than a smaller sibling to Nikon's full-frame bodies. Here are the three side by side, from ${k.src(s.z70SpecSource, "Nikon's specs")}.</p>
+<p>It's less a bigger Z50 II than a smaller sibling to Nikon's full-frame bodies. Here are the three side by side, from ${k.src(s.z70SpecSource, "Nikon's specs")}. Full pages: ${vsZ50ii('Z70 vs Z50 II')} and ${vsZ8('Z70 vs Z8')}.</p>
 ${k.table(['Spec', 'Z50 II', 'Z70', 'Z8'], [
       ['Sensor', `APS-C, ${z50ii.sensorMP} MP`, `APS-C, ${z70.sensorMP} MP`, `Full-frame stacked, ${z8.sensorMP} MP`],
       ['Stabilization (rated)', ibis(z50ii), ibis(z70), ibis(z8)],
@@ -262,10 +268,10 @@ ${k.table(['<span class="gcol-price">Body only</span>', ...columns.map(([, label
 <p><small>Whole units. A dash: we don't have a maker-published launch price. The Z70 ${k.src(Z70_RELEASE, 'arrives in mid-December')}.</small></p>
 
 <h2>Compare them yourself</h2>
-<p>Pick your matchup: ${trio('Z50 II, Z70 and Z8')}, ${rivals('Z70 against the R7, X-T6 and X-H2S')}, or ${k.a('size/#cameras=nikon:z70,nikon:z8', 'Z70 and Z8 drawn to scale')}. There's also ${k.a('articles/fujifilm-x-t6-vs-x-t5-reviews-2026', 'what reviewers say about the X-T6')} and ${k.a('mount/z-mount', 'every Z-mount body and lens')}.</p>
+<p>Pick your matchup: ${vsZ50ii('Z70 vs Z50 II')}, ${vsZ8('Z70 vs Z8')} (${k.a('nikon/size/z70-vs-z8', 'drawn to scale')}), or ${rivals('Z70 against the R7, X-T6 and X-H2S')}. There's also ${k.a('articles/fujifilm-x-t6-vs-x-t5-reviews-2026', 'what reviewers say about the X-T6')} and ${k.a('mount/z-mount', 'every Z-mount body and lens')}.</p>
 
 <h2>How we did this</h2>
 <p>We counted six early reviews and first impressions from December 2026: ${who(ALL)}. Several used pre-production cameras, some only briefly, and we haven't tested the Z70 ourselves.</p>
-<p>Specs and prices come from our database and the makers' own pages. Apart from the quotes, reviewers' points are in our words.</p>`;
+<p>Specs and prices come from our database and the makers' own pages, some archived. Apart from the quotes, reviewers' points are in our words.</p>`;
   },
 };
