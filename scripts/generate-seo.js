@@ -164,10 +164,13 @@ function successorPairKeys(cams) {
 // Search Console evidence.
 const SUCCESSOR_INDEX_SINCE = 2025;
 
-// Pages with evidence of search demand — a search click from any engine
-// (Search Console for Google, GoatCounter referrers for Bing/DuckDuckGo,
-// since noindex applies to all of them), or ≥5 Google impressions, or ≥2
-// distinct named queries: always generated, always indexable,
+// Pages with evidence of search demand. The pin bar is any one of:
+//   - a search click from any engine (Search Console for Google, GoatCounter
+//     referrers for Bing/DuckDuckGo, since noindex applies to all of them)
+//   - ≥5 Google impressions
+//   - ≥2 distinct named queries
+//   - ≥5 Bing impressions in the last 3 months (Bing Webmaster page stats)
+// A pinned page is always generated and always indexable,
 // whatever the pairing rules or prices do. Written as their URL paths;
 // a same-brand pin is emitted in exactly this slug order, so a page keeps
 // the URL Google knows. Cross-brand pins must name a CROSS_BRAND_MATCHUPS
@@ -197,17 +200,28 @@ const PINNED_VS_PAIRS = [
   'panasonic/vs/s9-vs-s5',
   'sony/vs/a7-v-vs-a7-iv',
   'sony/vs/fx3-vs-a7s-iii',       // restored
+  'vs/canon-eos-r10-vs-sony-a6400',    // 10 Bing impressions
   'vs/canon-eos-r5-ii-vs-sony-a7r-v',
+  'vs/fujifilm-x-e5-vs-nikon-zf',      // 6 Bing impressions
   'vs/fujifilm-x-m5-vs-canon-eos-r50', // linked from articles/lightest-aps-c-cameras
+  'vs/fujifilm-x-s20-vs-canon-eos-r10', // 5 Bing impressions
   'vs/fujifilm-x-t50-vs-nikon-zfc',
+  'vs/fujifilm-x-t50-vs-sony-a6700',   // 5 Bing impressions
+  'vs/fujifilm-x100vi-vs-sony-a6700',  // 14 Bing impressions
+  'vs/nikon-z5-ii-vs-canon-eos-r8',    // 7 Bing impressions
+  'vs/nikon-z5-ii-vs-panasonic-s5-ii', // 5 Bing impressions
   'vs/nikon-z5-ii-vs-sony-a7c-ii',     // Bing click
+  'vs/nikon-z50-ii-vs-canon-eos-r7',   // 15 Bing impressions
   'vs/nikon-zf-vs-fujifilm-x-t5',
   'vs/nikon-zr-vs-sony-zv-e1',
+  'vs/panasonic-g100d-vs-nikon-z30',   // 6 Bing impressions
+  'vs/panasonic-s5-ii-vs-canon-eos-r6-ii', // 9 Bing impressions
   'vs/sony-a1-ii-vs-canon-eos-r1',
   'vs/sony-a1-ii-vs-canon-eos-r5-ii',
   'vs/sony-a1-ii-vs-nikon-z9',
   'vs/sony-a7-v-vs-nikon-z6-iii',      // Bing + DuckDuckGo clicks
   'vs/sony-a7r-vi-vs-canon-eos-r5-ii', // Bing + DuckDuckGo clicks
+  'vs/sony-a7r-vi-vs-nikon-z8',        // 25 Bing impressions
   'vs/sony-zv-e10-ii-vs-fujifilm-x-m5',
 ];
 
