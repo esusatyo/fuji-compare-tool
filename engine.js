@@ -508,10 +508,11 @@ const LENS_SPEC_SECTIONS = [
       { key: 'diameter',        label: 'Diameter',                type: 'number', lowerBetter: true,  fn: l => l.diameter,       fmt: v => v + ' mm' },
       { key: 'filterThread',    label: 'Filter Thread',           type: 'text',   fn: l => l.filterThread ? l.filterThread + 'mm' : 'Built-in hood' },
       { key: 'weatherSealed',   label: 'Weather Sealed',          type: 'boolean', fn: l => l.weatherSealed },
-      // No local price → the tagged USD figure (price-display spec), and no
-      // winner unless every slot has a local price: "not published in A$"
+      // No local price → a clear blank with the US figure under it (never a US
+      // price in the same row as another item's local one), and no winner unless
+      // every slot has a local price: "No A$ price published"
       // isn't "dearer", and A$ vs US$ isn't a comparison.
-      { key: 'price',           label: 'RRP (list price)',         type: 'number', lowerBetter: true,  needsAll: true, fn: l => l.prices ? (l.prices[currentCurrency] ?? null) : null, fmt: (v, l) => (l && l.discontinued ? 'Launch ' : '') + CURRENCY[currentCurrency].symbol + v.toLocaleString(), fallback: l => l.prices && l.prices.USD != null ? (l.discontinued ? 'Launch ' : '') + usdTaggedHTML(l.prices.USD) : null },
+      { key: 'price',           label: 'RRP (list price)',         type: 'number', lowerBetter: true,  needsAll: true, fn: l => l.prices ? (l.prices[currentCurrency] ?? null) : null, fmt: (v, l) => (l && l.discontinued ? 'Launch ' : '') + CURRENCY[currentCurrency].symbol + v.toLocaleString(), fallback: l => l.prices && l.prices.USD != null ? noLocalPriceHTML(l.prices.USD) : null },
     ]
   },
 ];
@@ -1480,10 +1481,12 @@ function selectItem(slotIndex, id, how) {
 // RENDER PRICE (shared by slot and table)
 // Rules:
 //   1. Discontinued → "Discontinued / Launch: <price>", in the page currency
-//      when the item has one, else tagged USD. Never an RRP label: a discontinued
+//      when the item has one, else the blank below. Never an RRP label: a discontinued
 //      item's `prices` is what it launched at, in every currency (owner, 2026-12-09).
 //   2. Local-currency price available → show with local symbol + RRP label
-//   3. Live item, no local price but USD exists → show tagged "USD $X" + RRP label
+//   3. Live item, no local price but USD exists → "No A$ price published" with a
+//      small "US$X in the US" line under it (owner, 2026-12-12: a US figure must not
+//      sit in the same row as another camera's local price)
 //   4. Announced, not on sale, no price yet → "Price not announced"
 //   5. No price at all → "Price unavailable"
 // ─────────────────────────────────────────────
@@ -1493,24 +1496,29 @@ function renderPriceHTML(item) {
   const localPrice = prices[currentCurrency];
   const sym = CURRENCY[currentCurrency].symbol;
   if (item.discontinued) {
-    const launch = localPrice != null ? `${sym}${localPrice.toLocaleString()}`
-      : prices.USD != null ? `USD $${prices.USD.toLocaleString()}` : 'N/A';
+    if (localPrice == null && prices.USD != null) {
+      return `<div class="slot-price discontinued">Discontinued<br><small>Launch: ${noLocalPriceHTML(prices.USD)}</small></div>`;
+    }
+    const launch = localPrice != null ? `${sym}${localPrice.toLocaleString()}` : 'N/A';
     return `<div class="slot-price discontinued">Discontinued<br><small>Launch: ${launch}</small></div>`;
   }
   if (localPrice != null) {
     return `<div class="slot-price"><span class="price-rrp-label">RRP</span> ${sym}${localPrice.toLocaleString()}</div>`;
   }
   if (prices.USD != null) {
-    return `<div class="slot-price"><span class="price-rrp-label">RRP</span> ${usdTaggedHTML(prices.USD)}</div>`;
+    return `<div class="slot-price slot-price--blank">${noLocalPriceHTML(prices.USD)}</div>`;
   }
   if (item.preRelease) return `<div class="slot-price discontinued">Price not announced</div>`;
   return `<div class="slot-price discontinued">Price unavailable</div>`;
 }
 
-// A USD figure shown while another currency is selected: always tagged, so a
-// bare "$" can't read as A$, C$ or S$.
-function usdTaggedHTML(usd) {
-  return `<span title="No ${currentCurrency} price published; US list price shown"><small>USD</small> $${usd.toLocaleString()}</span>`;
+// The selected currency has no published price: say so, plainly, and keep the
+// US figure as a small reference line underneath. Never a bare US price in the
+// slot's price row, where it would read as a local price next to another item's.
+function noLocalPriceHTML(usd) {
+  const sym = CURRENCY[currentCurrency].symbol;
+  return `<span class="price-blank">No ${sym} price published</span> `
+    + `<small class="price-us">US$${usd.toLocaleString('en-US')} in the US</small>`;
 }
 
 // ─────────────────────────────────────────────

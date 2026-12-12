@@ -58,7 +58,7 @@ function priceRow(window) {
   return [...row.querySelectorAll('.spec-value')].map(c => ({ text: c.textContent.replace(/\s+/g, ' ').trim(), winner: c.classList.contains('winner') }));
 }
 
-test('price row: a lens with no local price shows its USD price tagged USD, and nothing wins', () => {
+test('price row: a lens with no local price shows a blank with the US price under it, and nothing wins', () => {
   const { window, data } = loadBrand('sony', { engine: true });
   clickMode(window, 'lenses');
   const live = Object.entries(data.LENSES).filter(([, l]) => !l.discontinued);
@@ -68,12 +68,11 @@ test('price row: a lens with no local price shows its USD price tagged USD, and 
   setSlot(window, 0, usdOnly);
   setSlot(window, 1, local);
   const [a, b] = priceRow(window);
-  assert.equal(a.text, `USD $${u.prices.USD.toLocaleString()}`, 'tagged USD, never "—" or €');
+  assert.equal(a.text, `No € price published US$${u.prices.USD.toLocaleString()} in the US`, 'a blank, never a bare US price in the row');
   assert.match(b.text, /^€/);
-  assert.ok(!a.winner && !b.winner, 'a local price and a USD fallback are not compared');
+  assert.ok(!a.winner && !b.winner, 'a local price and a blank are not compared');
   const slot = window.document.querySelector('#slot-0 .slot-price').textContent.replace(/\s+/g, ' ');
-  assert.match(slot, /USD \$/);
-  assert.doesNotMatch(slot, /€/);
+  assert.match(slot, /^No € price published US\$[\d,]+ in the US$/);
 });
 
 test('price row: the cheapest still wins when every slot has a local price', () => {
@@ -112,20 +111,20 @@ test('a pre-release lens with no price says the price is not announced', () => {
   assert.doesNotMatch(text(1), /not announced/, 'a pre-release lens with a price still shows it');
 });
 
-test('discontinued item in a non-USD currency labels its launch price USD', () => {
+test('discontinued item with no price in the chosen currency says so and keeps the US launch price underneath', () => {
   const { window, data } = loadBrand('fujifilm', { engine: true });
   const [id, cam] = Object.entries(data.CAMERAS).find(([, c]) => c.discontinued && c.prices.EUR == null && c.prices.USD != null);
   setCurrency(window, 'EUR');
   setSlot(window, 0, id);
   const text = window.document.querySelector('#slot-0 .slot-price').textContent.replace(/\s+/g, ' ');
   assert.match(text, /Discontinued/);
-  assert.ok(text.includes(`Launch: USD $${cam.prices.USD.toLocaleString()}`), `got "${text}"`);
+  assert.ok(text.includes(`Launch: No € price published US$${cam.prices.USD.toLocaleString()} in the US`), `got "${text}"`);
 });
 
 // ── Discontinued items: a launch price, never an RRP (owner, 2026-12-09) ──
 // A discontinued item's `prices` is what it launched at. The header says
-// "Discontinued / Launch: <price>" in every currency it has, tagged USD where it
-// has none, and a current item still says RRP.
+// "Discontinued / Launch: <price>" in every currency it has, and "No A$ price
+// published" with the US figure under it where it has none; a current item still says RRP.
 const SYMBOL = { USD: '$', AUD: 'A$', EUR: '€', GBP: '£', JPY: '¥', CAD: 'C$', SGD: 'S$' };
 const slotText = (window, i) => window.document.querySelector(`#slot-${i} .slot-price`).textContent.replace(/\s+/g, ' ').trim();
 
@@ -141,7 +140,7 @@ test('a discontinued camera shows its launch price, never an RRP, in every curre
     assert.doesNotMatch(text, /RRP/, `${cur}: "${text}"`);
     const want = cam.prices[cur] != null
       ? `Launch: ${SYMBOL[cur]}${cam.prices[cur].toLocaleString()}`
-      : `Launch: USD $${cam.prices.USD.toLocaleString()}`;
+      : `Launch: No ${SYMBOL[cur]} price published US$${cam.prices.USD.toLocaleString()} in the US`;
     assert.ok(text.includes(want), `${cur}: wanted "${want}" in "${text}"`);
   }
 });

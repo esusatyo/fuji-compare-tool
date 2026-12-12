@@ -143,7 +143,7 @@ the currency code and the figure in the note** (`GBP 1699: …`; `tests/data/pri
 fails on a regional price no citation names). **A currency with no confirmed local price
 stays `null`, on cameras and lenses alike, and the item carries `priceIncomplete: true`**
 — no ratio estimate, no conversion from USD (owner 2026-12-12; `scripts/compute-prices.js`
-was removed); the site then shows the US price tagged as USD. When a USD price changes, a
+was removed); the site then shows "No A$ price published" with the US price underneath. When a USD price changes, a
 confirmed regional price stays as it is until its own source changes; never recompute
 one from the new USD.
 

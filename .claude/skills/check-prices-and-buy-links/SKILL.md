@@ -144,7 +144,7 @@ so they stay in lockstep.
   street prices, not list prices.
 - **Non-USD** values: a confirmed local price from the local official store or
   a reputable local retailer, cited. New lenses without one stay `null` with
-  `priceIncomplete: true` (shown on the site tagged as USD); so do cameras
+  `priceIncomplete: true` (shown on the site as "No A$ price published", US price underneath); so do cameras
   (owner 2026-12-12: no estimates, no conversions; `compute-prices.js` was
   removed). Name the currency code and figure in the citation note
   (`GBP 1699: …`) — `tests/data/prices-sourced.test.js` fails on a regional

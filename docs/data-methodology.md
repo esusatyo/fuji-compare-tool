@@ -63,7 +63,7 @@ follows a rule without counting first.
 filled from the official regional store, else a trusted local retailer. **No price is ever
 worked out from another currency** (owner, 2026-12-12): a non-USD price is stored only when a
 `priceSource` note names its currency code and figure, otherwise it is `null` and the item
-carries `priceIncomplete: true`. The site then shows the US price tagged "USD" (or "—").
+carries `priceIncomplete: true`. The site then says "No A$ price published" with the US price as a small line underneath.
 `tests/data/prices-sourced.test.js` enforces this; `compute-prices.js` and its
 `price-overrides/` were removed. On 2026-12-12 the 2,654 uncited regional prices were
 blanked: 1,451 of them matched the script's ratios exactly, the other 1,203 were uncited
