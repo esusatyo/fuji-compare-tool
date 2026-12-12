@@ -1559,3 +1559,17 @@ footer a:hover { text-decoration: underline; }
   .guide { --guide-col: 736px; font-size: 18px; }
   .guide > .guide-table-wrap > .guide-table { font-size: 15px; }
 }
+
+/* ─── ARTICLE LINK (vs-pages and size pages) ─── */
+/* One line above the comparison, pointing at the article that covers the pair. */
+.vs-article { margin-top: 12px; text-align: center; text-wrap: balance; font-size: 14px; line-height: 1.5;
+              --article-ink: color-mix(in srgb, var(--accent-primary) 65%, var(--text-primary)); }
+.vs-article-label { display: inline-block; margin-right: 4px; padding: 0 7px; border-radius: 999px;
+                    background: color-mix(in srgb, var(--accent-primary) 18%, transparent);
+                    color: var(--text-primary); font-size: 11px; font-weight: 700;
+                    letter-spacing: .06em; line-height: 18px; text-transform: uppercase; }
+.vs-article a { color: var(--article-ink); font-weight: 600; text-underline-offset: 3px;
+                text-decoration-color: color-mix(in srgb, var(--article-ink) 45%, transparent); }
+.vs-article a:hover { text-decoration-color: currentColor; }
+.vs-article + .vs-products { margin-top: 18px; }
+.vs-article + .vs-card { margin-top: 18px; }

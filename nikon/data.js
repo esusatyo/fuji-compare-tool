@@ -244,7 +244,7 @@ const CAMERAS = {
     logVideo:true,
     expeed:'EXPEED 7', nRaw:'6K', pixelShift:null, preCapture:false,
     bluetooth:'5.0', wifi:true,
-    cardSlots:'1× CFexpress Type B + 1× microSD', batteryLife:350, usbCharging:true,
+    cardSlots:'1× CFexpress Type B + 1× microSD', batteryLife:350, batteryLifeLcd:350, batteryLifeEvf:null, usbCharging:true,
     lensType:'Interchangeable', lensSpec:null,
   },
 
@@ -489,7 +489,7 @@ const CAMERAS = {
     logVideo:false,
     expeed:'EXPEED 6', nRaw:null, pixelShift:null, preCapture:false,
     bluetooth:'4.2', wifi:true,
-    cardSlots:'1× SD UHS-I', batteryLife:330, usbCharging:true,
+    cardSlots:'1× SD UHS-I', batteryLife:330, batteryLifeLcd:330, batteryLifeEvf:null, usbCharging:true,
     lensType:'Interchangeable', lensSpec:null,
   },
 
