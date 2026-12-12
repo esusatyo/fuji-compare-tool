@@ -19,7 +19,7 @@ const ALL = Object.keys(REVIEWS);
 // Not counted as reviews: PetaPixel's follow-up on the D500 question, and its
 // PixelMeter aggregate as it read on the day this was written.
 const D500_PIECE = 'https://petapixel.com/2026/12/06/im-sorry-how-is-the-nikon-z70-not-a-modern-day-mirrorless-d500/';
-const PIXELMETER = { url: 'https://petapixel.com/pixelmeter/nikon-z70/', score: 83, reviews: 14, recommended: 9, mixed: 5, read: '10 December' };
+const PIXELMETER = { url: 'https://petapixel.com/pixelmeter/nikon-z70/', score: 83, reviews: 14, recommended: 9, mixed: 5, read: '12 December' };
 
 // Who said what. Each list is the reviews that make that point themselves.
 const SAID = {
@@ -38,6 +38,8 @@ const SAID = {
 const NIKON = {
   z70Burst: 'https://nij.nikon.com/products/lineup/mirrorless/z70/spec.html', // 17 electronic, 20 without RAW
   z70ElectronicJpeg: 20, z70ElectronicRaw: 17,
+  z70Features: 'https://nij.nikon.com/products/lineup/mirrorless/z70/features02.html', // C30 about 30 fps at 40.8 MP; C120 JPEG only, cropped
+  z8Release: 'https://www.nikonusa.com/press-room/z8-wwa', // "20 fps full res RAW+JPEG, 30 fps full-res JPEG"
 };
 // The Z70's on-sale month, from Nikon USA's launch release.
 const Z70_RELEASE = 'https://www.nikonusa.com/press-room/z70-da-dx-8-16mm';
@@ -138,8 +140,9 @@ module.exports = {
         [z70, z50ii].every(c => c.weatherSealed === false) && [z8, r7, xt6, xh2s].every(c => c.weatherSealed === true)],
       ['The Z70 has the most pixels of the four APS-C rivals, only just ahead of the X-T6',
         [r7, xt6, xh2s].every(c => z70.sensorMP > c.sensorMP) && z70.sensorMP - xt6.sensorMP < 1],
-      ['The R7 and X-H2S shoot faster electronic bursts than the Z70, and the X-H2S is stacked',
-        r7.maxBurstElec > z70.maxBurst && xh2s.maxBurstElec > z70.maxBurst && /Stacked/.test(xh2s.sensorType)],
+      ['The R7 and X-H2S shoot faster RAW bursts than the Z70, and the X-H2S is stacked',
+        r7.maxBurstElec > NIKON.z70ElectronicRaw && xh2s.maxBurstElec > NIKON.z70ElectronicRaw && /Stacked/.test(xh2s.sensorType)],
+      ['The Z8 burst in our data is the 20 fps RAW rate Nikon gives', z8.maxBurst === 20],
       ['The X-T6 is lighter than the Z70', xt6.weight < z70.weight],
       ['The Z70 burst in our data is the JPEG rate Nikon gives', z70.maxBurst === NIKON.z70ElectronicJpeg],
       ['The Z70 is not on sale yet', s.z70PreRelease],
@@ -158,9 +161,11 @@ module.exports = {
     const ibis = c => (c.ibis ? `${c.ibisStops} stops` : 'None');
     const video = c => c.maxVideoRes.replace(' / ', '/').replace('P', 'p');
     const cards = c => c.cardSlots.replace(/1× /g, '').replace(' Type B', '').replace(/ UHS-II/g, '');
-    const sealed = c => (c.weatherSealed ? 'Yes' : 'No claim');
+    const sealed = c => (c.weatherSealed ? 'Yes' : 'Not stated by Nikon');
     const screen = c => `${c.lcdDots / 1000}M, ${/Tilt/.test(c.lcdType) ? 'tilting' : 'vari-angle'}`;
     const burst = c => `${c.maxBurstElec || c.maxBurst} fps${c.maxBurstElecCrop ? ` (${c.maxBurstElecCrop}x crop)` : ''}`;
+    const z50iiBurst = `${z50ii.maxBurstElec} fps, silent mode`;
+    const z8Burst = `${z8.maxBurst} fps ${k.src(NIKON.z8Release, 'RAW')}`;
     const z70Burst = `${NIKON.z70ElectronicJpeg} fps JPEG, ${k.src(NIKON.z70Burst, `${NIKON.z70ElectronicRaw} RAW`)}`;
     // Price table: only currencies at least one camera has, a dash for the rest.
     const columns = CURRENCIES.filter(([code]) => PRICED.some(key => s.launch[key][code]));
@@ -172,14 +177,14 @@ module.exports = {
     const vsZ8 = text => k.a('nikon/vs/z70-vs-z8', text);
     const rivals = text => k.a('compare/#cameras=nikon:z70,canon:eos-r7,fujifilm:x-t6,fujifilm:x-h2s', text);
     return `
-<p class="guide-answer">The Z70 sits between the Z50 II and the Z8: an APS-C camera with Z8-class autofocus and viewfinder, but no stacked sensor. It fills a gap for wildlife and sports shooters who want <strong>${Math.round(z70.sensorMP)} megapixels of reach in a big, stabilized body</strong>. If speed matters most, Canon's EOS R7 and Fujifilm's X-H2S shoot faster.</p>
+<p class="guide-answer">The Z70 sits between the Z50 II and the Z8: an APS-C camera with Z8-class autofocus and viewfinder, but no stacked sensor. It fills a gap for wildlife and sports shooters who want <strong>${Math.round(z70.sensorMP)} megapixels of reach in a big, stabilized body</strong>. If speed matters most, Canon's EOS R7 and Fujifilm's X-H2S shoot faster in RAW.</p>
 
 <h2>How is the Z70 different from the Z50 II and Z8?</h2>
 <p>It's less a bigger Z50 II than a smaller sibling to Nikon's full-frame bodies. Here are the three side by side, from ${k.src(s.z70SpecSource, "Nikon's specs")}. Full pages: ${vsZ50ii('Z70 vs Z50 II')} and ${vsZ8('Z70 vs Z8')}.</p>
 ${k.table(['Spec', 'Z50 II', 'Z70', 'Z8'], [
       ['Sensor', `APS-C, ${z50ii.sensorMP} MP`, `APS-C, ${z70.sensorMP} MP`, `Full-frame stacked, ${z8.sensorMP} MP`],
       ['Stabilization (rated)', ibis(z50ii), ibis(z70), ibis(z8)],
-      ['Electronic burst', burst(z50ii), z70Burst, burst(z8)],
+      ['Electronic burst', z50iiBurst, z70Burst, z8Burst],
       ['Viewfinder', `${z50ii.evfDots}M dots`, `${z70.evfDots}M dots`, `${z8.evfDots}M dots`],
       ['Rear screen', screen(z50ii), screen(z70), screen(z8)],
       ['Top video', video(z50ii), video(z70), video(z8)],
@@ -190,7 +195,7 @@ ${k.table(['Spec', 'Z50 II', 'Z70', 'Z8'], [
 <ul class="guide-links">
 <li><strong>From the Z8:</strong> its autofocus modes and Auto Capture (${link('pt')}), the same viewfinder panel behind different optics (${link('dpr')}), and internal 8K RAW video.</li>
 <li><strong>Left behind:</strong> the stacked sensor, so fast pans can skew (${link('pp')}) and the viewfinder stutters in fast RAW bursts (${link('sp')}). Also the sharper screen and the curtain that shields the sensor during lens changes (${link('pt')}).</li>
-<li><strong>New over the Z50 II:</strong> twice the pixels, stabilization, a second card slot, and a joystick, top screen and rear dial (${link('dpr')}).</li>
+<li><strong>New over the Z50 II:</strong> twice the pixels, stabilization and a second card slot (${k.src(s.z70SpecSource, "Nikon's specs")}), plus a joystick, top screen and rear dial (${link('dpr')}).</li>
 </ul>
 <p>Nikon publishes no weather-sealing claim for the Z70, so we don't list it as sealed. ${link('dpr')} reports that Nikon told them it's sealed like its other enthusiast bodies.</p>
 
@@ -198,13 +203,14 @@ ${k.table(['Spec', 'Z50 II', 'Z70', 'Z8'], [
 <p>These are the closest APS-C rivals the reviewers name.</p>
 ${k.table(['Spec', 'Z70', 'Canon EOS R7', 'Fujifilm X-T6', 'Fujifilm X-H2S'], [
       ['Resolution', `${z70.sensorMP} MP`, `${r7.sensorMP} MP`, `${xt6.sensorMP} MP`, `${xh2s.sensorMP} MP, stacked`],
-      ['Electronic burst', z70Burst, burst(r7), burst(xt6), burst(xh2s)],
+      ['Electronic burst', z70Burst, `${burst(r7)} RAW`, burst(xt6), `${burst(xh2s)} RAW`],
       ['Stabilization (rated)', ibis(z70), ibis(r7), ibis(xt6), ibis(xh2s)],
       ['Viewfinder', `${z70.evfDots}M dots`, `${r7.evfDots}M dots`, `${xt6.evfDots}M dots`, `${xh2s.evfDots}M dots`],
       ['Top video', video(z70), video(r7), video(xt6), video(xh2s)],
       ['Weight', `${z70.weight} g`, `${r7.weight} g`, `${xt6.weight} g`, `${xh2s.weight} g`],
       ['Weather sealed', sealed(z70), sealed(r7), sealed(xt6), sealed(xh2s)],
     ], { wrap: true })}
+<p>Nikon also lists JPEG-only high-speed modes: ${k.src(NIKON.z70Features, 'C30')} shoots about 30 fps at full resolution, and cropped modes reach about 120. We count none for any Nikon, so the R7 and X-H2S speeds are RAW.</p>
 <ul class="guide-links">
 <li><strong>Canon EOS R7:</strong> cheaper, and it shoots ${r7.maxBurstElec} fps in RAW with RAW pre-capture (${link('pt')}). ${link('dpr')} finds the Z70 handles better.</li>
 <li><strong>Fujifilm X-T6:</strong> smaller, with very capable autofocus, but ${link('pp')} would take the Z70 for wildlife and video. ${link('dpr')} says the X-T6's 8K video skews with camera movement in a way the Z70's largely doesn't.</li>
@@ -216,7 +222,7 @@ ${k.table(['Spec', 'Z70', 'Canon EOS R7', 'Fujifilm X-T6', 'Fujifilm X-H2S'], [
 <p><strong>A high-resolution APS-C camera that handles like a pro body.</strong> ${link('dpr')} says most enthusiast APS-C cameras make you choose between speed and resolution, and the Z70 gives you both. ${link('pp')} points out that most makers now build small APS-C bodies, while this one is made to balance long lenses. ${link('pt')} found its buffer far deeper than its main competitors'.</p>
 <ul class="guide-links">
 <li><strong>It suits you if</strong> you photograph birds or wildlife and crop hard, or own a Z8 and want a second body with more reach (${link('sp')}, ${link('pt')}).</li>
-<li><strong>Look elsewhere if</strong> you want top speed (R7, X-H2S), something small (Z50 II, X-T6) or a stacked full-frame sensor (Z8).</li>
+<li><strong>Look elsewhere if</strong> you want top RAW speed (R7, X-H2S), something small (Z50 II, X-T6) or a stacked full-frame sensor (Z8).</li>
 </ul>
 <p>Is it the new D500? Nikon presents it that way, ${link('pt')} reports, yet ${k.src(D500_PIECE, 'told PetaPixel it isn\'t')}. ${link('dpr')} agrees it's no successor.</p>
 
@@ -228,14 +234,14 @@ ${k.table(['Verdict', '<span class="gcol-main">What they found</span>', 'Who say
       ['Capable autofocus', 'Subject detection works well. Reliability is debated below.', who(SAID.autofocus)],
       ['Strong for video', `${video(z70)}, plus 4K from the full sensor width.`, who(SAID.video)],
       ['Fastest modes are JPEG only', 'So is pre-capture.', who(SAID.jpegOnly)],
-      ['Rolling shutter in stills', 'The electronic shutter can skew fast-moving shots.', who(SAID.rolling)],
+      ['Rolling shutter in stills', 'The electronic shutter can skew fast-moving shots. Steve Perry saw only a little.', who(SAID.rolling)],
       ['Few fast APS-C lenses', 'Expect to reach for full-frame glass.', who(SAID.lenses)],
     ], { wrap: true })}
 
 <h2>Where do reviewers disagree?</h2>
 <p>And these are the arguments.</p>
 ${k.table(['Question', '<span class="gcol-half">One side</span>', '<span class="gcol-half">The other</span>'], [
-      ['Is the price fair?', `${link('pp')}: yes, it's reasonable.`, `${link('dpr')}: substantially more than its APS-C rivals. ${link('pt')}: poor value, too close to a full-frame Z6 III.`],
+      ['Is the price fair?', `${link('pp')}: yes, it's reasonable.`, `${link('dpr')}: substantially more expensive than its peers, and close to a full-frame Z6 III. ${link('pt')}: poor value, with the R7 much cheaper.`],
       ['Does the stabilization deliver?', `${link('pp')}: it really helps with long lenses.`, `${link('pt')}: disappointing, about ${r.ibisStops} stops against a rated ${z70.ibisStops}.`],
       ['Can you trust the autofocus?', `${link('pp')}: birds in flight were no issue.`, `${link('pt')}: it struggles with fast, erratic movement. ${link('sp')}: some bursts on his pre-production camera had few sharp frames, even on fairly still subjects, so he's reserving judgment.`],
     ], { wrap: true })}
@@ -265,7 +271,7 @@ ${k.table(['Reviewer', '<span class="gcol-main">In their words</span>', 'Score']
 <h2>What did they cost at launch?</h2>
 <p>Background only, since these aim at different buyers. Body only, as each maker launched them.</p>
 ${k.table(['<span class="gcol-price">Body only</span>', ...columns.map(([, label]) => label)], PRICED.map(priceRow), { wrap: true })}
-<p><small>Whole units. A dash: we don't have a maker-published launch price. The Z70 ${k.src(Z70_RELEASE, 'arrives in mid-December')}.</small></p>
+<p><small>Cents dropped, not rounded. A dash: we don't have a maker-published launch price. The Z70 ${k.src(Z70_RELEASE, 'arrives in mid-December')}.</small></p>
 
 <h2>Compare them yourself</h2>
 <p>Pick your matchup: ${vsZ50ii('Z70 vs Z50 II')}, ${vsZ8('Z70 vs Z8')} (${k.a('nikon/size/z70-vs-z8', 'drawn to scale')}), or ${rivals('Z70 against the R7, X-T6 and X-H2S')}. There's also ${k.a('articles/fujifilm-x-t6-vs-x-t5-reviews-2026', 'what reviewers say about the X-T6')} and ${k.a('mount/z-mount', 'every Z-mount body and lens')}.</p>
