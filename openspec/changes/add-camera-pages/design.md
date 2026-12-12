@@ -27,11 +27,12 @@ follow that pattern; a camera page reuses their building blocks:
   prefix duplicates what the directory already says.
 
 ### Pilot rule (recommended: current cameras in ≥2 pinned vs-pages)
-Pins are the site's only evidence of search demand (a click, ≥5 Google impressions, or ≥2 named
-queries). A camera in two or more pinned pages has demand on more than one query. Today that is
-18 cameras: Canon EOS R5 II, R50, R1, R5, R50 V, R10, R6 III; Sony a1 II, a7 V; Panasonic S9,
-G9 II, S1 II, S1H, S1R II; Fujifilm X-T50, X-M5; Nikon ZR, Z5 II. The set moves with the pins,
-so it stays evidence-led without a hand-kept list. Widening is one rule change.
+Pins are the site's only evidence of search demand (a click, ≥5 Google impressions, ≥2 named
+queries, or ≥5 Bing impressions in 3 months). A camera in two or more pinned pages has demand on
+more than one query. When proposed that was 18 cameras: Canon EOS R5 II, R50, R1, R5, R50 V, R10,
+R6 III; Sony a1 II, a7 V; Panasonic S9, G9 II, S1 II, S1H, S1R II; Fujifilm X-T50, X-M5; Nikon ZR,
+Z5 II. The set moves with the pins, so it stays evidence-led without a hand-kept list (27 cameras
+on 2026-12-11, after Bing impressions began to count). Widening is one rule change.
 
 The plan's alternative, "the cameras in indexable vs-pages", is 60 cameras (51 current) today,
 three times the intended pilot.
