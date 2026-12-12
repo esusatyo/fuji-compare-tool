@@ -397,10 +397,14 @@
     return SYMBOL[cur] + Math.round(amount).toLocaleString(cur === 'JPY' ? 'ja-JP' : 'en-US');
   }
 
-  // The price cell. Never converted: no price in `cur` reads "—".
+  // The price cell. Never converted: no price in `cur` reads "—". A
+  // discontinued item's `prices` is what it launched at, so its cell says so
+  // ("Launch $1,699"), as the comparison tool and kit builder do. Only
+  // `prices` is read: a current camera's `launchPrices` is history the
+  // finders never show.
   function priceText(rec, cur) {
     const v = priceIn(rec, cur);
-    if (v != null) return money(v, cur);
+    if (v != null) return (rec.disc ? 'Launch ' : '') + money(v, cur);
     if (rec.pre && !Object.keys(rec.prices || {}).length) return 'Not announced';
     return '—';
   }

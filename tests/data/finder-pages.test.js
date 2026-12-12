@@ -200,6 +200,73 @@ test('a misconfigured preset stops the build with a message naming it', () => {
   assert.throws(() => finderPresets({ ...site, finderPresets: { bodies: [] } }, model), /unknown kind "bodies"/);
 });
 
+// ── Discontinued prices read as launch prices (owner, 2026-12-12) ──
+// Expected cells are written from the data here, not by Finder.priceText.
+const SYMBOL = { USD: '$', AUD: 'A$', EUR: '€', GBP: '£', JPY: '¥', CAD: 'C$', SGD: 'S$' };
+const usdCell = item => {
+  const n = item.prices && item.prices.USD;
+  if (typeof n !== 'number' || n <= 0) return item.preRelease ? 'Not announced' : '—';
+  return `${item.discontinued ? 'Launch ' : ''}$${n.toLocaleString('en-US')}`;
+};
+
+for (const [kind, items] of [['cameras', brands], ['lenses', brands]]) {
+  test(`/${kind}/: a discontinued row's price cell says Launch, a current row's does not`, () => {
+    let gone = 0;
+    for (const tr of rowsOf(`${kind}/index.html`)) {
+      const [brand, slug] = tr.dataset.id.split(':');
+      const item = items[brand][kind === 'cameras' ? 'CAMERAS' : 'LENSES'][slug];
+      const cell = tr.querySelector('.finder-price').textContent;
+      assert.equal(cell, usdCell(item), tr.dataset.id);
+      if (item.discontinued) gone++;
+    }
+    assert.ok(gone > 0, 'the data has discontinued items');
+  });
+
+  test(`/${kind}/: the footnote says a discontinued price is the launch price`, () => {
+    const note = doc(`${kind}/index.html`).querySelector('main .vs-note').textContent;
+    assert.match(note, /Prices are approximate manufacturer list prices \(RRP\); for discontinued models it is the launch price\./);
+  });
+}
+
+test('/cameras/: a current camera with launchPrices shows its current price, not the launch price', () => {
+  const tr = rowsOf('cameras/index.html').find(r => r.dataset.id === 'fujifilm:x-t5');
+  const cam = brands.fujifilm.CAMERAS['x-t5'];
+  assert.ok(!cam.discontinued && cam.launchPrices && cam.launchPrices.USD !== cam.prices.USD, 'premise: the X-T5 launched at a different USD price');
+  const cell = tr.querySelector('.finder-price').textContent;
+  assert.equal(cell, `$${cam.prices.USD.toLocaleString('en-US')}`);
+  assert.ok(!cell.includes('Launch'));
+  assert.ok(!tr.dataset.f.includes(`USD:${cam.launchPrices.USD}`), 'the launch price is not in the row attributes');
+});
+
+test('a list that includes discontinued models says they are launch prices; a current-only list has no Launch cell', () => {
+  let withDisc = 0;
+  for (const kind of ['cameras', 'lenses']) {
+    for (const preset of (site.finderPresets || {})[kind] || []) {
+      const d = doc(`${kind}/${preset.slug}.html`);
+      const note = d.querySelector('main .vs-note').textContent;
+      const cells = [...d.querySelectorAll('tbody .finder-price')].map(c => c.textContent);
+      const rows = [...d.querySelectorAll('tbody tr')];
+      const goneRows = rows.filter(tr => tr.querySelector('.mount-disc'));
+      assert.deepEqual(cells.filter(c => c.startsWith('Launch ')).length, goneRows.filter(tr => tr.querySelector('.finder-price').textContent !== '—').length, preset.slug);
+      if (preset.disc) {
+        withDisc++;
+        assert.ok(goneRows.length > 0, `${preset.slug}: premise: it lists discontinued models`);
+        assert.ok(note.includes('Includes discontinued models, shown at their launch price.'), `${preset.slug}: "${note}"`);
+        const cur = preset.currency || 'USD';
+        for (const tr of goneRows) {
+          const c = tr.querySelector('.finder-price').textContent;
+          assert.ok(c === '—' || c.startsWith(`Launch ${SYMBOL[cur]}`), `${preset.slug} ${tr.dataset.id}: "${c}"`);
+        }
+      } else {
+        assert.ok(note.includes('Current models only.'), `${preset.slug}: "${note}"`);
+        assert.equal(goneRows.length, 0, `${preset.slug}: lists a discontinued model`);
+        assert.ok(!cells.some(c => c.includes('Launch')), preset.slug);
+      }
+    }
+  }
+  assert.ok(withDisc > 0, 'premise: a configured list includes discontinued models');
+});
+
 // ── Links to the finders ──
 test('the homepage links both finders, after the mount links and before the size card', () => {
   const html = files.get('index.html');

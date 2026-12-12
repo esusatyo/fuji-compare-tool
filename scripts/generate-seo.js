@@ -1476,7 +1476,7 @@ ${presets.map(p => `        <li><a href="${p.slug}" data-goatcounter-click="find
     <p class="finder-status" aria-live="polite"><span id="finder-count">${n.toLocaleString('en-US')} ${many}</span> <span class="finder-note" id="finder-note" hidden></span></p>
     <p class="finder-empty" id="finder-empty" hidden>No ${many} match these filters. <button type="button" data-finder-clear>Clear filters</button></p>
     ${finderTableHTML(kind, rows)}
-    <p class="vs-note">Prices are approximate manufacturer list prices (RRP), never converted between currencies: an item with no list price in the selected currency shows &ldquo;&mdash;&rdquo;, and is left out while you filter or sort by price.${kind === 'lenses' ? ' Focal lengths are full-frame equivalents.' : ''}</p>${presetLinks}${compareBar}
+    <p class="vs-note">Prices are approximate manufacturer list prices (RRP); for discontinued models it is the launch price. They are never converted between currencies: an item with no list price in the selected currency shows &ldquo;&mdash;&rdquo;, and is left out while you filter or sort by price.${kind === 'lenses' ? ' Focal lengths are full-frame equivalents.' : ''}</p>${presetLinks}${compareBar}
   </main>`;
   return finderDoc(site, {
     title: FINDER_TITLE[kind], desc, card,
@@ -1541,7 +1541,7 @@ function presetPageHTML(site, p, all, card = null) {
   const main = `  <main class="seo-links mount-main finder-main finder-preset-main">
     <p class="mount-links"><a href="./${p.hash}" data-goatcounter-click="finder-preset-edit:${p.kind}:${p.slug}" data-goatcounter-title="Finder preset: change filters">Change these filters in the ${finderName} &rarr;</a></p>
     ${table}
-    <p class="vs-note">Ranked ${esc(sort.phrase)}. ${p.state.disc ? 'Includes discontinued models. ' : 'Current models only. '}Prices are approximate manufacturer list prices (RRP) in ${cur}${p.state.filters.maxprice != null || p.state.sort === 'price' ? `; ${many} without a ${cur} list price are left out` : ''}.${p.kind === 'lenses' ? ' Focal lengths are full-frame equivalents.' : ''}</p>${others.length ? `
+    <p class="vs-note">Ranked ${esc(sort.phrase)}. ${p.state.disc ? 'Includes discontinued models, shown at their launch price. ' : 'Current models only. '}Prices are approximate manufacturer list prices (RRP) in ${cur}${p.state.filters.maxprice != null || p.state.sort === 'price' ? `; ${many} without a ${cur} list price are left out` : ''}.${p.kind === 'lenses' ? ' Focal lengths are full-frame equivalents.' : ''}</p>${others.length ? `
     <section class="finder-presets">
       <h2>More lists</h2>
       <ul>

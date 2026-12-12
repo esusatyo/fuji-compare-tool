@@ -140,6 +140,74 @@ test('price rule: no price in the currency hides the item only while price is us
   assert.equal(Finder.priceText({ pre: true, prices: {} }, 'USD'), 'Not announced');
 });
 
+// ── A discontinued item's price is a launch price (owner, 2026-12-12) ──
+// Expected strings are written out here, not produced by priceText.
+test('a discontinued item\'s price reads "Launch", in every currency, and a current one does not', () => {
+  const gone = { disc: true, prices: { USD: 1699, EUR: 1799, GBP: 1549, JPY: 219000, CAD: 2199 } };
+  assert.equal(Finder.priceText(gone, 'USD'), 'Launch $1,699');
+  assert.equal(Finder.priceText(gone, 'EUR'), 'Launch €1,799');
+  assert.equal(Finder.priceText(gone, 'GBP'), 'Launch £1,549');
+  assert.equal(Finder.priceText(gone, 'JPY'), 'Launch ¥219,000');
+  assert.equal(Finder.priceText(gone, 'CAD'), 'Launch C$2,199');
+  // No price in the currency is still "—": never converted, never labelled.
+  assert.equal(Finder.priceText(gone, 'AUD'), '—');
+  assert.equal(Finder.priceText(gone, 'SGD'), '—');
+  // The same prices on a current item are plain.
+  const current = { disc: false, prices: gone.prices };
+  assert.equal(Finder.priceText(current, 'USD'), '$1,699');
+  assert.equal(Finder.priceText(current, 'GBP'), '£1,549');
+  assert.equal(Finder.priceText({ prices: gone.prices }, 'USD'), '$1,699', 'a record with no disc flag is current');
+});
+
+test('over the real data: every discontinued price cell is a launch price, no current one is', () => {
+  const sym = { USD: '$', AUD: 'A$', EUR: '€', GBP: '£', JPY: '¥', CAD: 'C$', SGD: 'S$' };
+  let seen = 0;
+  for (const [kind, recs, items] of [['cameras', cameras, cat.cameras], ['lenses', lenses, cat.lenses]]) {
+    for (const rec of recs) {
+      const item = items[rec.id];
+      for (const cur of Finder.CURRENCIES) {
+        const text = Finder.priceText(rec, cur);
+        const n = item.prices && typeof item.prices[cur] === 'number' && item.prices[cur] > 0 ? item.prices[cur] : null;
+        if (n == null || !item.discontinued) {
+          assert.ok(!text.includes('Launch'), `${kind} ${rec.id} ${cur}: "${text}"`);
+          continue;
+        }
+        seen++;
+        assert.ok(text.startsWith(`Launch ${sym[cur]}`), `${kind} ${rec.id} ${cur}: "${text}"`);
+        assert.equal(Number(text.replace(/\D/g, '')), n, `${kind} ${rec.id} ${cur}: "${text}"`);
+      }
+    }
+  }
+  assert.ok(seen > 100, 'the data has discontinued items with prices');
+});
+
+test('a current camera\'s launchPrices are never read: the finder shows its prices only', () => {
+  const entries = Object.entries(cat.cameras).filter(([, c]) => c.launchPrices);
+  assert.ok(entries.length > 0, 'premise: some current camera carries launchPrices');
+  let differs = 0;
+  for (const [id, cam] of entries) {
+    assert.ok(!cam.discontinued, `${id}: the schema keeps launchPrices off a discontinued camera`);
+    const rec = cameras.find(r => r.id === id);
+    for (const cur of Finder.CURRENCIES) {
+      const now = cam.prices[cur];
+      const launch = cam.launchPrices[cur];
+      assert.equal(rec.prices[cur], typeof now === 'number' && now > 0 ? now : undefined, `${id} ${cur}`);
+      const text = Finder.priceText(rec, cur);
+      assert.ok(!text.includes('Launch'), `${id} ${cur}: "${text}"`);
+      if (typeof launch === 'number' && launch !== now) {
+        differs++;
+        assert.ok(!text.replace(/\D/g, '').startsWith(String(launch)) || String(now).startsWith(String(launch)), `${id} ${cur}: shows the launch price "${text}"`);
+      }
+    }
+  }
+  assert.ok(differs > 0, 'premise: a launch price differs from today\'s price somewhere');
+  // A record built from an item with launchPrices ignores them.
+  const base = { year: 2022, weight: 557, sensorType: 'APS-C', sensorMP: 40, prices: { USD: 1999 } };
+  const withLaunch = Finder.record('cameras', { ...base, launchPrices: { USD: 1699 } }, ctx('x:y', base));
+  assert.deepEqual(withLaunch.prices, { USD: 1999 });
+  assert.equal(Finder.priceText(withLaunch, 'USD'), '$1,999');
+});
+
 test('the hidden-price note names the currency', () => {
   assert.equal(Finder.summary('cameras', 3, 10, 2, 'AUD').note, '2 cameras hidden: no AUD price. Switch to USD to see more.');
   assert.equal(Finder.summary('lenses', 1, 10, 1, 'USD').note, '1 lens hidden: no USD price.');

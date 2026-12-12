@@ -105,7 +105,13 @@ test('currency: prices follow it, never converted; a price filter hides and coun
   assert.equal(p.doc.getElementById('finder-price-head').textContent, 'Price (AUD)');
   for (const tr of p.visible()) {
     const r = p.rec(tr);
-    assert.equal(tr.querySelector('.finder-price').textContent, r.prices.AUD != null ? Finder.money(r.prices.AUD, 'AUD') : '—');
+    assert.equal(tr.querySelector('.finder-price').textContent, r.prices.AUD != null ? (r.disc ? 'Launch ' : '') + Finder.money(r.prices.AUD, 'AUD') : '—');
+  }
+  // The script's re-pricing keeps the launch label on discontinued rows only.
+  const priced = p.visible().filter(tr => p.rec(tr).prices.AUD != null);
+  assert.ok(priced.some(tr => p.rec(tr).disc) && priced.some(tr => !p.rec(tr).disc), 'both kinds are listed in AUD');
+  for (const tr of priced) {
+    assert.equal(tr.querySelector('.finder-price').textContent.startsWith('Launch A$'), p.rec(tr).disc, p.rec(tr).id);
   }
   const withoutAud = p.visible().filter(tr => p.rec(tr).prices.AUD == null).length;
   assert.ok(withoutAud > 0, 'some cameras have no AUD price');
