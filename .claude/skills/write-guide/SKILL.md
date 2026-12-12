@@ -22,6 +22,22 @@ write generic posts that don't use our data (beginner tips, news rewrites).
 
 ---
 
+## Keep the methodology current
+
+If this work changes **how we collect, choose or verify data** (specs, prices, images, scope,
+a trusted or banned source, an exception, any owner decision), update these in the same commit:
+
+1. `docs/data-methodology.md`: the rule, plus a dated row in its decision log. Mark a replaced
+   rule superseded; never delete it.
+2. `methodology.html` (the public /methodology page): the rule in plain words, plus the matching
+   "Rule changes" row. Its test only compares row counts, so it won't catch stale wording: reread it.
+3. Every other skill, and `CLAUDE.md`, that restates the rule.
+4. `about.html` if it now says something untrue. Articles are frozen: tell the owner which
+   sentence is out of date and let them decide.
+
+A rule is not proof that the data follows it. Before public copy says "every", "never" or
+"always", count in the data, and state the gap if there is one.
+
 ## Step 0 — Guide or article?
 
 | | Guide | Article |
@@ -73,6 +89,11 @@ Copy an example and keep its order. Exports:
 - `dek` — one witty line under the H1.
 - `published` — `YYYY-MM-DD` of first publication.
 - `query` — `{ text, evidence }` from Step 1.
+- `covers` — articles about a comparison only: `{ pairs, linkText }`, so those vs-pages and size
+  pages link back to the article. The rules are in `content/articles/README.md`.
+- `flushTables` — `true` keeps the tables on the paragraphs' own left/right edges and spacing (owner
+  preference: tables and paragraphs in an article share the same margins, so set it on every new
+  article; older ones that spread their tables wider than the text are left as they are).
 - `snapshot(brandData)` — every number the page uses, as plain JSON. Nothing else reads data.
 - `description(snap)` — **140–160 characters**: the answer with its number, plus a reason to click.
 - `claims(snap)` — `[[sentence, boolean]]` for every statement that can stop being true
@@ -85,6 +106,7 @@ Body order (design G4):
 1. `<p class="guide-answer">` — the answer with its number in one or two sentences. This is what
    snippets and AI answers quote.
 2. H2 + **a one-line lead-in** + `kit.table(...)` — the ranked table; every name links to a page.
+   Cells don't wrap (names and numbers); pass `{ wrap: true }` for a table of sentences.
 3. H2 phrased as a question + **a one-line lead-in** + `kit.bars(...)` when there's a trend or
    comparison worth seeing.
 4. Two or three more H2s phrased the way people ask ("Which brand makes the lightest…?").
@@ -99,6 +121,9 @@ Body order (design G4):
   honest aside about it is welcome where relevant (never invent other gear, trips or opinions).
   The byline is the site name, added by the shell.
 - US spelling, matching the site ("stabilization", "colored").
+- An older or discontinued camera's price is its **launch price**: maker-published only, never
+  converted, blank where not published. Label it as launch, and keep the "Discontinued" label on a
+  discontinued camera (`docs/data-methodology.md` → "Launch prices").
 - Words people search with, varied naturally. No keyword stuffing, no "click here".
 - **Only say what the data or a cited source supports.** A sentence about history ("until 2024 …")
   needs a source or must be narrowed to what our data shows ("every one of them arrived in 2024 or

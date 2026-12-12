@@ -15,6 +15,14 @@
 //   think people ask it), snapshot(brandData) → plain JSON,
 //   description(snap) → 140–160 chars, render(snap, kit) → body HTML,
 //   claims(snap) → [[text, boolean]], sentences that can stop being true.
+// An article that is about a comparison may also export
+//   covers: { pairs: ['fujifilm/vs/x-t6-vs-x-t5'], linkText: 'What 7 …' }
+// and each of those vs-pages, plus its size page when it has one, shows
+// linkText near the top as a link to the article. See content/articles/README.md.
+//
+// A page may also export flushTables: true to keep its tables on the text's own
+// left/right edges and paragraph spacing (engine.css, .guide--flush); without it
+// tables spread wider than the text on big screens.
 //
 // Pure: no generator imports, so generate-seo.js and tests can both use it.
 'use strict';
@@ -47,6 +55,20 @@ function snapshotFile(slug, root = ROOT) {
   return path.join(root, 'content', KINDS.article.dir, `${slug}.snapshot.json`);
 }
 
+// The optional `covers` field: a vs-page path is 'vs/…' (cross-brand) or
+// '<brand>/vs/…'. Whether the page exists is the generator's check.
+const VS_PATH = /^([a-z0-9-]+\/)?vs\/[a-z0-9-]+$/;
+function checkCovers(covers, kind, where) {
+  if (covers === undefined) return;
+  if (kind !== 'article') throw new Error(`${where}: only an article can declare "covers"`);
+  const { pairs, linkText } = covers || {};
+  if (!Array.isArray(pairs) || !pairs.length) throw new Error(`${where}: covers.pairs must list at least one vs-page`);
+  for (const pair of pairs) {
+    if (!VS_PATH.test(pair)) throw new Error(`${where}: covers.pairs wants a vs-page path like 'fujifilm/vs/x-t6-vs-x-t5', got "${pair}"`);
+  }
+  if (typeof linkText !== 'string' || !linkText.trim()) throw new Error(`${where}: covers.linkText must say what the link reads`);
+}
+
 // Every content module, guides first, each sorted by slug.
 function loadContent(root = ROOT) {
   const pages = [];
@@ -62,6 +84,7 @@ function loadContent(root = ROOT) {
       if (mod.slug !== path.basename(f, '.js')) throw new Error(`${path.relative(root, file)}: slug "${mod.slug}" must match the file name`);
       if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(mod.slug)) throw new Error(`${path.relative(root, file)}: slug must be lowercase words joined by hyphens`);
       longDate(mod.published);
+      checkCovers(mod.covers, kind, path.relative(root, file));
       pages.push({ kind, ...KINDS[kind], mod, slug: mod.slug, url: `${k.dir}/${mod.slug}`, file });
     }
   }

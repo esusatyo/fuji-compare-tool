@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://comparecameraspecs.com/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://comparecameraspecs.com/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://comparecameraspecs.com/canon/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://comparecameraspecs.com/canon/vs/eos-r5-ii-vs-eos-r5</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://comparecameraspecs.com/canon/size/eos-r5-ii-vs-eos-r5</loc><lastmod>2026-12-03</lastmod></url>
@@ -27,8 +27,8 @@
   <url><loc>https://comparecameraspecs.com/fujifilm/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://comparecameraspecs.com/fujifilm/vs/x-t30iii-vs-x-t30ii</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://comparecameraspecs.com/fujifilm/size/x-t30iii-vs-x-t30ii</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://comparecameraspecs.com/fujifilm/vs/x-t6-vs-x-t5</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://comparecameraspecs.com/fujifilm/size/x-t6-vs-x-t5</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://comparecameraspecs.com/fujifilm/vs/x-t6-vs-x-t5</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://comparecameraspecs.com/fujifilm/size/x-t6-vs-x-t5</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://comparecameraspecs.com/fujifilm/vs/x-t5-vs-x-t4</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://comparecameraspecs.com/fujifilm/size/x-t5-vs-x-t4</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://comparecameraspecs.com/fujifilm/vs/x-e5-vs-x100vi</loc><lastmod>2026-12-11</lastmod></url>
@@ -36,7 +36,7 @@
   <url><loc>https://comparecameraspecs.com/fujifilm/vs/x-t50-vs-x100v</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://comparecameraspecs.com/fujifilm/size/x-t50-vs-x100v</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://comparecameraspecs.com/leica/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://comparecameraspecs.com/nikon/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://comparecameraspecs.com/nikon/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://comparecameraspecs.com/nikon/vs/z5-ii-vs-z5</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://comparecameraspecs.com/nikon/size/z5-ii-vs-z5</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://comparecameraspecs.com/nikon/vs/zr-vs-z5-ii</loc><lastmod>2026-12-04</lastmod></url>
@@ -145,11 +145,13 @@
   <url><loc>https://comparecameraspecs.com/mount/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://comparecameraspecs.com/guides/lightest-aps-c-cameras</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://comparecameraspecs.com/guides/lightest-aps-c-zoom-lenses</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://comparecameraspecs.com/articles/camera-specs-we-got-wrong-2026</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://comparecameraspecs.com/articles/camera-specs-we-got-wrong-2026</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://comparecameraspecs.com/articles/fujifilm-x-t6-vs-x-t5-reviews-2026</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://comparecameraspecs.com/articles/nikon-z70-where-it-fits-2026</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://comparecameraspecs.com/articles/nikon-z70-where-it-fits-2026</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://comparecameraspecs.com/articles/small-site-vs-spec-databases-2026</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://comparecameraspecs.com/guides/</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://comparecameraspecs.com/articles/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://comparecameraspecs.com/about</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://comparecameraspecs.com/articles/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://comparecameraspecs.com/about</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://comparecameraspecs.com/methodology</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://comparecameraspecs.com/privacy</loc><lastmod>2026-12-11</lastmod></url>
 </urlset>

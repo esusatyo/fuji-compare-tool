@@ -1091,7 +1091,7 @@ function guidePageHTML(site, page, rendered, card = null) {
     </div>
   </header>
   <main class="guide-main">
-    <article class="guide">
+    <article class="guide${m.flushTables ? ' guide--flush' : ''}">
       <h1>${esc(m.headline)}</h1>
       <p class="guide-dek">${esc(m.dek)}</p>
       <p class="guide-byline">${dateline}</p>
@@ -1210,6 +1210,30 @@ function keySpecsHTML(site, nameA, camA, nameB, camB) {
   return html ? `\n    ${html}` : '';
 }
 
+// ─── Article links ───────────────────────────
+// An article declares the comparisons it covers (`covers`, see
+// content/articles/README.md). Returns vs-page path → those articles, newest
+// first. `content/` holds only published articles, so drafts never appear.
+function articleLinks(pages) {
+  const links = new Map();
+  const covering = pages.filter(p => p.kind === 'article' && p.mod.covers)
+    .sort((a, b) => b.mod.published.localeCompare(a.mod.published) || a.slug.localeCompare(b.slug));
+  for (const { slug, mod } of covering) {
+    for (const pair of mod.covers.pairs) {
+      if (!links.has(pair)) links.set(pair, []);
+      links.get(pair).push({ slug, text: mod.covers.linkText });
+    }
+  }
+  return links;
+}
+
+// One line per article, above a vs-page or size page. `from` names the page
+// kind in the click event; styled in engine.css (.vs-article).
+function articleLinkHTML(articles, prefix, from) {
+  return articles.map(a => `
+    <p class="vs-article"><span class="vs-article-label">Article</span> <a href="${prefix}articles/${a.slug}" data-goatcounter-click="${from}-to-article:${a.slug}" data-goatcounter-title="Article link: ${esc(a.text)}">${esc(a.text)}&nbsp;&rarr;</a></p>`).join('');
+}
+
 // ─── Size comparison (static) ────────────────
 // Two cameras as size.js entries, in the vs-page's column colours.
 function sizeEntries(nameA, camA, nameB, camB) {
@@ -1283,7 +1307,7 @@ ${p.related.map(r => `        <li><a href="${r.href}" data-goatcounter-click="si
     <h1 class="hero-title">${esc(p.h1)} size comparison</h1>
     <p class="hero-subtitle">${esc(ea.name)} and ${esc(eb.name)} drawn to scale, with dimensions and weight.</p>
   </div>
-  <main class="vs-main size-main">
+  <main class="vs-main size-main">${articleLinkHTML(p.articles, p.prefix, 'size')}
     <div class="vs-card">
       ${SizeDiagram.block({ entries: p.entries, variant: 'page', page: 'page' })}
     </div>
@@ -1327,7 +1351,7 @@ ${p.footerLinks.map(l => `      <a href="${l.href}">${l.label}</a>\n      &middo
 
 // <brand>/size/<a>-vs-<b>.html. `hasSizePage(x, y)` says which related pairs
 // have a size page of their own to link to.
-function sizePageHTML(brand, data, site, aId, bId, allPairs, hasSizePage = () => false, card = null) {
+function sizePageHTML(brand, data, site, aId, bId, allPairs, hasSizePage = () => false, card = null, articles = []) {
   const cams = data.CAMERAS;
   const brandName = data.BRAND_CONFIG.name;
   const [a, b] = [cams[aId], cams[bId]];
@@ -1350,12 +1374,13 @@ function sizePageHTML(brand, data, site, aId, bId, allPairs, hasSizePage = () =>
     })),
     footerLinks: [{ href: '../', label: `All ${esc(brandName)} cameras &amp; lenses` }],
     card,
+    articles,
   });
 }
 
 // size/<brandA>-<a>-vs-<brandB>-<b>.html — the cross-brand vs-page's filename
 // under size/.
-function crossSizePageHTML(site, m, all, hasSizePage = () => false, card = null) {
+function crossSizePageHTML(site, m, all, hasSizePage = () => false, card = null, articles = []) {
   const { a, b } = m;
   const fullName = s => `${s.brandName} ${s.cam.name}`;
   const base = path.basename(m.file, '.html');
@@ -1381,6 +1406,7 @@ function crossSizePageHTML(site, m, all, hasSizePage = () => false, card = null)
       { href: `../${b.brand}/`, label: `All ${esc(b.brandName)} cameras` },
     ],
     card,
+    articles,
   });
 }
 
@@ -1451,7 +1477,7 @@ ${brands.map(b => `      <li><a href="../${b.slug}/">${esc(b.name)} cameras and 
   ${SEO_BODY_END}`;
 }
 
-function vsPageHTML(brand, data, site, aId, bId, allPairs, indexable = true, card = null, sizeHref = null) {
+function vsPageHTML(brand, data, site, aId, bId, allPairs, indexable = true, card = null, sizeHref = null, articles = []) {
   const cams = data.CAMERAS;
   const brandName = data.BRAND_CONFIG.name;
   const [a, b] = [cams[aId], cams[bId]];
@@ -1528,7 +1554,7 @@ ${related.map(([x, y]) =>
     <h1 class="hero-title">${esc(a.name)} vs ${esc(b.name)}</h1>
     <p class="hero-subtitle">${esc(brandName)} ${esc(a.name)} (${a.year}) and ${esc(b.name)} (${b.year}) compared side by side.</p>
   </div>
-  <main class="vs-main">
+  <main class="vs-main">${articleLinkHTML(articles, '../../', 'vs')}
 ${productsHTML}
     <p class="vs-summary">${esc(summary)}</p>
     <a class="vs-cta" href="../#cameras=${aId},${bId}" data-goatcounter-click="vs-to-interactive:${brand}:${aId}-vs-${bId}" data-goatcounter-title="Compare interactively: ${esc(title)}"><span class="play">&#9654;</span> Compare these interactively</a>${keySpecsHTML(site, a.name, a, b.name, b)}
@@ -1751,7 +1777,7 @@ function crossRelated(all, m) {
     .slice(0, 6);
 }
 
-function crossVsPageHTML(site, m, all, indexable = true, card = null, sizeHref = null) {
+function crossVsPageHTML(site, m, all, indexable = true, card = null, sizeHref = null, articles = []) {
   const { a, b } = m;
   const title = `${crossTitle(m)}: Spec Comparison`;
   const desc = `Compare the ${a.brandName} ${a.cam.name} (${a.cam.year}) and ${b.brandName} ${b.cam.name} (${b.cam.year}) side by side — price, sensor, stabilization, video, weight and more.`;
@@ -1821,7 +1847,7 @@ ${related.map(x => `        <li><a href="${cleanHref(path.basename(x.file))}" da
     <h1 class="hero-title">${esc(fullName(a))} vs ${esc(fullName(b))}</h1>
     <p class="hero-subtitle">${esc(fullName(a))} (${a.cam.year}) and ${esc(fullName(b))} (${b.cam.year}) compared side by side.</p>
   </div>
-  <main class="vs-main">
+  <main class="vs-main">${articleLinkHTML(articles, '../', 'vs')}
       <div class="vs-products">
 ${productCardHTML(a.data, a.brandName, a.slug, a.cam, fullName(a))}
 ${productCardHTML(b.data, b.brandName, b.slug, b.cam, fullName(b))}
@@ -2618,7 +2644,7 @@ ${cluster}
   <footer>
     <p>${esc(site.siteName)} &mdash; For informational purposes only.</p>
     <p>Prices shown are approximate manufacturer list prices (RRP) and may differ from live retail prices. Use the Buy link for current pricing.</p>
-    <p>Specs sourced from manufacturer documentation.</p>
+    <p>Most specs come from manufacturer documentation (<a href="./methodology">how we check them</a>).</p>
     <p>Specs &amp; prices last verified: ${esc(site.dataVerified)}</p>
     <div id="affiliate-disclosure"></div>
     <p>${guides.length ? `
@@ -2652,7 +2678,7 @@ function withHeadBlock(html, block, file) {
 }
 
 // ─── Trust-page identity blocks ──────────────
-// about.html / privacy.html are hand-maintained prose, but their
+// about.html / methodology.html / privacy.html are hand-maintained prose, but their
 // identity — canonical, asset links, token styles, lockup header — is
 // generator-owned so a rebrand reaches them via regeneration. The
 // injected content is static HTML/CSS: the served pages stay
@@ -2701,7 +2727,7 @@ function identityHeadBlock(page, site, title, desc, card = null) {
     .brand-home svg { width: 24px; height: 24px; display: block; }
     .brand-wordmark { font-size: 15px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.01em; }
     footer { margin-top: 32px; font-size: .85rem; color: var(--text-secondary); }
-    .theme-toggle { display: inline-flex; background: var(--overlay-weak); border-radius: 9px;
+    .theme-toggle { display: flex; width: max-content; background: var(--overlay-weak); border-radius: 9px;
                     overflow: hidden; border: 1px solid var(--border); margin-top: 16px; }
     .theme-btn { padding: 5px 14px; font-size: 12px; font-weight: 600; color: var(--text-secondary);
                  background: transparent; border: none; cursor: pointer; font-family: inherit; }
@@ -2874,6 +2900,7 @@ function buildSite({ today = new Date().toISOString().slice(0, 10) } = {}) {
   const pins = resolvePins(brandData, matchups);
   // Guides render from live data, articles from their committed snapshots.
   const content = Articles.loadContent().map(page => ({ page, ...Articles.renderContent(page, brandData) }));
+  const covered = articleLinks(content.map(c => c.page));
   const guides = content.filter(c => c.page.kind === 'guide').map(c => ({ slug: c.page.slug, headline: c.page.mod.headline, dek: c.page.mod.dek }));
   const articles = content.filter(c => c.page.kind === 'article').map(c => ({ slug: c.page.slug, headline: c.page.mod.headline, dek: c.page.mod.dek }));
 
@@ -2902,11 +2929,12 @@ function buildSite({ today = new Date().toISOString().slice(0, 10) } = {}) {
       const rel = `${brand}/vs/${a}-vs-${b}.html`;
       const index = indexable(rel, a, b);
       const card = addCard(vsShareCard(brand, data, a, b));
-      files.set(rel, vsPageHTML(brand, data, site, a, b, pairs, index, card, index ? `../size/${a}-vs-${b}` : null));
+      const links = covered.get(`${brand}/vs/${a}-vs-${b}`);
+      files.set(rel, vsPageHTML(brand, data, site, a, b, pairs, index, card, index ? `../size/${a}-vs-${b}` : null, links));
       if (!index) continue;
       sitemapPaths.push(rel);
       const sizeRel = `${brand}/size/${a}-vs-${b}.html`;
-      files.set(sizeRel, sizePageHTML(brand, data, site, a, b, pairs, hasSizePage, card));
+      files.set(sizeRel, sizePageHTML(brand, data, site, a, b, pairs, hasSizePage, card, links));
       sitemapPaths.push(sizeRel);
       brandSizeLinks.push({ href: `../${brand}/size/${a}-vs-${b}`, label: `${name} ${data.CAMERAS[a].name} vs ${data.CAMERAS[b].name}` });
     }
@@ -2942,14 +2970,20 @@ function buildSite({ today = new Date().toISOString().slice(0, 10) } = {}) {
     const index = pins.files.has(m.file);
     const card = addCard(crossShareCard(m));
     const base = path.basename(m.file, '.html');
-    files.set(m.file, crossVsPageHTML(site, m, matchups, index, card, index ? `../size/${base}` : null));
+    const links = covered.get(`vs/${base}`);
+    files.set(m.file, crossVsPageHTML(site, m, matchups, index, card, index ? `../size/${base}` : null, links));
     if (!index) continue;
     sitemapPaths.push(m.file);
-    files.set(`size/${base}.html`, crossSizePageHTML(site, m, matchups, crossHasSizePage, card));
+    files.set(`size/${base}.html`, crossSizePageHTML(site, m, matchups, crossHasSizePage, card, links));
     sitemapPaths.push(`size/${base}.html`);
     crossSizeLinks.push({ href: base, label: crossTitle(m) });
   }
   sizeGroups.unshift({ heading: 'Across brands', links: crossSizeLinks });
+  for (const [pair, [{ slug }]] of covered) {
+    if (!files.has(`${pair}.html`)) {
+      throw new Error(`content/articles/${slug}.js covers "${pair}", which is not a generated vs-page: check the slug order, or add it to PINNED_VS_PAIRS`);
+    }
+  }
   const cmp = path.join('compare', 'index.html');
   const totalCams = uniqueItemCount(brandData, 'CAMERAS');
   let cmpHtml = fs.readFileSync(path.join(ROOT, cmp), 'utf8');
@@ -3001,11 +3035,13 @@ function buildSite({ today = new Date().toISOString().slice(0, 10) } = {}) {
   files.set(kitPage, kitHtml);
   const homeCard = addCard(homeShareCard(brandNames, totalCams, totalLenses));
 
-  sitemapPaths.push('about.html', 'privacy.html');
+  sitemapPaths.push('about.html', 'methodology.html', 'privacy.html');
   const ABOUT_DESC = `What ${site.siteName} is, how the spec and price data is sourced and verified, image credits, and who built it.`;
+  const METHODOLOGY_DESC = `How ${site.siteName} checks camera and lens specs: which sources we trust, which number we store when manufacturers differ, and every rule change.`;
   const PRIVACY_DESC = `${site.siteName} privacy policy: cookieless analytics, no accounts, no personal data collected.`;
   for (const [page, title, desc] of [
     ['about.html', `About — ${site.siteName}`, ABOUT_DESC],
+    ['methodology.html', `How We Check Camera Specs — ${site.siteName}`, METHODOLOGY_DESC],
     ['privacy.html', `Privacy — ${site.siteName}`, PRIVACY_DESC],
   ]) {
     let html = fs.readFileSync(path.join(ROOT, page), 'utf8');

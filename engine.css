@@ -1559,3 +1559,31 @@ footer a:hover { text-decoration: underline; }
   .guide { --guide-col: 736px; font-size: 18px; }
   .guide > .guide-table-wrap > .guide-table { font-size: 15px; }
 }
+
+/* A page that sets flushTables (see scripts/articles.js) keeps its tables on
+   the text's own margins: the table box has the paragraphs' left and right
+   edges at every width, its first and last cells sit flush with them, and the
+   space above and below matches the paragraph gap. Opt-in per page; the shared
+   rules above (tables spreading wider than the text on big screens) are
+   unchanged for every other page. */
+.guide--flush .guide-table-wrap { margin: 0 0 14px; }
+.guide--flush .guide-table th:first-child, .guide--flush .guide-table td:first-child { padding-left: 0; }
+.guide--flush .guide-table th:last-child, .guide--flush .guide-table td:last-child { padding-right: 0; }
+@media (min-width: 900px) {
+  .guide--flush > .guide-table-wrap { display: block; margin-inline: 0; }
+  .guide--flush > .guide-table-wrap > .guide-table { width: 100%; min-width: 0; }
+}
+
+/* ─── ARTICLE LINK (vs-pages and size pages) ─── */
+/* One line above the comparison, pointing at the article that covers the pair. */
+.vs-article { margin-top: 12px; text-align: center; text-wrap: balance; font-size: 14px; line-height: 1.5;
+              --article-ink: color-mix(in srgb, var(--accent-primary) 65%, var(--text-primary)); }
+.vs-article-label { display: inline-block; margin-right: 4px; padding: 0 7px; border-radius: 999px;
+                    background: color-mix(in srgb, var(--accent-primary) 18%, transparent);
+                    color: var(--text-primary); font-size: 11px; font-weight: 700;
+                    letter-spacing: .06em; line-height: 18px; text-transform: uppercase; }
+.vs-article a { color: var(--article-ink); font-weight: 600; text-underline-offset: 3px;
+                text-decoration-color: color-mix(in srgb, var(--article-ink) 45%, transparent); }
+.vs-article a:hover { text-decoration-color: currentColor; }
+.vs-article + .vs-products { margin-top: 18px; }
+.vs-article + .vs-card { margin-top: 18px; }

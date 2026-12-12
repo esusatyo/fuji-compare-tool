@@ -97,7 +97,8 @@ module.exports = {
   title: 'Nikon Z70 vs Z8, Z50 II, Canon R7 and X-T6 (2026)',
   headline: 'Nikon Z70: where it fits between the Z50 II and Z8, and against Canon and Fujifilm',
   dek: 'A slice of Z8, a lot of reach, and a few things left behind.',
-  published: '2026-12-11',
+  published: '2026-12-12',
+  flushTables: true,
   query: {
     text: 'nikon z70 vs z8 / z70 vs canon r7 / z70 vs fujifilm x-t6',
     evidence: 'Owner brief 2026-12-11: the Z70 differs too much from the Z50 II to frame as an upgrade, so place it between the Z50 II and Z8 and against its rivals. Launch-week question; no search-console data yet, review at 4–8 weeks.',

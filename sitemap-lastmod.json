@@ -1,27 +1,31 @@
 {
   "": {
-    "hash": "1bbebe2ce2abe5ce",
-    "lastmod": "2026-12-11"
+    "hash": "edd77b27007ba853",
+    "lastmod": "2026-12-12"
   },
   "about": {
-    "hash": "139924e85be09877",
-    "lastmod": "2026-12-03"
+    "hash": "18068c1f06302c92",
+    "lastmod": "2026-12-04"
   },
   "articles/": {
-    "hash": "942e7da45821ea14",
-    "lastmod": "2026-12-11"
+    "hash": "47c7fc81e43bb93b",
+    "lastmod": "2026-12-12"
   },
   "articles/camera-specs-we-got-wrong-2026": {
-    "hash": "bb17d388b729ef86",
-    "lastmod": "2026-11-26"
+    "hash": "34d6caeefb450f32",
+    "lastmod": "2026-12-09"
   },
   "articles/fujifilm-x-t6-vs-x-t5-reviews-2026": {
     "hash": "bf9bac09f393776f",
     "lastmod": "2026-12-09"
   },
   "articles/nikon-z70-where-it-fits-2026": {
-    "hash": "afc0c11d45a65bed",
-    "lastmod": "2026-12-11"
+    "hash": "33215b4b3a0ee199",
+    "lastmod": "2026-12-12"
+  },
+  "articles/small-site-vs-spec-databases-2026": {
+    "hash": "45649df89cc928d6",
+    "lastmod": "2026-12-09"
   },
   "canon/": {
     "hash": "b9eaf8fdc4684207",
@@ -140,8 +144,8 @@
     "lastmod": "2026-12-03"
   },
   "fujifilm/size/x-t6-vs-x-t5": {
-    "hash": "40df63b9ed085f73",
-    "lastmod": "2026-12-07"
+    "hash": "c42ba885d32b2ba0",
+    "lastmod": "2026-12-11"
   },
   "fujifilm/vs/x-e5-vs-x100vi": {
     "hash": "08b81f2dfbd2034b",
@@ -160,8 +164,8 @@
     "lastmod": "2026-12-03"
   },
   "fujifilm/vs/x-t6-vs-x-t5": {
-    "hash": "63317a5d8ca5132c",
-    "lastmod": "2026-12-07"
+    "hash": "65cb86045335bb6b",
+    "lastmod": "2026-12-11"
   },
   "guides/": {
     "hash": "e14937c15786d92c",
@@ -182,6 +186,10 @@
   "leica/": {
     "hash": "c371f1730ab4bfd0",
     "lastmod": "2026-12-03"
+  },
+  "methodology": {
+    "hash": "a5c59c959e28cb04",
+    "lastmod": "2026-12-12"
   },
   "mount/": {
     "hash": "3a367bd357bfed0c",
@@ -221,7 +229,7 @@
   },
   "nikon/": {
     "hash": "aa9f7b75be9aaf18",
-    "lastmod": "2026-12-11"
+    "lastmod": "2026-12-12"
   },
   "nikon/size/z5-ii-vs-z5": {
     "hash": "bbc7ef6438075821",
@@ -368,7 +376,7 @@
     "lastmod": "2026-11-26"
   },
   "privacy": {
-    "hash": "6601c8e960bcd9e4",
+    "hash": "999d198e97e91648",
     "lastmod": "2026-12-11"
   },
   "sigma/": {
