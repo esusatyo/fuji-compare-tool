@@ -33,13 +33,32 @@
     .landing h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em;
                   color: var(--text-secondary); margin-bottom: 16px; font-weight: 700; }
 
-    /* Intro copy: the page's only prose, so it gets a readable measure
-       rather than the full card-grid width. */
+    /* Prose (the FAQ and the intro below it) gets a readable measure rather
+       than the full card-grid width. */
     .landing-intro { max-width: 68ch; }
     .landing-intro p { color: var(--text-secondary); font-size: 15px; line-height: 1.65;
                        margin: 0 0 12px; }
     .landing-intro p:last-child { margin-bottom: 0; }
     .landing-intro-sig { font-size: 13px; opacity: .85; }
+
+    /* FAQ: native <details>, one card per question. The link colour is pulled
+       toward the text colour for the same reason as the promo line's. */
+    .faq { max-width: 68ch; }
+    .faq-item { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); }
+    .faq-item + .faq-item { margin-top: 8px; }
+    .faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+                        padding: 13px 16px; border-radius: var(--radius); cursor: pointer; list-style: none;
+                        font-size: 15px; font-weight: 600; line-height: 1.4; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    /* A drawn chevron, so screen readers get no stray "+" to read out. */
+    .faq-item summary::after { content: ""; flex-shrink: 0; width: 7px; height: 7px; margin-right: 3px;
+                               border: solid var(--text-secondary); border-width: 0 2px 2px 0;
+                               transform: translateY(-2px) rotate(45deg); }
+    .faq-item[open] summary::after { transform: translateY(2px) rotate(225deg); }
+    .faq-item summary:hover { background: var(--overlay-weak); }
+    .faq-item summary:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+    .faq-item p { margin: 0; padding: 2px 16px 15px; color: var(--text-secondary); font-size: 15px; line-height: 1.65; }
+    .faq-item a { color: color-mix(in srgb, var(--accent-primary) 65%, var(--text-primary)); text-underline-offset: 3px; }
 
     .brand-grid { list-style: none; display: grid; gap: 16px;
                   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
@@ -153,6 +172,7 @@
   });
   </script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://comparecameraspecs.com/#website","name":"Compare Camera Specs","url":"https://comparecameraspecs.com/","inLanguage":"en","publisher":{"@id":"https://comparecameraspecs.com/#organization"}},{"@type":"Organization","@id":"https://comparecameraspecs.com/#organization","name":"Compare Camera Specs","url":"https://comparecameraspecs.com/","logo":"https://comparecameraspecs.com/apple-touch-icon.png"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I compare two cameras side by side?","acceptedAnswer":{"@type":"Answer","text":"Search for a camera at the top of the Compare Camera Specs home page, then pick a second one, and their specs and prices line up in one table. You can compare up to four cameras from any brand (two on a phone). To compare lenses, open a brand's page and switch to Lenses."}},{"@type":"Question","name":"How can I compare camera sizes?","acceptedAnswer":{"@type":"Answer","text":"Pick your cameras on the camera size comparison page and it draws them to scale from the front, top and side, next to a credit card. Their dimensions and weight are listed with the drawing."}},{"@type":"Question","name":"Which brands and cameras are covered?","acceptedAnswer":{"@type":"Answer","text":"Compare Camera Specs covers 235 cameras and 1,246 lenses from 8 brands: Canon, Fujifilm, Leica, Nikon, Olympus, Panasonic, Sigma and Sony. It includes current and discontinued mirrorless and compact cameras, but no DSLRs, plus third-party lenses from makers such as Tamron, Viltrox and Samyang."}},{"@type":"Question","name":"Where do the prices come from?","acceptedAnswer":{"@type":"Answer","text":"They are list prices (RRP) collected mainly from camera makers and established retailers, in 7 currencies: USD, AUD, EUR, GBP, JPY, CAD and SGD. Some regional prices are estimates worked out from the US price, so check the shop before you buy. Where there is no local price, the US price is shown and labelled USD."}},{"@type":"Question","name":"How are the specs checked?","acceptedAnswer":{"@type":"Answer","text":"Specs are checked against the maker's own spec pages, manuals and press releases. Most cameras and lenses list their sources under References, below the comparison table, and some older entries are still waiting to be re-checked."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes, Compare Camera Specs is free to use, with no account or sign-up."}}]}</script>
   <!-- seo:end -->
   <!-- Umami analytics — temporarily disabled, kept for re-enabling.
   <script defer src="https://cloud.umami.is/script.js" data-website-id="365e9ee6-1fb5-4a0d-9c74-f6255522a196"></script> -->
@@ -376,6 +396,33 @@
           <span class="brand-go">Read the article &rarr;</span>
         </a></li>
       </ul>
+    </section>
+    <section class="faq">
+      <h2>Frequently asked questions</h2>
+      <details class="faq-item">
+        <summary data-goatcounter-click="faq:side-by-side" data-goatcounter-title="FAQ: How do I compare two cameras side by side?">How do I compare two cameras side by side?</summary>
+        <p>Search for a camera at the top of the Compare Camera Specs home page, then pick a second one, and their specs and prices line up in one table. You can compare up to four cameras from any brand (two on a phone). To compare lenses, open a brand's page and switch to Lenses.</p>
+      </details>
+      <details class="faq-item">
+        <summary data-goatcounter-click="faq:size" data-goatcounter-title="FAQ: How can I compare camera sizes?">How can I compare camera sizes?</summary>
+        <p>Pick your cameras on the <a href="./size/" data-goatcounter-click="faq-link:size" data-goatcounter-title="FAQ link: camera size comparison page">camera size comparison page</a> and it draws them to scale from the front, top and side, next to a credit card. Their dimensions and weight are listed with the drawing.</p>
+      </details>
+      <details class="faq-item">
+        <summary data-goatcounter-click="faq:coverage" data-goatcounter-title="FAQ: Which brands and cameras are covered?">Which brands and cameras are covered?</summary>
+        <p>Compare Camera Specs covers 235 cameras and 1,246 lenses from 8 brands: Canon, Fujifilm, Leica, Nikon, Olympus, Panasonic, Sigma and Sony. It includes current and discontinued mirrorless and compact cameras, but no DSLRs, plus third-party lenses from makers such as Tamron, Viltrox and Samyang.</p>
+      </details>
+      <details class="faq-item">
+        <summary data-goatcounter-click="faq:prices" data-goatcounter-title="FAQ: Where do the prices come from?">Where do the prices come from?</summary>
+        <p>They are list prices (RRP) collected mainly from camera makers and established retailers, in 7 currencies: USD, AUD, EUR, GBP, JPY, CAD and SGD. Some regional prices are estimates worked out from the US price, so check the shop before you buy. Where there is no local price, the US price is shown and labelled USD.</p>
+      </details>
+      <details class="faq-item">
+        <summary data-goatcounter-click="faq:specs" data-goatcounter-title="FAQ: How are the specs checked?">How are the specs checked?</summary>
+        <p>Specs are checked against the maker's own spec pages, manuals and press releases. Most cameras and lenses list their sources under References, below the comparison table, and some older entries are still waiting to be re-checked.</p>
+      </details>
+      <details class="faq-item">
+        <summary data-goatcounter-click="faq:free" data-goatcounter-title="FAQ: Is it free?">Is it free?</summary>
+        <p>Yes, Compare Camera Specs is free to use, with no account or sign-up.</p>
+      </details>
     </section>
     <section class="landing-intro">
       <h2>About this site</h2>

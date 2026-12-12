@@ -405,7 +405,8 @@ test('the landing page declares WebSite + Organization JSON-LD, and only on the 
   const site = siteConfig();
   const home = generated.get('index.html');
   const blocks = [...home.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map(m => JSON.parse(m[1]));
-  assert.equal(blocks.length, 1, 'one JSON-LD block on /');
+  assert.equal(blocks.length, 2, 'two JSON-LD blocks on /: the site graph and the FAQ');
+  assert.equal(blocks[1]['@type'], 'FAQPage');
   const graph = blocks[0]['@graph'];
   assert.equal(blocks[0]['@context'], 'https://schema.org');
   const website = graph.find(n => n['@type'] === 'WebSite');
