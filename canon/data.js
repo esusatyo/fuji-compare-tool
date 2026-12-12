@@ -344,7 +344,17 @@ const CAMERAS = {
       { url:'https://www.usa.canon.com/shop/p/eos-r7', tier:'T1', title:'Canon USA store product page', note:'USD 1649: Canon USA store product page lists 1649 (regular price)', date:'2026-11-23' },
       { url:'https://shop.sg.canon/products/eos-r7', tier:'T1', title:'Canon Singapore eShop', note:'SGD 1949: Canon Singapore eShop lists 1949 / 1799 (selling price 1799, compare-at 1949)', date:'2026-11-23' },
     ],
-    specSources: [{ url:'https://www.canon.co.uk/cameras/eos-r7/specifications/', tier:'T1', title:'Canon UK official specifications', note:'verify-specs 2026-11-15: spec fields re-read; battery = Canon UK With LCD / With Viewfinder figures; mechanical burst includes electronic-1st-curtain rates (owner rule 2026-11-15)', date:'2026-11-15' }],
+    // Body only, as Canon published it when the camera was new (announced 2022-05-24, on sale from June 2022).
+    launchPrices:{USD:1499,AUD:null,EUR:null,GBP:1349,JPY:197780,CAD:1999,SGD:2049},
+    launchPriceSource: [
+      { url:'https://web.archive.org/web/20221206110031/https://www.usa.canon.com/newsroom/2022/20220524-product', tier:'T1', title:'Canon USA launch press release (archived)', note:'USD 1499: "estimated retail price $1,499.00" body, release dated 2022-05-24', date:'2026-12-12' },
+      { url:'https://canon.ca/en/About-Canon/News/Press-Releases/2022/2022-MAY-24-EOS-R7-R10-APS-C', tier:'T1', title:'Canon Canada launch press release', note:'CAD 1999: "estimated retail price $1,999.99 CAD" body, release dated 2022-05-24', date:'2026-12-12' },
+      { url:'https://web.archive.org/web/20220817020217/https://store.canon.co.uk/canon-eos-r7-mirrorless-camera-body/5137C025/', tier:'T1', title:'Canon UK store, August 2022 (archived)', note:'GBP 1349: body £1,349.99 (whole pounds stored), out of stock when captured 2022-08-17, about two months after it went on sale', date:'2026-12-12' },
+      { url:'https://web.archive.org/web/20220524042226/https://store.canon.jp/online/g/g5137C001/', tier:'T1', title:'Canon Online Shop Japan, announcement day (archived)', note:'JPY 197780: body 197,780円 including 10% tax, pre-order listing for late June. Captured 2022-05-24', date:'2026-12-12' },
+      { url:'https://web.archive.org/web/20220706103729/https://shop.sg.canon/cameras/canon-eos-r7-body.html', tier:'T1', title:'Canon Singapore eShop, July 2022 (archived)', note:'SGD 2049: Canon EOS R7 (Body) $2,049.00. Captured 2022-07-06, two weeks after it went on sale', date:'2026-12-12' },
+      { url:'https://web.archive.org/web/20220818083413/https://sg.canon/en/consumer/eos-r7-body/product', tier:'T1', title:'Canon Singapore product page, August 2022 (archived)', note:'SGD 2049: "RRP SGD 2,049.00" for the body. Captured 2022-08-18. EUR and AUD: left empty. Canon Germany\'s store lists the body at 1.499,00 € only from a capture on 2022-10-04, three and a half months after release (the Irish store showed 1,649.99 euro in August 2022, a different VAT market), and no Canon Australia page gives a launch RRP', date:'2026-12-12' },
+    ],
+    specSources: [{ url:'https://www.canon.co.uk/cameras/eos-r7/specifications/', tier:'T1', title:'Canon UK official specifications', note:'verify-specs 2026-11-15: spec fields re-read; battery = Canon UK With LCD / With Viewfinder figures; mechanical burst includes electronic-1st-curtain rates (owner rule 2026-11-15)', date:'2026-11-15' }, { url:'https://personal.canon.jp/product/camera/eos/r7/feature/reliability', tier:'T1', title:'Canon Japan: EOS R7 features, operation and reliability', note:'cardSlots "1× CFexpress/SD UHS-II + 1× SD UHS-II" -> "2× SD UHS-II": Canon Japan lists a dual card slot, two UHS-II SD slots ("UHS-II対応のSDカードスロットを2基搭載"), with no CFexpress slot; its spec table gives the recording media as SD/SDHC/SDXC (UHS-II, UHS-I) only (personal.canon.jp/product/camera/eos/r7/spec). Canon\'s own manual (cam.start.canon/en/C005) refers to card 1 and card 2. The old value matched no Canon page read. Read 2026-12-12', date:'2026-12-12' }],
     sensorMP:32.5, sensorType:'APS-C CMOS', processor:'DIGIC X',
     width:132.0, height:90.4, depth:91.7, weight:612, weatherSealed:true,
     lcdSize:'3.0"', lcdDots:1620, lcdType:'Vari-angle',
@@ -355,7 +365,7 @@ const CAMERAS = {
     logVideo:true,
     dpafPoints:651, clogTiers:'C-Log 3',
     bluetooth:'5.0', wifi:true,
-    cardSlots:'1× CFexpress/SD UHS-II + 1× SD UHS-II', batteryLife:770, batteryLifeLcd:770, batteryLifeEvf:500, usbCharging:true,
+    cardSlots:'2× SD UHS-II', batteryLife:770, batteryLifeLcd:770, batteryLifeEvf:500, usbCharging:true,
     lensType:'Interchangeable', lensSpec:null,
   },
 

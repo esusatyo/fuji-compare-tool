@@ -114,6 +114,16 @@ const CAMERAS = {
       { url:'https://www.nikonusa.com/p/z-8/1695/overview', tier:'T1', title:'Nikon USA product page', note:'USD list price confirmed: Nikon USA\'s own page data lists the body-only list (base) price 4299.95 (before any instant-savings discount) (read 2026-11-22)', date:'2026-11-22' },
       { url:'https://store.nikon.ca/p/z-8/1695', tier:'T1', title:'Nikon Online Store Canada', note:'CAD 5499 confirmed: Nikon\'s own Canadian store lists the regular price CAD 5499 (currently on sale at 4399, not used) (read 2026-11-22)', date:'2026-11-22' },
     ],
+    // Body only, as Nikon published it when the camera was new (announced 2023-05-10, on sale 2023-05-25).
+    launchPrices:{USD:3999,AUD:null,EUR:4599,GBP:3999,JPY:599500,CAD:5399,SGD:5999},
+    launchPriceSource: [
+      { url:'https://www.nikonusa.com/press-room/z8-wwa', tier:'T1', title:'Nikon USA launch press release', note:'USD 3999: "suggested retail price of $3,999.95" body only, available May 25, 2023', date:'2026-12-12' },
+      { url:'https://en.nikon.ca/press-room/z8-wwa', tier:'T1', title:'Nikon Canada launch press release', note:'CAD 5399: "Manufacturer\'s Suggested Retail Price (MSRP) of $5,399.95" body only, available late May 2023', date:'2026-12-12' },
+      { url:'https://web.archive.org/web/20230516165507/https://www.nikon.co.uk/en_GB/product/cameras/z-8', tier:'T1', title:'Nikon UK store, May 2023 (archived)', note:'GBP 3999: body (product id VOA100AE) from £3,999.00 inc. VAT, nothing discounted. Captured 2023-05-16, nine days before it went on sale', date:'2026-12-12' },
+      { url:'https://web.archive.org/web/20230519073525/https://www.nikon.de/de_DE/product/cameras/z-8', tier:'T1', title:'Nikon Germany store, May 2023 (archived)', note:'EUR 4599: body (product id VOA100AE) ab 4.599,00 € inkl. MwSt, nothing discounted. Captured 2023-05-19', date:'2026-12-12' },
+      { url:'https://web.archive.org/web/20230525022044/https://shop.nikon-image.com/front/ProductVOA100AJ', tier:'T1', title:'Nikon Direct Japan store, May 2023 (archived)', note:'JPY 599500: body 599,500円 including tax, pre-order, on sale 2023-05-26. Captured 2023-05-25', date:'2026-12-12' },
+      { url:'https://web.archive.org/web/20230604231849/https://www.nikon.com.sg/products/cameras', tier:'T1', title:'Nikon Singapore store listing, June 2023 (archived)', note:'SGD 5999: "Z 8 Body Only" SGD 5,999.00. Captured 2023-06-04, ten days after it went on sale. AUD: left empty. Nikon Australia\'s earliest archived store price is A$6,999 on 2023-10-23, five months after release, and its launch release carries no price', date:'2026-12-12' },
+    ],
     specSources: [{ url:'https://imaging.nikon.com/imaging/lineup/mirrorless/z_8/', tier:'T1', title:'Nikon global product page', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder re-read', date:'2026-11-15' }, { url:'https://www.nikonusa.com/en/nikon-products/product/mirrorless-cameras/z-8.html', tier:'T1', title:'Nikon USA specifications', note:'verify-specs 2026-11-15: Bluetooth version re-read', date:'2026-11-15' }],
     sensorMP:45.7, sensorType:'Full-frame Stacked BSI CMOS', processor:'EXPEED 7',
     width:144.0, height:118.5, depth:83.0, weight:910, weatherSealed:true,
@@ -388,7 +398,7 @@ const CAMERAS = {
     productUrl:'https://www.nikonusa.com/p/z70/2029/overview',
     imageUrl:'https://images.cdn.us-central1.gcp.commercetools.com/f7c8f2bb-aff1-4581-a826-1ad2527be222/z70-front-7-WzES_J6y-large.png',
     imageSource: { url:'https://www.nikonusa.com/p/z70/2029/overview', tier:'T1', title:'Nikon USA product page', note:'official product gallery, front view with the Z DX 16-50mm f/2.8 VR attached', date:'2026-12-03' },
-    prices:{USD:2199,AUD:3499,EUR:2499,GBP:2199,JPY:349800,CAD:2999,SGD:null},
+    prices:{USD:2199,AUD:3499,EUR:2499,GBP:2199,JPY:349800,CAD:2999,SGD:2999},
     priceSource: [
       { url:'https://www.nikonusa.com/p/z70/2029/overview', tier:'T1', title:'Nikon USA product page', note:'USD: "Starting at $2,199.95" (body)', date:'2026-12-03' },
       { url:'https://www.nikon.com.au/products/cameras/mirrorless/z70-camera-kits', tier:'T1', title:'Nikon Australia store', note:'AUD: Z70 body only $3,499.00', date:'2026-12-03' },
@@ -396,7 +406,8 @@ const CAMERAS = {
       { url:'https://www.nikon.co.uk/en_GB/product/cameras/mirrorless/z70-VOA160AE', tier:'T1', title:'Nikon UK store', note:'GBP £2,199.00 body, pre-order, ships 17/12/2026', date:'2026-12-03' },
       { url:'https://en.nikon.ca/p/z70/2029/overview', tier:'T1', title:'Nikon Canada product page', note:'CAD: "Starting at $2,999.00"', date:'2026-12-03' },
       { url:'https://www.nikonusa.com/press-room/z70-da-dx-8-16mm', tier:'T1', title:'Nikon USA press release (2026-12-02)', note:'USD 2199 confirmed: suggested retail price $2,199.95 body only, available mid-December 2026', date:'2026-12-10' },
-      { url:'https://nij.nikon.com/shop/g/g4960759921222/', tier:'T1', title:'Nikon Direct Japan store', note:'JPY 349800: body 349,800円 including tax, pre-order, on sale 2026-12-25. Pre-orders opened 2026-12-10; the product pages still say open price. SGD: Nikon Singapore has published no price', date:'2026-12-10' },
+      { url:'https://nij.nikon.com/shop/g/g4960759921222/', tier:'T1', title:'Nikon Direct Japan store', note:'JPY 349800: body 349,800円 including tax, pre-order, on sale 2026-12-25. Pre-orders opened 2026-12-10; the product pages still say open price', date:'2026-12-10' },
+      { url:'https://www.nikon.com.sg/z70-body', tier:'T1', title:'Nikon Singapore store', note:'SGD 2999: "Z70 BODY ONLY" SGD 2,999.00, listed in the store and on its mirrorless category page (read 2026-12-12; Nikon Singapore had published no price on 2026-12-10)', date:'2026-12-12' },
     ],
     specSources: [
       { url:'https://www.nikonusa.com/p/z70/2029/overview', tier:'T1', title:'Nikon USA specifications', note:'sensor, viewfinder, monitor, video, card slots, Bluetooth 5.0, battery (Energy saving OFF: 350 viewfinder / 380 monitor), subject detection (9 types). Lists 594 g, which is the body alone', date:'2026-12-03' },
