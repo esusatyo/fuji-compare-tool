@@ -54,6 +54,15 @@ const RULES = {
     ['ISO currency', n => /^[A-Z]{3}$/.test(n.priceCurrency)],
     ['positive price', n => typeof n.price === 'number' && Number.isFinite(n.price) && n.price > 0],
   ],
+  FAQPage: [
+    ['at least one question', n => Array.isArray(n.mainEntity) && n.mainEntity.length > 0],
+    ['only questions', n => n.mainEntity.every(q => q['@type'] === 'Question')],
+  ],
+  Question: [
+    ['name', n => isStr(n.name)],
+    ['an accepted answer', n => n.acceptedAnswer && n.acceptedAnswer['@type'] === 'Answer'],
+  ],
+  Answer: [['text, without markup', n => isStr(n.text) && !/<[a-z/]/i.test(n.text)]],
   Article: [
     ['headline', n => isStr(n.headline)],
     ['datePublished', n => isDate(n.datePublished)],
@@ -118,9 +127,27 @@ test('every typed node has a rule, and carries the fields its type needs', () =>
     }
   }
   // The types the site emits today, so a template that silently drops its block fails here.
-  for (const type of ['WebSite', 'Organization', 'BreadcrumbList', 'ItemList', 'Product', 'Offer', 'Article']) {
+  for (const type of ['WebSite', 'Organization', 'BreadcrumbList', 'ItemList', 'Product', 'Offer', 'Article', 'FAQPage', 'Question', 'Answer']) {
     assert.ok(counts[type] > 0, `no ${type} found in generated HTML`);
   }
+});
+
+// Marked-up questions and answers must be the ones a visitor can read, word
+// for word: Google's rule for FAQPage, and what an AI assistant would quote.
+test('the FAQPage block is on the home page only and matches the visible FAQ exactly', () => {
+  const withFaq = pages.filter(([, html]) => html.includes('"@type":"FAQPage"')).map(([rel]) => rel);
+  assert.deepEqual(withFaq, ['index.html']);
+
+  const d = new JSDOM(files.get('index.html')).window.document;
+  const ld = [...d.querySelectorAll('script[type="application/ld+json"]')]
+    .map(s => JSON.parse(s.textContent)).filter(b => b['@type'] === 'FAQPage');
+  assert.equal(ld.length, 1);
+
+  const visible = [...d.querySelectorAll('.faq details')].map(item => ({
+    question: item.querySelector('summary').textContent,
+    answer: [...item.children].filter(c => c.tagName !== 'SUMMARY').map(c => c.textContent).join(' '),
+  }));
+  assert.deepEqual(ld[0].mainEntity.map(q => ({ question: q.name, answer: q.acceptedAnswer.text })), visible);
 });
 
 test('no structured data claims a review or a rating', () => {
