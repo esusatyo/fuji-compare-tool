@@ -186,6 +186,8 @@ const PINNED_VS_PAIRS = [
   'fujifilm/vs/x-e5-vs-x100vi',   // 5 Google impressions
   'fujifilm/vs/x-t5-vs-x-t4',     // 3 named Google queries
   'fujifilm/vs/x-t50-vs-x100v',   // restored
+  'nikon/vs/z70-vs-z50-ii',       // linked from articles/nikon-z70-where-it-fits-2026
+  'nikon/vs/z70-vs-z8',           // linked from articles/nikon-z70-where-it-fits-2026
   'nikon/vs/zr-vs-z5-ii',
   'panasonic/vs/g9-ii-vs-g9',
   'panasonic/vs/gh7-vs-gh6',
@@ -1091,7 +1093,7 @@ function guidePageHTML(site, page, rendered, card = null) {
     </div>
   </header>
   <main class="guide-main">
-    <article class="guide">
+    <article class="guide${m.flushTables ? ' guide--flush' : ''}">
       <h1>${esc(m.headline)}</h1>
       <p class="guide-dek">${esc(m.dek)}</p>
       <p class="guide-byline">${dateline}</p>

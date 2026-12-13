@@ -20,6 +20,10 @@
 // and each of those vs-pages, plus its size page when it has one, shows
 // linkText near the top as a link to the article. See content/articles/README.md.
 //
+// A page may also export flushTables: true to keep its tables on the text's own
+// left/right edges and paragraph spacing (engine.css, .guide--flush); without it
+// tables spread wider than the text on big screens.
+//
 // Pure: no generator imports, so generate-seo.js and tests can both use it.
 'use strict';
 const fs = require('fs');
