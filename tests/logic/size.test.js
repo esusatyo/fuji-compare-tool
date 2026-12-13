@@ -411,10 +411,18 @@ test('[save image] the tool variant has no counter attribute (its handler report
 test('[save image] file name and short URL', () => {
   assert.equal(SizeDiagram.imageFileName(['X-T6', 'X-T5']), 'x-t6-vs-x-t5-size-comparecameraspecs.png');
   assert.equal(SizeDiagram.imageFileName(['Leica Q3', 'Sony A1 II']), 'leica-q3-vs-sony-a1-ii-size-comparecameraspecs.png');
-  assert.equal(SizeDiagram.shortUrl({ pathname: '/fujifilm/size/x-t6-vs-x-t5', hash: '' }), 'comparecameraspecs.com/fujifilm/size/x-t6-vs-x-t5');
-  assert.equal(SizeDiagram.shortUrl({ pathname: '/', hash: '' }), 'comparecameraspecs.com');
-  assert.equal(SizeDiagram.shortUrl({ pathname: '/size/', hash: '#cameras=a,b' }), 'comparecameraspecs.com/size/#cameras=a,b');
-  assert.equal(SizeDiagram.shortUrl({ pathname: '/size/', hash: '#' + 'x'.repeat(80) }), 'comparecameraspecs.com/size/', 'a long hash is dropped');
+  const page = { page: 'page' };
+  assert.equal(SizeDiagram.shortUrl({ pathname: '/fujifilm/size/x-t6-vs-x-t5', hash: '' }, page), 'comparecameraspecs.com/fujifilm/size/x-t6-vs-x-t5');
+  assert.equal(SizeDiagram.shortUrl({ pathname: '/size/x-t6.html', hash: '#x' }, page), 'comparecameraspecs.com/size/x-t6', 'static pages ignore the hash and the extension');
+  // The tool: the selection hash reloads the same items, so it is printed when short enough...
+  const tool = { page: 'size', kind: 'camera' };
+  assert.equal(SizeDiagram.shortUrl({ pathname: '/size/', hash: '#cameras=canon:eos-r1,sony:zv-e10' }, tool),
+    'comparecameraspecs.com/size/#cameras=canon:eos-r1,sony:zv-e10');
+  // ...and otherwise only the site name is, which always exists.
+  assert.equal(SizeDiagram.shortUrl({ pathname: '/size/', hash: '' }, tool), 'comparecameraspecs.com', 'no selection hash: nothing that reopens this comparison');
+  assert.equal(SizeDiagram.shortUrl({ pathname: '/size/', hash: '#cameras=' + 'x'.repeat(80) }, tool), 'comparecameraspecs.com', 'too long');
+  assert.equal(SizeDiagram.shortUrl({ pathname: '/size/', hash: '#lenses=a,b' }, tool), 'comparecameraspecs.com', 'a lens hash does not open a camera drawing');
+  assert.equal(SizeDiagram.shortUrl(null, tool), 'comparecameraspecs.com');
 });
 
 test('[save image] overlay layout: front and top views plus a card, one scale, everything inside 1200px', () => {

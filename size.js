@@ -337,13 +337,24 @@
     return `${base}-size-comparecameraspecs.png`;
   }
 
-  // The page's address without the scheme, always under our own domain (a
-  // preview or file:// host must not end up in a shared picture). A short
-  // #hash — the tool's shareable state — is kept; a long one is not.
-  function shortUrl(loc) {
-    const path = (loc && loc.pathname && loc.pathname !== '/' ? loc.pathname : '').replace(/\.html$/, '').replace(/\/index$/, '/');
-    const hash = loc && loc.hash && loc.hash.length <= 40 ? loc.hash : '';
-    return IMG.site + path + hash;
+  // The address printed on the picture. It must open *this* comparison, so:
+  //  - a generated size page (page === 'page') prints its own path;
+  //  - the tool prints its path plus the selection hash (#cameras=… / #lenses=…)
+  //    when there is one that fits, since that link reloads the same items;
+  //  - anything else — no selection hash yet, or one too long to look like an
+  //    address — prints just the site name, which is always a live page.
+  // Always under our own domain: a preview or file:// host must not be shared.
+  const MAX_HASH = 60;
+  function shortUrl(loc, o = {}) {
+    if (!loc || !loc.pathname) return IMG.site;
+    const path = loc.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
+    if (o.page === 'page') return IMG.site + (path === '/' ? '' : path);
+    const hash = loc.hash || '';
+    const want = o.kind === 'lens' ? '#lenses=' : '#cameras=';
+    if (hash.startsWith(want) && hash.length > want.length && hash.length <= MAX_HASH) {
+      return IMG.site + (path === '/' ? '/' : path) + hash;
+    }
+    return IMG.site;
   }
 
   function dimsText(e, kind) {
@@ -535,7 +546,7 @@
     const L = layoutImage(spec, currentLayout(diagram), measure);
     canvas.width = L.W * IMG.SCALE; canvas.height = L.H * IMG.SCALE;
     ctx.scale(IMG.SCALE, IMG.SCALE);
-    drawImage(ctx, L, shortUrl(loc));
+    drawImage(ctx, L, shortUrl(loc, { page: diagram.dataset.page, kind: data.kind }));
     return new Promise((resolve, reject) => canvas.toBlob(b => (b ? resolve({ blob: b, name: imageFileName(spec.entries.map(e => e.name)), title: L.title }) : reject(new Error('toBlob failed'))), 'image/png'));
   }
 
