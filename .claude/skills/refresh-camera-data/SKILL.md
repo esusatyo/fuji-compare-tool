@@ -426,6 +426,9 @@ the test result, and any items left under "Needs confirmation" for the user to d
 
 - **Never invent prices or specs.** Unknown → `null` (or leave existing value and flag it).
 - **Don't reformat** unrelated parts of `data.js`; touch only the fields/entries that change.
+- **Leave `dataVerified` alone** (the footer's "last verified" date) unless this refresh is part of a
+  full pass over every brand's specs and prices; then follow `docs/data-methodology.md`
+  ("The footer's last-verified date"), including the log row.
 - **Preserve the USD-anchored pricing convention.**
 - **Never exclude a real, enumerated model just because it looks discontinued or hard to
   buy.** Use `discontinued:true`, not omission — see the completeness-diff section above.

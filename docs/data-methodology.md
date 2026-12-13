@@ -199,7 +199,8 @@ resistance for this product. Then:
 9. A decision the owner made on the evidence available is **re-raised** if a new T1
    source contradicts it (2026-11-18: the RF 16-28 was going to revert to "not
    sealed" until Canon Japan confirmed the sealing).
-10. `dataVerified` in `site-config.js` is never bumped by a verification batch.
+10. `dataVerified` in `site-config.js` is never bumped by a verification batch. It moves only
+    after a pass over every brand, by the rule in the next subsection.
 11. `npm test` must pass; `npm run test:links` runs whenever a URL changes. It
     sweeps every product, image and citation URL. Since 2026-11-18 any error
     status that persists after a retry fails, not just 404/410, because Leica
@@ -215,6 +216,63 @@ resistance for this product. Then:
     usually the same document now at `pm-1xxxx`/`pm-2xxxx`, linked as "Technical
     Data" from the product's `technical-specification` page or listed in
     leica-camera.com/en-US/downloads (2026-12-12: 23 of 32 dead Leica PDFs recovered that way; 9 older compact and Leica T sheets did not). A third-party mirror is never swapped in for a dead maker link: the citation keeps the maker's address and goes on the Researcher list.
+
+### The footer's "last verified" date
+
+`dataVerified` in `site-config.js` is printed in the footer of nearly every page as
+"Specs & prices last verified: <date>". It is a claim about the **whole catalogue**: every
+brand, cameras and lenses, specs and prices. Each item's own sources and read dates are
+under References, so the footer date is not an item-level promise.
+
+**It is the day the sources were read** (the last day of the pass), not the day a PR merged.
+
+**When it moves.** Only at the end of a *full pass*: one pass, or a set of runs that make up a
+single campaign, that read sources for **both specs and prices** in **every brand file**
+(cameras and lenses), with the coverage recorded in the table below. The pass need not reach
+every single item (some makers publish nothing to read), but the share it did not reach has
+to be stated, and a pass that skipped a whole brand is not a full pass.
+
+**What never moves it:** a batch for one brand or one lens maker, a spec or price check done
+for one article, a price correction or a few new items, link or image fixes, a pass that read
+specs but not prices (or the reverse). `verify-specs`, `add-thirdparty-lenses`,
+`add-camera-brand` and `check-prices-and-buy-links` runs leave it alone unless they are part
+of a full pass.
+
+**How to move it:**
+
+1. Count what the pass read:
+   `node scripts/verification-coverage.js --specs <from> <to> --prices <from> <to>`
+   (inclusive windows of citation dates; it reports every brand, the share touched, and says
+   "NOT a full pass" when a brand was missed).
+2. Add a row to the log below: date, what was read, the coverage figures, what was not
+   covered, and the evidence (PRs, ledgers).
+3. Set `dataVerified` in `site-config.js`, run `node scripts/generate-seo.js` and `npm test`.
+   A test fails if the date has no row in the log. The sitemap `<lastmod>` hash ignores this
+   date, so moving it re-stamps no page by itself.
+4. Add a decision-log row only if the *rule* above changed.
+
+Entries below are brand-file entries: a lens listed under several brands counts once per brand
+file (1,768 entries = 235 cameras + 1,533 lens entries), so the total is larger than the
+de-duplicated lens count the site quotes.
+
+| Date | Pass | Coverage | Evidence |
+|---|---|---|---|
+| 2026-11-23 | **November 2026 all-brand campaign.** Specs re-read against the makers' own pages, every brand, 14 to 18 Nov (uncited items first). Prices read from the makers' regional stores and trusted retailers, every brand, 20 to 23 Nov: Canon's regional prices from its official stores came last, 22 to 23 Nov. | 1,466 of 1,768 entries (83%) had a spec re-read or a price read in that window; 589 had both; 302 had neither. Every brand was included; Fujifilm lowest (113 of 225), Panasonic, Sigma and Sony highest (93% to 96%). As of 13 Dec 2026, 80 entries cite no spec source and 219 no price source at all. | Spec ledgers 2026-11-14 to 2026-11-17 and the owner decisions of 2026-11-18 (PRs #96, #98, #102, #104). Price check #106 (about 4,190 prices filled, 73 corrected, reads to 21 Nov) and refresh #107 (reads 22 to 23 Nov, merged 3 Dec). Reproduce: `node scripts/verification-coverage.js --specs 2026-11-14 2026-11-18 --prices 2026-11-20 2026-11-23`. |
+| 2026-10-11 | Earlier value, set before this rule: a dead-link and ASIN pass, a Panasonic and Sigma price check and a Leica audit (#71). Not a full pass. | Not measured. | PR #71. Replaced by 2026-11-23. |
+
+**Why 2026-11-23.** No check after 11 October read the whole catalogue: the nearest are the
+spec campaign (all brands, 14 to 18 Nov, which targeted uncited items first, so 788 entries,
+not all 1,768) and the price campaign (1,267 entries read 20 to 23 Nov). Each alone left
+brands or currencies out, and #107 lists what its refresh did not check: Fujifilm USD, EUR, GBP,
+JPY and SGD; Sony and Panasonic regional currencies (cited 11 Oct); JPY for Nikon, OM System
+and Leica; SGD for Nikon and OM System; about 340 empty currencies on budget third-party
+lenses; and about 170 stored values that disagreed with the stores, listed there for an owner
+decision. Together they are the most recent broad check, and 23 Nov is the first day on which
+every brand had been read for both specs and prices (Canon's regional prices came last).
+Work after that was narrower: the X-T5 and X-T4 prices (#111), the Z70 article's launch prices
+(#112), dead links (#121) and the Leica X-U (#124) each covered one article, one brand or
+links only, and the coverage script finds 4% of entries touched after 23 Nov, none in Olympus
+or Sigma.
 
 ## 4. Where each maker's specs live
 
@@ -303,3 +361,4 @@ Rows before 2026-11-14 were reconstructed on 2026-11-21 and 22 from git history 
 | 2026-12-08 | Current cameras may record `launchPrices` (cited in `launchPriceSource`, maker-published only) beside today's `prices` | owner | X-T5 launch prices for the X-T6 article |
 | 2026-12-12 | Estimated regional prices removed: every non-USD price needs a citation naming its currency and figure, else it is blank (`null` + `priceIncomplete`); no conversion from USD, for cameras or lenses. Supersedes 2026-06-20, 2026-06-22 and the camera exception in 2026-10-24 | owner | home page FAQ review (#117) |
 | 2026-12-11 | Nikon C30 stays excluded even where it records full resolution (Z70 stays 20 fps); Z50 II burst split into 11 mechanical / 15 silent mode | owner | Z70 vs Z50 II article |
+| 2026-12-13 | The footer's "last verified" date moves only after a full pass over every brand's specs and prices, is the last day of that pass, and is logged with what it covered and what it left out. Moved from 2026-10-11 to 2026-11-23 | owner (asked for the rule to be written down) | Home page FAQ PR #117 |
