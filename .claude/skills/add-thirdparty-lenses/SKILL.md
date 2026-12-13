@@ -392,9 +392,8 @@ Owner rules 2026-10-22 and 2026-10-24; full text in
   "Specs & prices last verified: <date>", which is a statement about the
   *whole* dataset — all five brands, cameras and lenses. This skill verifies
   one brand's third-party lenses, so moving that date would overstate what was
-  checked. Only the dataset-wide
-  [`check-prices-and-buy-links`](../check-prices-and-buy-links/SKILL.md) audit
-  earns the bump.
+  checked. Only a full pass over every brand's specs and prices earns the bump, by
+  the rule in `docs/data-methodology.md` ("The footer's last-verified date").
 - Open `<slug>/index.html` on the preview server
   (`python3 scripts/preview.py 3456`), switch to Lenses mode: confirm the new
   groups appear, cards render with maker colours (no lens on the default dark

@@ -306,12 +306,14 @@ npm run test:links     # RUN_LINK_TESTS=1; ~2–3 min at 5-way concurrency
 
 ## Wrap-up (after any applied updates)
 
-Update **`dataVerified`** in `site-config.js` to today's date — the footer and
-vs-pages advertise this as "Specs & prices last verified", and it must state
-when an audit actually ran (this skill is what keeps it honest). Then:
+**`dataVerified`** in `site-config.js` is the footer's "Specs & prices last verified" date. It
+is **not** bumped by an ordinary run of this skill: it moves only after a *full pass*
+(specs and prices read in every brand), set to the last day of that pass, with a row in the log
+in `docs/data-methodology.md` ("The footer's last-verified date"). If this audit was part of
+one, follow that subsection; otherwise leave the date alone. Then:
 
 ```bash
-node scripts/generate-seo.js   # re-embeds prices + verified date; moves sitemap <lastmod> of changed pages
+node scripts/generate-seo.js   # re-embeds prices; moves sitemap <lastmod> of changed pages (the verified date alone moves none)
 npm test
 ```
 

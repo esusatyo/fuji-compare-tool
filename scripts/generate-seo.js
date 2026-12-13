@@ -8,7 +8,8 @@
 //   1. <!-- seo:begin/end --> head blocks in each <brand>/index.html
 //      and the root index.html (description, canonical, OG/Twitter)
 //   2. Curated static "X vs Y" pages at <brand>/vs/<a>-vs-<b>.html
-//   3. sitemap.xml and robots.txt at the root
+//   3. sitemap.xml, robots.txt and llms.txt at the root
+//   4. The home page FAQ and its FAQPage JSON-LD
 //
 // Output is committed; tests/data/seo.test.js regenerates in memory
 // and fails if the committed files are stale. Run after any change to
@@ -186,6 +187,8 @@ const PINNED_VS_PAIRS = [
   'fujifilm/vs/x-e5-vs-x100vi',   // 5 Google impressions
   'fujifilm/vs/x-t5-vs-x-t4',     // 3 named Google queries
   'fujifilm/vs/x-t50-vs-x100v',   // restored
+  'nikon/vs/z70-vs-z50-ii',       // linked from articles/nikon-z70-where-it-fits-2026
+  'nikon/vs/z70-vs-z8',           // linked from articles/nikon-z70-where-it-fits-2026
   'nikon/vs/zr-vs-z5-ii',
   'panasonic/vs/g9-ii-vs-g9',
   'panasonic/vs/gh7-vs-gh6',
@@ -1091,7 +1094,7 @@ function guidePageHTML(site, page, rendered, card = null) {
     </div>
   </header>
   <main class="guide-main">
-    <article class="guide">
+    <article class="guide${m.flushTables ? ' guide--flush' : ''}">
       <h1>${esc(m.headline)}</h1>
       <p class="guide-dek">${esc(m.dek)}</p>
       <p class="guide-byline">${dateline}</p>
@@ -2230,7 +2233,7 @@ function aboutHeadBlock(site) {
 // the two in sync.
 const ROOT_TITLE = 'Compare Camera & Lens Specs, Size & Weight Side by Side';
 
-function rootHeadBlock(site, brandNames, card = null) {
+function rootHeadBlock(site, brandNames, card = null, faq = []) {
   const block = metaBlock(
     site,
     `${site.baseUrl}/`,
@@ -2242,7 +2245,8 @@ function rootHeadBlock(site, brandNames, card = null) {
   // The site's identity, homepage only (where Google reads WebSite for the
   // site name shown in results). Inside the generated block, so <title> and
   // the description above stay exactly as they are.
-  return block.replace(SEO_END, `${ldScript(siteLd(site))}\n  ${SEO_END}`);
+  const ld = [siteLd(site), ...(faq.length ? [faqLd(faq)] : [])].map(ldScript);
+  return block.replace(SEO_END, `${ld.join('\n  ')}\n  ${SEO_END}`);
 }
 
 // One JSON-LD <script>. "<" is escaped so no value can close the tag.
@@ -2527,7 +2531,129 @@ function homePromoHTML(promo, articles) {
   <p class="home-promo"><span class="home-promo-label">New</span> <a href="./articles/${article}" data-goatcounter-click="home-promo:${article}" data-goatcounter-title="Home promo: ${esc(hook)}">${esc(hook)}&nbsp;&rarr;</a></p>`;
 }
 
-function rootBodyBlock(site, brands, crossSample = [], favourites = [], index = [], mounts = [], guides = [], articles = []) {
+// ─── Home page FAQ ───────────────────────────
+// Short factual answers for search engines and AI assistants to quote. One
+// list drives both the visible section and the FAQPage JSON-LD, so the two
+// cannot differ. An answer is a list of strings and { text, href, id } links.
+// Counts come from the data; every other sentence has to stay true to the
+// site (tests/data/home-faq.test.js checks the claims that data can break).
+const CURRENCY_CODES = ['USD', 'AUD', 'EUR', 'GBP', 'JPY', 'CAD', 'SGD'];
+const FAQ_THIRD_PARTY = ['Tamron', 'Viltrox', 'Samyang'];
+
+function homeFaq(site, { brandNames, nCams, nLenses }) {
+  const n = v => v.toLocaleString('en-US');
+  // Every answer is quoted on its own by search engines and AI assistants, so each one names
+  // the site (and its address) itself rather than leaning on the page around it.
+  const who = `${site.siteName} (${new URL(site.baseUrl).host})`;
+  return [
+    {
+      id: 'side-by-side',
+      q: 'How do I compare two cameras side by side?',
+      a: [`To compare two cameras side by side on ${who}, search for a camera on its home page, then pick a second one, and their specs and prices line up in one table. You can compare up to four cameras from any brand, or two on a phone. To compare lenses, open a brand's page on the site and switch to Lenses.`],
+    },
+    {
+      id: 'size',
+      q: 'How can I compare camera sizes?',
+      a: [`${who} has a `, { text: 'camera size comparison page', href: './size/', id: 'size' },
+        ' where you pick your cameras and it draws them to scale from the front, top and side, next to a credit card. Each camera\'s width, height, depth and weight are listed with the drawing.'],
+    },
+    {
+      id: 'coverage',
+      q: 'Which brands and cameras are covered?',
+      a: [`${who} covers ${n(nCams)} cameras and ${n(nLenses)} lenses (each lens counted once, even when several brands list it) from ${brandNames.length} brands: ${prose(brandNames)}. It includes current and discontinued mirrorless and compact cameras, but no DSLRs, plus third-party lenses from makers such as ${prose(FAQ_THIRD_PARTY)}.`],
+    },
+    {
+      id: 'prices',
+      q: 'Where do the prices come from?',
+      // The estimates sentence is repeated in llmsTxt()'s summary; keep the two in step
+      // (tests/data/llms-txt.test.js fails if only one of them mentions estimates).
+      // One sentence per element, so the price clean-up (#120) can change just its own.
+      a: [`Prices on ${who} are list prices (RRP) collected mainly from camera makers and established retailers, in ${CURRENCY_CODES.length} currencies: ${prose(CURRENCY_CODES)}. `,
+        'Some regional prices are estimates worked out from the US price, so check the shop before you buy. ',
+        'Where there is no local price, the site shows the US price labelled USD, and the ',
+        { text: 'methodology page', href: './methodology', id: 'methodology' },
+        ' explains how prices are chosen.'],
+    },
+    {
+      id: 'specs',
+      q: 'How are the specs checked?',
+      a: [`${who} checks specs against each maker's own spec pages, manuals and press releases. Most cameras and lenses list their sources under References, below the comparison table, and some older entries are still waiting to be re-checked.`],
+    },
+    {
+      id: 'free',
+      q: 'Is it free?',
+      a: [`Yes, ${who} is free to use, with no account or sign-up.`],
+    },
+  ];
+}
+
+const faqText = answer => answer.map(part => (typeof part === 'string' ? part : part.text)).join('');
+
+function faqHTML(faq) {
+  const part = p => (typeof p === 'string' ? esc(p)
+    : `<a href="${p.href}" data-goatcounter-click="faq-link:${p.id}" data-goatcounter-title="FAQ link: ${esc(p.text)}">${esc(p.text)}</a>`);
+  return faq.map(f => `      <details class="faq-item">
+        <summary data-goatcounter-click="faq:${f.id}" data-goatcounter-title="FAQ: ${esc(f.q)}">${esc(f.q)}</summary>
+        <p>${f.a.map(part).join('')}</p>
+      </details>`).join('\n');
+}
+
+function faqLd(faq) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(f => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: faqText(f.a) },
+    })),
+  };
+}
+
+// ─── llms.txt ────────────────────────────────
+// A plain-text summary of the site for AI assistants (https://llmstxt.org):
+// an H1, a one-paragraph blockquote, then H2 sections of links. Built from the
+// brand data and the guide/article list, so a new brand or article appears
+// without an edit.
+function llmsTxt(site, { brands, nCams, nLenses, content }) {
+  const url = p => `${site.baseUrl}/${p}`;
+  const link = (name, p, note) => `- [${name}](${url(p)}): ${note}`;
+  const pagesOf = kind => content.filter(c => c.page.kind === kind)
+    .sort((a, b) => b.page.mod.published.localeCompare(a.page.mod.published) || a.page.slug.localeCompare(b.page.slug));
+  const section = (heading, lines) => `## ${heading}\n\n${lines.join('\n')}`;
+  const contentSection = (kind, heading, indexNote) => {
+    const pages = pagesOf(kind);
+    if (!pages.length) return null;
+    return section(heading, [
+      link(`All ${heading.toLowerCase()}`, `${Articles.KINDS[kind].dir}/`, indexNote),
+      ...pages.map(c => link(c.page.mod.headline, c.page.url,
+        kind === 'article' ? `Published ${c.page.mod.published}. ${c.description}` : c.description)),
+    ]);
+  };
+  const n = v => v.toLocaleString('en-US');
+  return [
+    `# ${site.siteName}`,
+    // Restates the FAQ's price answer: change the two together.
+    `> ${site.siteName} is a free website for comparing cameras and lenses side by side: specs, size and weight, and list prices in ${CURRENCY_CODES.length} currencies (${CURRENCY_CODES.join(', ')}). It covers ${n(nCams)} cameras and ${n(nLenses)} lenses (each lens counted once, even when several brands list it; the per-brand counts below include shared lenses) from ${prose(brands.map(b => b.name))}, including discontinued models but no DSLRs. Specs are checked against manufacturer documentation, with some older entries still to be re-checked; prices are approximate, and some regional ones are estimated from the US price.`,
+    section('Compare', [
+      link('Home', '', 'Search for any camera and compare up to four side by side.'),
+      link('Compare cameras across brands', 'compare/', 'Two to four cameras from any brand in one spec table.'),
+      link('Camera size comparison', 'size/', 'Cameras drawn to scale from the front, top and side, with dimensions and weight.'),
+      link('Camera kit builder', 'kit/', 'Total weight and price of a camera body and its lenses, two kits side by side.'),
+      link('Lens mounts', 'mount/', 'Every camera body and lens for each lens mount, grouped by maker.'),
+    ]),
+    section('Brands', brands.map(b =>
+      link(`${b.name} cameras and lenses`, `${b.slug}/`, `${n(b.nCams)} cameras and ${n(b.nLenses)} lenses, with specs and prices.`))),
+    contentSection('guide', 'Guides', 'Rankings that update with the data.'),
+    contentSection('article', 'Articles', 'Dated pieces, each true as of its publication date.'),
+    section('About', [
+      link('About', 'about', 'What the site is, how its data is sourced, image credits and who built it.'),
+      link('How we check camera specs', 'methodology', 'Which sources we trust, which number we store when manufacturers differ, and every rule change.'),
+    ]),
+  ].filter(Boolean).join('\n\n') + '\n';
+}
+
+function rootBodyBlock(site, brands, crossSample = [], favourites = [], index = [], mounts = [], guides = [], articles = [], faq = []) {
   // No stripe override: the all-brands card takes the shared accent.
   const compareCard = `        <li class="brand-card">
           <a href="./compare/" data-goatcounter-click="brand-pick:compare" data-goatcounter-title="Brand pick: All brands">
@@ -2613,6 +2739,10 @@ ${cards}
     <section>
       <h2>Articles</h2>
       ${guideCardsHTML(articles, './articles/', 'home', 'article')}
+    </section>` : ''}${faq.length ? `
+    <section class="faq">
+      <h2>Frequently asked questions</h2>
+${faqHTML(faq)}
     </section>` : ''}
     <section class="landing-intro">
       <h2>About this site</h2>
@@ -2851,6 +2981,13 @@ function readLastmodManifest() {
   return fs.existsSync(abs) ? JSON.parse(fs.readFileSync(abs, 'utf8')) : {};
 }
 
+// The footer's "Specs & prices last verified: <date>" is site-wide boilerplate
+// (SITE_CONFIG.dataVerified), printed on nearly every page. Moving that date
+// is not a change to any page's content, so the <lastmod> hash ignores it:
+// otherwise one bump would re-stamp every sitemap entry (see docs/data-methodology.md §7).
+const VERIFIED_LINE = /(last verified: )\d{4}-\d{2}-\d{2}/g;
+const lastmodContent = html => html.replace(VERIFIED_LINE, '$1{{verified}}');
+
 // Content hash per clean sitemap path. `files` is buildSite()'s map of
 // generated pages; every sitemap path is one of them.
 function sitemapHashes(paths, files) {
@@ -2859,6 +2996,7 @@ function sitemapHashes(paths, files) {
     const file = p === '' || p.endsWith('/') ? `${p}index.html` : p;
     let content = files.get(file);
     if (content === undefined) throw new Error(`sitemap path ${p || '/'} has no generated page (${file})`);
+    content = lastmodContent(content);
     const brand = p.match(/^([^/]+)\/$/);
     if (brand && fs.existsSync(path.join(ROOT, brand[1], 'data.js'))) {
       content += fs.readFileSync(path.join(ROOT, brand[1], 'data.js'), 'utf8');
@@ -3052,9 +3190,11 @@ function buildSite({ today = new Date().toISOString().slice(0, 10) } = {}) {
     files.set(page, html);
   }
   let rootHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  rootHtml = withHeadBlock(rootHtml, rootHeadBlock(site, brandNames, homeCard), 'index.html');
-  rootHtml = withBodyBlock(rootHtml, rootBodyBlock(site, brandInfo, matchups.slice(0, 4), resolveFavourites(brandData), cameraIndex(brandData), mounts, guides, articles), 'index.html');
+  const faq = homeFaq(site, { brandNames, nCams: totalCams, nLenses: totalLenses });
+  rootHtml = withHeadBlock(rootHtml, rootHeadBlock(site, brandNames, homeCard, faq), 'index.html');
+  rootHtml = withBodyBlock(rootHtml, rootBodyBlock(site, brandInfo, matchups.slice(0, 4), resolveFavourites(brandData), cameraIndex(brandData), mounts, guides, articles, faq), 'index.html');
   files.set('index.html', rootHtml);
+  files.set('llms.txt', llmsTxt(site, { brands: brandInfo, nCams: totalCams, nLenses: totalLenses, content }));
   const lastmods = lastmodManifest(readLastmodManifest(), sitemapHashes(sitemapPaths, files), today);
   files.set(LASTMOD_MANIFEST, `${JSON.stringify(lastmods, null, 2)}\n`);
   // A guide's date is its <lastmod>; an article's is its published date.
@@ -3099,4 +3239,4 @@ if (require.main === module) {
   console.log(`generate-seo: ${files.size} artifacts (${written} written, ${removed} stale removed)`);
 }
 
-module.exports = { breadcrumbLd, ldScript, siteLd, heroText, staticH1HTML, inlineHeroTitle, lensMountText, VS_ROWS, guidePageHTML, guideIndexHTML, guideShareCard, ROOT_TITLE, mountSlug, mountModel, mountPageHTML, mountIndexHTML, MOUNT_INDEX_TITLE, keySpecsHTML, sizeEntries, vsSizeSectionHTML, sizePageHTML, crossSizePageHTML, sizeHubHeadBlock, sizeHubBodyBlock, SIZE_HUB_TITLE, kitHeadBlock, kitBodyBlock, KIT_TITLE, cameraIndex, homeConfigScript, buildSite, GLANCE_COLS, sizeText, brandGlanceHTML, uniqueItemCount, cardHash, lastmodManifest, sitemapHashes, LASTMOD_MANIFEST, vsCardHTML, infoCardHTML, shareTags, CARD_W, CARD_H, LANDING_CARD_ORDER, ALL_BRANDS_MOSAIC, orderLandingBrands, allBrandsPhotoHTML, siteConfig, curatedPairs, successorPairKeys, resolvePins, withPins, PINNED_VS_PAIRS, SUCCESSOR_INDEX_SINCE, relatedPairs, vsPageHTML, vsSummary, vsSummaryFacts, resolveMatchups, crossVsPageHTML, crossTitle, CROSS_BRAND_MATCHUPS, compareHeadBlock, compareBodyBlock, brandHeadBlock, rootHeadBlock, brandBodyBlock, rootBodyBlock, homePromoHTML, withHeadBlock, withBodyBlock, sitemapXML, robotsTxt, buildAll, SEO_BEGIN, SEO_END, SEO_BODY_BEGIN, SEO_BODY_END, ID_HEAD_BEGIN, ID_HEAD_END, ID_HEADER_BEGIN, ID_HEADER_END, ID_FOOTER_BEGIN, ID_FOOTER_END, identityToken, logoMark, cleanUrl, cleanHref, themeToggleHTML, collectReferences, citationText, refHostname, REFERENCE_ROWS, referenceRowsHTML };
+module.exports = { lastmodContent, homeFaq, faqText, FAQ_THIRD_PARTY, CURRENCY_CODES, llmsTxt, breadcrumbLd, ldScript, siteLd, heroText, staticH1HTML, inlineHeroTitle, lensMountText, VS_ROWS, guidePageHTML, guideIndexHTML, guideShareCard, ROOT_TITLE, mountSlug, mountModel, mountPageHTML, mountIndexHTML, MOUNT_INDEX_TITLE, keySpecsHTML, sizeEntries, vsSizeSectionHTML, sizePageHTML, crossSizePageHTML, sizeHubHeadBlock, sizeHubBodyBlock, SIZE_HUB_TITLE, kitHeadBlock, kitBodyBlock, KIT_TITLE, cameraIndex, homeConfigScript, buildSite, GLANCE_COLS, sizeText, brandGlanceHTML, uniqueItemCount, cardHash, lastmodManifest, sitemapHashes, LASTMOD_MANIFEST, vsCardHTML, infoCardHTML, shareTags, CARD_W, CARD_H, LANDING_CARD_ORDER, ALL_BRANDS_MOSAIC, orderLandingBrands, allBrandsPhotoHTML, siteConfig, curatedPairs, successorPairKeys, resolvePins, withPins, PINNED_VS_PAIRS, SUCCESSOR_INDEX_SINCE, relatedPairs, vsPageHTML, vsSummary, vsSummaryFacts, resolveMatchups, crossVsPageHTML, crossTitle, CROSS_BRAND_MATCHUPS, compareHeadBlock, compareBodyBlock, brandHeadBlock, rootHeadBlock, brandBodyBlock, rootBodyBlock, homePromoHTML, withHeadBlock, withBodyBlock, sitemapXML, robotsTxt, buildAll, SEO_BEGIN, SEO_END, SEO_BODY_BEGIN, SEO_BODY_END, ID_HEAD_BEGIN, ID_HEAD_END, ID_HEADER_BEGIN, ID_HEADER_END, ID_FOOTER_BEGIN, ID_FOOTER_END, identityToken, logoMark, cleanUrl, cleanHref, themeToggleHTML, collectReferences, citationText, refHostname, REFERENCE_ROWS, referenceRowsHTML };

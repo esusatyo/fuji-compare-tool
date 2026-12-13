@@ -91,6 +91,9 @@ Copy an example and keep its order. Exports:
 - `query` — `{ text, evidence }` from Step 1.
 - `covers` — articles about a comparison only: `{ pairs, linkText }`, so those vs-pages and size
   pages link back to the article. The rules are in `content/articles/README.md`.
+- `flushTables` — `true` keeps the tables on the paragraphs' own left/right edges and spacing (owner
+  preference: tables and paragraphs in an article share the same margins, so set it on every new
+  article; older ones that spread their tables wider than the text are left as they are).
 - `snapshot(brandData)` — every number the page uses, as plain JSON. Nothing else reads data.
 - `description(snap)` — **140–160 characters**: the answer with its number, plus a reason to click.
 - `claims(snap)` — `[[sentence, boolean]]` for every statement that can stop being true
