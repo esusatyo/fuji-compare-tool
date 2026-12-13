@@ -7,6 +7,8 @@
 - [Home](https://comparecameraspecs.com/): Search for any camera and compare up to four side by side.
 - [Compare cameras across brands](https://comparecameraspecs.com/compare/): Two to four cameras from any brand in one spec table.
 - [Camera size comparison](https://comparecameraspecs.com/size/): Cameras drawn to scale from the front, top and side, with dimensions and weight.
+- [Camera kit builder](https://comparecameraspecs.com/kit/): Total weight and price of a camera body and its lenses, two kits side by side.
+- [Lens mounts](https://comparecameraspecs.com/mount/): Every camera body and lens for each lens mount, grouped by maker.
 
 ## Brands
 

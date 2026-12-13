@@ -57,8 +57,9 @@ test('"most cameras and lenses list their sources" is still true', () => {
   }
 });
 
-test('the FAQ links to the size page, and every question and link is counted', () => {
+test('the FAQ links to the size and methodology pages, and every question and link is counted', () => {
   assert.ok(d.querySelector('.faq a[href="./size/"]'));
+  assert.ok(d.querySelector('.faq a[href="./methodology"]'), 'the price answer links to the methodology page');
   for (const el of d.querySelectorAll('.faq summary')) assert.match(el.getAttribute('data-goatcounter-click'), /^faq:[a-z-]+$/);
   for (const el of d.querySelectorAll('.faq a')) assert.match(el.getAttribute('data-goatcounter-click'), /^faq-link:[a-z-]+$/);
 });

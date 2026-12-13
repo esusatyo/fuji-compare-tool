@@ -2562,7 +2562,11 @@ function homeFaq(site, { brandNames, nCams, nLenses }) {
     {
       id: 'prices',
       q: 'Where do the prices come from?',
-      a: [`They are list prices (RRP) collected mainly from camera makers and established retailers, in ${CURRENCY_CODES.length} currencies: ${prose(CURRENCY_CODES)}. Some regional prices are estimates worked out from the US price, so check the shop before you buy. Where there is no local price, the US price is shown and labelled USD.`],
+      // The estimates sentence is repeated in llmsTxt()'s summary; keep the two in step
+      // (tests/data/llms-txt.test.js fails if only one of them mentions estimates).
+      a: [`They are list prices (RRP) collected mainly from camera makers and established retailers, in ${CURRENCY_CODES.length} currencies: ${prose(CURRENCY_CODES)}. Some regional prices are estimates worked out from the US price, so check the shop before you buy. Where there is no local price, the US price is shown and labelled USD, and our `,
+        { text: 'methodology page', href: './methodology', id: 'methodology' },
+        ' explains how prices are chosen.'],
     },
     {
       id: 'specs',
@@ -2623,11 +2627,14 @@ function llmsTxt(site, { brands, nCams, nLenses, content }) {
   const n = v => v.toLocaleString('en-US');
   return [
     `# ${site.siteName}`,
+    // Restates the FAQ's price answer: change the two together.
     `> ${site.siteName} is a free website for comparing cameras and lenses side by side: specs, size and weight, and list prices in ${CURRENCY_CODES.length} currencies (${CURRENCY_CODES.join(', ')}). It covers ${n(nCams)} cameras and ${n(nLenses)} lenses from ${prose(brands.map(b => b.name))}, including discontinued models but no DSLRs. Specs are checked against manufacturer documentation, with some older entries still to be re-checked; prices are approximate, and some regional ones are estimated from the US price.`,
     section('Compare', [
       link('Home', '', 'Search for any camera and compare up to four side by side.'),
       link('Compare cameras across brands', 'compare/', 'Two to four cameras from any brand in one spec table.'),
       link('Camera size comparison', 'size/', 'Cameras drawn to scale from the front, top and side, with dimensions and weight.'),
+      link('Camera kit builder', 'kit/', 'Total weight and price of a camera body and its lenses, two kits side by side.'),
+      link('Lens mounts', 'mount/', 'Every camera body and lens for each lens mount, grouped by maker.'),
     ]),
     section('Brands', brands.map(b =>
       link(`${b.name} cameras and lenses`, `${b.slug}/`, `${n(b.nCams)} cameras and ${n(b.nLenses)} lenses, with specs and prices.`))),
