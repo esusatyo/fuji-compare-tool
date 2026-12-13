@@ -69,6 +69,10 @@ carries `priceIncomplete: true`. The site then says "No A$ price published" with
 blanked: 1,451 of them matched the script's ratios exactly, the other 1,203 were uncited
 (older estimates at earlier ratios, or hand-entered figures nobody had cited). They are in
 git history (the parent of the 2026-12-12 commit) for anyone who wants to re-source one.
+On 2026-12-13 the Researcher refilled current cameras' regional prices from the makers' own regional
+stores, each cited (ledgers: `docs/spec-verification/2026-12-13-*-regional-prices.md`). Blank share after
+that, counted on 2026-12-13: current cameras 195 of 588 regional prices, all cameras 956 of 1,410,
+lenses 4,574 of 9,198.
 
 ## 2. Which number we store (normalisation conventions)
 
