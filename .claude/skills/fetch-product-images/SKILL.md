@@ -180,7 +180,7 @@ This queries the Commons API, strips HTML from the `Artist` field, and inserts
 to re-run, existing credits refresh in place. `tests/helpers/schema.js`'s
 `checkImageCredit` already *requires* a complete `imageCredit` on any
 `upload.wikimedia.org` `imageUrl` and rejects one on any other URL, so a Commons image
-applied without running this script fails `npm test` rather than shipping silently
+applied without running this script fails `npm run test:data` rather than shipping silently
 uncredited.
 
 **Tier 2/3 images (Openverse, permitted press assets, manufacturer product pages): use
@@ -223,7 +223,7 @@ item gains an image, so the allowlist self-cleans.
 
 ```bash
 node scripts/verify-images.js [brand]   # every imageUrl returns image/*
-npm test                                # schema, completeness, referential
+npm run test:data                       # schema, completeness, referential
 npm run test:links                      # 404/410 fail; 403 only warns
 ```
 

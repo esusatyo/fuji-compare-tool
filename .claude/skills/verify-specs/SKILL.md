@@ -15,7 +15,7 @@ Every new owner decision goes into that doc's tables **and** its decision log,
 with the date, the reason and the item that triggered it, before this skill is
 updated.
 
-`npm test` proves the data is structurally valid; it cannot tell a wrong weight
+`npm run test:data` proves the data is structurally valid; it cannot tell a wrong weight
 from a right one. This skill re-reads each item's specs from its maker, reports
 every disagreement, and — once the owner approves — fixes the values and leaves
 a `specSources` citation behind so the next audit starts from evidence.
@@ -322,7 +322,7 @@ finish is "batch 1 of 4 done", never a verdict on the whole scope.
    whole dataset, not one batch.
 4. A discontinued item gets the same treatment; its maker page may now be
    archived — the maker's PDF or an archived regional page is still tier 1.
-5. `npm test` must be green. If any URL in the data changed, also
+5. `npm run test:data` must be green (relevant files only; full suite runs in CI). If any URL in the data changed, also
    `npm run test:links` (it sweeps every citation URL too, and fails on any
    error status that survives a retry, e.g. Leica's 502 for a deleted PDF).
 6. **Commit per batch** — data edits + the ledger in one commit:
@@ -354,5 +354,5 @@ finish is "batch 1 of 4 done", never a verdict on the whole scope.
 - [ ] Every field compared after normalisation; conventions checked against siblings
 - [ ] Report posted before any data edit; only approved changes applied
 - [ ] `specSources` added for every sourced item; `dataVerified` untouched
-- [ ] `npm test` green (+ `test:links` if a URL changed); one commit per batch
+- [ ] `npm run test:data` green (+ `test:links` if a URL changed); one commit per batch
 - [ ] Open items recorded in memory; new traps added to this skill
