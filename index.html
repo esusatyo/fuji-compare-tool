@@ -33,17 +33,19 @@
     .landing h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em;
                   color: var(--text-secondary); margin-bottom: 16px; font-weight: 700; }
 
-    /* Prose (the FAQ and the intro below it) gets a readable measure rather
-       than the full card-grid width. */
+    /* Intro copy: the page's only free-standing prose, so it gets a readable
+       measure rather than the full card-grid width. */
     .landing-intro { max-width: 68ch; }
     .landing-intro p { color: var(--text-secondary); font-size: 15px; line-height: 1.65;
                        margin: 0 0 12px; }
     .landing-intro p:last-child { margin-bottom: 0; }
     .landing-intro-sig { font-size: 13px; opacity: .85; }
 
-    /* FAQ: native <details>, one card per question. The link colour is pulled
-       toward the text colour for the same reason as the promo line's. */
-    .faq { max-width: 68ch; }
+    /* FAQ: native <details>, one card per question. The cards fill the section
+       like the guide and article cards above (same left and right edges); only
+       the answer text keeps a readable line length inside its card. The link
+       colour is pulled toward the text colour for the same reason as the promo
+       line's. */
     .faq-item { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); }
     .faq-item + .faq-item { margin-top: 8px; }
     .faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -57,7 +59,7 @@
     .faq-item[open] summary::after { transform: translateY(2px) rotate(225deg); }
     .faq-item summary:hover { background: var(--overlay-weak); }
     .faq-item summary:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
-    .faq-item p { margin: 0; padding: 2px 16px 15px; color: var(--text-secondary); font-size: 15px; line-height: 1.65; }
+    .faq-item p { margin: 0; padding: 2px 16px 15px; max-width: 75ch; color: var(--text-secondary); font-size: 15px; line-height: 1.65; }
     .faq-item a { color: color-mix(in srgb, var(--accent-primary) 65%, var(--text-primary)); text-underline-offset: 3px; }
 
     .brand-grid { list-style: none; display: grid; gap: 16px;
