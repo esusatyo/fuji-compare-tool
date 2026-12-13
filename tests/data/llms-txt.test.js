@@ -50,3 +50,7 @@ test('llms.txt and the home FAQ agree on whether regional prices are estimates',
   assert.equal(/estimate/i.test(summary), /estimate/i.test(faqPrices),
     'one of llms.txt and the FAQ price answer still says regional prices are estimates, the other does not');
 });
+
+test('llms.txt says its lens count is per lens, not the sum of the brand counts', () => {
+  assert.match(txt.split('\n\n')[1], /each lens counted once, even when several brands list it/);
+});

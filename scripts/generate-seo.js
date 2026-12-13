@@ -2542,41 +2542,47 @@ const FAQ_THIRD_PARTY = ['Tamron', 'Viltrox', 'Samyang'];
 
 function homeFaq(site, { brandNames, nCams, nLenses }) {
   const n = v => v.toLocaleString('en-US');
+  // Every answer is quoted on its own by search engines and AI assistants, so each one names
+  // the site (and its address) itself rather than leaning on the page around it.
+  const who = `${site.siteName} (${new URL(site.baseUrl).host})`;
   return [
     {
       id: 'side-by-side',
       q: 'How do I compare two cameras side by side?',
-      a: [`Search for a camera at the top of the ${site.siteName} home page, then pick a second one, and their specs and prices line up in one table. You can compare up to four cameras from any brand (two on a phone). To compare lenses, open a brand's page and switch to Lenses.`],
+      a: [`To compare two cameras side by side on ${who}, search for a camera on its home page, then pick a second one, and their specs and prices line up in one table. You can compare up to four cameras from any brand, or two on a phone. To compare lenses, open a brand's page on the site and switch to Lenses.`],
     },
     {
       id: 'size',
       q: 'How can I compare camera sizes?',
-      a: ['Pick your cameras on the ', { text: 'camera size comparison page', href: './size/', id: 'size' },
-        ' and it draws them to scale from the front, top and side, next to a credit card. Their dimensions and weight are listed with the drawing.'],
+      a: [`${who} has a `, { text: 'camera size comparison page', href: './size/', id: 'size' },
+        ' where you pick your cameras and it draws them to scale from the front, top and side, next to a credit card. Each camera\'s width, height, depth and weight are listed with the drawing.'],
     },
     {
       id: 'coverage',
       q: 'Which brands and cameras are covered?',
-      a: [`${site.siteName} covers ${n(nCams)} cameras and ${n(nLenses)} lenses from ${brandNames.length} brands: ${prose(brandNames)}. It includes current and discontinued mirrorless and compact cameras, but no DSLRs, plus third-party lenses from makers such as ${prose(FAQ_THIRD_PARTY)}.`],
+      a: [`${who} covers ${n(nCams)} cameras and ${n(nLenses)} lenses (each lens counted once, even when several brands list it) from ${brandNames.length} brands: ${prose(brandNames)}. It includes current and discontinued mirrorless and compact cameras, but no DSLRs, plus third-party lenses from makers such as ${prose(FAQ_THIRD_PARTY)}.`],
     },
     {
       id: 'prices',
       q: 'Where do the prices come from?',
       // The estimates sentence is repeated in llmsTxt()'s summary; keep the two in step
       // (tests/data/llms-txt.test.js fails if only one of them mentions estimates).
-      a: [`They are list prices (RRP) collected mainly from camera makers and established retailers, in ${CURRENCY_CODES.length} currencies: ${prose(CURRENCY_CODES)}. Some regional prices are estimates worked out from the US price, so check the shop before you buy. Where there is no local price, the US price is shown and labelled USD, and our `,
+      // One sentence per element, so the price clean-up (#120) can change just its own.
+      a: [`Prices on ${who} are list prices (RRP) collected mainly from camera makers and established retailers, in ${CURRENCY_CODES.length} currencies: ${prose(CURRENCY_CODES)}. `,
+        'Some regional prices are estimates worked out from the US price, so check the shop before you buy. ',
+        'Where there is no local price, the site shows the US price labelled USD, and the ',
         { text: 'methodology page', href: './methodology', id: 'methodology' },
         ' explains how prices are chosen.'],
     },
     {
       id: 'specs',
       q: 'How are the specs checked?',
-      a: ["Specs are checked against the maker's own spec pages, manuals and press releases. Most cameras and lenses list their sources under References, below the comparison table, and some older entries are still waiting to be re-checked."],
+      a: [`${who} checks specs against each maker's own spec pages, manuals and press releases. Most cameras and lenses list their sources under References, below the comparison table, and some older entries are still waiting to be re-checked.`],
     },
     {
       id: 'free',
       q: 'Is it free?',
-      a: [`Yes, ${site.siteName} is free to use, with no account or sign-up.`],
+      a: [`Yes, ${who} is free to use, with no account or sign-up.`],
     },
   ];
 }
@@ -2628,7 +2634,7 @@ function llmsTxt(site, { brands, nCams, nLenses, content }) {
   return [
     `# ${site.siteName}`,
     // Restates the FAQ's price answer: change the two together.
-    `> ${site.siteName} is a free website for comparing cameras and lenses side by side: specs, size and weight, and list prices in ${CURRENCY_CODES.length} currencies (${CURRENCY_CODES.join(', ')}). It covers ${n(nCams)} cameras and ${n(nLenses)} lenses from ${prose(brands.map(b => b.name))}, including discontinued models but no DSLRs. Specs are checked against manufacturer documentation, with some older entries still to be re-checked; prices are approximate, and some regional ones are estimated from the US price.`,
+    `> ${site.siteName} is a free website for comparing cameras and lenses side by side: specs, size and weight, and list prices in ${CURRENCY_CODES.length} currencies (${CURRENCY_CODES.join(', ')}). It covers ${n(nCams)} cameras and ${n(nLenses)} lenses (each lens counted once, even when several brands list it; the per-brand counts below include shared lenses) from ${prose(brands.map(b => b.name))}, including discontinued models but no DSLRs. Specs are checked against manufacturer documentation, with some older entries still to be re-checked; prices are approximate, and some regional ones are estimated from the US price.`,
     section('Compare', [
       link('Home', '', 'Search for any camera and compare up to four side by side.'),
       link('Compare cameras across brands', 'compare/', 'Two to four cameras from any brand in one spec table.'),

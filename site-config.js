@@ -8,9 +8,13 @@
 const SITE_CONFIG = {
   baseUrl: 'https://comparecameraspecs.com',
   siteName: 'Compare Camera Specs',
-  // Date the specs/prices were last audited (kept current by the
-  // periodic price/link audit) — a verification claim, never "today".
-  dataVerified: '2026-10-11',
+  // The footer's "Specs & prices last verified" date: the last day of the most
+  // recent FULL pass, one that read specs and prices in every brand. A claim
+  // about the whole catalogue, never "today", and never moved by a one-brand
+  // batch. How to move it, and the log of what each date covered:
+  // docs/data-methodology.md ("The footer's last-verified date"). A test fails
+  // if this date has no row in that log.
+  dataVerified: '2026-11-23',
   // The key specs: the few that answer "which one?" at a glance, in the order
   // they are shown. This list is the single record of that choice — vs-pages
   // render it as tiles above the spec table, and anything else that wants

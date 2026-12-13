@@ -29,6 +29,15 @@ test('4 to 6 questions, each answered in 1 to 3 sentences', () => {
   }
 });
 
+test('every answer stands alone: it names the site and its address, and does not open on a pronoun', () => {
+  const host = new URL(siteConfig().baseUrl).host;
+  for (const f of faq) {
+    const a = faqText(f.a);
+    assert.ok(a.includes(`${siteConfig().siteName} (${host})`), `"${f.q}" answer should name ${siteConfig().siteName} (${host})`);
+    assert.doesNotMatch(a, /^(They|It|This|These|Pick|Search|Yes\.)\b/, `"${f.q}" answer opens on a word that needs the question around it: ${a.slice(0, 30)}`);
+  }
+});
+
 test('the FAQ sits below the picker and the brand cards', () => {
   const order = [...d.querySelectorAll('.quick-compare, .brand-grid, .faq')].map(el => el.classList[0]);
   assert.deepEqual(order, ['quick-compare', 'brand-grid', 'faq']);
@@ -40,6 +49,7 @@ test('the coverage answer states the real counts and names every brand', () => {
   assert.ok(a.includes(`${nLenses.toLocaleString('en-US')} lenses`), a);
   assert.ok(a.includes(`${brandNames.length} brands`), a);
   for (const name of brandNames) assert.ok(a.includes(name), `missing ${name}`);
+  assert.match(a, /\(each lens counted once, even when several brands list it\)/, 'the lens count says how it is counted, so it does not clash with the brand cards');
   const makers = new Set(Object.values(data).flatMap(b => Object.values(b.LENSES).map(l => l.manufacturer)));
   for (const maker of FAQ_THIRD_PARTY) assert.ok(makers.has(maker), `no ${maker} lens in the data`);
 });
