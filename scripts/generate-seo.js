@@ -2975,6 +2975,13 @@ function readLastmodManifest() {
   return fs.existsSync(abs) ? JSON.parse(fs.readFileSync(abs, 'utf8')) : {};
 }
 
+// The footer's "Specs & prices last verified: <date>" is site-wide boilerplate
+// (SITE_CONFIG.dataVerified), printed on nearly every page. Moving that date
+// is not a change to any page's content, so the <lastmod> hash ignores it:
+// otherwise one bump would re-stamp every sitemap entry (see docs/data-methodology.md §7).
+const VERIFIED_LINE = /(last verified: )\d{4}-\d{2}-\d{2}/g;
+const lastmodContent = html => html.replace(VERIFIED_LINE, '$1{{verified}}');
+
 // Content hash per clean sitemap path. `files` is buildSite()'s map of
 // generated pages; every sitemap path is one of them.
 function sitemapHashes(paths, files) {
@@ -2983,6 +2990,7 @@ function sitemapHashes(paths, files) {
     const file = p === '' || p.endsWith('/') ? `${p}index.html` : p;
     let content = files.get(file);
     if (content === undefined) throw new Error(`sitemap path ${p || '/'} has no generated page (${file})`);
+    content = lastmodContent(content);
     const brand = p.match(/^([^/]+)\/$/);
     if (brand && fs.existsSync(path.join(ROOT, brand[1], 'data.js'))) {
       content += fs.readFileSync(path.join(ROOT, brand[1], 'data.js'), 'utf8');
@@ -3225,4 +3233,4 @@ if (require.main === module) {
   console.log(`generate-seo: ${files.size} artifacts (${written} written, ${removed} stale removed)`);
 }
 
-module.exports = { homeFaq, faqText, FAQ_THIRD_PARTY, CURRENCY_CODES, llmsTxt, breadcrumbLd, ldScript, siteLd, heroText, staticH1HTML, inlineHeroTitle, lensMountText, VS_ROWS, guidePageHTML, guideIndexHTML, guideShareCard, ROOT_TITLE, mountSlug, mountModel, mountPageHTML, mountIndexHTML, MOUNT_INDEX_TITLE, keySpecsHTML, sizeEntries, vsSizeSectionHTML, sizePageHTML, crossSizePageHTML, sizeHubHeadBlock, sizeHubBodyBlock, SIZE_HUB_TITLE, kitHeadBlock, kitBodyBlock, KIT_TITLE, cameraIndex, homeConfigScript, buildSite, GLANCE_COLS, sizeText, brandGlanceHTML, uniqueItemCount, cardHash, lastmodManifest, sitemapHashes, LASTMOD_MANIFEST, vsCardHTML, infoCardHTML, shareTags, CARD_W, CARD_H, LANDING_CARD_ORDER, ALL_BRANDS_MOSAIC, orderLandingBrands, allBrandsPhotoHTML, siteConfig, curatedPairs, successorPairKeys, resolvePins, withPins, PINNED_VS_PAIRS, SUCCESSOR_INDEX_SINCE, relatedPairs, vsPageHTML, vsSummary, vsSummaryFacts, resolveMatchups, crossVsPageHTML, crossTitle, CROSS_BRAND_MATCHUPS, compareHeadBlock, compareBodyBlock, brandHeadBlock, rootHeadBlock, brandBodyBlock, rootBodyBlock, homePromoHTML, withHeadBlock, withBodyBlock, sitemapXML, robotsTxt, buildAll, SEO_BEGIN, SEO_END, SEO_BODY_BEGIN, SEO_BODY_END, ID_HEAD_BEGIN, ID_HEAD_END, ID_HEADER_BEGIN, ID_HEADER_END, ID_FOOTER_BEGIN, ID_FOOTER_END, identityToken, logoMark, cleanUrl, cleanHref, themeToggleHTML, collectReferences, citationText, refHostname, REFERENCE_ROWS, referenceRowsHTML };
+module.exports = { lastmodContent, homeFaq, faqText, FAQ_THIRD_PARTY, CURRENCY_CODES, llmsTxt, breadcrumbLd, ldScript, siteLd, heroText, staticH1HTML, inlineHeroTitle, lensMountText, VS_ROWS, guidePageHTML, guideIndexHTML, guideShareCard, ROOT_TITLE, mountSlug, mountModel, mountPageHTML, mountIndexHTML, MOUNT_INDEX_TITLE, keySpecsHTML, sizeEntries, vsSizeSectionHTML, sizePageHTML, crossSizePageHTML, sizeHubHeadBlock, sizeHubBodyBlock, SIZE_HUB_TITLE, kitHeadBlock, kitBodyBlock, KIT_TITLE, cameraIndex, homeConfigScript, buildSite, GLANCE_COLS, sizeText, brandGlanceHTML, uniqueItemCount, cardHash, lastmodManifest, sitemapHashes, LASTMOD_MANIFEST, vsCardHTML, infoCardHTML, shareTags, CARD_W, CARD_H, LANDING_CARD_ORDER, ALL_BRANDS_MOSAIC, orderLandingBrands, allBrandsPhotoHTML, siteConfig, curatedPairs, successorPairKeys, resolvePins, withPins, PINNED_VS_PAIRS, SUCCESSOR_INDEX_SINCE, relatedPairs, vsPageHTML, vsSummary, vsSummaryFacts, resolveMatchups, crossVsPageHTML, crossTitle, CROSS_BRAND_MATCHUPS, compareHeadBlock, compareBodyBlock, brandHeadBlock, rootHeadBlock, brandBodyBlock, rootBodyBlock, homePromoHTML, withHeadBlock, withBodyBlock, sitemapXML, robotsTxt, buildAll, SEO_BEGIN, SEO_END, SEO_BODY_BEGIN, SEO_BODY_END, ID_HEAD_BEGIN, ID_HEAD_END, ID_HEADER_BEGIN, ID_HEADER_END, ID_FOOTER_BEGIN, ID_FOOTER_END, identityToken, logoMark, cleanUrl, cleanHref, themeToggleHTML, collectReferences, citationText, refHostname, REFERENCE_ROWS, referenceRowsHTML };

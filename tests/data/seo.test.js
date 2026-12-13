@@ -94,6 +94,19 @@ test('a brand page\'s <lastmod> hash covers its data.js, not just the thin HTML'
   assert.equal(hashes.about, hash('<about>'), 'non-brand pages hash their HTML alone');
 });
 
+test('moving the footer "last verified" date moves no <lastmod>; any other edit still does', () => {
+  // dataVerified is printed on nearly every page. A bump must not re-stamp the sitemap
+  // (docs/data-methodology.md §7), but a real content change must.
+  const { lastmodContent } = require('../../scripts/generate-seo');
+  const page = d => `<footer><p>Specs &amp; prices last verified: ${d}</p><p>Body text</p></footer>`;
+  assert.equal(lastmodContent(page('2026-10-11')), lastmodContent(page('2026-12-13')));
+  assert.notEqual(lastmodContent(page('2026-10-11')), lastmodContent(page('2026-10-11').replace('Body text', 'Other text')));
+  const paths = ['compare/', 'kit/', 'sony/', 'about.html'];
+  const swapped = new Map([...generated].map(([rel, html]) => [rel, html.replace(/(last verified: )\d{4}-\d{2}-\d{2}/g, '$12099-01-01')]));
+  assert.ok([...generated.values()].some(h => /last verified: \d{4}-/.test(h)), 'expected pages that print the verified date');
+  assert.deepEqual(sitemapHashes(paths, swapped), sitemapHashes(paths, generated));
+});
+
 test('lastmodManifest keeps unchanged dates, stamps changed or new pages, and drops removed ones', () => {
   const prev = {
     '': { hash: 'aaa', lastmod: '2026-01-01' },
