@@ -188,6 +188,17 @@ resistance for this product. Then:
     sweeps every product, image and citation URL. Since 2026-11-18 any error
     status that persists after a retry fails, not just 404/410, because Leica
     serves deleted PDFs as 502 and ~30 dead citations had passed silently.
+    A failure is triaged before the link is touched: open it the way a reader
+    would (a real browser, a retry later). A host that answers scripts with an
+    error but works in the browser goes into `BLOCKS_CHECKER` in
+    `tests/links/links.test.js`, with the date it was checked and why, and only
+    the status codes it was seen returning are excused (a real 404 on the same
+    host still fails). A page that really moved gets its new address on the same
+    site, after confirming the cited value is on it. Leica renumbers its
+    datasheets rather than deleting them: a 502 on `…/files/pm-5xxxx-….pdf` is
+    usually the same document now at `pm-1xxxx`/`pm-2xxxx`, linked as "Technical
+    Data" from the product's `technical-specification` page or listed in
+    leica-camera.com/en-US/downloads (2026-12-12: 23 of 32 dead Leica PDFs recovered that way; 9 older compact and Leica T sheets did not). A third-party mirror is never swapped in for a dead maker link: the citation keeps the maker's address and goes on the Researcher list.
 
 ## 4. Where each maker's specs live
 
@@ -270,6 +281,7 @@ Rows before 2026-11-14 were reconstructed on 2026-11-21 and 22 from git history 
 | 2026-11-18 | Conflicting maker pages need a third maker source; Canon UK sealing field treated as unreliable | owner + Canon Japan evidence | RF 16-28, RF 75-300, EOS R8 |
 | 2026-11-18 | A maker page beats an older stored figure even when it looks odd (OM 40-150 f/4 PRO 19 elements; Laowa 15mm f/2 Ø77.2) | owner | Panasonic / Olympus / Leica runs |
 | 2026-11-18 | `test:links` fails on any persistent error status, not only 404/410 | owner asked for citation URLs to be checked | dead Leica PDFs (502) |
+| 2026-12-12 | Dead-link triage: check in a real browser first; hosts that only block scripts go in `BLOCKS_CHECKER` (dated, per status code); moved pages get the same site's new address with the cited value re-read | dead-link task brief (coordinator), 2026-12-12 | 89 `test:links` failures after the Nov 18 change |
 | 2026-11-21 | Fill empty currencies from the official regional store, else a trusted local retailer, cited | owner | November price check (#106) |
 | 2026-11-21 | 7Artisans UK: selling price when compare-at is more than 15% above it | owner | November price check (#106) |
 | 2026-12-08 | Current cameras may record `launchPrices` (cited in `launchPriceSource`, maker-published only) beside today's `prices` | owner | X-T5 launch prices for the X-T6 article |
