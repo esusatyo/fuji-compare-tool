@@ -156,7 +156,8 @@ price. The X-T4 and X-T3 figures found on 2026-12-08 under the same source rule 
 there; their AUD, JPY and SGD are still empty. Most other discontinued prices predate
 that rule: on 2026-12-11 only those 2 of 134 discontinued cameras cited the maker.
 Batch 1 of closing that gap (2026-12-12, Fujifilm) raised it to 11 of 134, with 17 more
-cited in another currency only (all Fujifilm). "Cited" means the camera's USD price is
+cited in another currency only (all Fujifilm). Batch 2 (2026-12-13, 11 of the 15 Sony
+bodies, from Sony Electronics' US newsroom) raised it to 22 of 134. "Cited" means the camera's USD price is
 written as `USD <figure>` in a `priceSource` note on a maker domain (archived copies
 included); "another currency only" means a maker note names some other stored currency.
 `tests/data/methodology.test.js` keeps the page's figures equal to the data. The ledger
