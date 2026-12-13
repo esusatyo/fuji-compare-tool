@@ -138,8 +138,7 @@ which launched at $1,699 and listed at $1,999 in December 2026).
 - **In articles**, an older or discontinued camera is shown at its launch price,
   labelled as launch, and a discontinued one keeps its "Discontinued" label (owner,
   2026-12-08). Vs-pages and brand tables stay as they are (owner, 2026-12-11).
-  The X-T6 article predates this wording and does not label the X-T3 and X-T4 as
-  discontinued.
+  The X-T6 article labels its X-T3 and X-T4 rows "Discontinued" (added 2026-12-12).
 
 Discontinued cameras do not need it, because their `prices` is already the launch
 price. The X-T4 and X-T3 figures found on 2026-12-08 under the same source rule went
