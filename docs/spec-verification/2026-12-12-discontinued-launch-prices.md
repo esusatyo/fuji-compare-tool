@@ -4,7 +4,7 @@ Generated 2026-12-12 for the "Maker-cited launch prices" job (batch 1: article c
 
 **Definition.** A camera is *sourced* when its USD price is written as `USD <figure>` in a `priceSource` note whose URL is on the maker's own domain (archived copies included). It is *partly* sourced when only another currency is cited that way. *Unsourced* means no maker citation names any of its prices. The same definition is enforced by `tests/data/methodology.test.js`, which keeps the figure on /methodology true.
 
-**Counts (after batch 2, Sony only):** 22 of 134 sourced; 17 more partly sourced; 96 unsourced. (Batch 1 left 11 of 134 sourced, 107 unsourced.)
+**Counts (after batch 2, Sony and Nikon):** 24 of 134 sourced; 17 more partly sourced; 93 unsourced. (Batch 1 left 11 of 134 sourced, 107 unsourced.)
 
 **Batch 1 scope notes.** Published articles name these discontinued cameras: X-T3, X-T4, X-T2 (X-T6 article), X100V, X100, X-Pro1, X-T100, X-T200 (specs-we-got-wrong article). The Canon EOS RP and R8, Nikon Z50 II and Fujifilm X-T5 are *not* marked discontinued, so batch 1 leaves them alone. Batch 1 covered every discontinued Fujifilm body (27). The 17 Fujifilm cameras still without a maker-cited USD price are those whose US launch release is no longer on a maker page: Fujifilm's US press archive (`fujifilmusa.com/press/news/display_news?newsID=…`) is only partly in the Wayback Machine and not searchable by title. Remaining for later batches: every discontinued Canon (2), Nikon (3), Panasonic (9), Sigma (4), Sony (15), Leica (37) and Olympus (37) camera, i.e. 107, none yet cited.
 
@@ -228,3 +228,16 @@ Hard cases, no maker figure found (stored value untouched):
 Other currencies (GBP, EUR, AUD, JPY, SGD) for all 15: not found. Sony Japan releases state open price; the Sony UK, DE, AU and SG pages found by search are current store listings, not launch-era; no regional newsroom copy was found.
 
 Leads for later runs (found while scoping, not applied): Nikon Z 7 USD $3,399.95 (nikonusa.com/press-room/nikon-introduces-the-new-nikon), Z 6 USD $1,999.95 (nikonusa.com/press-room/the-new-nikon-z-6-to-hit-shelv; the August release misprints $1995.95), Z 7 CAD $4,699.95 (Nikon Canada page, archived 2018-09-28); Canon EOS R USD $2299 and CAD $2,999.99 (usa.canon.com/newsroom/2018/20180905-system archived 2022-11-02; canon.ca 2018-SEP-05-EOSRSYSTEM), EOS R6 USD $2499 and CAD $3,499.99 (Canon USA and Canada releases of 2020-07-09); Sigma fp USD $1,899 (sigmaphoto.com/sigma-fp, archived 2019-11-13), fp L USD $2,499 (press.sigmaphoto.com release, archived), sd Quattro USD $799 and sd Quattro H USD $1,199 (sigmaphoto.com product pages, archived Feb and Jan 2017).
+
+### Batch 2, Nikon (2026-12-14)
+
+The Z 50 was already maker-cited (USD, CAD, GBP, EUR, JPY from the 2026-12-10 refill), so only the Z 7 and Z 6 changed. Stored USD figures were already the maker's (3399, 1999); each is now cited.
+
+| Camera | Currency | Stored | Source |
+|---|---|---|---|
+| Z 7 | USD | 3399 | nikonusa.com/press-room/nikon-introduces-the-new-nikon: SRP $3399.95 body only |
+| Z 7 | CAD | 4699 (new) | en.nikon.ca product page archived 2018-09-28: "Starting at $4,699.95" |
+| Z 6 | USD | 1999 | nikonusa.com/press-room/the-new-nikon-z-6-to-hit-shelv: $1,999.95 body only (the August release misprints $1995.95) |
+| Z 6 | CAD | 2799 (new) | en.nikon.ca product page archived 2018-12-28: "Starting at $2,799.95" (not labelled body-only; same ratio to USD as the Z 7) |
+
+Hard cases (stored value untouched, none found on a Nikon page): Z 7 and Z 6 EUR, GBP, AUD, JPY, SGD, all null; Nikon regional product pages of 2018 were not checked beyond the Canada page. Z 50 AUD and SGD stay null (see its note).
