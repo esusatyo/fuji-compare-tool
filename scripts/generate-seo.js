@@ -1674,7 +1674,7 @@ ${p.related.map(r => `        <li><a href="${r.href}" data-goatcounter-click="si
   </div>
   <main class="vs-main size-main">${articleLinkHTML(p.articles, p.prefix, 'size')}
     <div class="vs-card">
-      ${SizeDiagram.block({ entries: p.entries, variant: 'page', page: 'page' })}
+      ${SizeDiagram.block({ entries: p.entries, variant: 'page', page: 'page', saveKey: p.key.replace(':', '/') })}
     </div>
     <p class="size-links">
       <a class="vs-cta" href="${p.toolHref}" data-goatcounter-click="size-to-interactive:${p.key}" data-goatcounter-title="Compare interactively: ${esc(p.title)}"><span class="play">&#9654;</span> Compare these interactively</a>

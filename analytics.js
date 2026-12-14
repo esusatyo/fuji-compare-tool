@@ -23,6 +23,7 @@
 //   diff-only:<brand|compare|home>:<on|off>   (the "Show differences only" toggle)
 //   size-view:<brand|compare|home|size|page>:<overlay|side>   (size.js: the drawing's layout switch)
 //   size-toggle:<page>:<hide|show>    (size.js: a legend name pressed to hide/show its outlines)
+//   save-image:<page>                 (size.js: "Save image" pressed in the tool; on a size page the key is <brand|cross>/<pair>)
 //   size-seen:<pathname>              (a size drawing entered the viewport)
 //   mount-pick:<home|index|brand>:<mount>  mount-camera:<mount>:<brand>:<slug>  mount-lens:<mount>:<brand>:<slug>  mount-brand:<mount>:<brand>   (static links to and on /mount/ pages)
 //   home-promo:<article-slug>         (the one-line article promo above the homepage picker)
