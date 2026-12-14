@@ -165,7 +165,7 @@ node scripts/generate-seo.js            # renders guides/ (or articles/), index,
 node scripts/snapshot-article.js <slug>  # articles only, once; refuses to overwrite
 node scripts/render-share-images.js      # the page's share card (needs Chrome)
 node --test tests/data/guides.test.js    # claims, links, head, dates, snapshots
-npm test                                 # the gate
+node --test tests/data/guides.test.js tests/data/seo.test.js   # the relevant tests; full suite is CI's job
 ```
 `guides.test.js` fails on a claim the data doesn't support, a link to a missing or noindexed
 page, an unresolved deep-link slug, a title over 60 or description outside 140–160 characters,
@@ -180,7 +180,7 @@ scroll, chart labels readable, tables scroll inside themselves, the date at the 
 - Show the owner the URL to preview, the answer sentence, the title and description, the claims
   list and every pin you added. Wait for approval of the text; apply edits they ask for.
 - Commit with the generated files (`guides/`, `sitemap.xml`, `sitemap-lastmod.json`, `og/`); the
-  pre-commit hook regenerates on `content/` changes and runs `npm test`.
+  pre-commit hook regenerates on `content/` changes and runs `npm test` (the hook is the one place the full suite still runs per commit).
 - After merge: verify the page live, **ask the owner before requesting indexing** in Search
   Console, and note the page in the SEO log for a 4–8 week review.
 
