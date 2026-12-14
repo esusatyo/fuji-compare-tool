@@ -319,7 +319,9 @@ finish is "batch 1 of 4 done", never a verdict on the whole scope.
    other keys — the schema rejects them. Keep an existing citation that still
    holds; append rather than replace.
 3. Never touch `dataVerified` in `site-config.js` — it's a claim about the
-   whole dataset, not one batch.
+   whole dataset, not one batch. It moves only after a full pass over every brand's specs and
+   prices (`docs/data-methodology.md`, "The footer's last-verified date"; count a pass with
+   `node scripts/verification-coverage.js`).
 4. A discontinued item gets the same treatment; its maker page may now be
    archived — the maker's PDF or an archived regional page is still tier 1.
 5. `npm run test:data` must be green (relevant files only; full suite runs in CI). If any URL in the data changed, also
