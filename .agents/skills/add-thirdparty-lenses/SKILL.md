@@ -260,7 +260,7 @@ reads "TTArtisan APS"; and 7artisans.com's sitemap serves an error page.
    `Sirui`, …).
 2. `engine.js` is shared — parallel brand branches **will** conflict on
    `MANUFACTURER_COLORS`. Resolve by taking the **union** of colour entries.
-3. Checkpoint: `npm test` green before any lens data lands.
+3. Checkpoint: `npm run test:data` green before any lens data lands.
 
 ## Step 4 — Lens data, in per-maker batches
 
@@ -341,7 +341,7 @@ render — a wrong-product photo is worse than the placeholder card.
 
 ## Step 8 — Verify
 
-- `npm test` fully green (schema, referential, completeness, colour coverage,
+- `npm run test:data` green (schema, referential, completeness, colour coverage,
   and the logic tier all auto-cover the new lenses).
 - `node scripts/verify-images.js <brand>` — every `imageUrl` returns an image.
 - `RUN_LINK_TESTS=1 npm run test:links` to spot-check the new `productUrl`s.
@@ -382,7 +382,7 @@ render — a wrong-product photo is worse than the placeholder card.
 - [ ] every lens in exactly one `── <Maker> ──` dropdown group
 - [ ] images: Commons + `imageCredit`, or maker image, or allowlisted with a reason
 - [ ] regional prices only where cited; empty currencies `null` + `priceIncomplete: true`
-- [ ] `npm test` green; `verify-images.js` clean; preview eyeballed in lenses mode
+- [ ] `npm run test:data` green; `verify-images.js` clean; preview eyeballed in lenses mode
 - [ ] `generate-seo.js` re-run (and `dataVerified` deliberately left alone)
 - [ ] OpenSpec change archived after the PR merges
 

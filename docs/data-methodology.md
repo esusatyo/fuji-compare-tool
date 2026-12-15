@@ -201,7 +201,7 @@ resistance for this product. Then:
    sealed" until Canon Japan confirmed the sealing).
 10. `dataVerified` in `site-config.js` is never bumped by a verification batch. It moves only
     after a pass over every brand, by the rule in the next subsection.
-11. `npm test` must pass; `npm run test:links` runs whenever a URL changes. It
+11. `npm run test:data` must pass (relevant files only; the full suite runs in CI); `npm run test:links` runs whenever a URL changes. It
     sweeps every product, image and citation URL. Since 2026-11-18 any error
     status that persists after a retry fails, not just 404/410, because Leica
     serves deleted PDFs as 502 and ~30 dead citations had passed silently.

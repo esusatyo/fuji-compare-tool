@@ -269,7 +269,7 @@ so they stay in lockstep.
 
 6. **Verify.**
    ```bash
-   npm test
+   npm run test:data   # relevant tests only; full suite is for CI
    ```
    Fix any malformed entry rather than loosening a test. Note: prices appear in
    the generated vs-pages, so any price edit requires
@@ -316,7 +316,7 @@ one, follow that subsection; otherwise leave the date alone. Then:
 
 ```bash
 node scripts/generate-seo.js   # re-embeds prices; moves sitemap <lastmod> of changed pages (the verified date alone moves none)
-npm test
+npm run test:data   # relevant tests only; full suite is for CI
 ```
 
 ---

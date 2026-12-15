@@ -379,3 +379,106 @@ test('no switches where they would do nothing: a single item, and the script-les
   const page = parse(SizeDiagram.block({ entries: [entry('X-T5', xt5), entry('A7 IV', a7iv)], variant: 'page' }));
   assert.equal(page.querySelectorAll('.size-legend-btn').length, 2, 'size pages load size.js, so the legend works there');
 });
+
+// ── Save image ──────────────────────────────────────────────────────
+const stubMeasure = (t, px) => t.length * px * 0.5;
+const spec2 = () => ({ kind: 'camera', entries: [
+  { i: 0, name: 'X-T6', w: 129.5, h: 91, d: 63.8, weight: 557 },
+  { i: 1, name: 'X-T5', w: 129.5, h: 91, d: 63.8, weight: 557 },
+] });
+
+test('[save image] the page variant carries a labelled button, its counter key and the data the picture is drawn from', () => {
+  const html = SizeDiagram.block({ entries: [entry('X-T5', xt5), entry('A7 IV', a7iv)], variant: 'page', saveKey: 'fujifilm/x-t5-vs-a7-iv' });
+  const doc = parse(html);
+  const btn = doc.querySelector('.size-save-btn');
+  assert.equal(btn.getAttribute('type'), 'button');
+  assert.match(btn.getAttribute('aria-label'), /image/i);
+  assert.equal(btn.textContent.trim(), 'Save image');
+  assert.equal(btn.dataset.goatcounterClick, 'save-image:fujifilm/x-t5-vs-a7-iv');
+  const data = JSON.parse(doc.querySelector('.size-diagram').dataset.save);
+  assert.deepEqual(data.entries.map(e => [e.name, e.w, e.h, e.d, e.weight]),
+    [['X-T5', 129.5, 91, 63.8, 557], ['A7 IV', 131.3, 96.4, 79.8, 658]]);
+  assert.equal(doc.querySelector('.size-save-status').getAttribute('role'), 'status');
+});
+
+test('[save image] the tool variant has no counter attribute (its handler reports); the compact vs-page variant has no button', () => {
+  const tool = parse(SizeDiagram.block({ entries: [entry('X-T5', xt5)], variant: 'tool' }));
+  assert.ok(tool.querySelector('.size-save-btn'));
+  assert.equal(tool.querySelector('.size-save-btn').hasAttribute('data-goatcounter-click'), false);
+  assert.equal(parse(SizeDiagram.block({ entries: [entry('X-T5', xt5)], variant: 'compact' })).querySelector('.size-save-btn'), null);
+});
+
+test('[save image] file name and short URL', () => {
+  assert.equal(SizeDiagram.imageFileName(['X-T6', 'X-T5']), 'x-t6-vs-x-t5-size-comparecameraspecs.png');
+  assert.equal(SizeDiagram.imageFileName(['Leica Q3', 'Sony A1 II']), 'leica-q3-vs-sony-a1-ii-size-comparecameraspecs.png');
+  const page = { page: 'page' };
+  assert.equal(SizeDiagram.shortUrl({ pathname: '/fujifilm/size/x-t6-vs-x-t5', hash: '' }, page), 'comparecameraspecs.com/fujifilm/size/x-t6-vs-x-t5');
+  assert.equal(SizeDiagram.shortUrl({ pathname: '/size/x-t6.html', hash: '#x' }, page), 'comparecameraspecs.com/size/x-t6', 'static pages ignore the hash and the extension');
+  // The tool: the selection hash reloads the same items, so it is printed when short enough...
+  const tool = { page: 'size', kind: 'camera' };
+  assert.equal(SizeDiagram.shortUrl({ pathname: '/size/', hash: '#cameras=canon:eos-r1,sony:zv-e10' }, tool),
+    'comparecameraspecs.com/size/#cameras=canon:eos-r1,sony:zv-e10');
+  // ...and otherwise only the site name is, which always exists.
+  assert.equal(SizeDiagram.shortUrl({ pathname: '/size/', hash: '' }, tool), 'comparecameraspecs.com', 'no selection hash: nothing that reopens this comparison');
+  assert.equal(SizeDiagram.shortUrl({ pathname: '/size/', hash: '#cameras=' + 'x'.repeat(80) }, tool), 'comparecameraspecs.com', 'too long');
+  assert.equal(SizeDiagram.shortUrl({ pathname: '/size/', hash: '#lenses=a,b' }, tool), 'comparecameraspecs.com', 'a lens hash does not open a camera drawing');
+  assert.equal(SizeDiagram.shortUrl(null, tool), 'comparecameraspecs.com');
+});
+
+test('[save image] overlay layout: front and top views plus a card, one scale, everything inside 1200px', () => {
+  const L = SizeDiagram.layoutImage(spec2(), 'overlay', stubMeasure);
+  assert.equal(L.W, 1200);
+  assert.deepEqual(L.panels.map(p => p.label), ['Front', 'Top', 'Credit card']);
+  const [front, top, card] = L.panels;
+  // Same scale in every view: pixels / mm of the first outline equal for all.
+  for (const s of [...front.shapes, ...top.shapes]) assert.ok(Math.abs(s.w / L.scale - 129.5) < 1e-6);
+  assert.ok(Math.abs(front.shapes[0].h / L.scale - 91) < 1e-6);
+  assert.ok(Math.abs(top.shapes[0].h / L.scale - 63.8) < 1e-6);
+  assert.ok(Math.abs(card.shapes[0].w / L.scale - SizeDiagram.CARD.w) < 1e-6);
+  for (const s of L.panels.flatMap(p => p.shapes)) assert.ok(s.x >= 0 && s.x + s.w <= 1200, 'inside the canvas');
+  assert.deepEqual(L.items.map(i => i.name), ['X-T6', 'X-T5']);
+  assert.equal(L.items[0].dims, '129.5 × 91 × 63.8 mm  ·  557 g');
+  assert.deepEqual(L.lines.sentence, ['The X-T6 and the X-T5 are the same size and weight.']);
+  assert.ok(L.H > 700 && L.H < 1400);
+});
+
+test('[save image] side layout keeps one scale across rows, and a big-vs-small pair never overflows', () => {
+  const big = { i: 0, name: 'Leica Q3', w: 130, h: 80, d: 93 , weight: 743 };
+  const huge = { i: 1, name: 'Canon R1', w: 160, h: 158, d: 87, weight: 1115 };
+  const small = { i: 2, name: 'ZV-E10', w: 75.5, h: 45, d: 52.5, weight: 343 };
+  const L = SizeDiagram.layoutImage({ kind: 'camera', entries: [huge, small, big] }, 'side', stubMeasure);
+  assert.deepEqual(L.panels.map(p => p.label), ['Front', 'Top']);
+  for (const p of L.panels) for (const s of p.shapes) {
+    assert.ok(s.x >= 0 && s.x + s.w <= 1200);
+    if (!s.card) assert.ok(Math.abs(s.w / L.scale - [huge, small, big].find(e => e.i === s.i).w) < 1e-6);
+  }
+  assert.equal(L.lines.sentence, undefined, 'the sentence is for exactly two items');
+  const lens = SizeDiagram.layoutImage({ kind: 'lens', entries: [{ i: 0, name: 'L', w: 77, h: 77, d: 99, weight: 540 }] }, 'overlay', stubMeasure);
+  assert.deepEqual(lens.panels.map(p => p.label), ['Front', 'Side', 'Credit card']);
+  assert.equal(lens.items[0].dims, '⌀77 × 99 mm  ·  540 g');
+});
+
+test('[save image] [compare] pressing the button reports once, renders a PNG named for the pair and downloads it', async () => {
+  const { window } = loadCompare();
+  const doc = window.document;
+  const calls = [];
+  window.trackEvent = p => calls.push(p);
+  const ctxCalls = [];
+  const ctx = new Proxy({}, { get: (_, k) => k === 'measureText' ? (t => ({ width: t.length * 6 })) : (...a) => { ctxCalls.push(k); }, set: () => true });
+  window.HTMLCanvasElement.prototype.getContext = () => ctx;
+  window.HTMLCanvasElement.prototype.toBlob = function (cb) { this.dims = [this.width, this.height]; cb(new window.Blob(['png'], { type: 'image/png' })); };
+  window.URL.createObjectURL = () => 'blob:x';
+  window.URL.revokeObjectURL = () => {};
+  const downloads = [];
+  window.HTMLAnchorElement.prototype.click = function () { downloads.push(this.download); };
+
+  const btn = sizeSection(doc).querySelector('.size-save-btn');
+  btn.click();
+  await new Promise(r => setTimeout(r, 20));
+  assert.deepEqual(calls, ['save-image:compare']);
+  assert.equal(downloads.length, 1);
+  assert.match(downloads[0], /-size-comparecameraspecs\.png$/);
+  assert.ok(ctxCalls.includes('fillText') && ctxCalls.includes('roundRect'));
+  assert.equal(btn.disabled, false);
+  assert.equal(btn.querySelector('.size-save-label').textContent, 'Save image');
+});

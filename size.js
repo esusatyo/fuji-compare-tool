@@ -267,6 +267,20 @@
       + `<button type="button" class="size-layout-btn" data-layout="overlay">Overlay</button>`
       + `<button type="button" class="size-layout-btn" data-layout="side">Side by side</button></div>`;
 
+    // "Save image": a PNG of this drawing for forums and feeds, made in the
+    // browser (see the SAVE AS IMAGE section). Static pages pass saveKey so
+    // count.js, which binds data-goatcounter-click on load, counts the press;
+    // the tool's button is added after load, so its handler reports instead.
+    const saveBtn = compact ? '' : `<button type="button" class="size-save-btn" aria-label="Save this size comparison as an image"`
+      + (o.saveKey ? ` data-goatcounter-click="save-image:${esc(o.saveKey)}" data-goatcounter-title="Save size image: ${esc(o.saveKey)}"` : '')
+      + `>${SAVE_ICON}<span class="size-save-label">Save image</span></button>`;
+    const tools = compact ? '' : `<div class="size-tools">${switcher}${saveBtn}`
+      + `<span class="size-save-status" role="status" aria-live="polite"></span></div>`;
+    const saveData = compact ? '' : ` data-save="${esc(JSON.stringify({
+      kind,
+      entries: drawn.map(e => ({ i: e.index, name: e.name, w: e.box.w, h: e.box.h, d: e.box.d, weight: e.box.weight })),
+    }))}"`;
+
     const sentence = drawn.length === 2 && entries.length === 2
       ? `<p class="size-sentence">${esc(facts(drawn[0].name, drawn[0].box, drawn[1].name, drawn[1].box, kind))}</p>` : '';
 
@@ -286,8 +300,8 @@
     const more = compact && o.moreHref
       ? `<p class="size-more"><a href="${esc(o.moreHref)}">Full size comparison: all dimensions &rarr;</a></p>` : '';
 
-    return `<div class="size-diagram${compact ? ' size-diagram--compact' : ''}" data-layout="${compact ? 'auto' : layoutChoice}" data-hidden="${hidden.map(e => e.index).join(' ')}" data-page="${esc(o.page || 'page')}" data-kind="${kind}">`
-      + switcher
+    return `<div class="size-diagram${compact ? ' size-diagram--compact' : ''}" data-layout="${compact ? 'auto' : layoutChoice}" data-hidden="${hidden.map(e => e.index).join(' ')}" data-page="${esc(o.page || 'page')}" data-kind="${kind}"${saveData}>`
+      + tools
       + `<div class="size-stage" role="img" aria-label="${esc(label)}">`
       + viewsHTML(drawn, kind, 'overlay') + viewsHTML(drawn, kind, 'side')
       + `</div>`
@@ -297,7 +311,289 @@
       + `</div>`;
   }
 
-  const api = { CARD, COLORS, box, facts, rows, block, valueHTML };
+  // ── SAVE AS IMAGE ─────────────────────────────────────────────────
+  // A shareable PNG of the drawing: always on a light background (whatever
+  // the visitor's theme), 1200 css px wide drawn at 2x, with each camera's
+  // name, dimensions and weight, a scale note and the site address on it.
+  // The pure part (layoutImage) works out every position and is tested in
+  // Node; drawImage paints it on a canvas; saveImage ties it to the button.
+  const SAVE_ICON = '<svg class="size-save-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M8 2v8m0 0L4.8 6.8M8 10l3.2-3.2M2.5 13h11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  // The light theme's four item colours (engine.css), as literals: a canvas
+  // can't read CSS variables, and the picture must not follow the theme.
+  const IMG = {
+    W: 1200, PAD: 56, SCALE: 2, MAX_PX_PER_MM: 6,
+    colors: ['#A67FC9', '#C9A870', '#D2638A', '#3F7FD0'],
+    bg: '#FFFFFF', text: '#18151A', muted: '#5A525C', line: '#EDEAEE', card: '#8A828C',
+    font: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+    site: 'comparecameraspecs.com',
+  };
+
+  const slug = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+  // x-t6-vs-x-t5-size-comparecameraspecs.png
+  function imageFileName(names) {
+    const base = names.map(slug).filter(Boolean).join('-vs-') || 'camera';
+    return `${base}-size-comparecameraspecs.png`;
+  }
+
+  // The address printed on the picture. It must open *this* comparison, so:
+  //  - a generated size page (page === 'page') prints its own path;
+  //  - the tool prints its path plus the selection hash (#cameras=… / #lenses=…)
+  //    when there is one that fits, since that link reloads the same items;
+  //  - anything else — no selection hash yet, or one too long to look like an
+  //    address — prints just the site name, which is always a live page.
+  // Always under our own domain: a preview or file:// host must not be shared.
+  const MAX_HASH = 60;
+  function shortUrl(loc, o = {}) {
+    if (!loc || !loc.pathname) return IMG.site;
+    const path = loc.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
+    if (o.page === 'page') return IMG.site + (path === '/' ? '' : path);
+    const hash = loc.hash || '';
+    const want = o.kind === 'lens' ? '#lenses=' : '#cameras=';
+    if (hash.startsWith(want) && hash.length > want.length && hash.length <= MAX_HASH) {
+      return IMG.site + (path === '/' ? '/' : path) + hash;
+    }
+    return IMG.site;
+  }
+
+  function dimsText(e, kind) {
+    const mm = kind === 'lens' ? `⌀${trim(e.w)} × ${trim(e.d)} mm` : `${trim(e.w)} × ${trim(e.h)} × ${trim(e.d)} mm`;
+    return e.weight ? `${mm}  ·  ${Math.round(e.weight)} g` : mm;
+  }
+
+  // Greedy line-break by measured width.
+  function wrap(text, maxW, measure) {
+    const lines = [];
+    let line = '';
+    for (const word of text.split(' ')) {
+      const next = line ? `${line} ${word}` : word;
+      if (line && measure(next) > maxW) { lines.push(line); line = word; } else line = next;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  /**
+   * Every position in the picture, in css px (the canvas is drawn at SCALE x).
+   * @param {{kind:string, entries:{i:number,name:string,w:number,h:number,d:number,weight:?number}[]}} spec  shown items only
+   * @param {'overlay'|'side'} layout
+   * @param {(text:string, px:number, weight:number)=>number} measure  text width
+   */
+  function layoutImage(spec, layout, measure) {
+    const kind = spec.kind === 'lens' ? 'lens' : 'camera';
+    const views = kind === 'lens'
+      ? [{ label: 'Front', x: 'w', y: 'h', round: true }, { label: 'Side', x: 'd', y: 'h' }]
+      : [{ label: 'Front', x: 'w', y: 'h' }, { label: 'Top', x: 'w', y: 'd' }];
+    const ents = spec.entries;
+    const inner = IMG.W - 2 * IMG.PAD;
+    const GAP = 36;
+    const out = { W: IMG.W, kind, layout, items: [], panels: [], lines: {} };
+
+    // 1. The drawing, at one scale for everything in it.
+    const drawing = [];
+    if (layout === 'side') {
+      const rows = views.map((v, vi) => ({ v, mm: ents.reduce((a, e) => a + e[v.x], 0) + (vi === 0 ? CARD.w : 0),
+        n: ents.length + (vi === 0 ? 1 : 0) }));
+      const scale = Math.min(IMG.MAX_PX_PER_MM, ...rows.map(r => (inner - GAP * (r.n - 1)) / r.mm));
+      out.scale = scale;
+      let y = 0;
+      for (const r of rows) {
+        const h = Math.max(...ents.map(e => e[r.v.y]), r === rows[0] ? CARD.h : 0) * scale;
+        const shapes = [];
+        let x = 0;
+        // The row is centred as a whole.
+        const rowW = r.mm * scale + GAP * (r.n - 1);
+        x = (inner - rowW) / 2;
+        for (const e of ents) {
+          const w = e[r.v.x] * scale, hh = e[r.v.y] * scale;
+          shapes.push({ i: e.i, x: IMG.PAD + x, y: y + 30 + (h - hh), w, h: hh, round: !!r.v.round });
+          x += w + GAP;
+        }
+        if (r === rows[0]) shapes.push({ card: true, x: IMG.PAD + x, y: y + 30 + (h - CARD.h * scale), w: CARD.w * scale, h: CARD.h * scale });
+        drawing.push({ label: r.v.label, labelX: IMG.PAD, labelY: y, shapes });
+        y += 30 + h + 28;
+      }
+      out.drawingH = y - 28;
+    } else {
+      const cols = views.map(v => ({ v, mm: Math.max(...ents.map(e => e[v.x])) }));
+      const totalMm = cols.reduce((a, c) => a + c.mm, 0) + CARD.w;
+      const scale = Math.min(IMG.MAX_PX_PER_MM, (inner - GAP * cols.length) / totalMm);
+      out.scale = scale;
+      const rowH = Math.max(...cols.map(c => Math.max(...ents.map(e => e[c.v.y])) * scale), CARD.h * scale);
+      let x = IMG.PAD + (inner - (totalMm * scale + GAP * cols.length)) / 2;
+      const order = ents.slice().sort((p, q) => q[views[0].x] * q[views[0].y] - p[views[0].x] * p[views[0].y]);
+      for (const c of cols) {
+        const pw = c.mm * scale;
+        const shapes = order.slice().sort((p, q) => q[c.v.x] * q[c.v.y] - p[c.v.x] * p[c.v.y]).map(e => {
+          const w = e[c.v.x] * scale, hh = e[c.v.y] * scale;
+          return { i: e.i, x: x + (pw - w) / 2, y: 30 + (c.v.round ? (rowH - hh) / 2 : rowH - hh), w, h: hh, round: !!c.v.round };
+        });
+        drawing.push({ label: c.v.label, labelX: x, labelY: 0, shapes });
+        x += pw + GAP;
+      }
+      drawing.push({ label: 'Credit card', labelX: x, labelY: 0,
+        shapes: [{ card: true, x, y: 30 + rowH - CARD.h * scale, w: CARD.w * scale, h: CARD.h * scale }] });
+      out.drawingH = 30 + rowH;
+    }
+    out.panels = drawing;
+
+    // 2. Header, then the drawing, the item list, the sentence, note, footer.
+    let y = IMG.PAD;
+    out.titleY = y; y += 58;
+    out.subtitleY = y; y += 52;
+    out.drawingY = y; y += out.drawingH + 44;
+    out.listY = y;
+    ents.forEach((e, n) => { out.items.push({ i: e.i, name: e.name, dims: dimsText(e, kind), y: y + n * 52 }); });
+    y += ents.length * 52 + 8;
+    if (ents.length === 2) {
+      const a = box({ width: ents[0].w, height: ents[0].h, depth: ents[0].d, diameter: ents[0].w, length: ents[0].d, weight: ents[0].weight }, kind);
+      const b = box({ width: ents[1].w, height: ents[1].h, depth: ents[1].d, diameter: ents[1].w, length: ents[1].d, weight: ents[1].weight }, kind);
+      out.lines.sentence = wrap(facts(ents[0].name, a, ents[1].name, b, kind), inner, t => measure(t, 24, 600));
+      out.sentenceY = y + 16; y += 16 + out.lines.sentence.length * 34;
+    }
+    y += 20;
+    const note = `Drawn to true scale from each maker’s stated outer dimensions, as rounded boxes (grips and viewfinder humps are not shown). The dashed outline is a credit card.`;
+    out.lines.note = wrap(note, inner, t => measure(t, 18, 400));
+    out.noteY = y; y += out.lines.note.length * 26 + 28;
+    out.footerRuleY = y; y += 40;
+    out.footerY = y; y += 30;
+    out.H = Math.ceil(y + IMG.PAD - 20);
+    out.title = ents.map(e => e.name).join(' vs ');
+    return out;
+  }
+
+  function drawImage(ctx, L, urlText) {
+    const f = (px, wt) => `${wt} ${px}px ${IMG.font}`;
+    const fit = (text, px, wt, maxW) => {
+      ctx.font = f(px, wt);
+      if (ctx.measureText(text).width <= maxW) return text;
+      let t = text;
+      while (t.length > 1 && ctx.measureText(`${t}…`).width > maxW) t = t.slice(0, -1);
+      return `${t}…`;
+    };
+    ctx.fillStyle = IMG.bg; ctx.fillRect(0, 0, L.W, L.H);
+    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+
+    ctx.fillStyle = IMG.text;
+    ctx.font = f(40, 700); ctx.fillText(fit(L.title, 40, 700, L.W - 2 * IMG.PAD), IMG.PAD, L.titleY + 36);
+    ctx.fillStyle = IMG.muted;
+    ctx.font = f(22, 500); ctx.fillText(`${L.kind === 'lens' ? 'Lens' : 'Camera'} size comparison, drawn to scale`, IMG.PAD, L.subtitleY + 12);
+
+    const color = i => IMG.colors[i % IMG.colors.length];
+    for (const p of L.panels) {
+      ctx.fillStyle = IMG.muted; ctx.font = f(18, 600);
+      ctx.fillText(p.label.toUpperCase(), p.labelX, L.drawingY + p.labelY + 18);
+      for (const s of p.shapes) {
+        const x = s.x, y = L.drawingY + s.y;
+        ctx.beginPath();
+        if (s.card) {
+          ctx.setLineDash([8, 7]); ctx.strokeStyle = IMG.card; ctx.lineWidth = 2; ctx.fillStyle = 'rgba(0,0,0,0)';
+          ctx.roundRect(x, y, s.w, s.h, 6);
+        } else {
+          ctx.setLineDash([]); ctx.strokeStyle = color(s.i); ctx.lineWidth = 3;
+          ctx.fillStyle = color(s.i) + '24';
+          if (s.round) ctx.ellipse(x + s.w / 2, y + s.h / 2, s.w / 2, s.h / 2, 0, 0, Math.PI * 2);
+          else ctx.roundRect(x, y, s.w, s.h, Math.min(Math.min(s.w, s.h) * 0.08, 8 * L.scale));
+        }
+        ctx.fill(); ctx.stroke();
+      }
+    }
+    ctx.setLineDash([]);
+
+    // The list: swatch, name, dimensions and weight.
+    for (const it of L.items) {
+      const y = L.listY + (it.y - L.listY);
+      ctx.fillStyle = color(it.i); ctx.beginPath(); ctx.roundRect(IMG.PAD, y + 6, 22, 22, 6); ctx.fill();
+      ctx.font = f(24, 400); const dimsW = ctx.measureText(it.dims).width;
+      ctx.fillStyle = IMG.muted; ctx.textAlign = 'right'; ctx.fillText(it.dims, L.W - IMG.PAD, y + 26);
+      ctx.textAlign = 'left'; ctx.fillStyle = IMG.text;
+      ctx.fillText(fit(it.name, 26, 700, L.W - 2 * IMG.PAD - 22 - 16 - dimsW - 24), IMG.PAD + 38, y + 27);
+      // fit() left the font at 26/700; the name is drawn after it, so redraw.
+    }
+
+    if (L.lines.sentence) {
+      ctx.fillStyle = IMG.text; ctx.font = f(24, 600);
+      L.lines.sentence.forEach((t, n) => ctx.fillText(t, IMG.PAD, L.sentenceY + 24 + n * 34));
+    }
+    ctx.fillStyle = IMG.muted; ctx.font = f(18, 400);
+    L.lines.note.forEach((t, n) => ctx.fillText(t, IMG.PAD, L.noteY + 18 + n * 26));
+
+    ctx.fillStyle = IMG.line; ctx.fillRect(IMG.PAD, L.footerRuleY, L.W - 2 * IMG.PAD, 2);
+    ctx.fillStyle = IMG.text; ctx.font = f(26, 700); ctx.fillText(IMG.site, IMG.PAD, L.footerY + 18);
+    ctx.fillStyle = IMG.muted; ctx.font = f(20, 500); ctx.textAlign = 'right';
+    ctx.font = f(26, 700); const siteW = ctx.measureText(IMG.site).width;
+    ctx.fillStyle = IMG.muted;
+    ctx.fillText(fit(urlText, 20, 500, L.W - 2 * IMG.PAD - siteW - 32), L.W - IMG.PAD, L.footerY + 18);
+    ctx.textAlign = 'left';
+  }
+
+  // The layout the visitor is looking at: their choice, else by viewport.
+  function currentLayout(diagram) {
+    const choice = diagram.dataset.layout;
+    if (choice === 'overlay' || choice === 'side') return choice;
+    return typeof matchMedia === 'function' && matchMedia('(min-width: 600px)').matches ? 'overlay' : 'side';
+  }
+
+  // Everything the button needs from the page, then the PNG blob.
+  function renderPNG(diagram, loc) {
+    const data = JSON.parse(diagram.dataset.save);
+    const hidden = (diagram.dataset.hidden || '').split(' ').filter(Boolean).map(Number);
+    const spec = { kind: data.kind, entries: data.entries.filter(e => !hidden.includes(e.i)) };
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    const measure = (t, px, wt) => { ctx.font = `${wt} ${px}px ${IMG.font}`; return ctx.measureText(t).width; };
+    const L = layoutImage(spec, currentLayout(diagram), measure);
+    canvas.width = L.W * IMG.SCALE; canvas.height = L.H * IMG.SCALE;
+    ctx.scale(IMG.SCALE, IMG.SCALE);
+    drawImage(ctx, L, shortUrl(loc, { page: diagram.dataset.page, kind: data.kind }));
+    return new Promise((resolve, reject) => canvas.toBlob(b => (b ? resolve({ blob: b, name: imageFileName(spec.entries.map(e => e.name)), title: L.title }) : reject(new Error('toBlob failed'))), 'image/png'));
+  }
+
+  // Phones get the share sheet (it can post straight to an app or save to
+  // Photos); everywhere else, a download. A dismissed sheet is not an error.
+  async function deliver({ blob, name, title }) {
+    const file = typeof File === 'function' ? new File([blob], name, { type: 'image/png' }) : null;
+    const touch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+    if (touch && file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+      try {
+        await navigator.share({ files: [file], title: `${title}: size comparison` });
+        return 'shared';
+      } catch (err) {
+        if (err && err.name === 'AbortError') return 'cancelled';
+        // anything else: fall through to a download
+      }
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    return 'downloaded';
+  }
+
+  async function saveImage(btn) {
+    const diagram = btn.closest('.size-diagram');
+    if (!diagram || !diagram.dataset.save || btn.disabled) return;
+    const status = diagram.querySelector('.size-save-status');
+    const label = btn.querySelector('.size-save-label');
+    const say = t => { if (status) status.textContent = t; };
+    btn.disabled = true; label.textContent = 'Saving…';
+    // Counted by count.js on static pages (data-goatcounter-click); the tool's button isn't bound, so report here.
+    if (!btn.hasAttribute('data-goatcounter-click') && typeof window.trackEvent === 'function') {
+      window.trackEvent(`save-image:${diagram.dataset.page}`, `Save size image: ${diagram.dataset.page}`);
+    }
+    try {
+      const result = await deliver(await renderPNG(diagram, window.location));
+      say(result === 'downloaded' ? 'Image saved to your downloads.' : result === 'shared' ? 'Image shared.' : '');
+    } catch (err) {
+      say('Sorry, the image could not be made in this browser.');
+    } finally {
+      label.textContent = 'Save image'; btn.disabled = false;
+    }
+  }
+
+  const api = { CARD, COLORS, box, facts, rows, block, valueHTML, layoutImage, imageFileName, shortUrl, dimsText, renderPNG };
 
   // ── the layout switch ─────────────────────────────────────────────
   // Wired once here, by delegation, for every page that loads this file — the
@@ -322,6 +618,11 @@
       if (typeof window.trackEvent === 'function') {
         window.trackEvent(`size-toggle:${diagram.dataset.page}:${showing ? 'hide' : 'show'}`, `Size drawing: ${showing ? 'hide' : 'show'} an item`);
       }
+    });
+
+    document.addEventListener('click', e => {
+      const btn = e.target.closest && e.target.closest('.size-save-btn');
+      if (btn) saveImage(btn);
     });
 
     document.addEventListener('click', e => {

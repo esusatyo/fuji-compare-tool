@@ -1059,6 +1059,36 @@ footer a:hover { text-decoration: underline; }
 .size-diagram[data-layout="side"] .size-views--overlay { display: none; }
 .size-diagram[data-layout="side"] .size-views--side { display: flex; }
 
+.size-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  margin: 0 0 18px;
+}
+.size-tools .size-layout { margin: 0; }
+.size-save-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--overlay-weak);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.size-save-btn:hover { background: var(--overlay-medium); border-color: var(--accent-primary); }
+.size-save-btn:focus-visible, .size-layout-btn:focus-visible, .size-legend-btn:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+.size-save-btn:disabled { opacity: 0.6; cursor: progress; }
+/* Spoken to screen readers, and shown only when something went wrong. */
+.size-save-status { font-size: 12px; color: var(--text-secondary); }
+.size-save-status:empty { display: none; }
 .size-layout {
   display: flex;
   width: fit-content;

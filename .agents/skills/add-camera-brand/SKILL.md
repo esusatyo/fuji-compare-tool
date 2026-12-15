@@ -25,7 +25,7 @@ brand changes except registration.
   DPReview, a major retailer, Amazon) before entry. Prefer the manufacturer +
   DPReview for specs; a retailer + Amazon for price/ASIN.
 - **Work in small, test-checkpointed batches.** After every batch run
-  `npm run test:data` (or `npm test`). A partial dataset stays green as long as
+  `npm run test:data`. A partial dataset stays green as long as
   every *entered* item is complete. This makes the work resumable across sessions.
 - **Match the existing pattern.** Clone the closest existing brand's `data.js`
   (interchangeable-lens → `canon/`; fixed-lens heavy → `fujifilm/`) and replace
@@ -165,7 +165,7 @@ group) and `npm run test:data`.
 
 ## Step 8 — Verify
 
-- `npm test` must be fully green (data + logic; logic tests auto-cover the
+- The relevant tests must be green: `npm run test:data` plus `node --test tests/logic/home-embed.test.js` (the full suite runs in CI; see CLAUDE.md "Running tests and processes"). Logic tests auto-cover the
   new brand — winners, currency, pickers, buy-links, spec-section gating, switcher).
 - Optionally `RUN_LINK_TESTS=1 npm run test:links` to spot-check live URLs.
 - Manually open `<brand>/index.html` (preview server): confirm dropdown groups,
@@ -195,10 +195,10 @@ group) and `npm run test:data`.
 - [ ] root `index.html` regenerated (brand card + the brand's cameras in the search index)
 - [ ] `engine.js` `MANUFACTURER_COLORS` has the brand
 - [ ] (optional) `engine.js` `SPEC_SECTIONS` brand section + `schema.js` branch
-- [ ] `npm test` green, including `tests/logic/home-embed.test.js` (index ↔ brand files)
+- [ ] relevant tests green (`npm run test:data`), including `tests/logic/home-embed.test.js` (index ↔ brand files)
 - [ ] `compare/index.html`, `size/index.html` and `kit/index.html` load `<brand>/data.js`
 - [ ] new items in `KNOWN_IMAGE_GAPS[<slug>]` until images land
-- [ ] `npm test` green
+- [ ] relevant tests green (`npm run test:data`; full suite only in CI)
 - [ ] OpenSpec change archived after the PR merges
 
 ## Resumability

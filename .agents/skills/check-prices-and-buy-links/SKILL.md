@@ -227,7 +227,7 @@ so they stay in lockstep.
 
 6. **Verify.**
    ```bash
-   npm test
+   npm run test:data   # relevant tests only; full suite is for CI
    ```
    Fix any malformed entry rather than loosening a test. Note: prices appear in
    the generated vs-pages, so any price edit requires
@@ -271,7 +271,7 @@ when an audit actually ran (this skill is what keeps it honest). Then:
 
 ```bash
 node scripts/generate-seo.js   # re-embeds prices + verified date in generated pages
-npm test
+npm run test:data   # relevant tests only; full suite is for CI
 ```
 
 ---

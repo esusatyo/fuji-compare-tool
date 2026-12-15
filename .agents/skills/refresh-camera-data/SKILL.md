@@ -339,7 +339,7 @@ Non-USD prices are never computed. Owner rule 2026-12-12: regional prices are ne
 After edits, run the data tests so a malformed entry is caught:
 
 ```bash
-npm test
+npm run test:data   # relevant tests only; full suite is for CI
 ```
 
 (Optionally `npm run test:links` to validate any new/changed URLs — note it hits the

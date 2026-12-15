@@ -70,10 +70,10 @@ The maker's own site — including its official regional sites — is authoritat
 
 ## Tests
 
-`node --test` + `jsdom`. Run before every commit:
+`node --test` + `jsdom`. Tiers and scripts:
 
 ```bash
-npm test           # data + logic + worker tiers (the gate)
+npm test           # data + logic + worker tiers (the gate — CI / owner's call, see below)
 npm run test:data  # Tier 1: schema, referential integrity, config, completeness
 npm run test:logic # Tier 2: jsdom render — winners, currency, pickers, search, homepage embed, buy-links, image proxying
 npm run test:worker# Tier "Worker": _worker.js's /img-cache/ proxy in isolation (mocked fetch/caches, no jsdom, no network)
@@ -84,6 +84,23 @@ npm run test:links # opt-in live URL check (RUN_LINK_TESTS=1); slow, network
 - Referential tests catch orphans/dupes: every dropdown id must resolve, every camera/lens must appear in exactly one dropdown group, `CAMERA_ORDER` must match `CAMERAS`, `defaultSelected` must resolve.
 - Brand-specific camera fields are validated conditionally in `schema.js` under a `brandSections.includes('<slug>')` branch.
 - **Tier "Worker"** (`tests/worker/`) imports `_worker.js` directly (Node's module-syntax auto-detection parses its `export default` fine) and stubs `fetch`/`caches.default`, so it never depends on the real, sometimes-hanging `fujifilm-x.b-cdn.net` — deterministic and fast (<100ms for the whole file). `tests/logic/image-proxy.test.js` (Tier 2) covers the other half: that `engine.js` actually rewrites `<img src>` for proxied hosts and leaves everything else unchanged, plus a check that `engine.js`'s `PROXIED_IMAGE_HOSTS` and `_worker.js`'s `ALLOWED_ORIGIN_HOSTS` haven't drifted apart.
+
+### Running tests and processes
+
+Applies to every person and agent. Run **only the test files that cover what you changed** (`node --test <files>`), not the whole `npm test`. The full suite runs in CI and when the owner asks; the pre-commit hook still runs it on commits that touch generated output.
+
+| You changed | Run |
+|---|---|
+| Brand data (`<brand>/data.js`, `site-config.js`) | `npm run test:data` (add `node --test tests/logic/<file>` for any engine behaviour touched) |
+| `engine.js`, `engine.css`, `size.js`, `kit.js`, `key-specs.js`, `theme.js`, `analytics.js` | the matching `tests/logic/<name>.test.js` files |
+| `_worker.js` | `npm run test:worker` |
+| A guide or article (`content/`) | `node --test tests/data/guides.test.js` (plus `tests/data/seo.test.js` after regenerating) |
+| Generated SEO files (`scripts/generate-seo.js`, pages, sitemap, `og/`) | `node --test tests/data/seo.test.js tests/data/share-images.test.js` |
+| URLs in data | `npm run test:links` (network, slow) |
+
+- Concurrency is capped at 2 (`--test-concurrency=2` in `npm test` and each tier script; `test:links` stays at 1). Keep that flag if you call `node --test` on several files yourself.
+- Leave no stray processes. Never leave `wrangler dev` (`npm run preview`), a preview server, or any background job running. Kill what you started before you finish, and check with `pgrep`.
+- Use timeouts on anything that can hang. Don't poll with sleep loops longer than needed; wait on a condition instead.
 
 ### Pre-commit hook: automatic SEO regeneration
 
@@ -135,7 +152,7 @@ Use this rather than `python3 -m http.server`: extensionless URLs need a server 
 ## Adding / changing things
 
 - **New brand**: create `<brand>/data.js` + `<brand>/index.html` (copy an existing brand, keep the registry IIFE wrap), add the brand to **every** brand's `REGISTERED_BRANDS` (a test enforces all brands list the same set), decide its card position in `LANDING_CARD_ORDER` in `scripts/generate-seo.js` (landing cards are in that explicit order, not alphabetical; a brand left out of the list is appended alphabetically, never dropped — Leica sits after Panasonic on purpose; the "All Brands" tile is a 2×2 photo mosaic from `ALL_BRANDS_MOSAIC` brands' `heroCamera` photos), add its `data.js` `<script src>` to `compare/index.html`, `size/index.html` and `kit/index.html`, add a `MANUFACTURER_COLORS` entry, and (if it has distinctive specs) a `brand`-tagged `SPEC_SECTIONS` entry + a `schema.js` validation branch. `BRAND_CONFIG` also needs `mount` (the landing-tile label, e.g. `'RF-Mount'`), `mounts` (the structured list — see Mounts above) and `heroCamera` (a current camera slug — the landing-tile showcase photo; not necessarily the technical flagship, just whichever current body has a clean freely-licensed/official product photo) — both validated by `tests/data/config.test.js`. There's an `add-camera-brand` skill and prior OpenSpec changes that document this end-to-end.
-- **New lens/camera**: add the entry **including its `mount`**, add its id to the right `*_DROPDOWN_GROUPS` (one whose other members share that mount), run `npm test`.
+- **New lens/camera**: add the entry **including its `mount`**, add its id to the right `*_DROPDOWN_GROUPS` (one whose other members share that mount), run the relevant test files (see Running tests and processes).
 - **New cross-brand vs-page**: add a resolved pair to `CROSS_BRAND_MATCHUPS` in `scripts/generate-seo.js`, then `node scripts/generate-seo.js` (fails loudly on an unresolvable brand/slug or a same-brand/duplicate pair). It is generated and linked but `noindex` until pinned (next bullet).
 - **Vs-page indexability**: every vs-page is generated and linked for visitors, but only *indexable* ones are in `sitemap.xml`; the rest carry `<meta name="robots" content="noindex, follow">`. A page is indexable if it is in `PINNED_VS_PAIRS`, or is a successor pair (rule 1 of `curatedPairs`) whose newer body's `year` ≥ `SUCCESSOR_INDEX_SINCE` — so a new release's "vs previous model" page is indexed from launch with no edit. **Pin** a page (add its URL path, e.g. `'sony/vs/fx3-vs-a7s-iii'` or `'vs/sony-a1-ii-vs-nikon-z9'`) once it shows search demand — any one of: a search click from **any** engine (Search Console for Google; GoatCounter `toprefs` for Bing/DuckDuckGo, since `noindex` applies to every engine), ≥5 Google impressions, ≥2 distinct named queries, or ≥5 Bing impressions in the last 3 months (Bing Webmaster `GetPageStats`, weekly rows summed per page); a pin is always generated in exactly that slug order, whatever prices do. **Unpin** by deleting the line. A pin naming a removed camera or a missing cross-brand page makes the generator throw — remove the pin in the same PR. Move `SUCCESSOR_INDEX_SINCE` only at a Search Console review, pinning any older successor pair with evidence first. Never block vs-pages in `robots.txt` (a test enforces this): Google must crawl a page to see its `noindex`.
 
