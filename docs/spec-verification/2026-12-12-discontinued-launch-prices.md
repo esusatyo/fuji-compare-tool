@@ -4,7 +4,7 @@ Generated 2026-12-12 for the "Maker-cited launch prices" job (batch 1: article c
 
 **Definition.** A camera is *sourced* when its USD price is written as `USD <figure>` in a `priceSource` note whose URL is on the maker's own domain (archived copies included). It is *partly* sourced when only another currency is cited that way. *Unsourced* means no maker citation names any of its prices. The same definition is enforced by `tests/data/methodology.test.js`, which keeps the figure on /methodology true.
 
-**Counts (after batch 2, Sony and Nikon):** 24 of 134 sourced; 17 more partly sourced; 93 unsourced. (Batch 1 left 11 of 134 sourced, 107 unsourced.)
+**Counts (after batch 2, Sony, Nikon and Canon):** 26 of 134 sourced; 17 more partly sourced; 91 unsourced. (Batch 1 left 11 of 134 sourced, 107 unsourced.)
 
 **Batch 1 scope notes.** Published articles name these discontinued cameras: X-T3, X-T4, X-T2 (X-T6 article), X100V, X100, X-Pro1, X-T100, X-T200 (specs-we-got-wrong article). The Canon EOS RP and R8, Nikon Z50 II and Fujifilm X-T5 are *not* marked discontinued, so batch 1 leaves them alone. Batch 1 covered every discontinued Fujifilm body (27). The 17 Fujifilm cameras still without a maker-cited USD price are those whose US launch release is no longer on a maker page: Fujifilm's US press archive (`fujifilmusa.com/press/news/display_news?newsID=…`) is only partly in the Wayback Machine and not searchable by title. Remaining for later batches: every discontinued Canon (2), Nikon (3), Panasonic (9), Sigma (4), Sony (15), Leica (37) and Olympus (37) camera, i.e. 107, none yet cited.
 
@@ -241,3 +241,16 @@ The Z 50 was already maker-cited (USD, CAD, GBP, EUR, JPY from the 2026-12-10 re
 | Z 6 | CAD | 2799 (new) | en.nikon.ca product page archived 2018-12-28: "Starting at $2,799.95" (not labelled body-only; same ratio to USD as the Z 7) |
 
 Hard cases (stored value untouched, none found on a Nikon page): Z 7 and Z 6 EUR, GBP, AUD, JPY, SGD, all null; Nikon regional product pages of 2018 were not checked beyond the Canada page. Z 50 AUD and SGD stay null (see its note).
+
+### Batch 2, Canon (2026-12-15)
+
+Both discontinued Canon bodies. Stored USD figures were already the maker's; each is now cited, and CAD is new.
+
+| Camera | Currency | Stored | Source |
+|---|---|---|---|
+| EOS R | USD | 2299 | usa.canon.com/newsroom/2018/20180905-system (archived 2023-01-28): "$2299* for the body only" |
+| EOS R | CAD | 2999 (new) | canon.ca press release 2018-SEP-05-EOSRSYSTEM: "$2,999.99* for the body only" |
+| EOS R6 | USD | 2499 | usa.canon.com/newsroom/2020/20200709-camera (archived 2023-01-28): "$2499.00 for the body only" |
+| EOS R6 | CAD | 3499 (new) | canon.ca press release 2020-JULY-9-CANON-EOS-R5-R6-RFLENSES: "$3,499.99 for the body only" |
+
+Hard cases (stored value untouched, nothing found): EUR, GBP, AUD, JPY, SGD for both, all null. Only the US and Canada newsrooms were read; Canon UK, Europe, Australia, Japan and Singapore launch releases were not searched (no long searches this run), and web.archive.org's CDX index was offline during the run.
