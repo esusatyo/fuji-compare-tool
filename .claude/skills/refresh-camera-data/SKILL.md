@@ -424,7 +424,7 @@ After edits, regenerate the SEO artifacts, then run the tests so a malformed ent
 
 ```bash
 node scripts/generate-seo.js   # vs-pages, sitemap <lastmod> dates
-npm test
+npm run test:data   # relevant tests only; full suite is for CI
 ```
 
 This also moves the sitemap `<lastmod>` of every page whose content changed (a brand page counts its `data.js`), so commit `sitemap-lastmod.json` and `sitemap.xml` in the same commit as the data edit — never hand-edit their dates.
