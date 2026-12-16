@@ -138,6 +138,9 @@ const CAMERAS = {
     imageUrl:'https://www.sigma-global.com/cameras/fpl_product_img01.png',
     asin:'B0916G94WV',
     prices:{USD:2499,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://press.sigmaphoto.com/product/03/sigma-announces-the-sigma-fp-l-the-worlds-smallest-and-lightest-single-lens-mirrorless-camera-with-an-approx61mp-full-frame-image-sensor/', tier:'T1', title:'Sigma America launch press release (2021-03-25)', note:'USD 2499: "The SIGMA fp L starts at $2,499 in the US (camera body only)"', date:'2026-12-16' },
+    ],
     specSources: [{ url:'https://www.sigma-global.com/en/cameras/fpl/', tier:'T1', title:'Sigma global product page (specifications)', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder, burst, video, battery re-read; electronic shutter only', date:'2026-11-15' }],
     sensorMP:61, sensorType:'Full-frame BSI Bayer CMOS', processor:'Not disclosed',
     width:112.6, height:69.9, depth:45.3, weight:427, weatherSealed:true,
@@ -160,6 +163,9 @@ const CAMERAS = {
     imageCredit:{author:"昼落ち", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Sigma_fp_26_oct_2019a.jpg"},
     asin:'B07YV8R6B1',
     prices:{USD:1899,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://web.archive.org/web/20191113191307/https://www.sigmaphoto.com/sigma-fp', tier:'T1', title:'Sigma America product page, archived 2019-11-13', note:'USD 1899: page price $1,899.00 for the body (the 2019-07 announcement gave no price)', date:'2026-12-16' },
+    ],
     specSources: [{ url:'https://www.sigma-global.com/en/cameras/fp/', tier:'T1', title:'Sigma global product page (specifications)', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder, burst, video, battery re-read; 4K frame rates listed up to 29.97p; electronic shutter only', date:'2026-11-15' }],
     sensorMP:24.6, sensorType:'Full-frame BSI CMOS', processor:'Not disclosed',
     width:112.6, height:69.9, depth:45.3, weight:422, weatherSealed:true,
@@ -188,6 +194,10 @@ const CAMERAS = {
     imageCredit:{author:"Morio", licence:"CC BY-SA 3.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/3.0", source:"https://commons.wikimedia.org/wiki/File:Sigma_sd_Quattro_front-right_2017_CP+.jpg"},
     asin:'B01HHR56S4',
     prices:{USD:799,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://press.sigmaphoto.com/corporate/06/sigma-announces-pricing-and-availability-for-sd-quattro-new-sd-quattro-bundle-and-sigma-ef-630-flash/', tier:'T1', title:'Sigma America pricing and availability release (2016-06-24)', note:'USD 799: "available in July for the street price of $799 USD"', date:'2026-12-16' },
+      { url:'https://web.archive.org/web/20170202213309/https://www.sigmaphoto.com/sd-quattro-camera', tier:'T1', title:'Sigma America product page, archived 2017-02-02', note:'USD 799: listed price 799 USD', date:'2026-12-16' },
+    ],
     specSources: [{ url:'https://www.sigma-global.com/en/cameras/sd-quattro/', tier:'T1', title:'Sigma global product page (specifications)', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder, burst, video, battery re-read; weight is the only figure Sigma gives (without battery and card); page has no burst rate or weather-resistance claim (stored values kept, open question)', date:'2026-11-15' }],
     sensorMP:19.6, sensorType:'Foveon X3 Quattro (APS-C, 3-layer)', processor:'Dual TRUE III',
     // NOTE: 625g is Sigma's published body-only figure — every other brand on
@@ -217,6 +227,9 @@ const CAMERAS = {
     imageCredit:{author:"Morio", licence:"CC BY-SA 3.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/3.0", source:"https://commons.wikimedia.org/wiki/File:Sigma_sd_Quattro_H_front-right_2017_CP+.jpg"},
     asin:'B01N5C96X3',
     prices:{USD:1199,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://web.archive.org/web/20170131064038/https://www.sigmaphoto.com/sd-quattro-h-camera', tier:'T1', title:'Sigma America product page, archived 2017-01-31', note:'USD 1199: listed price 1199 USD (the 2016-12-06 announcement gave no price)', date:'2026-12-16' },
+    ],
     specSources: [{ url:'https://www.sigma-global.com/en/cameras/sd-quattro-h/', tier:'T1', title:'Sigma global product page (specifications)', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder, burst, video, battery re-read; weight is the only figure Sigma gives (without battery and card); page has no burst rate or weather-resistance claim (stored values kept, open question) | 2026-11-18: evfMag 0.74 -> 0.71: Sigma gives 0.96x native on the APS-H sensor; 0.96 x 26.7/36 = 0.71 (35mm equivalent). Derived, owner approved 2026-11-18', date:'2026-11-15' }],
     sensorMP:25.5, sensorType:'Foveon X3 Quattro (APS-H, 3-layer)', processor:'Dual TRUE III',
     width:147, height:95.1, depth:90.8, weight:635, weatherSealed:true,

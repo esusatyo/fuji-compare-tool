@@ -4,7 +4,7 @@ Generated 2026-12-12 for the "Maker-cited launch prices" job (batch 1: article c
 
 **Definition.** A camera is *sourced* when its USD price is written as `USD <figure>` in a `priceSource` note whose URL is on the maker's own domain (archived copies included). It is *partly* sourced when only another currency is cited that way. *Unsourced* means no maker citation names any of its prices. The same definition is enforced by `tests/data/methodology.test.js`, which keeps the figure on /methodology true.
 
-**Counts (after batch 2, Sony, Nikon and Canon):** 26 of 134 sourced; 17 more partly sourced; 91 unsourced. (Batch 1 left 11 of 134 sourced, 107 unsourced.)
+**Counts (after batch 2, Sony, Nikon, Canon and Sigma):** 30 of 134 sourced; 17 more partly sourced; 87 unsourced. (Batch 1 left 11 of 134 sourced, 107 unsourced.)
 
 **Batch 1 scope notes.** Published articles name these discontinued cameras: X-T3, X-T4, X-T2 (X-T6 article), X100V, X100, X-Pro1, X-T100, X-T200 (specs-we-got-wrong article). The Canon EOS RP and R8, Nikon Z50 II and Fujifilm X-T5 are *not* marked discontinued, so batch 1 leaves them alone. Batch 1 covered every discontinued Fujifilm body (27). The 17 Fujifilm cameras still without a maker-cited USD price are those whose US launch release is no longer on a maker page: Fujifilm's US press archive (`fujifilmusa.com/press/news/display_news?newsID=…`) is only partly in the Wayback Machine and not searchable by title. Remaining for later batches: every discontinued Canon (2), Nikon (3), Panasonic (9), Sigma (4), Sony (15), Leica (37) and Olympus (37) camera, i.e. 107, none yet cited.
 
@@ -254,3 +254,18 @@ Both discontinued Canon bodies. Stored USD figures were already the maker's; eac
 | EOS R6 | CAD | 3499 (new) | canon.ca press release 2020-JULY-9-CANON-EOS-R5-R6-RFLENSES: "$3,499.99 for the body only" |
 
 Hard cases (stored value untouched, nothing found): EUR, GBP, AUD, JPY, SGD for both, all null. Only the US and Canada newsrooms were read; Canon UK, Europe, Australia, Japan and Singapore launch releases were not searched (no long searches this run), and web.archive.org's CDX index was offline during the run.
+
+### Batch 2, Sigma (2026-12-16)
+
+All four discontinued Sigma bodies. Stored USD figures were already the maker's; each is now cited. No other currency is stored.
+
+| Camera | Currency | Stored | Source |
+|---|---|---|---|
+| fp L | USD | 2499 | press.sigmaphoto.com release 2021-03-25: "starts at $2,499 in the US (camera body only)" |
+| fp | USD | 1899 | sigmaphoto.com/sigma-fp archived 2019-11-13 (web.archive.org/web/20191113191307/...): price $1,899.00. The July 2019 announcement gave no price |
+| sd Quattro | USD | 799 | press.sigmaphoto.com release 2016-06-24: "street price of $799 USD"; also the archived product page of 2017-02-02 (price 799) |
+| sd Quattro H | USD | 1199 | sigmaphoto.com/sd-quattro-h-camera archived 2017-01-31: price 1199 USD. The 2016-12-06 announcement gave no price |
+
+Notes: the fp, sd Quattro and sd Quattro H figures come from Sigma America product pages (the sd Quattro "street price" is a Sigma-published figure). The fp page archived 2019-11-13 is a few weeks after launch, not the announcement day.
+
+Hard cases (stored value untouched, nothing found): GBP, EUR, AUD, CAD, JPY, SGD for all four, all null. Checked Sigma Global's fp and fp L product pages and the fp L news item (no prices; Sigma Japan sells at open price) and Sigma America's press site. Sigma UK, Australia and Canada launch-era pages were not searched (no long searches this run), and web.archive.org's CDX index was offline, so archived URLs were found by guessing.
