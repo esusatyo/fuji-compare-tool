@@ -74,7 +74,6 @@ const CAMERAS = {
     imageCredit:{author:"昼落ち", licence:"CC0", licenceUrl:"http://creativecommons.org/publicdomain/zero/1.0/deed.en", source:"https://commons.wikimedia.org/wiki/File:Canon_EOS_R1_12_apr_2025c.jpg"},
     asin:'B0D9KM72T9',
     prices:{USD:6799,AUD:10999,EUR:7499,GBP:6999,JPY:1089000,CAD:8999,SGD:9619},
-    priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08200', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $6799.00 with no price changes logged since July. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/eos-r1', tier:'T1', title:'Canon USA store product page', note:'USD 6799: Canon USA store product page lists 6799 (regular price)', date:'2026-11-23' },
