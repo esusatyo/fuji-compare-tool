@@ -20,3 +20,23 @@ itself lists the lens's mount variant and the variant was not marked sold out or
 editions, product pages whose variants include multi-lens sets (the 7Artisans LITE 25/35/50mm: set price may differ),
 sold-out variants, and any lens whose name did not match the page exactly.
 
+## Filled (JPY, 42 cells)
+
+TTArtisan 16, 7Artisans 10, Viltrox 7, SG-image 9.
+
+## Checked and left blank
+
+- JPY, Thypoch: every Shoten Kobo page for a still-blank lens is a "Thypoch SALE" listing (Nikon Simera 50mm f/1.4, Leica
+  Eureka 50mm f/2) or does not list the mount (Fujifilm Simera 28mm f/1.4: page lists Sony E, Nikon Z, Canon RF only), so
+  no regular price was taken.
+- JPY, 7Artisans LITE 25/35/50mm (Fujifilm X, Nikon Z): the product page also sells three-lens sets and its single price
+  field could not be tied to the single lens, so no value was stored.
+- Kamera Express (NL, EUR) Viltrox search: listings mix an "Adviesprijs" with a lower shop price on most lenses, and the
+  search page paginates in script; no figure was taken.
+
+## Not reached
+
+AUD, EUR, GBP, CAD and SGD for Viltrox, Samyang, Laowa (Venus Optics), TTArtisan, 7Artisans, Meike, SG-image, Thypoch,
+Voigtländer and Tamron (the makers' regional stores, Wex, Park Cameras, Cathay Photo, Georges and others blocked plain
+HTTP requests or load prices in script, and the weekly budget ended the run); JPY for Samyang, Laowa, Meike, Voigtländer
+and Tamron. These cells stay "not reached", not "no price published".
