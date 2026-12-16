@@ -410,8 +410,7 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Canon_EOS_R10_22_nov_2022a.jpg/500px-Canon_EOS_R10_22_nov_2022a.jpg',
     imageCredit:{author:"昼落ち", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_EOS_R10_22_nov_2022a.jpg"},
     asin:'B0B27NSHB4',
-    prices:{USD:1099,AUD:null,EUR:1009,GBP:999,JPY:143000,CAD:1349,SGD:1239},
-    priceIncomplete:true,
+    prices:{USD:1099,AUD:1399,EUR:1009,GBP:999,JPY:143000,CAD:1349,SGD:1239},
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=07650', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store $1099.00 on 2026-10-12. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
       { url:'https://www.usa.canon.com/shop/p/eos-r10', tier:'T1', title:'Canon USA store product page', note:'USD 1099: Canon USA store product page lists 1099 (regular price)', date:'2026-11-23' },
@@ -420,6 +419,7 @@ const CAMERAS = {
       { url:'https://store.canon.jp/online/g/g5331C001/', tier:'T1', title:'Canon Online Shop (Japan) product page', note:'JPY 143000: Canon Online Shop 通常価格 (regular price) ¥143,000 incl. 10% tax', date:'2026-12-13' },
       { url:'https://shop.sg.canon/products/eos-r10', tier:'T1', title:'Canon Singapore eShop product page', note:'SGD 1239: Canon Singapore eShop body-only variant compare-at 1239 (selling price 1139)', date:'2026-12-13' },
       { url:'https://www.canon.de/store/canon-eos-r10-spiegellose-kamera-gehaeuse/5331C003/', tier:'T1', title:'Canon Germany Store', note:'EUR 1009: Canon Germany Store lists 1009 for the EOS R10 body only (store price; no was-price or struck-through figure shown, the EOS/RF cashback is a separate promotion and is not deducted); read 2026-12-16', date:'2026-12-16' },
+      { url:'https://www.teds.com.au/products/canon-eos-r10-body', tier:'T3', title:'Ted\'s Cameras (Australia)', note:'AUD 1399: Ted\'s body-only listing for the EOS R10, price A$1399.95 with the same figure as its compare-at price (no sale shown), .95 dropped as with the other AUD figures; Georges lists no body; read 2026-12-16', date:'2026-12-16' },
     ],
     specSources: [{ url:'https://www.canon.co.uk/cameras/eos-r10/specifications/', tier:'T1', title:'Canon UK official specifications', note:'verify-specs 2026-11-15: spec fields re-read; battery = Canon UK With LCD / With Viewfinder figures; mechanical burst includes electronic-1st-curtain rates (owner rule 2026-11-15)', date:'2026-11-15' }],
     sensorMP:24.2, sensorType:'APS-C CMOS', processor:'DIGIC X',

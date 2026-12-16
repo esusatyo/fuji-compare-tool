@@ -28,7 +28,7 @@
     "lastmod": "2026-12-13"
   },
   "canon/": {
-    "hash": "63300af6e9c7ac2b",
+    "hash": "b1eaba05f974106c",
     "lastmod": "2026-12-16"
   },
   "canon/size/eos-r1-vs-eos-r3": {
@@ -44,7 +44,7 @@
     "lastmod": "2026-12-16"
   },
   "canon/size/eos-r50v-vs-eos-r10": {
-    "hash": "c9aa9dce71b5b413",
+    "hash": "3bcc1e940112c8ae",
     "lastmod": "2026-12-16"
   },
   "canon/size/eos-r50v-vs-eos-r50": {
@@ -72,7 +72,7 @@
     "lastmod": "2026-12-16"
   },
   "canon/size/eos-r8-vs-eos-r10": {
-    "hash": "8aa183352da42faf",
+    "hash": "7cc3891f35549ca8",
     "lastmod": "2026-12-16"
   },
   "canon/vs/eos-r1-vs-eos-r3": {
@@ -88,7 +88,7 @@
     "lastmod": "2026-12-16"
   },
   "canon/vs/eos-r50v-vs-eos-r10": {
-    "hash": "9f6bd02288ac9b8d",
+    "hash": "4e099bb9d95f4a54",
     "lastmod": "2026-12-16"
   },
   "canon/vs/eos-r50v-vs-eos-r50": {
@@ -116,7 +116,7 @@
     "lastmod": "2026-12-16"
   },
   "canon/vs/eos-r8-vs-eos-r10": {
-    "hash": "ea0813573908d8d0",
+    "hash": "bad995e8aa8c2f06",
     "lastmod": "2026-12-16"
   },
   "compare/": {
@@ -188,7 +188,7 @@
     "lastmod": "2026-12-13"
   },
   "methodology": {
-    "hash": "5fb1e166ba001d12",
+    "hash": "7cff959e93a0ebd8",
     "lastmod": "2026-12-16"
   },
   "mount/": {
@@ -284,7 +284,7 @@
     "lastmod": "2026-12-13"
   },
   "panasonic/": {
-    "hash": "38c0b6fc0563fc11",
+    "hash": "b76717b29cf073a4",
     "lastmod": "2026-12-16"
   },
   "panasonic/size/g9-ii-vs-g9": {
@@ -300,7 +300,7 @@
     "lastmod": "2026-12-16"
   },
   "panasonic/size/l10-vs-s9": {
-    "hash": "42de3823e4e396a0",
+    "hash": "1b2d70c93a2282d0",
     "lastmod": "2026-12-16"
   },
   "panasonic/size/s1-ii-vs-s1": {
@@ -352,7 +352,7 @@
     "lastmod": "2026-12-16"
   },
   "panasonic/vs/l10-vs-s9": {
-    "hash": "7dbc517f7bc6540c",
+    "hash": "338a88b9402dda0f",
     "lastmod": "2026-12-16"
   },
   "panasonic/vs/s1-ii-vs-s1": {
@@ -404,7 +404,7 @@
     "lastmod": "2026-12-13"
   },
   "size/canon-eos-r10-vs-sony-a6400": {
-    "hash": "b5841dbcc5cb8df1",
+    "hash": "2a06496c71a5fe24",
     "lastmod": "2026-12-16"
   },
   "size/canon-eos-r5-ii-vs-sony-a7r-v": {
@@ -420,7 +420,7 @@
     "lastmod": "2026-12-16"
   },
   "size/fujifilm-x-s20-vs-canon-eos-r10": {
-    "hash": "cb16d23e9a86f9b1",
+    "hash": "9f1b76339d13448b",
     "lastmod": "2026-12-16"
   },
   "size/fujifilm-x-t50-vs-nikon-zfc": {
@@ -540,7 +540,7 @@
     "lastmod": "2026-12-16"
   },
   "vs/canon-eos-r10-vs-sony-a6400": {
-    "hash": "8e9f8134e784597e",
+    "hash": "ca9721f20fe31656",
     "lastmod": "2026-12-16"
   },
   "vs/canon-eos-r5-ii-vs-sony-a7r-v": {
@@ -556,7 +556,7 @@
     "lastmod": "2026-12-16"
   },
   "vs/fujifilm-x-s20-vs-canon-eos-r10": {
-    "hash": "d2f75d548f744f0c",
+    "hash": "5c697233cec29b19",
     "lastmod": "2026-12-16"
   },
   "vs/fujifilm-x-t50-vs-nikon-zfc": {
