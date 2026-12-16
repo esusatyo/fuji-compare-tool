@@ -4,7 +4,7 @@ Generated 2026-12-12 for the "Maker-cited launch prices" job (batch 1: article c
 
 **Definition.** A camera is *sourced* when its USD price is written as `USD <figure>` in a `priceSource` note whose URL is on the maker's own domain (archived copies included). It is *partly* sourced when only another currency is cited that way. *Unsourced* means no maker citation names any of its prices. The same definition is enforced by `tests/data/methodology.test.js`, which keeps the figure on /methodology true.
 
-**Counts:** 11 of 134 sourced; 17 more partly sourced; 107 unsourced.
+**Counts (after batch 2, Sony, Nikon, Canon and Sigma):** 30 of 134 sourced; 17 more partly sourced; 87 unsourced. (Batch 1 left 11 of 134 sourced, 107 unsourced.)
 
 **Batch 1 scope notes.** Published articles name these discontinued cameras: X-T3, X-T4, X-T2 (X-T6 article), X100V, X100, X-Pro1, X-T100, X-T200 (specs-we-got-wrong article). The Canon EOS RP and R8, Nikon Z50 II and Fujifilm X-T5 are *not* marked discontinued, so batch 1 leaves them alone. Batch 1 covered every discontinued Fujifilm body (27). The 17 Fujifilm cameras still without a maker-cited USD price are those whose US launch release is no longer on a maker page: Fujifilm's US press archive (`fujifilmusa.com/press/news/display_news?newsID=…`) is only partly in the Wayback Machine and not searchable by title. Remaining for later batches: every discontinued Canon (2), Nikon (3), Panasonic (9), Sigma (4), Sony (15), Leica (37) and Olympus (37) camera, i.e. 107, none yet cited.
 
@@ -19,7 +19,7 @@ Columns: *Maker-cited* = currencies whose stored figure is named in a maker cita
 | olympus | 37 | 37 |
 | panasonic | 9 | 9 |
 | sigma | 4 | 4 |
-| sony | 15 | 15 |
+| sony | 4 | 15 |
 
 ## canon
 
@@ -179,19 +179,93 @@ Columns: *Maker-cited* = currencies whose stored figure is named in a maker cita
 
 | Camera | Year | Maker-cited | Uncited | Indexable vs-pages | Articles |
 |---|---|---|---|---|---|
-| ZV-E10 (`zv-e10`) | 2021 | — | USD | — | — |
-| A7C (`a7c`) | 2020 | — | USD | — | — |
-| A6600 (`a6600`) | 2019 | — | USD | — | — |
-| A6100 (`a6100`) | 2019 | — | USD | — | — |
-| A9 (`a9`) | 2017 | — | USD | — | — |
-| A7R III (`a7r-iii`) | 2017 | — | USD | — | — |
-| A6500 (`a6500`) | 2016 | — | USD | — | — |
-| A6300 (`a6300`) | 2016 | — | USD | — | — |
-| A7R II (`a7r-ii`) | 2015 | — | USD | — | — |
-| A7S II (`a7s-ii`) | 2015 | — | USD | — | — |
-| A7 II (`a7-ii`) | 2014 | — | USD | — | — |
+| ZV-E10 (`zv-e10`) | 2021 | USD CAD | — | — | — |
+| A7C (`a7c`) | 2020 | USD CAD | — | — | — |
+| A6600 (`a6600`) | 2019 | USD CAD | — | — | — |
+| A6100 (`a6100`) | 2019 | USD CAD | — | — | — |
+| A9 (`a9`) | 2017 | USD CAD | — | — | — |
+| A7R III (`a7r-iii`) | 2017 | USD CAD | — | — | — |
+| A6500 (`a6500`) | 2016 | USD CAD | — | — | — |
+| A6300 (`a6300`) | 2016 | USD CAD | — | — | — |
+| A7R II (`a7r-ii`) | 2015 | USD | — | — | — |
+| A7S II (`a7s-ii`) | 2015 | USD | — | — | — |
+| A7 II (`a7-ii`) | 2014 | USD | — | — | — |
 | A7S (`a7s`) | 2014 | — | USD | — | — |
 | A6000 (`a6000`) | 2014 | — | USD | — | — |
 | A7R (`a7r`) | 2013 | — | USD | — | — |
 | A7 (`a7`) | 2013 | — | USD | — | — |
 
+
+## Batch 2 (2026-12-13): Sony
+
+Scope narrowed by the owner to the 15 discontinued Sony bodies; maker pages only (Sony Electronics' US newsroom, `sony.mediaroom.com`, added to `MAKER_HOST` in `tests/helpers/schema.js`). Every figure below is quoted in the camera's `priceSource` note. CAD is Sony's own North American figure from the same release. Sony's launch releases say "about" or "approximately" (US figures are rounded to the nearest $50-$100 in 2014-2017 releases), and the stored USD now follows the release. The previous figures ($x,x98) looked like Sony-store prices rather than the release figure; the store itself was not found archived at launch.
+
+| Camera | Release | USD stored (was) | CAD added | Maker wording |
+|---|---|---|---|---|
+| A7C | 2020-09-14 | 1799 (1799) | 2399 | approximately $1,799.99 USD and $2,399.99 CAD |
+| A9 | 2017-04-19 | 4500 (4498) | 6000 | about $4,500 US and $6,000 CA |
+| A7R III | 2017-10-25 | 3200 (3198) | 4000 | about $3,200 US and $4,000 CA |
+| A7R II | 2015-06-10 | 3200 (3198) | none in release | about $3200 |
+| A7S II | 2015-09-11 | 3000 (2998) | none in release | about $3000 |
+| A7 II | 2014-11-26 | 1700 (1698) | none in release | body only about $1700 |
+| A6600 | 2019-08-28 | 1400 (1399) | 1900 | $1,400 US / $1,900 CA |
+| A6100 | 2019-08-28 | 750 (748) | 1000 | $750 US / $1,000 CA |
+| A6500 | 2016-10-06 | 1400 (1398) | 1750 | about $1,400 US and $1,750 CA |
+| A6300 | 2016-02-03 | 1000 (998) | 1350 | about $1,000 (US), about $1,350 CA |
+| ZV-E10 | 2021-07-27 | 700 (699) | 900 | approximately $700.00 USD and $900.00 CAD |
+
+Changed USD (10 of 11; A7C unchanged): A9 4498→4500, A7R III 3198→3200, A7R II 3198→3200, A7S II 2998→3000, A7 II 1698→1700, A6600 1399→1400, A6100 748→750, A6500 1398→1400, A6300 998→1000, ZV-E10 699→700.
+
+Hard cases, no maker figure found (stored value untouched):
+
+| Camera | Stored USD | Checked |
+|---|---|---|
+| A7 (2013) | 1698 | Sony US newsroom has no Oct 2013 camera release; sony.net / sony.com release pages return 403 and are not archived; Sony store pages archived only from 2015 (after price cuts) |
+| A7R (2013) | 2298 | same as A7 |
+| A7S (2014) | 2498 | newsroom release of 2014-04-06 says "pricing and availability ... will be announced at a future date"; no later release archived |
+| A6000 (2014) | 648 | no Feb/Apr 2014 camera release in the newsroom archive; Sony store pages archived only from 2015 |
+
+Other currencies (GBP, EUR, AUD, JPY, SGD) for all 15: not found. Sony Japan releases state open price; the Sony UK, DE, AU and SG pages found by search are current store listings, not launch-era; no regional newsroom copy was found.
+
+Leads for later runs (found while scoping, not applied): Nikon Z 7 USD $3,399.95 (nikonusa.com/press-room/nikon-introduces-the-new-nikon), Z 6 USD $1,999.95 (nikonusa.com/press-room/the-new-nikon-z-6-to-hit-shelv; the August release misprints $1995.95), Z 7 CAD $4,699.95 (Nikon Canada page, archived 2018-09-28); Canon EOS R USD $2299 and CAD $2,999.99 (usa.canon.com/newsroom/2018/20180905-system archived 2022-11-02; canon.ca 2018-SEP-05-EOSRSYSTEM), EOS R6 USD $2499 and CAD $3,499.99 (Canon USA and Canada releases of 2020-07-09); Sigma fp USD $1,899 (sigmaphoto.com/sigma-fp, archived 2019-11-13), fp L USD $2,499 (press.sigmaphoto.com release, archived), sd Quattro USD $799 and sd Quattro H USD $1,199 (sigmaphoto.com product pages, archived Feb and Jan 2017).
+
+### Batch 2, Nikon (2026-12-14)
+
+The Z 50 was already maker-cited (USD, CAD, GBP, EUR, JPY from the 2026-12-10 refill), so only the Z 7 and Z 6 changed. Stored USD figures were already the maker's (3399, 1999); each is now cited.
+
+| Camera | Currency | Stored | Source |
+|---|---|---|---|
+| Z 7 | USD | 3399 | nikonusa.com/press-room/nikon-introduces-the-new-nikon: SRP $3399.95 body only |
+| Z 7 | CAD | 4699 (new) | en.nikon.ca product page archived 2018-09-28: "Starting at $4,699.95" |
+| Z 6 | USD | 1999 | nikonusa.com/press-room/the-new-nikon-z-6-to-hit-shelv: $1,999.95 body only (the August release misprints $1995.95) |
+| Z 6 | CAD | 2799 (new) | en.nikon.ca product page archived 2018-12-28: "Starting at $2,799.95" (not labelled body-only; same ratio to USD as the Z 7) |
+
+Hard cases (stored value untouched, none found on a Nikon page): Z 7 and Z 6 EUR, GBP, AUD, JPY, SGD, all null; Nikon regional product pages of 2018 were not checked beyond the Canada page. Z 50 AUD and SGD stay null (see its note).
+
+### Batch 2, Canon (2026-12-15)
+
+Both discontinued Canon bodies. Stored USD figures were already the maker's; each is now cited, and CAD is new.
+
+| Camera | Currency | Stored | Source |
+|---|---|---|---|
+| EOS R | USD | 2299 | usa.canon.com/newsroom/2018/20180905-system (archived 2023-01-28): "$2299* for the body only" |
+| EOS R | CAD | 2999 (new) | canon.ca press release 2018-SEP-05-EOSRSYSTEM: "$2,999.99* for the body only" |
+| EOS R6 | USD | 2499 | usa.canon.com/newsroom/2020/20200709-camera (archived 2023-01-28): "$2499.00 for the body only" |
+| EOS R6 | CAD | 3499 (new) | canon.ca press release 2020-JULY-9-CANON-EOS-R5-R6-RFLENSES: "$3,499.99 for the body only" |
+
+Hard cases (stored value untouched, nothing found): EUR, GBP, AUD, JPY, SGD for both, all null. Only the US and Canada newsrooms were read; Canon UK, Europe, Australia, Japan and Singapore launch releases were not searched (no long searches this run), and web.archive.org's CDX index was offline during the run.
+
+### Batch 2, Sigma (2026-12-16)
+
+All four discontinued Sigma bodies. Stored USD figures were already the maker's; each is now cited. No other currency is stored.
+
+| Camera | Currency | Stored | Source |
+|---|---|---|---|
+| fp L | USD | 2499 | press.sigmaphoto.com release 2021-03-25: "starts at $2,499 in the US (camera body only)" |
+| fp | USD | 1899 | sigmaphoto.com/sigma-fp archived 2019-11-13 (web.archive.org/web/20191113191307/...): price $1,899.00. The July 2019 announcement gave no price |
+| sd Quattro | USD | 799 | press.sigmaphoto.com release 2016-06-24: "street price of $799 USD"; also the archived product page of 2017-02-02 (price 799) |
+| sd Quattro H | USD | 1199 | sigmaphoto.com/sd-quattro-h-camera archived 2017-01-31: price 1199 USD. The 2016-12-06 announcement gave no price |
+
+Notes: the fp, sd Quattro and sd Quattro H figures come from Sigma America product pages (the sd Quattro "street price" is a Sigma-published figure). The fp page archived 2019-11-13 is a few weeks after launch, not the announcement day.
+
+Hard cases (stored value untouched, nothing found): GBP, EUR, AUD, CAD, JPY, SGD for all four, all null. Checked Sigma Global's fp and fp L product pages and the fp L news item (no prices; Sigma Japan sells at open price) and Sigma America's press site. Sigma UK, Australia and Canada launch-era pages were not searched (no long searches this run), and web.archive.org's CDX index was offline, so archived URLs were found by guessing.
