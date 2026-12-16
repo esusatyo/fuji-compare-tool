@@ -32,7 +32,7 @@ Blank non-USD cells on the 335 lenses:
 - **7Artisans.** GBP: 7Artisans UK store (the maker's). EUR: Calumet Germany. **TTArtisan** AUD: Georges (struck-through).
   **Zeiss Touit 50mm macro** and **7Artisans/TTArtisan** EUR: Calumet Germany (UVP where struck through, else the
   price shown when it is a whole-euro figure).
-- Calumet prices with cents (for example 474,99 or 585,10 style figures, or a UVP such as 657,94) were not used.
+- Calumet prices with cents (for example 474,99 or 194,99, or a UVP such as 657,94) were not used.
 
 ## Values corrected
 
