@@ -1746,11 +1746,12 @@ const LENSES = {
     imageSource: { url:'https://explore.omsystem.com/us/en/m-zuiko-14-42mm-f3-5-5-6-iii-black', tier:'T1', note:'official OM System explore.omsystem.com product page main image (black)', date:'2026-09-26' },
     specSources: [{ url:'https://jp.omsystem.com/product/lens/zoom/mzuiko/14-42_35-56_3/spec.html', tier:'T1', title:'OM SYSTEM Japan lens spec page (Japanese)', note:'verify-specs 2026-11-17: weight, size, filter, close focus, magnification (native), elements/groups, blades re-read; 0.53 was the 35mm-equivalent figure (native 0.26 at 14 mm)', date:'2026-11-17' }, { url:'https://petapixel.com/2026/09/08/om-systems-updated-14-42mm-kit-lens-is-splashproof-and-focuses-closer/', tier:'NEWS', note:'announcement dated 2026-09-08 -- used for year only', date:'2026-09-26', title:'PetaPixel: OM System updated 14-42mm kit lens' }],
     asin:'B0HHQTFMTH',
-    prices:{USD:350,AUD:null,EUR:399,GBP:null,JPY:46200,CAD:499,SGD:null},
+    prices:{USD:350,AUD:479,EUR:399,GBP:null,JPY:46200,CAD:499,SGD:null},
     priceSource: [
       { url:'https://explore.omsystem.com/de/de/m-zuiko-14-42mm-f3-5-5-6-iii-black', tier:'T1', title:'OM System Germany store', note:'EUR 399: OM System Germany store regular price', date:'2026-11-21' },
       { url:'https://jp.omsystem.com/product/lens/zoom/mzuiko/14-42_35-56_3/index.html', tier:'T1', title:'OM System Japan online store', note:'JPY 46200: OM System Japan official online store price, tax included; the lens is open price in Japan', date:'2026-11-21' },
       { url:'https://explore.omsystem.com/ca/en/m-zuiko-14-42mm-f3-5-5-6-iii-black', tier:'T1', title:'OM System Canada store', note:'CAD 499: OM System Canada store regular price (M.Zuiko Digital 14-42mm F3.5-5.6 III, m-zuiko-14-42mm-f3-5-5-6-iii-black)', date:'2026-11-21' },
+      { url:'https://www.cameraelectronic.com.au/products/om-system-m-zuiko-digital-14-42mm-f3-5-5-6-iii-lens', tier:'T3', title:'Camera Electronic (Australia)', note:'AUD 479: Camera Electronic regular price for "OM System M.ZUIKO Digital 14-42mm f/3.5-5.6 III Lens", no compare-at or sale price', date:'2026-12-17' },
     ],
     priceIncomplete:true,
     productUrl:'https://explore.omsystem.com/us/en/m-zuiko-14-42mm-f3-5-5-6-iii-black',
@@ -2474,11 +2475,12 @@ const LENSES = {
     // per this project's rule (schema.js: "T3/T4/NEWS never establish that a
     // given photo depicts the product") — so left as imageUrl:null.
     imageUrl:null,
-    prices:{USD:277,AUD:null,EUR:349,GBP:null,JPY:46200,CAD:499,SGD:null},
+    prices:{USD:277,AUD:555,EUR:349,GBP:null,JPY:46200,CAD:499,SGD:null},
     priceSource: [
       { url:'https://www.panasonic.com/de/consumer/foto-video/lumix-g-objektive.html', tier:'T1', title:'Panasonic Germany store', note:'EUR 349: Panasonic Germany store regular price (matches retailer UVP where checked); reduced price 289 not used', date:'2026-11-21' },
       { url:'https://panasonic.jp/dc/products/H-FS12032.html', tier:'T1', title:'Panasonic Japan product page', note:'JPY 46200: メーカー希望小売価格 (manufacturer\'s suggested retail price), tax included', date:'2026-11-21' },
       { url:'https://www.panasonic.com/ca/consumer/cameras-camcorders/interchangeable-lenses/micro-four-thirds.html', tier:'T1', title:'Panasonic Canada', note:'CAD 499: Panasonic Canada Micro Four Thirds lens listing, H-FS12032K, price listed as 499.99, stored as whole dollars (x.99 dropped), no sale shown', date:'2026-12-16' },
+      { url:'https://www.cameraelectronic.com.au/products/panasonic-lumix-g-vario-12-32mm-f3-5-5-6-asph-mega-o-i-s-lens-black', tier:'T3', title:'Camera Electronic (Australia)', note:'AUD 555: Camera Electronic regular price for "Panasonic LUMIX G Vario 12-32mm f3.5-5.6 ASPH. Mega O.I.S. Lens (Black)", no compare-at or sale price', date:'2026-12-17' },
     ],
     priceIncomplete:true,
     // The US store page for this kit lens 404s (caught by test:links); Panasonic's
@@ -2579,9 +2581,10 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:null, year:2017, discontinued:false,
     imageUrl:'https://shop.panasonic.com/cdn/shop/products/afazwfriehu0vedtvrya.jpg',
     imageSource: { url:'https://shop.panasonic.com/products/g-series-12-35mm-f2-8-asph-leica-lens', tier:'T1', note:'official Panasonic shop.panasonic.com product page, SKU H-ES12035 (the Mark II SKU — the original H-HS12035 lacked a barrel Power O.I.S. switch, which this photo clearly shows, corroborating the II identification); barrel reads "DG VARIO-ELMARIT 1:2.8/12-35 ASPH." and "12-35"', date:'2026-08-17' },
-    prices:{USD:1099,AUD:null,EUR:null,GBP:null,JPY:130900,CAD:null,SGD:null},
+    prices:{USD:1099,AUD:1049,EUR:null,GBP:null,JPY:130900,CAD:null,SGD:null},
     priceSource: [
       { url:'https://panasonic.jp/dc/products/H-HSA12035.html', tier:'T1', title:'Panasonic Japan product page', note:'JPY 130900: メーカー希望小売価格 (manufacturer\'s suggested retail price), tax included', date:'2026-11-21' },
+      { url:'https://www.cameraelectronic.com.au/products/panasonic-lumix-g-x-vario-12-35mm-f-2-8-ii-asph-power-o-i-s-lens', tier:'T3', title:'Camera Electronic (Australia)', note:'AUD 1049: Camera Electronic regular price for "Panasonic LUMIX G X Vario 12-35mm f/2.8 II ASPH. POWER O.I.S. Lens", no compare-at or sale price', date:'2026-12-17' },
     ],
     priceIncomplete:true,
     productUrl:'https://shop.panasonic.com/products/g-series-12-35mm-f2-8-asph-leica-lens',
@@ -2730,10 +2733,12 @@ const LENSES = {
     // its own site has a valid chain, so both fields now point there instead.
     imageUrl:'https://www.cosina.co.jp/wp/wp-content/uploads/2021/09/MFT-250_095_01-scaled.jpg',
     imageSource: { url:'https://www.cosina.co.jp/voigtlander/en/micro-four-thirds/nokton-25mm-f0-95-type-ii/', tier:'T1', note:'2026-10-21: image was the page\'s first file (250_095_MFT_P00b.jpg), which is a SAMPLE PHOTO taken with the lens, not the lens; replaced with the product shot (MFT-250_095_01-scaled.jpg). Cosina (the actual manufacturer) official EN product page for the Micro Four Thirds Type II; confirms 11 elements/8 groups matching this entry; replaces the voigtlaender.de source, which is TLS-broken (incomplete cert chain, UNABLE_TO_VERIFY_LEAF_SIGNATURE)', date:'2026-09-06' }, asin:'B0046EC1OE',
-    prices:{USD:799,AUD:null,EUR:null,GBP:null,JPY:115500,CAD:null,SGD:null},
+    prices:{USD:799,AUD:1295,EUR:null,GBP:null,JPY:115500,CAD:1149,SGD:null},
     priceSource: [
       { url:'https://www.bhphotovideo.com/c/search?q=voigtlander%20nokton%2025mm%20f0.95%20type%20II', tier:'T3', title:'B&H Photo listing', note:'USD $999 -> $799: B&H lists "Nokton 25mm f/0.95 Type II Lens for Micro Four Thirds" at a regular price of $799 (currently on sale at $749). Voigtländer publishes no US price of its own (cosina.co.jp/voigtlaender.de give JPY/EUR only), and B&H is the main US retailer; this replaces the earlier EUR-converted estimate. Read 2026-10-11', date:'2026-10-11' },
       { url:'https://www.cosina.co.jp/voigtlander/micro-four-thirds/nokton-25mm-f0-95-type-ii/', tier:'T1', title:'Cosina Voigtländer product page (Japan)', note:'JPY 115500: Cosina 希望小売価格 ¥105,000 excluding tax, stored with Japan 10% consumption tax to match the tax-included JPY convention', date:'2026-11-21' },
+      { url:'https://thecamerastore.com/products/voigtlander-25mm-f0-95-nokton-micro-4-3-mount', tier:'T3', title:'The Camera Store (Calgary)', note:'CAD 1149: The Camera Store regular price, listed as 1149.99 for "Voigtlander 25mm f0.95 Nokton Micro 4/3 mount", stored as whole dollars (x.99 dropped), no sale shown', date:'2026-12-17' },
+      { url:'https://www.cameraelectronic.com.au/products/voigtlander-25mm-f-0-95-nokton-type-ii-micro-four-thirds', tier:'T3', title:'Camera Electronic (Australia)', note:'AUD 1295: Camera Electronic regular price for "Voigtlander 25mm f/0.95 Nokton Type II Micro Four Thirds", no compare-at or sale price', date:'2026-12-17' },
     ],
     priceIncomplete:true, productUrl:'https://www.cosina.co.jp/voigtlander/en/micro-four-thirds/nokton-25mm-f0-95-type-ii/',
   },
@@ -3099,7 +3104,7 @@ const LENSES = {
     imageUrl:'https://laowa.com.au/wp-content/uploads/2022/12/0620MFT-01_webpage.jpg',
     imageSource: { url:'https://laowa.com.au/product/6mmmft/', tier:'T1', title:'Laowa Australia (official regional site)', note:'lens alone, front three-quarter view (file 0620MFT-01)', date:'2026-10-22' },
     asin:null,
-    prices:{USD:499,AUD:835,EUR:629,GBP:539,JPY:94050,CAD:null,SGD:719},
+    prices:{USD:499,AUD:835,EUR:629,GBP:539,JPY:94050,CAD:799,SGD:719},
     specSources: [{ url:'https://www.bhphotovideo.com/c/product/1748385-REG/x.html/specs', tier:'T3', title:'B&H - Laowa 6mm f/2 Zero-D (MFT) specs', note:'f/2-16, 13 elements in 3 groups (as published), 5 blades, 9cm, 0.18x, 58mm filter, 61 x 52mm, 187.1g, manual focus. Laowa Australia\'s page lists only the Ø58mm filter; announced 2022-12-21', date:'2026-10-22' }, { url:'https://laowa.com.au/product/6mmmft/', tier:'T1', title:'Laowa 6mm f/2 Zero-D MFT - Laowa Australia (official regional site)', note:'confirms the MFT lens and its Ø58mm filter thread; not on Laowa\'s US store at the time', date:'2026-10-22' }],
     priceSource: [
       { url:'https://www.bhphotovideo.com/c/product/1748385-REG/x.html', tier:'T3', title:'B&H Photo - Laowa 6mm f/2 Zero-D (MFT)', note:'B&H price $499, no strikethrough; not on Laowa\'s US store; non-USD not examined', date:'2026-10-22' },
@@ -3108,8 +3113,8 @@ const LENSES = {
       { url:'https://www.calumet.de/product/laowa-6mm-f2-zero-d-fuer-mft-mount', tier:'T3', title:'Calumet Germany', note:'EUR 629: manufacturer UVP printed by Calumet for LAOWA 6mm F2 Zero-D für MFT-Mount; Calumet sells at 559.81, not used', date:'2026-11-21' },
       { url:'https://www.wexphotovideo.com/laowa-6mm-f2-zero-d-lens-for-micro-four-thirds-3081610/', tier:'T3', title:'Wex Photo Video (UK)', note:'GBP 539: Wex Photo Video regular (was) price; on sale at 479, not used (laowa-6mm-f2-zero-d-lens-for-micro-four-thirds)', date:'2026-11-21' },
       { url:'https://www.cathayphoto.com.sg/cameras/lenses/laowa-6mm-f-2-zero-d-mft', tier:'T3', title:'Cathay Photo (Singapore)', note:'SGD 719: Cathay Photo price, no sale shown for "Laowa 6mm f/2 Zero-D (MFT)"', date:'2026-11-21' },
+      { url:'https://thecamerastore.com/products/laowa-6mm-f-2-zero-d-lens-micro-4-3-mount', tier:'T3', title:'The Camera Store (Calgary)', note:'CAD 799: The Camera Store regular (was) price 799.00 for "Laowa 6mm f/2 Zero-D lens Micro 4/3 mount"; current price 719 not used', date:'2026-12-17' },
     ],
-    priceIncomplete:true,
     productUrl:'https://laowa.com.au/product/6mmmft/',
   },
 
@@ -3619,13 +3624,14 @@ const LENSES = {
     imageUrl:'https://cdn.shopify.com/s/files/1/0555/8504/6736/files/2138f2579893a679a0314d07ca96ea89.jpg',
     imageSource: { url:'https://7artisans.store/products/25mm-f1-8', tier:'T1', title:'7Artisans official store', note:'first product image, lens alone; same photo as the Sony entry', date:'2026-10-22' },
     asin:null,
-    prices:{USD:74,AUD:null,EUR:79,GBP:80,JPY:13320,CAD:null,SGD:null},
+    prices:{USD:74,AUD:null,EUR:79,GBP:80,JPY:13320,CAD:99.95,SGD:null},
     specSources: [{ url:'https://www.bhphotovideo.com/c/product/1387943-REG/x.html/specs', tier:'T3', title:'B&H - 7Artisans 25mm f/1.8 (Micro Four Thirds) specs', note:'MFT listing: f/1.8-16, 7/5, 12 rounded blades, 18cm, 46mm filter, 51 x 32mm, 143g (store price $73.60, rounded) - same size/weight as the Sony entry (one set of figures for every mount)', date:'2026-10-22' }, { url:'https://7artisans.store/products/25mm-f1-8', tier:'T1', title:'7Artisans 25mm f/1.8 - 7Artisans official store', note:'confirms the Sony E version, focal length and maximum aperture; "Panasonic/Olympus M43 / Black / Not" variant listed', date:'2026-10-22' }],
     priceSource: [
       { url:'https://7artisans.store/products/25mm-f1-8', tier:'T1', title:'7Artisans official store', note:'"Panasonic/Olympus M43 / Black / Not" variant $74, compare-at equal (store products.json); non-USD not examined', date:'2026-10-22' },
       { url:'https://7artisans.co.uk/products/7artisans-25mm-f1-8-manual-focus-prime-fixed-lens-for-m43-for-panasonic-and-olympus', tier:'T3', title:'7Artisans UK store', note:'GBP 80: 7Artisans UK store regular price (25mm f/1.8 Manual Focus Prime Fixed Lens for M43 for Panasonic & Olympus, Black)', date:'2026-11-21' },
       { url:'https://www.stkb.jp/shopdetail/000000001140/', tier:'T1', title:'Shoten Kobo online store (Japanese importer)', note:'JPY 13320 tax-included: Shoten Kobo (焦点工房, the Japanese importer) store price for 七工匠 7Artisans 25mm F1.8 ブラック 単焦点レンズ; no sale shown', date:'2026-11-21' },
       { url:'https://www.kamera-express.nl/products/7artisans-25mm-f-1-8-mft-zwart', tier:'T3', title:'Kamera Express (Netherlands)', note:'EUR 79: Kamera Express (Netherlands) regular price (listing: 7artisans 25mm f/1.8 MFT )', date:'2026-11-21' },
+      { url:'https://thecamerastore.com/products/7artisans-25mm-f1-8-black-micro-4-3', tier:'T3', title:'The Camera Store (Calgary)', note:'CAD 99.95: The Camera Store regular price, listing "7artisans 25mm f1.8 Black Micro 4/3", no sale or compare-at price', date:'2026-12-17' },
     ],
     priceIncomplete:true,
     productUrl:'https://7artisans.store/products/25mm-f1-8',
