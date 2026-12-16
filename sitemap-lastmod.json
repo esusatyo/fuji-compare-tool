@@ -28,16 +28,16 @@
     "lastmod": "2026-12-13"
   },
   "canon/": {
-    "hash": "13c657e40bc5c4b7",
+    "hash": "074015dc82882e4e",
     "lastmod": "2026-12-16"
   },
   "canon/size/eos-r1-vs-eos-r3": {
-    "hash": "b4e83abe4ff791a8",
-    "lastmod": "2026-12-15"
+    "hash": "f13ccbb6903d50af",
+    "lastmod": "2026-12-16"
   },
   "canon/size/eos-r5-ii-vs-eos-r5": {
-    "hash": "6be1f64a5b458bda",
-    "lastmod": "2026-12-15"
+    "hash": "844f9d014941e07e",
+    "lastmod": "2026-12-16"
   },
   "canon/size/eos-r50-vs-eos-r100": {
     "hash": "7c0f568d0a9f6452",
@@ -52,8 +52,8 @@
     "lastmod": "2026-12-15"
   },
   "canon/size/eos-r6-iii-vs-eos-r5": {
-    "hash": "46a843b7c75dec4e",
-    "lastmod": "2026-12-15"
+    "hash": "dd42c9f2e3b05548",
+    "lastmod": "2026-12-16"
   },
   "canon/size/eos-r6-iii-vs-eos-r5c": {
     "hash": "d17c4db9281a2d92",
@@ -76,12 +76,12 @@
     "lastmod": "2026-12-15"
   },
   "canon/vs/eos-r1-vs-eos-r3": {
-    "hash": "5ab78692cb141dcc",
-    "lastmod": "2026-12-13"
+    "hash": "e5dd13180135155f",
+    "lastmod": "2026-12-16"
   },
   "canon/vs/eos-r5-ii-vs-eos-r5": {
-    "hash": "8fdbfed1615c9243",
-    "lastmod": "2026-12-13"
+    "hash": "8f7f7affa121ac9b",
+    "lastmod": "2026-12-16"
   },
   "canon/vs/eos-r50-vs-eos-r100": {
     "hash": "522159bd4ac350a0",
@@ -96,8 +96,8 @@
     "lastmod": "2026-12-13"
   },
   "canon/vs/eos-r6-iii-vs-eos-r5": {
-    "hash": "e2e37a6ebc684f88",
-    "lastmod": "2026-12-13"
+    "hash": "c98cf46f4b0fab66",
+    "lastmod": "2026-12-16"
   },
   "canon/vs/eos-r6-iii-vs-eos-r5c": {
     "hash": "617349495ad8f8bf",
@@ -468,7 +468,7 @@
     "lastmod": "2026-12-16"
   },
   "size/sony-a1-ii-vs-canon-eos-r1": {
-    "hash": "da588d8e484dc3c2",
+    "hash": "a5b5ef36c1df15e1",
     "lastmod": "2026-12-16"
   },
   "size/sony-a1-ii-vs-canon-eos-r5-ii": {
@@ -604,7 +604,7 @@
     "lastmod": "2026-12-16"
   },
   "vs/sony-a1-ii-vs-canon-eos-r1": {
-    "hash": "7384825b45861772",
+    "hash": "dc2357180cf7212c",
     "lastmod": "2026-12-16"
   },
   "vs/sony-a1-ii-vs-canon-eos-r5-ii": {
