@@ -82,3 +82,9 @@ None.
   SGD, two EUR): their regional currencies were not worked (the makers' own stores show one USD price; regional
   shops need a per-lens search). Voigtländer EUR left blank for Nokton 35 f/1.5 and Nokton 75 f/1.5 because the
   Calumet pages list two finishes or types at different prices and the entry does not say which.
+
+## Carry-over sweep (2026-12-17)
+
+Same lens, same mount, cited in another brand file: figure and citation copied unchanged. Leica file: GBP 11 and JPY 6
+(Sigma L-Mount, from `sigma/data.js`), AUD 4 (Viltrox L-mount lenses, from `panasonic/data.js`), GBP 1 and CAD 1
+(7Artisans 10mm f/2.5 fisheye L, from `panasonic/data.js`). Cells still blank stay as listed above; nothing else was reached.

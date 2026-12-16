@@ -66,3 +66,10 @@ Not reached (no finding about availability):
   Georges, Digidirect, Wex (Cloudflare check on some pages), Park Cameras, Clifton Cameras and Laowa Australia were not
   searched lens by lens.
 - OM System MFT (SGD 5, AUD 1, GBP 1).
+
+## Carry-over sweep (2026-12-17)
+
+Same lens, same mount, cited in another brand file: figure and citation copied unchanged. Panasonic file: GBP 10 and JPY 6
+(Sigma L-Mount, from `sigma/data.js`), AUD 4 and CAD 3 (Olympus-file MFT lenses: OM System 14-42 III, LUMIX G 12-32 and
+12-35 II AUD; Nokton 25mm f/0.95 AUD and CAD; Laowa 6mm f/2 CAD; 7Artisans 25mm f/1.8 CAD). Cells still blank stay as
+listed above; nothing else was reached.
