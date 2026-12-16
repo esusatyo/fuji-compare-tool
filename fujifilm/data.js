@@ -2031,8 +2031,7 @@ const LENSES = {
     elements:9, groups:6, blades:9, afType:'Stepping Motor',
     weatherSealed:false, ois:false, oisStops:null, year:2023, discontinued:false,
     imageUrl:'https://fujifilm-x.b-cdn.net/wp-content/uploads/2020/01/xc35mmf2_thum.jpg?width=400',
-    prices:{USD:239,AUD:349,EUR:199,GBP:null,JPY:34100,CAD:269,SGD:309},
-    priceIncomplete:true,
+    prices:{USD:239,AUD:349,EUR:199,GBP:169,JPY:34100,CAD:269,SGD:309},
     priceSource: [
       { url:'https://shopusa.fujifilm-x.com/xc35mmf2-xc35mmf2/', tier:'T1', title:'Fujifilm Shop USA', note:'new-unit price $239.95 ($189.95 is the refurbished option)', date:'2026-10-19' },
       { url:'https://eshop.fujifilm-x.com/de/fujinon-xc35mmf2.html', tier:'T1', title:'Official FUJIFILM eShop Germany', note:'EUR 199: Official FUJIFILM eShop Germany lists 199, single price with no was-price or sale marking (read 2026-12-16)', date:'2026-12-16' },
@@ -2040,6 +2039,7 @@ const LENSES = {
       { url:'https://fujifilmacademy-ap.fujifilm.com/xc35mm-f2.html', tier:'T1', title:'Fujifilm Asia Pacific store (Singapore)', note:'SGD 309: Fujifilm Asia Pacific Pte. Ltd. online store price SGD 309.00 including GST, no sale marking (page shows out of stock; read 2026-12-16)', date:'2026-12-16' },
       { url:'https://fujifilm-houseofphotography.com.au/products/fujinon-x-lens-xc35mmf2', tier:'T1', title:'Fujifilm House of Photography (Fujifilm Australia store)', note:'AUD 349: lens price $349, no compare-at or sale price (read 2026-12-16); the store is owned and operated by FUJIFILM Australia Pty Ltd', date:'2026-12-16' },
       { url:'https://thecamerastore.com/products/fujifilm-xc-35mm-f2', tier:'T3', title:'The Camera Store (Canada)', note:'CAD 269: The Camera Store regular price for this lens (struck-through was-price where one is shown, otherwise the price shown; .99 dropped; read 2026-12-16)', date:'2026-12-16' },
+      { url:'https://eshop.fujifilm-x.com/uk/fujinon-xc35mmf2-0.html', tier:'T1', title:'Official FUJIFILM eShop UK', note:'GBP 169: Official FUJIFILM eShop UK lists 169, single price with no was-price or sale marking (read 2026-12-16)', date:'2026-12-16' },
     ],
     productUrl:'https://www.fujifilm-x.com/global/products/lenses/xc35mmf2/',
   },
@@ -3558,9 +3558,12 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2023, discontinued:false,
     imageUrl:'https://cdn.shopify.com/s/files/1/0555/8504/6736/files/43_9b4bc88e-cf4d-49d0-aa24-e21573fab61e.png',
     asin:'B0F12M6654',
-    prices:{USD:169,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:169,AUD:null,EUR:null,GBP:79,JPY:null,CAD:null,SGD:null},
     priceIncomplete:true,
-    priceSource: { url:'https://7artisans.store/products/af-35mm-f1-4', tier:'T1', title:'7Artisans official store', note:'regular price $169 (X mount variant); read from the store\'s products.json', date:'2026-10-19' },
+    priceSource: [
+      { url:'https://7artisans.store/products/af-35mm-f1-4', tier:'T1', title:'7Artisans official store', note:'regular price $169 (X mount variant); read from the store\'s products.json', date:'2026-10-19' },
+      { url:'https://7artisans.co.uk/products/35mm-f-1-4-fuji-fx', tier:'T3', title:'7Artisans UK store', note:'GBP 79: 7Artisans UK store regular price for the 35mm f/1.4 Fuji FX (Silver 79; Black shown 70 with 79 struck through) (read 2026-12-16)', date:'2026-12-16' },
+    ],
     productUrl:'https://7artisans.store/products/af-35mm-f1-4',
   },
   '7artisans-27mm-f28': {
@@ -3811,10 +3814,13 @@ const LENSES = {
     imageUrl:'https://cdn.shopify.com/s/files/1/0555/8504/6736/products/25095.jpg',
     imageSource: { url:'https://7artisans.store/products/25mm-f0-95', tier:'T1', title:'7Artisans official store', note:'first product image, lens alone, side view; aperture scale from 0.95', date:'2026-10-19' },
     asin:'B09JK13X3C',
-    prices:{USD:143,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:143,AUD:null,EUR:null,GBP:335,JPY:null,CAD:null,SGD:null},
     priceIncomplete:true,
     specSources: [{ url:'https://7artisans.store/products/25mm-f0-95', tier:'T1', title:'7Artisans MF 25mm F0.95 official store page', note:'Product Parameter image: 11/9, 13 blades, 0.25m, ø52 filter, f/0.95-16; weight about 582g (E) and ø63 x 99.7mm (E) are the maker\'s E-mount figures, no X figures published', date:'2026-10-19' }, { url:'https://photorumors.com/2021/10/15/the-new-7artisans-25mm-f-0-95-aps-c-mirrorless-lens-is-now-released-and-available-e-z-l-rf-x-mft-eos-m-mounts/', tier:'NEWS', title:'Photo Rumors: 7Artisans 25mm f/0.95 released', note:'announced 2021-09-17, released 2021-10-15 in E/Z/L/RF/X/MFT/EOS-M', date:'2026-10-19' }],
-    priceSource: { url:'https://7artisans.store/products/25mm-f0-95', tier:'T1', title:'Maker store (7artisans.store)', note:'USD $369 -> $143: no B&H X-mount listing; the store\'s X variant sells at $143.40, the same as B&H\'s Sony E price ($143, #1664828). Previously the 7artisans.store compare-at (Fuji X variant regular price $369 = compare-at; on sale at $143.40 at the time, not used. The regular figure looks high next to the selling price; flagged for owner review). USD is the price a dealer actually charges (owner rule 2026-10-22); the maker store\'s compare-at is not used; non-USD not examined', date:'2026-10-22' },
+    priceSource: [
+      { url:'https://7artisans.store/products/25mm-f0-95', tier:'T1', title:'Maker store (7artisans.store)', note:'USD $369 -> $143: no B&H X-mount listing; the store\'s X variant sells at $143.40, the same as B&H\'s Sony E price ($143, #1664828). Previously the 7artisans.store compare-at (Fuji X variant regular price $369 = compare-at; on sale at $143.40 at the time, not used. The regular figure looks high next to the selling price; flagged for owner review). USD is the price a dealer actually charges (owner rule 2026-10-22); the maker store\'s compare-at is not used; non-USD not examined', date:'2026-10-22' },
+      { url:'https://7artisans.co.uk/products/25mm-f-0-95-fuji-x', tier:'T3', title:'7Artisans UK store', note:'GBP 335: 7Artisans UK store struck-through regular price for the 25mm f/0.95 Fuji X (shown at 300) (read 2026-12-16)', date:'2026-12-16' },
+    ],
     productUrl:'https://7artisans.store/products/25mm-f0-95',
   },
   '7artisans-50mm-f095': {
