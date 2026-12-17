@@ -85,3 +85,35 @@ Cameras, CameraWorld, LCE, Fotokoch, Digitec, Photospecialist, Harrison Cameras 
 GBP: Meike (33), SG-image (48), Yongnuo (9), Thypoch (6), most 7Artisans, Zeiss, Sony FE 400mm/600mm GM, OM System 14-42mm.
 EUR: Meike (33), SG-image (48), Yongnuo (9), Thypoch (3), Laowa mount variants not on Calumet, TTArtisan Canon/Nikon/Leica
 rows, 7Artisans Fujifilm/Canon rows beyond those filled, Fujifilm XC/XF 200mm, Panasonic G lenses.
+
+## Batch 3 (17 Dec): CAD and AUD, current lenses (44 cells)
+
+Rules as above: regular price only, nothing converted, each value cited in the lens's `priceSource` with currency code and
+figure. No existing value was changed. Both shops publish `/products.json` for their whole catalogue, which Chrome could
+read when curl could not; listings were matched to lenses by maker, focal length, aperture, mount and generation words, and
+"open box" and used listings were dropped.
+
+### CAD: The Camera Store (Calgary), 32 cells
+Canon 9, Nikon 7, Sony 8, Fujifilm 5, Leica 3 (by brand file); by maker Laowa 11, TTArtisan 8, Voigtländer 4, 7Artisans 3,
+Sony 3, Tamron 1, Viltrox 1, Fujifilm 2. Where the shop shows a higher compare-at price beside a lower one, the compare-at
+figure (RRP / was-price) is stored and the note says so (Tamron 11-20mm, Laowa 90mm/100mm 2x/65mm/180mm/100mm shift, Sony
+FE 16-35mm PZ, Viltrox 56mm Pro, Fujifilm GF 100-200mm).
+Left blank: listings that were ambiguous (Voigtländer Nokton 35mm f/1.2 silver/black, Nokton Classic 35mm f/1.4, Canon RF
+50mm f/1.4 VCM), the Sony 24-105mm f/4 (only a cinema kit listed), and every Samyang, Meike, SG-image, Thypoch and Yongnuo
+lens (the shop does not stock them). Sigma I-series 35mm/65mm: only "open box" listings, not used.
+
+### AUD: digiDIRECT (Australia), 12 cells
+Viltrox 7 (X mount), Samyang 2, Laowa 2, Tamron 1. The shop shows no compare-at price, so the note says "regular price, no
+sale shown".
+Not used: Sony and Canon first-party lenses on digiDIRECT (for example Sony E 10-20mm f/4 G PZ A$749, FE 24-105mm A$1,135)
+sit far below the makers' own prices and are almost certainly sale prices with no was-price shown, so they were left
+blank. Ambiguous listings (Sony FE 35mm f/1.8, FE 100-400mm GM, Sigma 90mm) were not used.
+
+### Shops
+Readable in Chrome: The Camera Store (Calgary) products.json, digiDIRECT AU products.json, Georges AU products.json
+(readable, but prices carry unlabelled discounts and few third-party lenses, nothing taken). Not Shopify / no catalogue
+feed: CameraPro AU. Not tried this run: Ted's, Camera House, Henry's, Vistek, Camera Canada, makers' AU/CA stores.
+
+### Still not reached (AUD and CAD)
+AUD and CAD: 7Artisans, Meike, SG-image, Thypoch, Yongnuo, Zeiss ZM, most Voigtländer; Samyang CAD (no Canadian shop read);
+Viltrox/Laowa/TTArtisan rows not matched on the two shops read. These stay "not reached", not "no price published".

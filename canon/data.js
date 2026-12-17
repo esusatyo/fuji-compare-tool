@@ -2329,12 +2329,13 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:null, year:2026, discontinued:false,
     imageUrl:'https://www.tamron.com/global/consumer/pc_file/file/b070_thumb.webp',
     asin:'B0H6Y347BF',
-    prices:{USD:749,AUD:null,EUR:649,GBP:549,JPY:null,CAD:949,SGD:null},
+    prices:{USD:749,AUD:999,EUR:649,GBP:549,JPY:null,CAD:949,SGD:null},
     priceIncomplete:true,
     priceSource: [
       { url:'https://tamron-americas.com/product/17-70mm-f-2-8-di-iii-a-vc-rxd/', tier:'T1', title:'Tamron Americas store', note:'CAD 999 -> 949: Tamron Americas lists the Canon rf version at US $749 / CA $949 regular. Read 2026-10-11', date:'2026-10-11' },
       { url:'https://www.wexphotovideo.com/tamron-compact-system-camera-lenses/', tier:'T3', title:'Wex Photo Video (UK)', note:'GBP 549: Wex Photo Video (UK) regular price, no sale shown, for "Tamron 17-70mm f2.8 Di III-A VC RXD Lens for Canon RF" (£549 incl. VAT; read 2026-12-17)', date:'2026-12-17' },
       { url:'https://www.calumet.de/category/tamron-objektive', tier:'T3', title:'Calumet Photo Video (Germany)', note:'EUR 649: Calumet Photo Video (Germany) regular price, no sale shown, for "Tamron 17-70mm F2.8 Di III-A VC RXD Canon RF-Mount" (€649 incl. VAT; read 2026-12-17)', date:'2026-12-17' },
+      { url:'https://www.digidirect.com.au/products/tamron-17-70mm-f-2-8-di-iii-a', tier:'T3', title:'digiDIRECT (Australia)', note:'AUD 999: digiDIRECT (Australia) regular price, no sale shown (listing: Tamron 17-70mm F/2.8 Di III-A VC RXD for Canon RF)', date:'2026-12-17' },
     ],
     productUrl:'https://www.tamron.com/global/consumer/lenses/b070/',
     specSources: [
