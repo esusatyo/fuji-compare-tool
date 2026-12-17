@@ -345,3 +345,7 @@ EUR added (20, all T1, each cited per currency in `priceSource`, dated 2026-12-1
 No corrections: every stored USD is untouched and uncited.
 
 Still unsourced (no launch price on a maker page found): SL2, SL (Typ 601; the 2015 German release has no price), X (Typ 113), X-E (Typ 102), X Vario, X2, X1, D-Lux (Typ 109), V-Lux (Typ 114), M Monochrom (2012; the 2014 silver-chrome release gives 6800 for the later price, not launch), M-E (Typ 220), M9-P, M8, M-P (Typ 240), M (Typ 240; the 2014 limited-edition release gives 6200, a later price), M (Typ 262). The CL's 2490 and the TL's 1650 are from the launch releases, though the CL release says "the black version".
+
+### Batch 3, Olympus, second look (2026-12-17)
+
+Searched for Olympus UK and Germany launch releases of the E-M5 II and PEN-F (and by extension the other unsourced bodies). Olympus Europe's old press pages are no longer indexed and the quoted figures (E-M5 II £899.99 body, PEN-F £999.99 body and €1199) appear only on third-party mirrors and review sites, which do not count; olympus-global.com releases give Japanese open prices only. No camera added; the unsourced Olympus list above is unchanged, every stored price untouched.
