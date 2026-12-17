@@ -483,7 +483,10 @@ const CAMERAS = {
       {url:'https://www.lensrentals.com/product-assets/954a2894-3e98-4231-b034-cce12e405e89/pm-55430-201111_Technical_data_Q2_en.pdf', tier:'T1', note:'Leica\'s official technical-data PDF (order no. 19 050) confirms dimensions 130 × 80 × 91.9 mm. Its weight row reads "734/652 g (without/with battery)", which is a reversed label (a battery adds weight); 734 g is the with-battery figure, as DPReview also lists. This copy is used because leica-camera.com\'s own copy of the file currently returns an error. | 2026-11-18: maxBurst 20 -> 10: Leica\'s technical data lists 10/5/3 fps only; the widely quoted 20 fps is not in any Leica source (owner approved 2026-11-18)', date:'2026-09-25', title:'Leica Q2 technical data (PDF, copy hosted by Lensrentals)'},
       {url:'https://www.dpreview.com/products/leica/compacts/leica_q2/specifications', tier:'T2', note:'DPReview\'s spec table lists "Weight (inc. batteries)" as 734 g, matching the stored figure. Its table has no dimensions row; size is covered by the other citation(s). Weight corrected from 652 g to this with-battery figure.', date:'2026-09-25', title:'DPReview specifications: Leica Q2'},
     ],
-    prices:{USD:4995,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:4995,AUD:null,EUR:4790,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://leica-camera.com/sites/default/files/downloads/156095/Presseinformation_Leica%20Q2.pdf', tier:'T1', title:'Leica Camera AG press information, Leica Q2 (German)', note:'EUR 4790: German launch press information, Wetzlar, 7 March 2019: "ab sofort im Leica Fotofachhandel für eine unverbindliche Preisempfehlung von 4.790 Euro erhältlich"', date:'2026-12-17' },
+    ],
     sensorMP:47.3, sensorType:'Full-frame CMOS', processor:'Leica Maestro II',
     width:130, height:80, depth:91.9, weight:734, weatherSealed:true,
     lcdSize:'3.0"', lcdDots:1040, lcdType:'Fixed Touch',

@@ -4,7 +4,7 @@ Generated 2026-12-12 for the "Maker-cited launch prices" job (batch 1: article c
 
 **Definition.** A camera is *sourced* when its USD price is written as `USD <figure>` in a `priceSource` note whose URL is on the maker's own domain (archived copies included). It is *partly* sourced when only another currency is cited that way. *Unsourced* means no maker citation names any of its prices. The same definition is enforced by `tests/data/methodology.test.js`, which keeps the figure on /methodology true.
 
-**Counts (after batch 3, Panasonic and Olympus):** 37 of 134 sourced; 23 more partly sourced; 74 unsourced. (Batch 1 left 11 of 134 sourced, 107 unsourced.)
+**Counts (after batch 3, Panasonic, Olympus and Leica):** 37 of 134 sourced; 24 more partly sourced; 73 unsourced. (Batch 1 left 11 of 134 sourced, 107 unsourced.)
 
 **Batch 1 scope notes.** Published articles name these discontinued cameras: X-T3, X-T4, X-T2 (X-T6 article), X100V, X100, X-Pro1, X-T100, X-T200 (specs-we-got-wrong article). The Canon EOS RP and R8, Nikon Z50 II and Fujifilm X-T5 are *not* marked discontinued, so batch 1 leaves them alone. Batch 1 covered every discontinued Fujifilm body (27). The 17 Fujifilm cameras still without a maker-cited USD price are those whose US launch release is no longer on a maker page: Fujifilm's US press archive (`fujifilmusa.com/press/news/display_news?newsID=…`) is only partly in the Wayback Machine and not searchable by title. Remaining for later batches: every discontinued Canon (2), Nikon (3), Panasonic (9), Sigma (4), Sony (15), Leica (37) and Olympus (37) camera, i.e. 107, none yet cited.
 
@@ -325,3 +325,13 @@ Maker pages only: Olympus America press releases (`olympusamerica.com/press-rele
 No corrections: every stored USD that is now cited matches.
 
 Hard cases, stored value untouched, no maker source found (Olympus America archives only the E-M1X, TG-6, E-M10 IV, E-M1 III and E-M1 Mark II Silver releases; the Silver release's $1,699.99 is the 2019 re-release price, not the 2016 launch, so the E-M1 II's stored $1999 is left uncited): USD for E-M1 II 1999, OM-5 1199 (the OM-5 PDF was not found; the Mark II one is a different camera), E-M5 III 1199, E-PL10 599, E-P7 799 (flagged grey-market estimate, never sold in North America), E-M1 III ASTRO and 24 older bodies (E-M5, E-M5 II, E-M10, E-M10 II, E-M10 III, PEN-F, E-P1 to E-P5, E-PL1 to E-PL9, E-PM1, E-PM2, TG-1 to TG-5). Olympus Japan sells at open price. AUD, CAD (other than above), JPY, SGD not searched.
+
+### Batch 3, Leica (2026-12-17)
+
+Only one body could be sourced from a Leica Camera AG page within the time-box.
+
+| Camera | Currency | Stored | Source |
+|---|---|---|---|
+| Q2 | EUR | 4790 (new) | leica-camera.com/sites/default/files/downloads/156095/Presseinformation_Leica%20Q2.pdf (Wetzlar, 7 March 2019): "unverbindliche Preisempfehlung von 4.790 Euro" |
+
+Q2 USD 4995 stays uncited: the English press information PDF (downloads/156092) carries no price and no Leica Camera Inc. release was found; $4,995 appears only in press reports. The other 36 Leica bodies (SL2-S, Q2 Monochrom, M10-R, M10 Monochrom, SL2, V-Lux 5, M-E Typ 240, Q-P, D-Lux 7, C-Lux, M10-D, M10-P, CL, TL2, M10, TL, X-U, M-D, SL Typ 601, Q Typ 116, M Monochrom Typ 246, M Typ 262, T, X, X-E, D-Lux Typ 109, V-Lux Typ 114, M-P, X Vario, X2, M Monochrom, M-E Typ 220, M Typ 240, M9-P, X1, M8) are unsourced, every USD value untouched. Searched: Leica's press centre via web search (returns only 2022 onward SL-system pieces, kit releases and the SL2-S Reporter at EUR 5290, a variant) and web.archive.org's CDX for Leica's English press-release paths (14 snapshots in all). Leica's press PDFs live at `leica-camera.com/sites/default/files/downloads/<id>/`; older IDs are not discoverable without the press-centre index, so a later run needs to read that index in a browser.
