@@ -5101,10 +5101,11 @@ const LENSES = {
       { url:'https://www.bhphotovideo.com/c/product/1923377-REG/x.html', tier:'T3', title:'B&H - 7Artisans 35mm f/1.8 AF Lens (Nikon Z)', note:'No sealing claim on 7Artisans\' own store page or on B&H\'s Nikon Z listing (neither the overview nor the spec sheet mentions dust, splash or weather resistance); the "dust/splash-resistant design" line came from zsystemuser.com only and is not backed by the maker or a dealer. Matches the Sony E and L entries. Corrected: weatherSealed true -> false.', date:'2026-11-07' },
     ],
     asin:'B0FLDDY167',
-    prices:{USD:299,AUD:null,EUR:332,GBP:null,JPY:52200,CAD:null,SGD:null},
+    prices:{USD:299,AUD:null,EUR:332,GBP:285,JPY:52200,CAD:null,SGD:null},
     priceSource: [
       { url:'https://www.calumet.de/product/7artisans-af-35mm-f1-8-ff-fuer-nikon-z-mount', tier:'T3', title:'Calumet Germany', note:'EUR 332: Calumet Germany regular price (inkl. MwSt.) for 7Artisans AF 35mm F1.8 FF für Nikon Z-Mount; read 2026-12-16', date:'2026-12-16' },
       { url:'https://www.stkb.jp/shopdetail/000000002369/', tier:'T1', title:'Shoten Kobo online store (Japanese importer)', note:'JPY 52200 tax-included: Shoten Kobo (焦点工房, the Japanese importer) store price for 七工匠 7Artisans 35mm F1.8 AF「E/Z/Lマウント」大口径レンズ; the page lists a Z-mount variant (in stock) with one price for every mount variant; no sale shown', date:'2026-12-17' },
+      { url:'https://7artisans.co.uk/collections/all', tier:'T3', title:'7Artisans UK store', note:'GBP 285: 7Artisans UK store regular price, no sale shown, for "35mm f/1.8 AF (listing in the store\'s products.json)" (£285 incl. VAT; read 2026-12-17)', date:'2026-12-17' },
     ],
     priceIncomplete:true,
     productUrl:'https://7artisans.store/products/af-35mm-f1-8-full-frame-lens-for-e-z-l',

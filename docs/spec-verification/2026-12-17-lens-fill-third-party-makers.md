@@ -40,3 +40,48 @@ AUD, EUR, GBP, CAD and SGD for Viltrox, Samyang, Laowa (Venus Optics), TTArtisan
 Voigtländer and Tamron (the makers' regional stores, Wex, Park Cameras, Cathay Photo, Georges and others blocked plain
 HTTP requests or load prices in script, and the weekly budget ended the run); JPY for Samyang, Laowa, Meike, Voigtländer
 and Tamron. These cells stay "not reached", not "no price published".
+
+## Batch 2 (17 Dec): GBP and EUR, current lenses (232 cells)
+
+Rules as above: regular price only, nothing converted, each value cited in the lens's `priceSource` with currency code and
+figure. No existing value was changed.
+
+### GBP: Wex Photo Video (read in Chrome, mirrorless category pages, `?perPage=48/96`)
+
+Read: Viltrox, Samyang, Sigma, Tamron, Laowa, Voigtländer, TTArtisan, Zeiss, Fujifilm and Panasonic mirrorless-lens
+categories, plus 7Artisans UK's own store (products.json). A cell was filled only when the listing's focal length,
+aperture and mount matched the lens. Where Wex shows a saving ("Save £x, RRP £y") the RRP is stored and the note says so;
+the lower figure is not used. Filled (GBP, 179 cells): Laowa 68, Sigma 29, Viltrox 28, TTArtisan 20, Tamron 11, Voigtländer 11, 7Artisans 4,
+Fujifilm 4, Panasonic 2, Samyang 1, Zeiss 1 (by brand file: Fujifilm 52, Nikon 42, Sony 28, Canon 26, Leica 13, Panasonic
+12, OM System 6).
+
+Left blank on purpose (listing could not be tied to one lens): Laowa 17mm f/4 shift vs tilt-shift, 35mm f/2.8 Acris vs
+tilt-shift, 15mm f/4.5 macro vs shift (Wex lists several 15mm f/4.5 products), 7.5mm f/2 (two Wex listings at different
+prices); Tamron 11-20mm f/2.8 (Canon £629 vs Fujifilm £799, one of them a hidden discount) and 20-40mm f/2.8 (£614, not a
+list price); Sigma 500mm f/5.6 (Wex lists the "I" Sports at £2,499, the stored lens may be the earlier one), 45mm f/2.8
+and 50mm f/2 (two Wex listings, £479 shown as a saving / £579 and £649); Voigtländer Leica M lenses with black and silver
+variants at different prices; Zeiss ZM lenses (black and silver differ); Fujifilm XF 200mm f/2 (Wex page shows only the
+teleconverter).
+
+### EUR: Calumet Photo Video (Germany) (category and search pages, read in Chrome; 53 cells: Samyang 11, Sigma 9, Tamron 9, Voigtländer 5, TTArtisan 5, Laowa 4, Viltrox 4, 7Artisans 4, Fujifilm 2; by brand file Fujifilm 24, Canon 17, Sony 4, Nikon 3, Olympus 2, Panasonic 2, Leica 1)
+
+Read: Viltrox, Samyang, Sigma, Tamron, Voigtländer, Fujifilm, Panasonic categories and searches for Laowa, TTArtisan,
+7Artisans, Meike, SG-image. Calumet shows a struck-through UVP beside its own lower price on many lenses; a UVP that was a
+clean figure (x99 or round) is stored and the note says "UVP"; odd-cent UVPs (for example 195,71 or 225,22), which look
+like computed numbers, were not used. A shop price with no UVP beside it is stored as the regular price.
+
+Not filled: Meike, SG-image and Thypoch (no usable listing on Calumet; Kamera Express's Meike results are used cine and
+manual lenses), Yongnuo, Zeiss ZM, OM System, Sony and Canon first-party (no EUR gaps), Panasonic Lumix G 14mm/200mm/12-35mm II
+(Calumet lists the first-generation 12-35mm only).
+
+### Shops
+
+Readable: Wex Photo Video (UK, in Chrome), Calumet Germany (in Chrome), 7Artisans UK store (in Chrome), Kamera Express
+(NL, in Chrome, nothing usable). Blocked or unreachable from here: Sigma UK/DE, Samyang EU, Viltrox store domains, Park
+Cameras, CameraWorld, LCE, Fotokoch, Digitec, Photospecialist, Harrison Cameras (rate-limited), Foto-Mueller (not a shop).
+
+### Still not reached (GBP and EUR)
+
+GBP: Meike (33), SG-image (48), Yongnuo (9), Thypoch (6), most 7Artisans, Zeiss, Sony FE 400mm/600mm GM, OM System 14-42mm.
+EUR: Meike (33), SG-image (48), Yongnuo (9), Thypoch (3), Laowa mount variants not on Calumet, TTArtisan Canon/Nikon/Leica
+rows, 7Artisans Fujifilm/Canon rows beyond those filled, Fujifilm XC/XF 200mm, Panasonic G lenses.

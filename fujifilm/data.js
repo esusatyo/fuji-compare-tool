@@ -1849,7 +1849,7 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:5.0, year:2014, discontinued:false,
     imageUrl:'https://fujifilm-x.b-cdn.net/wp-content/uploads/2019/10/xf18-135mmf35-56-r-lm-ois-wr_main-3.png?width=400',
     asin:'B00KZHOYSW',
-    prices:{USD:999,AUD:1629,EUR:null,GBP:749,JPY:177100,CAD:1199,SGD:1429},
+    prices:{USD:999,AUD:1629,EUR:899,GBP:749,JPY:177100,CAD:1199,SGD:1429},
     priceIncomplete:true,
     priceSource: [
       { url:'https://eshop.fujifilm-x.com/uk/fujinon-xf18-135mmf3-5-5-6-r-lm-ois-wr.html', tier:'T1', title:'Official FUJIFILM eShop UK', note:'GBP 749: Official FUJIFILM eShop UK lists 749, single price with no was-price or sale marking (read 2026-12-16)', date:'2026-12-16' },
@@ -1857,6 +1857,7 @@ const LENSES = {
       { url:'https://fujifilmacademy-ap.fujifilm.com/xf18-135mm-f3-5-5-6-r-lm-ois-wr.html', tier:'T1', title:'Fujifilm Asia Pacific store (Singapore)', note:'SGD 1429: Fujifilm Asia Pacific Pte. Ltd. online store price SGD 1429.00 including GST, no sale marking (page shows out of stock; read 2026-12-16)', date:'2026-12-16' },
       { url:'https://fujifilm-houseofphotography.com.au/products/fujinon-x-lens-xf18-135mmf3-5-5-6-r-lm-ois-wr-weather-resistant', tier:'T1', title:'Fujifilm House of Photography (Fujifilm Australia store)', note:'AUD 1629: lens price $1,629, no compare-at or sale price (read 2026-12-16); the store is owned and operated by FUJIFILM Australia Pty Ltd', date:'2026-12-16' },
       { url:'https://thecamerastore.com/products/fujifilm-xf-18-135mm-f3-5-5-6-r-lm-ois-wr', tier:'T3', title:'The Camera Store (Canada)', note:'CAD 1199: The Camera Store regular price for this lens (struck-through was-price where one is shown, otherwise the price shown; .99 dropped; read 2026-12-16)', date:'2026-12-16' },
+      { url:'https://www.calumet.de/category/fujifilm-objektive', tier:'T3', title:'Calumet Photo Video (Germany)', note:'EUR 899: Calumet Photo Video (Germany) UVP (struck-through recommended price; the shop\'s lower price not used), for "Fujifilm FUJINON XF 18-135mm F3.5-5.6 R LM OIS WR" (€899 incl. VAT; read 2026-12-17)', date:'2026-12-17' },
     ],
     productUrl:'https://www.fujifilm-x.com/global/products/lenses/xf18-135mmf35-56-r-lm-ois-wr/',
   },
@@ -2168,7 +2169,7 @@ const LENSES = {
     imageUrl:'https://fujifilm-x.b-cdn.net/wp-content/uploads/2025/11/gf50mmf35-r-lm-wr_banner_top.webp',
     imageSource: { url:'https://www.fujifilm-x.com/global/products/lenses/gf50mmf35-r-lm-wr/', tier:'T1', note:'official Fujifilm product page, barrel reads "FUJINON GF LENS 50mm 1:3.5 R LM WR"', date:'2026-08-17' },
     asin:'B07TWYNDQ2',
-    prices:{USD:1149,AUD:1649,EUR:null,GBP:949,JPY:174900,CAD:1349,SGD:null},
+    prices:{USD:1149,AUD:1649,EUR:1049,GBP:949,JPY:174900,CAD:1349,SGD:null},
     priceIncomplete:true,
     specSources: [{ url:'https://www.fujifilm-x.com/global/products/lenses/gf50mmf35-r-lm-wr/', tier:'T1', note:'weight/dimensions/optical formula/AF type/weather sealing', date:'2026-08-15' }],
     priceSource: [
@@ -2177,6 +2178,7 @@ const LENSES = {
       { url:'https://www.fujifilm-x.com/ja-jp/products/lenses/gf50mmf35-r-lm-wr/', tier:'T1', title:'Fujifilm Japan product page', note:'JPY 174900: 希望小売価格 (suggested retail price), tax included', date:'2026-12-16' },
       { url:'https://fujifilm-houseofphotography.com.au/products/fujinon-g-lens-gf50mmf3-5-r-lm-wr', tier:'T1', title:'Fujifilm House of Photography (Fujifilm Australia store)', note:'AUD 1649: lens price $1,649, no compare-at or sale price (read 2026-12-16); the store is owned and operated by FUJIFILM Australia Pty Ltd', date:'2026-12-16' },
       { url:'https://thecamerastore.com/products/fujifilm-gf-50mm-f3-5-r-lm-wr', tier:'T3', title:'The Camera Store (Canada)', note:'CAD 1349: The Camera Store regular price for this lens (struck-through was-price where one is shown, otherwise the price shown; .99 dropped; read 2026-12-16)', date:'2026-12-16' },
+      { url:'https://www.calumet.de/category/fujifilm-objektive', tier:'T3', title:'Calumet Photo Video (Germany)', note:'EUR 1049: Calumet Photo Video (Germany) UVP (struck-through recommended price; the shop\'s lower price not used), for "Fujifilm FUJINON GF 50mm F3.5 R LM WR" (€1049 incl. VAT; read 2026-12-17)', date:'2026-12-17' },
     ],
     productUrl:'https://www.fujifilm-x.com/global/products/lenses/gf50mmf35-r-lm-wr/',
   },
@@ -3671,9 +3673,12 @@ const LENSES = {
     imageUrl:'https://cdn.shopify.com/s/files/1/0555/8504/6736/files/50mm_e6106990-ece4-4768-9304-addca0659422.jpg',
     imageSource: { url:'https://7artisans.store/products/af-25-35-50mm-f1-8-aps-c-lens-for-e-fx-z', tier:'T1', note:'official 7Artisans store page for the shared AF 25/35/50mm f/1.8 family — "Fuji X" is a listed mount option; barrel reads "AF/50mm 1:1:8" matching this entry exactly; no per-mount hero image exists for this listing (product.json shows every variant sharing the same image set)', date:'2026-08-17' },
     asin:'B0GKGHHKQT',
-    prices:{USD:125,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:125,AUD:null,EUR:null,GBP:115,JPY:null,CAD:null,SGD:null},
     priceIncomplete:true,
-    priceSource: { url:'https://7artisans.store/products/af-25-35-50mm-f1-8-aps-c-lens-for-e-fx-z', tier:'T1', title:'7Artisans official store', note:'regular price $125 (Fuji X / 50mm F1.8 / Black variant); read from the store\'s products.json', date:'2026-10-19' },
+    priceSource: [
+      { url:'https://7artisans.store/products/af-25-35-50mm-f1-8-aps-c-lens-for-e-fx-z', tier:'T1', title:'7Artisans official store', note:'regular price $125 (Fuji X / 50mm F1.8 / Black variant); read from the store\'s products.json', date:'2026-10-19' },
+      { url:'https://7artisans.co.uk/collections/all', tier:'T3', title:'7Artisans UK store', note:'GBP 115: 7Artisans UK store regular price, no sale shown, for "AF50mm F1.8 APS-C (listing in the store\'s products.json)" (£115 incl. VAT; read 2026-12-17)', date:'2026-12-17' },
+    ],
     productUrl:'https://www.bhphotovideo.com/c/product/1945502-REG/7artisans_af50f18b_x_aps_c_50mm_f_1_8_af_lens.html',
   },
   '7artisans-25mm-f18': {
