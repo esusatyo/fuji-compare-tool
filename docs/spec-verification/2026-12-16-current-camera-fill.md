@@ -85,3 +85,23 @@ X-H2S, X-H2, X-T5, X-T30 III, X-M5; Panasonic S1R II, S5 II, S1 II, S1IIE, S5 II
   also single-shop.
 - Panasonic S5 IIX, S9 and G9 II SGD come from Cathay, which listed them out of stock.
 - All JPY figures are from one shop (Yodobashi) and are tax-included.
+
+## Pass 3 (17 Dec): no cells added
+
+Blank cells stay at 75 (AUD 18, SGD 17, JPY 14, EUR 11, CAD 8, GBP 7). Read in Chrome, 17 Dec:
+
+- **Camera House (AU)** readable (search results render in a browser). Body prices, cashback not deducted, no was-price
+  shown: A1 II 8849, A1 5849, A9 III 8499, A7CR 4099, A6700 2099, FX2 3499, FX5 7299, Nikon Z6 II 3499. Not stored:
+  each sits below Sony Australia's own current price where read (A1 II 8999, A9 III 8999, A7CR 4199, A6700 2249) and
+  Georges shows an RRP of 9999 for the A1 II (selling 8390), so no two shops agree and the maker's page cannot be told
+  apart from a promotion. Z6 II 3499 is a single shop (Ted's and Georges list no body); left blank rather than store
+  one shop's unmarked price for an old model. Camera House lists no A9 II, A7R IV, A7 III, FX3, ZV-E10 II, Z30 or R50/R100 body
+  (kits only), no S1H/GH6 body.
+- **Georges** (RRP struck through, selling price lower): A1 II RRP 9999, A1 RRP 8699. **Ted's** search result page did not
+  show these products.
+- **Sony Australia** product pages show several "Current Price" figures per page (recommended items), so the body's own
+  price was not isolated reliably.
+- **Not readable**: CameraPro (403, then 404), Kitamura (search URL 404), Yodobashi, Fujiya (empty response), Vistek and
+  Jessops (403), Henry's (search page mixes unrelated products, no body listing for R50/R100/GH6), Alan Photo
+  (redirect, no page text), Kamera Express, Foto Erhardt, Foto Gregor, Park Cameras (empty response by script).
+- About 22 page reads, 0 usable new cells: stopped under the yield rule.
