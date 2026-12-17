@@ -166,7 +166,7 @@ there; their AUD, JPY and SGD are still empty. Most other discontinued prices pr
 that rule: on 2026-12-11 only those 2 of 134 discontinued cameras cited the maker.
 Batch 1 of closing that gap (2026-12-12, Fujifilm) raised it to 11 of 134, with 17 more
 cited in another currency only (all Fujifilm). Batch 2 (2026-12-13, 11 of the 15 Sony
-bodies, from Sony Electronics' US newsroom) raised it to 22 of 134, and the Nikon pass (2026-12-14: Z 7 and Z 6 from Nikon USA and Nikon Canada; the Z 50 was already cited) to 24 of 134, and the Canon pass (2026-12-15: EOS R and R6 from Canon USA and Canon Canada releases) to 26 of 134, and the Sigma pass (2026-12-16: fp L, fp, sd Quattro and sd Quattro H from Sigma America's release and archived product pages) to 30 of 134. "Cited" means the camera's USD price is
+bodies, from Sony Electronics' US newsroom) raised it to 22 of 134, and the Nikon pass (2026-12-14: Z 7 and Z 6 from Nikon USA and Nikon Canada; the Z 50 was already cited) to 24 of 134, and the Canon pass (2026-12-15: EOS R and R6 from Canon USA and Canon Canada releases) to 26 of 134, and the Sigma pass (2026-12-16: fp L, fp, sd Quattro and sd Quattro H from Sigma America's release and archived product pages) to 30 of 134, and the Panasonic pass (2026-12-17: GH5 II and S5 from Panasonic USA, UK and Australia releases) to 32 of 134. "Cited" means the camera's USD price is
 written as `USD <figure>` in a `priceSource` note on a maker domain (archived copies
 included); "another currency only" means a maker note names some other stored currency.
 `tests/data/methodology.test.js` keeps the page's figures equal to the data. The ledger

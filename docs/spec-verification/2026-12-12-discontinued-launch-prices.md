@@ -4,7 +4,7 @@ Generated 2026-12-12 for the "Maker-cited launch prices" job (batch 1: article c
 
 **Definition.** A camera is *sourced* when its USD price is written as `USD <figure>` in a `priceSource` note whose URL is on the maker's own domain (archived copies included). It is *partly* sourced when only another currency is cited that way. *Unsourced* means no maker citation names any of its prices. The same definition is enforced by `tests/data/methodology.test.js`, which keeps the figure on /methodology true.
 
-**Counts (after batch 2, Sony, Nikon, Canon and Sigma):** 30 of 134 sourced; 17 more partly sourced; 87 unsourced. (Batch 1 left 11 of 134 sourced, 107 unsourced.)
+**Counts (after batch 3, Panasonic):** 32 of 134 sourced; 21 more partly sourced; 81 unsourced. (Batch 1 left 11 of 134 sourced, 107 unsourced.)
 
 **Batch 1 scope notes.** Published articles name these discontinued cameras: X-T3, X-T4, X-T2 (X-T6 article), X100V, X100, X-Pro1, X-T100, X-T200 (specs-we-got-wrong article). The Canon EOS RP and R8, Nikon Z50 II and Fujifilm X-T5 are *not* marked discontinued, so batch 1 leaves them alone. Batch 1 covered every discontinued Fujifilm body (27). The 17 Fujifilm cameras still without a maker-cited USD price are those whose US launch release is no longer on a maker page: Fujifilm's US press archive (`fujifilmusa.com/press/news/display_news?newsID=…`) is only partly in the Wayback Machine and not searchable by title. Remaining for later batches: every discontinued Canon (2), Nikon (3), Panasonic (9), Sigma (4), Sony (15), Leica (37) and Olympus (37) camera, i.e. 107, none yet cited.
 
@@ -269,3 +269,34 @@ All four discontinued Sigma bodies. Stored USD figures were already the maker's;
 Notes: the fp, sd Quattro and sd Quattro H figures come from Sigma America product pages (the sd Quattro "street price" is a Sigma-published figure). The fp page archived 2019-11-13 is a few weeks after launch, not the announcement day.
 
 Hard cases (stored value untouched, nothing found): GBP, EUR, AUD, CAD, JPY, SGD for all four, all null. Checked Sigma Global's fp and fp L product pages and the fp L news item (no prices; Sigma Japan sells at open price) and Sigma America's press site. Sigma UK, Australia and Canada launch-era pages were not searched (no long searches this run), and web.archive.org's CDX index was offline, so archived URLs were found by guessing.
+
+### Batch 3, Panasonic (2026-12-17)
+
+Maker newsrooms only (Panasonic North America, UK and Australia; archived copies cited by URL). Each figure is quoted in the camera's `priceSource` note; cents/pence are dropped as in earlier batches. Count after this pass: 32 of 134 sourced.
+
+| Camera | Currency | Stored | Source |
+|---|---|---|---|
+| GH5 II | USD | 1699 | na.panasonic.com release 2021-05-25: "$1699.99 (body only)" |
+| GH5 II | GBP | 1499 (new) | Panasonic UK release: "£1,499 RRP for body only" |
+| GH5 II | AUD | 2699 (new) | Panasonic Australia release (archived 2026-06-07): "Body only: RRP $2699" |
+| S5 | USD | 1999 | na.panasonic.com release 2020-09-02 (archived 2024-04-18): "$1999.99 for the body only" |
+| G100 | GBP | 589 (new) | Panasonic UK release: "suggested retail price of £589.99 for body only" |
+| S1 | AUD | 3599 (new) | Panasonic Australia release: "Body only: RRP $3599" |
+| S1R | AUD | 5299 (new) | Panasonic Australia release: "Body only: RRP $5299" |
+| G95 | AUD | 1499 (new) | Panasonic Australia release (archived 2026-07-11): "Body only RRP $1499" |
+
+No corrections: every USD figure that was already stored and now cited matches the release.
+
+Hard cases, stored value untouched, no maker figure found (Panasonic USA's S1/S1R, G100, G9, GH5, GX9 and G95 releases carry no price, or none was archived; US figures appear only in press reports, which do not count):
+
+| Camera | Currency | Stored | Checked |
+|---|---|---|---|
+| G100 | USD | 749 | na.panasonic.com release (no price in text) |
+| S1 | USD | 2499 | na.panasonic.com and AU release (AU gives only AUD) |
+| S1R | USD | 3699 | same |
+| G95 | USD | 1199 | AU release only (AUD); no US release found |
+| G9 | USD | 1699 | no Panasonic-hosted launch release with a price found |
+| GH5 | USD | 1999 | same |
+| GX9 | USD | 999 | same |
+
+EUR, JPY, CAD, SGD for all nine: not searched beyond the above (Panasonic Japan sells at open price).
