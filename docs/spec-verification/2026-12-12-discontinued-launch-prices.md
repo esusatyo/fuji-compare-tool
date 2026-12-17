@@ -4,7 +4,7 @@ Generated 2026-12-12 for the "Maker-cited launch prices" job (batch 1: article c
 
 **Definition.** A camera is *sourced* when its USD price is written as `USD <figure>` in a `priceSource` note whose URL is on the maker's own domain (archived copies included). It is *partly* sourced when only another currency is cited that way. *Unsourced* means no maker citation names any of its prices. The same definition is enforced by `tests/data/methodology.test.js`, which keeps the figure on /methodology true.
 
-**Counts (after batch 3, Panasonic, Olympus and Leica):** 37 of 134 sourced; 24 more partly sourced; 73 unsourced. (Batch 1 left 11 of 134 sourced, 107 unsourced.)
+**Counts (after batch 3, Panasonic, Olympus and Leica):** 37 of 134 sourced; 44 more partly sourced (Leica EUR fills added 20); 53 unsourced. (Batch 1 left 11 of 134 sourced, 107 unsourced.)
 
 **Batch 1 scope notes.** Published articles name these discontinued cameras: X-T3, X-T4, X-T2 (X-T6 article), X100V, X100, X-Pro1, X-T100, X-T200 (specs-we-got-wrong article). The Canon EOS RP and R8, Nikon Z50 II and Fujifilm X-T5 are *not* marked discontinued, so batch 1 leaves them alone. Batch 1 covered every discontinued Fujifilm body (27). The 17 Fujifilm cameras still without a maker-cited USD price are those whose US launch release is no longer on a maker page: Fujifilm's US press archive (`fujifilmusa.com/press/news/display_news?newsID=…`) is only partly in the Wayback Machine and not searchable by title. Remaining for later batches: every discontinued Canon (2), Nikon (3), Panasonic (9), Sigma (4), Sony (15), Leica (37) and Olympus (37) camera, i.e. 107, none yet cited.
 
@@ -335,3 +335,13 @@ Only one body could be sourced from a Leica Camera AG page within the time-box.
 | Q2 | EUR | 4790 (new) | leica-camera.com/sites/default/files/downloads/156095/Presseinformation_Leica%20Q2.pdf (Wetzlar, 7 March 2019): "unverbindliche Preisempfehlung von 4.790 Euro" |
 
 Q2 USD 4995 stays uncited: the English press information PDF (downloads/156092) carries no price and no Leica Camera Inc. release was found; $4,995 appears only in press reports. The other 36 Leica bodies (SL2-S, Q2 Monochrom, M10-R, M10 Monochrom, SL2, V-Lux 5, M-E Typ 240, Q-P, D-Lux 7, C-Lux, M10-D, M10-P, CL, TL2, M10, TL, X-U, M-D, SL Typ 601, Q Typ 116, M Monochrom Typ 246, M Typ 262, T, X, X-E, D-Lux Typ 109, V-Lux Typ 114, M-P, X Vario, X2, M Monochrom, M-E Typ 220, M Typ 240, M9-P, X1, M8) are unsourced, every USD value untouched. Searched: Leica's press centre via web search (returns only 2022 onward SL-system pieces, kit releases and the SL2-S Reporter at EUR 5290, a variant) and web.archive.org's CDX for Leica's English press-release paths (14 snapshots in all). Leica's press PDFs live at `leica-camera.com/sites/default/files/downloads/<id>/`; older IDs are not discoverable without the press-centre index, so a later run needs to read that index in a browser.
+
+### Batch 3, Leica, second run (2026-12-17)
+
+Method that worked: Leica's English newsroom pages carry no camera prices, but each links its German twin (de-DE, `hreflang`), and the German releases state the "unverbindliche Preisempfehlung" in euros. The page list came from `leica-camera.com/sitemap.xml`; the site rate-limits ("Too many requests"), so fetch slowly. No release gives USD, GBP, AUD, CAD or JPY: the en-US twins of the same releases carry no price, and Leica Camera Inc. publishes none. Archive.org excludes `us.leica-camera.com`.
+
+EUR added (20, all T1, each cited per currency in `priceSource`, dated 2026-12-17): SL2-S 4500, Q2 Monochrom 5590, Q-P 4590, Q (Typ 116) 3990, X-U (Typ 113) 3250, D-Lux 7 1150, V-Lux 5 1190, C-Lux 970, M Monochrom (Typ 246) 7200 (Germany, May 2015), M-E (Typ 240) 3950, M-D (Typ 262) 5950, M10-R 7990, M10 Monochrom 8200, M10-D 7500, M10-P 7500, M10 6500, CL 2490, TL2 1950, TL 1650, T (Typ 701) 1500.
+
+No corrections: every stored USD is untouched and uncited.
+
+Still unsourced (no launch price on a maker page found): SL2, SL (Typ 601; the 2015 German release has no price), X (Typ 113), X-E (Typ 102), X Vario, X2, X1, D-Lux (Typ 109), V-Lux (Typ 114), M Monochrom (2012; the 2014 silver-chrome release gives 6800 for the later price, not launch), M-E (Typ 220), M9-P, M8, M-P (Typ 240), M (Typ 240; the 2014 limited-edition release gives 6200, a later price), M (Typ 262). The CL's 2490 and the TL's 1650 are from the launch releases, though the CL release says "the black version".

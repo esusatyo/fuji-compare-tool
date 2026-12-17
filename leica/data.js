@@ -202,7 +202,10 @@ const CAMERAS = {
       {url:'https://www.dpreview.com/products/leica/slrs/leica_sl2s/specifications', tier:'T2', note:'DPReview\'s spec table lists "Weight (inc. batteries)" as 931 g, matching the stored figure. Its table has no dimensions row; size is covered by the other citation(s).', date:'2026-09-25', title:'DPReview specifications: Leica SL2-S'},
       {url:'https://www.sansmirror.com/cameras/older-mirrorless-camera/leica-m-and-t-cameras/leica-sl2-s-camera-specific.html', tier:'T2', note:'Thom Hogan\'s Sans Mirror spec page lists size 146 × 107 × 83 mm and weight 931 g, matching the stored 146 × 107 × 83 mm and 931 g. It does not say whether the weight includes the battery (DPReview\'s does).', date:'2026-09-25', title:'Sans Mirror: Leica SL2-S specifications'},
     ],
-    prices:{USD:4895,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:4895,AUD:null,EUR:4500,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://leica-camera.com/de-DE/Unternehmen/Presse-Center/Pressemitteilungen/2020/Press-Release-Leica-SL2-S-Leica-Camera-AG-pr%C3%A4sentiert-ihre-vielseitigste-Kamera-f%C3%BCr-Fotografie-und-Videoproduktion', tier:'T1', title:'Leica Camera AG press release, Leica SL2-S (2020) (German)', note:'EUR 4500: launch press release, Leica Camera AG newsroom (de-DE): "Die Leica SL2-S ist ab sofort für eine unverbindliche Preisempfehlung von 4500 Euro erhältlich"', date:'2026-12-17' },
+    ],
     sensorMP:24.6, sensorType:'Full-frame BSI CMOS', processor:'Leica Maestro III',
     width:146, height:107, depth:83, weight:931, weatherSealed:true,
     lcdSize:'3.2"', lcdDots:2100, lcdType:'Fixed Touch',
@@ -275,7 +278,10 @@ const CAMERAS = {
     specSources:[
       {url:'https://leica-camera.com/sites/default/files/pm-54093-Datenblatt_CL_de.pdf', tier:'T1', note:'Leica\'s CL technical data (Nov 2017), German edition (pm-54093). The English edition at the old address (pm-54094) has returned HTTP 502 since 2026-09-26, so this is the same sheet in German, read from Leica\'s own server on 2026-12-12: 131 x 78 x 45 mm; approx. 403/353 g (with/without battery); 24.24 MP active (24.32 MP effective); 3in 1.04 MP monitor; EVF 2.36 MP at 0.74x; approx. 220 pictures (CIPA); SD (UHS-II); Maestro II; approx. 10 fps -- all match the stored values.', date:'2026-12-12', title:'Leica CL technical data (German)'},
       {url:'https://www.dpreview.com/products/leica/slrs/leica_cl/specifications', tier:'T2', note:'DPReview\'s spec table lists "Weight (inc. batteries)" as 403 g, matching the stored figure. Its table has no dimensions row, so the stored size is not independently confirmed by this source.', date:'2026-09-25', title:'DPReview specifications: Leica CL'}],
-    prices:{USD:2795,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:2795,AUD:null,EUR:2490,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://leica-camera.com/de-DE/Unternehmen/Presse-Center/Pressemitteilungen/2017/Press-Release-Neue-Kamera-Leica-CL-erweitert-das-Leica-APS-C-System', tier:'T1', title:'Leica Camera AG press release, Leica CL (2017) (German)', note:'EUR 2490: launch press release, Leica Camera AG newsroom (de-DE): "Die schwarze Ausführung der Leica CL ist ab Ende November für eine unverbindliche Preisempfehlung von 2490 Euro erhältlich"', date:'2026-12-17' },
+    ],
     sensorMP:24.2, sensorType:'APS-C CMOS', processor:'Maestro II',
     width:131, height:78, depth:45, weight:403, weatherSealed:true,
     lcdSize:'3.0"', lcdDots:1040, lcdType:'Fixed Touch',
@@ -297,7 +303,10 @@ const CAMERAS = {
     specSources:[
       {url:'https://leica-camera.com/sites/default/files/pm-54096-Datenblatt_TL2_de.pdf', tier:'T1', note:'Leica\'s TL2 technical data (Jan 2017), German edition (pm-54096), read from Leica\'s own server on 2026-12-12: 134 x 69 x 33 mm; approx. 399/355 g (with/without battery); 24.32 MP effective (the 24.24 MP active count comes from the manual, not this sheet); 3.7in 1.3 MP monitor; 32 GB internal memory; SD (UHS-II); approx. 250 pictures (CIPA); no EVF in the body (the Visoflex is a separate accessory) -- all match the stored values. This replaces Leica\'s TL2 instruction manual (July 2017, pm-73857), which has returned HTTP 502 since 2026-09-26 and which the 2026-09-26 reading of the same figures was taken from.', date:'2026-12-12', title:'Leica TL2 technical data (German)'},
       {url:'https://www.dpreview.com/products/leica/slrs/leica_tl2/specifications', tier:'T2', note:'DPReview\'s spec table lists "Weight (inc. batteries)" as 399 g, matching the stored figure. Its table has no dimensions row, so the stored size is not independently confirmed by this source.', date:'2026-09-25', title:'DPReview specifications: Leica TL2'}],
-    prices:{USD:1950,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:1950,AUD:null,EUR:1950,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://leica-camera.com/de-DE/Unternehmen/Presse-Center/Pressemitteilungen/2017/Press-Release-Leica-Camera-pr%C3%A4sentiert-die-Leica-TL2-Perfektionierte-Features-und-%C3%BCberzeugende-Performance-treffen-auf-ein-einzigartiges-Design', tier:'T1', title:'Leica Camera AG press release, Leica TL2 (2017) (German)', note:'EUR 1950: launch press release, Leica Camera AG newsroom (de-DE): "Beide Modelle sind für eine unverbindliche Preisempfehlung von je 1.950 Euro erhältlich"', date:'2026-12-17' },
+    ],
     sensorMP:24.2, sensorType:'APS-C CMOS', processor:'Maestro II',
     width:134, height:69, depth:33, weight:399, weatherSealed:false,
     lcdSize:'3.7"', lcdDots:1300, lcdType:'Fixed Touch',
@@ -319,7 +328,10 @@ const CAMERAS = {
     specSources:[
       {url:'https://leica-camera.com/sites/default/files/downloads/136098/Press%20Information_Leica%20TL.pdf', tier:'T1', note:'Leica\'s press information "Leica presents the TL-System" (Wetzlar, 8 November 2016), with its Technical Data table for the TL, read from Leica\'s own server on 2026-12-12. This replaces Leica\'s TL technical-data sheet (German, Nov 2016, pm-55643), which has returned HTTP 502 since 2026-09-26 (no archived copy exists: leica-camera.com is excluded from the Wayback Machine). It is a press document, not the data sheet itself, but carries the same table: 134 x 69 x 33 mm; approx. 384/339 g (with/without battery); APS-C CMOS 16.5/16.2 MP (total/effective); 3.7in 1.3 MP monitor; 32 GB internal memory; SD/SDHC/SDXC; approx. 5 fps; 1080p 30 fps; approx. 400 pictures (CIPA); charging over USB; Wi-Fi; face detection; no EVF in the body (the Visoflex is an optional accessory) -- all match the stored values. The stored megapixel count is 16.2 MP effective, as this document gives; an earlier 16.3 MP figure (the Nov 2016 data sheet is reported as listing it, which could not be read first-hand) was replaced on the owner\'s decision to follow this Leica press information.', date:'2026-12-12', title:'Leica TL press information and technical data'},
       {url:'https://www.dpreview.com/products/leica/slrs/leica_tl/specifications', tier:'T2', note:'DPReview\'s spec table lists "Weight (inc. batteries)" as 384 g, matching the stored figure. Its table has no dimensions row, so the stored size is not independently confirmed by this source.', date:'2026-09-25', title:'DPReview specifications: Leica TL'}],
-    prices:{USD:1695,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:1695,AUD:null,EUR:1650,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://leica-camera.com/de-DE/Unternehmen/Presse-Center/Pressemitteilungen/Press-Releases-2016/Press-Release-Leica-pr%C3%A4sentiert-das-TL-System', tier:'T1', title:'Leica Camera AG press release, Leica TL (2016) (German)', note:'EUR 1650: launch press release, Leica Camera AG newsroom (de-DE): "Alle drei Modelle sind für eine unverbindliche Preisempfehlung von je 1650 Euro erhältlich"', date:'2026-12-17' },
+    ],
     sensorMP:16.2, sensorType:'APS-C CMOS', processor:'Not disclosed',
     width:134, height:69, depth:33, weight:384, weatherSealed:false,
     lcdSize:'3.7"', lcdDots:1300, lcdType:'Fixed Touch',
@@ -342,7 +354,10 @@ const CAMERAS = {
     specSources:[
       {url:'https://gzhls.at/blob/ldb/a/8/9/2/ca6173e6b6f29965bd3b7bed545a5ecf6eeb.pdf', tier:'T2', note:'Leica Camera AG\'s own "LEICA T Technical data" sheet (as at July 2016), hosted by Geizhals because Leica\'s legacy URL for it now redirects to an HTTP 502: 134 x 69 x 33 mm; approx. 384/339 g (with/without battery); 16.3 MP effective; 3.7in 1.3 MP monitor; 16 GB internal memory; approx. 400 pictures; approx. 5 fps -- all match the stored values.', date:'2026-09-26', title:'Leica T (Typ 701) technical data (Geizhals copy)'},
       {url:'https://www.dpreview.com/products/leica/slrs/leica_t701/specifications', tier:'T2', note:'DPReview\'s spec table lists "Weight (inc. batteries)" as 384 g, matching the stored figure. Its table has no dimensions row, so the stored size is not independently confirmed by this source.', date:'2026-09-25', title:'DPReview specifications: Leica T (Typ 701)'}],
-    prices:{USD:1850,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:1850,AUD:null,EUR:1500,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://leica-camera.com/de-DE/Unternehmen/Presse-Center/Pressemitteilungen/2014/Press-Release-Leica-T-Camera-System', tier:'T1', title:'Leica Camera AG press release, Leica T (2014) (German)', note:'EUR 1500: launch press release, Leica Camera AG newsroom (de-DE): "Die unverbindliche Preisempfehlung in Deutschland beträgt 1500 Euro" (body)', date:'2026-12-17' },
+    ],
     sensorMP:16.3, sensorType:'APS-C CMOS', processor:'Not disclosed',
     width:134, height:69, depth:33, weight:384, weatherSealed:false,
     lcdSize:'3.7"', lcdDots:1300, lcdType:'Fixed Touch',
@@ -459,7 +474,10 @@ const CAMERAS = {
       {url:'https://leica-camera.com/sites/default/files/pm-13373-200827__Datenblatt_Q2_Mono_de.pdf', tier:'T1', note:'Leica\'s official technical-data PDF (order no. 19 055) confirms dimensions 130 × 80 × 91.9 mm. Its weight row reads "734/652 g (without/with battery)", which is a reversed label (a battery adds weight); 734 g is the with-battery figure, as DPReview also lists. | 2026-11-18: maxBurst 20 -> 10: Leica\'s technical data lists 10/5/3 fps only (owner approved 2026-11-18) URL updated 2026-12-12: the English PDF no longer loads (HTTP 502). Leica\'s German edition of the same datasheet (order no. 19 055) was re-read: 130 x 80 x 91,9 mm, 734 g / 652 g labelled "mit / ohne Akku" (with / without battery, the right way round), 10/5/3 frames per second.', date:'2026-12-12', title:'Leica Q2 Monochrom technical data (German edition)'},
       {url:'https://www.dpreview.com/products/leica/compacts/leica_q2m/specifications', tier:'T2', note:'DPReview\'s spec table lists "Weight (inc. batteries)" as 734 g, matching the stored figure. Its table has no dimensions row; size is covered by the other citation(s). Weight corrected from 652 g to this with-battery figure.', date:'2026-09-25', title:'DPReview specifications: Leica Q2 Monochrom'},
     ],
-    prices:{USD:5995,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:5995,AUD:null,EUR:5590,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://leica-camera.com/de-DE/Unternehmen/Presse-Center/Pressemitteilungen/2020/Press-Release-Leica-Q2-Monochrom-Die-einzige-Vollformat-Kompaktkamera-mit-echtem-Monochrom-Sensor', tier:'T1', title:'Leica Camera AG press release, Leica Q2 Monochrom (2020) (German)', note:'EUR 5590: launch press release, Leica Camera AG newsroom (de-DE): "für eine unverbindliche Preisempfehlung von 5.590 Euro erhältlich"', date:'2026-12-17' },
+    ],
     sensorMP:47.3, sensorType:'Full-frame monochrome CMOS (no color filter array, no AA filter)', processor:'Leica Maestro II',
     width:130, height:80, depth:91.9, weight:734, weatherSealed:true,
     lcdSize:'3.0"', lcdDots:1040, lcdType:'Fixed Touch',
@@ -508,7 +526,10 @@ const CAMERAS = {
     specSources:[
       {url:'https://vip-digivision.bg/storage/2021/09/Technical-Data_Q-P_lens_en.pdf', tier:'T2', note:'Leica Camera AG\'s own Q-P technical data sheet (the same file as Leica\'s pm-56095 copy, which returns HTTP 502), hosted by a Bulgarian dealer; read 2026-10-10. Confirms: approx. 130 x 80 x 93 mm; approx. 640 g with battery; 10/5/3 fps; 3.68 MP LCOS EVF; 3in TFT approx. 1,040,000 px, touch; FHD at 60/30 fps -- all match the stored values.', date:'2026-10-10', title:'Leica Q-P technical data (dealer-hosted copy)'},
       {url:'https://www.dpreview.com/products/leica/compacts/leica_q-p/specifications', tier:'T2', note:'DPReview\'s spec table lists "Weight (inc. batteries)" as 640 g, matching the stored figure. Its table has no dimensions row, so the stored size is not independently confirmed by this source. Weight corrected from 590 g to this with-battery figure.', date:'2026-09-25', title:'DPReview specifications: Leica Q-P'}],
-    prices:{USD:4995,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:4995,AUD:null,EUR:4590,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://leica-camera.com/de-DE/Unternehmen/Presse-Center/Pressemitteilungen/2018-not-urgent-translatable/Press-Release-Leica-Q-P-Neues-Kameramodell-der-Leica-Q-Reihe-setzt-im-Design-auf-Understatement', tier:'T1', title:'Leica Camera AG press release, Leica Q-P (2018) (German)', note:'EUR 4590: launch press release, Leica Camera AG newsroom (de-DE): "Die Leica Q-P ist ab sofort für eine unverbindliche Preisempfehlung von 4590 Euro erhältlich"', date:'2026-12-17' },
+    ],
     sensorMP:24.2, sensorType:'Full-frame CMOS (no AA filter)', processor:'Leica Maestro II',
     width:130, height:80, depth:93, weight:640, weatherSealed:false,
     lcdSize:'3.0"', lcdDots:1040, lcdType:'Fixed Touch',
@@ -531,7 +552,10 @@ const CAMERAS = {
     specSources:[
       {url:'https://leica-camera.com/sites/default/files/pm-29485-Datenblatt_Q--Typ-116-_e.pdf', tier:'T1', note:'Leica\'s official Q (Typ 116) technical data, read 2026-10-10 (the pm-55579 copy cited earlier still returns HTTP 502; this is another copy of the same sheet on Leica\'s server). Confirms: approx. 130 x 80 x 93 mm; approx. 640 g with battery (590 g without); 6000 x 4000 px; ISO 100-50000; 10/5/3 fps; 3.68 MP LCOS EVF; 3in TFT LCD approx. 1,040,000 px, touch; FHD 1920x1080 at 60 or 30 fps -- all match the stored values.', date:'2026-10-10', title:'Leica Q (Typ 116) technical data'},
       {url:'https://www.dpreview.com/products/leica/compacts/leica_q116/specifications', tier:'T2', note:'DPReview\'s spec table lists "Weight (inc. batteries)" as 640 g, matching the stored figure. Its table has no dimensions row, so the stored size is not independently confirmed by this source. Weight corrected from 590 g to this with-battery figure.', date:'2026-09-25', title:'DPReview specifications: Leica Q (Typ 116)'}],
-    prices:{USD:4250,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:4250,AUD:null,EUR:3990,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://leica-camera.com/de-DE/Unternehmen/Presse-Center/Pressemitteilungen/2015/Press-Release-Lichtstark%2C-schnell-und-intuitiv-LEICA-Q-%E2%80%93-Wegweisend-aus-Tradition', tier:'T1', title:'Leica Camera AG press release, Leica Q (2015) (German)', note:'EUR 3990: launch press release, Leica Camera AG newsroom (de-DE): "In Deutschland beträgt die unverbindliche Preisempfehlung 3.990 Euro"', date:'2026-12-17' },
+    ],
     sensorMP:24.2, sensorType:'Full-frame CMOS (no AA filter)', processor:'Leica Maestro II',
     width:130, height:80, depth:93, weight:640, weatherSealed:false,
     lcdSize:'3.0"', lcdDots:1040, lcdType:'Fixed Touch',
@@ -556,7 +580,10 @@ const CAMERAS = {
       {url:'https://www.dpreview.com/products/leica/compacts/leica_x-u_typ113/specifications', tier:'T2', note:'DPReview\'s spec table lists "Weight (inc. batteries)" as 635 g, matching the stored figure. Its table has no dimensions row, so the stored size is not independently confirmed by this source.', date:'2026-09-25', title:'DPReview specifications: Leica X-U (Typ 113)'},
       {url:'https://old.imaging-resource.com/PRODS/leica-x-u-typ-113/leica-x-u-typ-113DAT.HTM', tier:'T2', note:'Imaging Resource\'s X-U (Typ 113) specifications, read 2026-12-13: "Rear Display Size (inches): 3.0", "Touchscreen: No", "Articulating Screen: No", "Tilt Swivel Screen: No", "Selfie Screen: No" -- a screen that neither articulates nor tilts, so lcdType is Fixed. DPReview\'s spec table (archived copy read 2026-12-13) lists "Articulated LCD: Fully articulated" for this body, which is where the earlier stored value most likely came from; it is the odd one out against both reviews here and was not followed.', date:'2026-12-13', title:'Imaging Resource: Leica X-U (Typ 113) specifications'},
       {url:'https://amateurphotographer.com/review/leica-x-u-review-field-test/', tier:'T2', note:'Amateur Photographer\'s X-U field test (read 2026-12-13 from an archive copy), describing composing a shot: "using the X-U\'s fixed 3in, 1.04-milion-dot screen" (the stated dot count differs from the 920,000 in Leica\'s table, so that figure was not used). Agrees with Imaging Resource: the screen is fixed.', date:'2026-12-13', title:'Amateur Photographer: Leica X-U field test'}],
-    prices:{USD:2950,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:2950,AUD:null,EUR:3250,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://leica-camera.com/de-DE/Unternehmen/Presse-Center/Pressemitteilungen/Press-Releases-2016/Press-Release-Leica-X-U-%E2%80%93-Die-neue-Outdoor-Kamera-garantiert-kompromisslose-Bildqualit%C3%A4t-auch-unter-widrigsten-Bedingungen', tier:'T1', title:'Leica Camera AG press release, Leica X-U (Typ 113) (2016) (German)', note:'EUR 3250: launch press release, Leica Camera AG newsroom (de-DE): "Die Leica X-U (Typ 113) ist ab sofort für eine unverbindliche Preisempfehlung von 3250 Euro erhältlich"', date:'2026-12-17' },
+    ],
     sensorMP:16.2, sensorType:'APS-C CMOS', processor:'Not disclosed',
     width:140, height:79, depth:88, weight:635, weatherSealed:true,
     lcdSize:'3.0"', lcdDots:920, lcdType:'Fixed',
@@ -725,7 +752,10 @@ const CAMERAS = {
     specSources:[
       {url:'https://leica-camera.com/sites/default/files/pm-54105-Technische_Daten_D-Lux_Mai_2020_de.pdf', tier:'T1', note:'Leica\'s D-Lux 7 technical data (German edition, read 2026-10-10; the English pm-54104 copy still returns HTTP 502). Confirms: approx. 118 x 66 x 64 mm; approx. 403 g with card and battery; 3.0in monitor approx. 1,240,000 px; 0.38in LCD viewfinder approx. 2,760,000 px; 2/7/11 fps; 3840x2160 at 30p/24p and 1920x1080 at 60p; Bluetooth 4.2 -- all match the stored values.', date:'2026-10-10', title:'Leica D-Lux 7 technical data (German)'},
       {url:'https://www.dpreview.com/products/leica/compacts/leica_dlux7/specifications', tier:'T2', note:'DPReview\'s spec table lists "Weight (inc. batteries)" as 403 g, matching the stored figure. Its table has no dimensions row, so the stored size is not independently confirmed by this source.', date:'2026-09-25', title:'DPReview specifications: Leica D-Lux 7'}],
-    prices:{USD:1195,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:1195,AUD:null,EUR:1150,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://leica-camera.com/de-DE/Unternehmen/Presse-Center/Pressemitteilungen/2018-not-urgent-translatable/Press-Release-Leica-D-Lux-7-Kompakt-und-Leistungsstark', tier:'T1', title:'Leica Camera AG press release, Leica D-Lux 7 (2018) (German)', note:'EUR 1150: launch press release, Leica Camera AG newsroom (de-DE): "ab dem 20. November 2018 zu einer unverbindlichen Preisempfehlung von 1150,-- Euro erhältlich"', date:'2026-12-17' },
+    ],
     sensorMP:17, sensorType:'Four Thirds MOS', processor:'Not disclosed',
     width:118, height:66, depth:64, weight:403, weatherSealed:false,
     lcdSize:'3.0"', lcdDots:1240, lcdType:'Fixed Touch',
@@ -778,7 +808,10 @@ const CAMERAS = {
     specSources:[
       {url:'https://leica-camera.com/sites/default/files/pm-58963-LEICA-V-LUX-5_ZH_2020.pdf', tier:'T1', note:'Leica\'s own V-Lux 5 instruction manual (Japanese edition), read 2026-10-10 (the English pm-55668 datasheet and pm-72717 manual return HTTP 502). Gives CIPA battery life as approx. 440 shots with the monitor (approx. 290 with the viewfinder) and states the camera is not dust- or splash-proof. The stored batteryLife (360, apparently the V-Lux (Typ 114) figure) was corrected to 440 on 2026-10-10; this manual has no dimension or weight table.', date:'2026-10-10', title:'Leica V-Lux 5 instructions (Japanese edition)'},
       {url:'https://www.dpreview.com/products/leica/compacts/leica_v-lux_5/specifications', tier:'T2', note:'DPReview\'s spec table lists "Weight (inc. batteries)" as 812 g, matching the stored figure. Its table has no dimensions row, so the stored size is not independently confirmed by this source.', date:'2026-09-25', title:'DPReview specifications: Leica V-Lux 5'}],
-    prices:{USD:1550,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:1550,AUD:null,EUR:1190,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://leica-camera.com/de-DE/Unternehmen/Presse-Center/Pressemitteilungen/2019-not-urgent-translatable/Press-Release-Leica-V-Lux-5-So-vielf%C3%A4ltig-wie-das-Leben-selbst', tier:'T1', title:'Leica Camera AG press release, Leica V-Lux 5 (2019) (German)', note:'EUR 1190: launch press release, Leica Camera AG newsroom (de-DE): "Die Leica V-Lux 5 ist ab sofort zu einer unverbindlichen Preisempfehlung von 1190 Euro erhältlich"', date:'2026-12-17' },
+    ],
     sensorMP:20.1, sensorType:'1-inch BSI CMOS', processor:'Not disclosed',
     width:137, height:97, depth:132, weight:812, weatherSealed:false,
     lcdSize:'3.0"', lcdDots:1240, lcdType:'Fully Articulated Touch',
@@ -823,7 +856,10 @@ const CAMERAS = {
     specSources:[
       {url:'https://cdn.prod.website-files.com/5fb95d4920af3db493304f70/615afd0be72721527ae33808_Datenblatt_C-Lux.pdf', tier:'T2', note:'Leica Camera AG\'s own C-Lux technical data sheet (German), hosted by a dealer because Leica\'s pm-55515 copy returns HTTP 502; read 2026-10-10. Confirms: approx. 113 x 67 x 46 mm; approx. 340 g; 3.0in monitor approx. 1,240,000 px, touch; 0.21in LCD viewfinder approx. 2,330,000 px; 2/7/10 fps; 3840x2160 at 30p/24p; Bluetooth 4.2 -- all match the stored values.', date:'2026-10-10', title:'Leica C-Lux technical data (German, dealer-hosted copy)'},
       {url:'https://www.dpreview.com/products/leica/compacts/leica_c-lux_2018/specifications', tier:'T2', note:'DPReview\'s spec table lists "Weight (inc. batteries)" as 340 g, matching the stored figure. Its table has no dimensions row, so the stored size is not independently confirmed by this source.', date:'2026-09-25', title:'DPReview specifications: Leica C-Lux'}],
-    prices:{USD:1050,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:1050,AUD:null,EUR:970,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://leica-camera.com/de-DE/Unternehmen/Presse-Center/Pressemitteilungen/2018/Press-Release-Leica-C-Lux-Vielseitige-Kompaktkamera-mit-15-fach-optischem-Zoom%2C-praktischem-Touchscreen-und-herausragendem-Design', tier:'T1', title:'Leica Camera AG press release, Leica C-Lux (2018) (German)', note:'EUR 970: launch press release, Leica Camera AG newsroom (de-DE): "ab Mitte Juli 2018 für eine unverbindliche Preisempfehlung von 970 Euro"', date:'2026-12-17' },
+    ],
     sensorMP:20.1, sensorType:'1-inch MOS', processor:'Not disclosed',
     width:113, height:67, depth:46, weight:340, weatherSealed:false,
     lcdSize:'3.0"', lcdDots:1240, lcdType:'Fixed Touch',
@@ -940,7 +976,10 @@ const CAMERAS = {
     specSources:[
       {url:'https://www.lensrentals.com/product-assets/9b9a861b-2d12-41f1-aa64-63634a3cdd99/Instruction_LeicaMonochromTyp246_DE-EN.pdf', tier:'T2', note:'Leica\'s own M Monochrom (Typ 246) instruction manual (German/English), hosted by Lensrentals because Leica\'s pm-55551 datasheet returns HTTP 502; read 2026-10-10. Technical data: approx. 138.6 x 42 x 80 mm; approx. 680 g with battery; approx. 3 pictures/s; 3in TFT LCD with 921,600 pixels; video 720p/1080p. Width (139) and lcdDots (921,000) were corrected to these figures on 2026-10-10.', date:'2026-10-10', title:'Leica M Monochrom (Typ 246) instructions (Lensrentals-hosted copy)'},
       {url:'https://www.dpreview.com/products/leica/slrs/leica_m_monochrom_typ246/specifications', tier:'T2', note:'DPReview\'s spec table lists "Weight (inc. batteries)" as 680 g, matching the stored figure. Its table has no dimensions row, so the stored size is not independently confirmed by this source.', date:'2026-09-25', title:'DPReview specifications: Leica M Monochrom (Typ 246)'}],
-    prices:{USD:7450,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:7450,AUD:null,EUR:7200,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://leica-camera.com/de-DE/Unternehmen/Presse-Center/Pressemitteilungen/2015/Press-Release-Neu-LEICA-M-MONOCHROM-Maximale-Bildqualit%C3%A4t-in-Schwarzwei%C3%9F', tier:'T1', title:'Leica Camera AG press release, Leica M Monochrom (Typ 246) (2015) (German)', note:'EUR 7200: launch press release, Leica Camera AG newsroom (de-DE): "ab Mai 2015 in Deutschland zum Preis von 7.200 Euro (Unverbindliche Preisempfehlung)"', date:'2026-12-17' },
+    ],
     sensorMP:24, sensorType:'Full-frame CMOS, monochrome (no color filter array)', processor:'Leica Maestro',
     width:138.6, height:80, depth:42, weight:680, weatherSealed:false,
     lcdSize:'3.0"', lcdDots:922, lcdType:'Fixed',
@@ -961,7 +1000,10 @@ const CAMERAS = {
     // is the earlier 2012 Typ 220. See KNOWN_IMAGE_GAPS.
     imageUrl:null,
     asin:null,
-    prices:{USD:3999,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:3999,AUD:null,EUR:3950,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://leica-camera.com/de-DE/Unternehmen/Presse-Center/Pressemitteilungen/2019-not-urgent-translatable/Press-Release-Leica-M-E-Einstieg-in-das-M-System', tier:'T1', title:'Leica Camera AG press release, Leica M-E (2019) (German)', note:'EUR 3950: launch press release, Leica Camera AG newsroom (de-DE): "ab dem 25. Juli 2019 zu einer unverbindlichen Preisempfehlung von 3.950 Euro erhältlich"', date:'2026-12-17' },
+    ],
     sensorMP:24, sensorType:'Full-frame CMOS', processor:'Leica Maestro',
     width:138.6, height:80, depth:42, weight:680, weatherSealed:true,
     lcdSize:'3.0"', lcdDots:921, lcdType:'Fixed',
@@ -993,7 +1035,10 @@ const CAMERAS = {
     specSources:[
       {url:'https://leica-camera.com/sites/default/files/pm-28659-Leica-M-D_KO-EN.pdf', tier:'T1', note:'The technical data section of Leica\'s own M-D (Typ 262) instruction manual (Korean/English edition), read 2026-10-10 (the pm-55569 datasheet still returns HTTP 502). Confirms approx. 138.6 x 42 x 80 mm, and gives approx. 720 g with battery; the stored weight (680) was corrected to that on 2026-10-10.', date:'2026-10-10', title:'Leica M-D (Typ 262) instructions (Korean/English)'},
       {url:'https://en.wikipedia.org/wiki/Leica_M-D_(Typ_262)', tier:'T4', note:'Wikipedia\'s spec box lists dimensions 138.6 × 42 × 80 mm (width × depth × height) and weight 680 g with battery (the size matches the stored 138.6 × 80 × 42 mm; Leica\'s own M-D manual gives approx. 720 g, which the stored weight follows since 2026-10-10); it cites Leica\'s own April 2016 technical-data sheet. This is the only source for this body.', date:'2026-09-25', title:'Wikipedia: Leica M-D (Typ 262)'}],
-    prices:{USD:5995,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:5995,AUD:null,EUR:5950,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://leica-camera.com/de-DE/Unternehmen/Presse-Center/Pressemitteilungen/Press-Releases-2016/Press-Release-LEICA-M-D-%E2%80%93-Die-neue-digitale-Leica-Messsucherkamera-ohne-Display', tier:'T1', title:'Leica Camera AG press release, Leica M-D (2016) (German)', note:'EUR 5950: launch press release, Leica Camera AG newsroom (de-DE): "Die Leica M-D ist ab sofort für eine unverbindliche Preisempfehlung von 5950 Euro erhältlich"', date:'2026-12-17' },
+    ],
     sensorMP:24, sensorType:'Full-frame CMOS', processor:'Leica Maestro',
     width:138.6, height:80, depth:42, weight:720, weatherSealed:false,
     lcdSize:'None', lcdDots:null, lcdType:'None',
@@ -1091,7 +1136,10 @@ const CAMERAS = {
     specSources:[
       {url:'https://leica-camera.com/sites/default/files/pm-54084-200721_Leica_M10-R_technData_de.pdf', tier:'T1', note:'Leica\'s official M10-R technical data (German edition, read 2026-10-10; the English pm-54085 copy still returns HTTP 502). Confirms: 7864 x 5200 px (40.89 MP); ISO 100-50000; 0.73x rangefinder magnification; 3in TFT LCD with 1,036,800 px; approx. 660 g with battery -- all matching. It also gives burst as approx. 4.5 fps and size as approx. 139 x 38.5 x 80 mm (W x D x H); the stored maxBurst (5, inferred from the M10 family) and depth (39) were corrected to these on 2026-10-10.', date:'2026-10-10', title:'Leica M10-R technical data (German)'},
       {url:'https://www.dpreview.com/products/leica/slrs/leica_m10-r/specifications', tier:'T2', note:'DPReview\'s spec table lists "Weight (inc. batteries)" as 660 g, matching the stored figure. Its table has no dimensions row, so the stored size is not independently confirmed by this source.', date:'2026-09-25', title:'DPReview specifications: Leica M10-R'}],
-    prices:{USD:8295,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:8295,AUD:null,EUR:7990,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://leica-camera.com/de-DE/Unternehmen/Presse-Center/Pressemitteilungen/2020/Press-Release-Die-neue-LEICA-M10-R-Leica-Camera-AG-pr%C3%A4sentiert-die-40-Megapixel-Variante-ihrer-legend%C3%A4ren-Messsucherkamera', tier:'T1', title:'Leica Camera AG press release, Leica M10-R (2020) (German)', note:'EUR 7990: launch press release, Leica Camera AG newsroom (de-DE): "für eine unverbindliche Preisempfehlung von 7.990,- Euro inklusive Mehrwertsteuer erhältlich"', date:'2026-12-17' },
+    ],
     sensorMP:40.9, sensorType:'Full-frame CMOS', processor:'Leica Maestro II',
     width:139, height:80, depth:38.5, weight:660,
     // DPReview's own spec table claims a fully-articulated touchscreen and
@@ -1123,7 +1171,10 @@ const CAMERAS = {
     specSources:[
       {url:'https://leica-camera.com/sites/default/files/pm-29158-ID_M10-Monochrom_Quick-Start-Guide.pdf', tier:'T1', note:'The technical data page of Leica\'s own M10 Monochrom quick start guide (Indonesian edition), read 2026-10-10 (the English pm-55423 datasheet and pm-59164 guide return HTTP 502). Confirms 139 x 38.5 x 80 mm and a 3in TFT LCD with approx. 1,036,800 dots, and gives approx. 675 g with battery; the stored weight (660) was corrected to that on 2026-10-10.', date:'2026-10-10', title:'Leica M10 Monochrom quick start guide (Indonesian, technical data)'},
     ],
-    prices:{USD:8295,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:8295,AUD:null,EUR:8200,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://leica-camera.com/de-DE/Unternehmen/Presse-Center/Pressemitteilungen/2020/Press-Release-Leica-M10-Monochrom-Schwarzwei%C3%9F-Fotografie-auf-neuem-Qualit%C3%A4tsniveau', tier:'T1', title:'Leica Camera AG press release, Leica M10 Monochrom (2020) (German)', note:'EUR 8200: launch press release, Leica Camera AG newsroom (de-DE): "ab sofort für eine unverbindliche Preisempfehlung von 8200 Euro erhältlich" (the release text names it "Leica M Monochrom", within the M10 Monochrom announcement)', date:'2026-12-17' },
+    ],
     sensorMP:40.9, sensorType:'Full-frame CMOS, monochrome (no color filter array)', processor:'Leica Maestro II',
     width:139, height:80, depth:38.5, weight:675, weatherSealed:false,
     lcdSize:'3.0"', lcdDots:1037, lcdType:'Touchscreen TFT LCD',
@@ -1148,7 +1199,10 @@ const CAMERAS = {
     specSources:[
       {url:'https://leica-camera.com/sites/default/files/pm-36347-Leica-M10-D_Quickstart-Guide_en.pdf', tier:'T1', note:'The technical data page of Leica\'s own M10-D quick start guide, read 2026-10-10 (the pm-73999 manual returns HTTP 502). Confirms approx. 660 g with battery, and gives approx. 139 x 37.9 x 80 mm; the stored depth (38) was corrected to 37.9 on 2026-10-10.', date:'2026-10-10', title:'Leica M10-D quick start guide (technical data)'},
       {url:'https://www.dpreview.com/products/leica/slrs/leica_m10_d/specifications', tier:'T2', note:'DPReview\'s spec table lists "Weight (inc. batteries)" as 660 g, matching the stored figure. Its table has no dimensions row, so the stored size is not independently confirmed by this source.', date:'2026-09-25', title:'DPReview specifications: Leica M10-D'}],
-    prices:{USD:7995,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:7995,AUD:null,EUR:7500,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://leica-camera.com/de-DE/Unternehmen/Presse-Center/Pressemitteilungen/2018-not-urgent-translatable/Press-Release-Leica-M10-D-Digitales-Herz%2C-analoge-Seele', tier:'T1', title:'Leica Camera AG press release, Leica M10-D (2018) (German)', note:'EUR 7500: launch press release, Leica Camera AG newsroom (de-DE): "ab dem 24. Oktober 2018 zu einer unverbindlichen Preisempfehlung von € 7.500,-- erhältlich"', date:'2026-12-17' },
+    ],
     sensorMP:24, sensorType:'Full-frame CMOS', processor:'Leica Maestro II',
     width:139, height:80, depth:37.9, weight:660, weatherSealed:false,
     lcdSize:'None', lcdDots:null, lcdType:'None',
@@ -1173,7 +1227,10 @@ const CAMERAS = {
       {url:'https://www.dpreview.com/products/leica/slrs/leica_m10_p/specifications', tier:'T2', note:'DPReview\'s spec table lists "Weight (inc. batteries)" as 660 g. Leica\'s own M10-P manual gives approx. 675 g, which the stored weight follows since 2026-10-10. Its table has no dimensions row; size is covered by the other citation(s).', date:'2026-09-25', title:'DPReview specifications: Leica M10-P'},
       {url:'https://en.wikipedia.org/wiki/Leica_M10', tier:'T4', note:'Wikipedia lists the M10-P at 139 × 80 × 39 mm and 660 g including battery. Leica\'s own M10-P manual gives 139 x 38.5 x 80 mm and approx. 675 g, which the stored values follow since 2026-10-10.', date:'2026-09-25', title:'Wikipedia: Leica M10 (covers the M10-P)'},
     ],
-    prices:{USD:7995,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:7995,AUD:null,EUR:7500,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://leica-camera.com/de-DE/Unternehmen/Presse-Center/Pressemitteilungen/2018-not-urgent-translatable/Press-Release-Leica-M10-P-Understatement-auf-neuem-Niveau', tier:'T1', title:'Leica Camera AG press release, Leica M10-P (2018) (German)', note:'EUR 7500: launch press release, Leica Camera AG newsroom (de-DE): "Die unverbindliche Preisempfehlung für beide Modelle beträgt je 7500 Euro"', date:'2026-12-17' },
+    ],
     sensorMP:24, sensorType:'Full-frame CMOS', processor:'Leica Maestro II',
     width:139, height:80, depth:38.5, weight:675, weatherSealed:false,
     lcdSize:'3.0"', lcdDots:1037, lcdType:'Touchscreen TFT LCD (sapphire cover glass)',
@@ -1197,7 +1254,10 @@ const CAMERAS = {
       {url:'https://leica-camera.com/sites/default/files/pm-53674-Technical_Data_M10.pdf', tier:'T1', note:'Leica\'s official technical-data PDF (order no. 20 000) confirms weight 660 g with battery and dimensions 139 × 38.5 × 80 mm (listed as width × depth × height; stored as 139 × 80 × 38.5 mm). Depth corrected from 39 mm to Leica\'s 38.5 mm.', date:'2026-09-25', title:'Leica M10 technical data'},
       {url:'https://www.dpreview.com/products/leica/slrs/leica_m10/specifications', tier:'T2', note:'DPReview\'s spec table lists "Weight (inc. batteries)" as 660 g, matching the stored figure. Its table has no dimensions row; size is covered by the other citation(s).', date:'2026-09-25', title:'DPReview specifications: Leica M10'},
     ],
-    prices:{USD:6495,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:6495,AUD:null,EUR:6500,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceSource: [
+      { url:'https://leica-camera.com/de-DE/Unternehmen/Presse-Center/Pressemitteilungen/2017/Press-Release-Die-neue-Leica-M10-%C3%BCberzeugt-durch-kompaktere-Ma%C3%9Fe%2C-verbesserte-Performance-und-noch-intuitivere-Bedienung', tier:'T1', title:'Leica Camera AG press release, Leica M10 (2017) (German)', note:'EUR 6500: launch press release, Leica Camera AG newsroom (de-DE): "Leica M10 Kamera, Unverbindliche Preisempfehlung: 6.500 €, Verfügbar ab 19. Januar 2017"', date:'2026-12-17' },
+    ],
     sensorMP:24, sensorType:'Full-frame CMOS', processor:'Leica Maestro II',
     width:139, height:80, depth:38.5, weight:660, weatherSealed:false,
     lcdSize:'3.0"', lcdDots:1037, lcdType:'Fixed',
