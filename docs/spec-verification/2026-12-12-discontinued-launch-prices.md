@@ -4,7 +4,7 @@ Generated 2026-12-12 for the "Maker-cited launch prices" job (batch 1: article c
 
 **Definition.** A camera is *sourced* when its USD price is written as `USD <figure>` in a `priceSource` note whose URL is on the maker's own domain (archived copies included). It is *partly* sourced when only another currency is cited that way. *Unsourced* means no maker citation names any of its prices. The same definition is enforced by `tests/data/methodology.test.js`, which keeps the figure on /methodology true.
 
-**Counts (after batch 3, Panasonic):** 32 of 134 sourced; 21 more partly sourced; 81 unsourced. (Batch 1 left 11 of 134 sourced, 107 unsourced.)
+**Counts (after batch 3, Panasonic and Olympus):** 37 of 134 sourced; 23 more partly sourced; 74 unsourced. (Batch 1 left 11 of 134 sourced, 107 unsourced.)
 
 **Batch 1 scope notes.** Published articles name these discontinued cameras: X-T3, X-T4, X-T2 (X-T6 article), X100V, X100, X-Pro1, X-T100, X-T200 (specs-we-got-wrong article). The Canon EOS RP and R8, Nikon Z50 II and Fujifilm X-T5 are *not* marked discontinued, so batch 1 leaves them alone. Batch 1 covered every discontinued Fujifilm body (27). The 17 Fujifilm cameras still without a maker-cited USD price are those whose US launch release is no longer on a maker page: Fujifilm's US press archive (`fujifilmusa.com/press/news/display_news?newsID=…`) is only partly in the Wayback Machine and not searchable by title. Remaining for later batches: every discontinued Canon (2), Nikon (3), Panasonic (9), Sigma (4), Sony (15), Leica (37) and Olympus (37) camera, i.e. 107, none yet cited.
 
@@ -300,3 +300,28 @@ Hard cases, stored value untouched, no maker figure found (Panasonic USA's S1/S1
 | GX9 | USD | 999 | same |
 
 EUR, JPY, CAD, SGD for all nine: not searched beyond the above (Panasonic Japan sells at open price).
+
+### Batch 3, Olympus (2026-12-17)
+
+Maker pages only: Olympus America press releases (`olympusamerica.com/press-release/...`, read live or via web.archive.org), the OM Digital Solutions Americas OM-1 press-release PDF on `learnandsupport.getolympus.com`, and Olympus UK and Germany news releases. `olympusamerica` and `getolympus` were added to `MAKER_HOST` in `tests/helpers/schema.js`. Cents/pence dropped as before. Count after this pass: 37 of 134 sourced.
+
+| Camera | Currency | Stored | Source |
+|---|---|---|---|
+| E-M1X | USD | 2999 | Olympus America 2019-01-24: "$2,999.99 (U.S.)" |
+| E-M1X | CAD | 3899 (new) | same release: "$3,899.99 (CAD)" |
+| TG-6 | USD | 449 | Olympus America 2019-05-22: "$449.99 USD" |
+| TG-6 | CAD | 579 (new) | same: "$579.99 CAD" |
+| E-M10 IV | USD | 699 | Olympus America 2020-08-04: "$699.99 (U.S.)" |
+| E-M10 IV | CAD | 999 (new) | same: "$999.99 (CAD)" |
+| E-M1 III | USD | 1799 | Olympus America 2020-02-12: "$1,799.99 USD" body only |
+| E-M1 III | CAD | 2399 (new) | same: "$2,399.99 CAD" |
+| OM-1 | USD | 2199 | OM Digital Americas PDF (Feb 2022): "$2,199.99 USD" body only |
+| OM-1 | CAD | 2799 (new) | same: "$2,799.99 CAD" |
+| E-M5 III | GBP | 1099 (new) | Olympus UK 2019-10-17: "RRP of £1099.99" body only |
+| E-M5 III | EUR | 1199 (new) | Olympus Germany 2019-10-17: "1.199,00 EUR" body only |
+| E-PL10 | GBP | 549 (new) | Olympus UK 2019-11-20: Olympus online shop "£549.99" body |
+| E-PL10 | EUR | 599 (new) | Olympus Germany 2019-11-20: "599 EUR" body |
+
+No corrections: every stored USD that is now cited matches.
+
+Hard cases, stored value untouched, no maker source found (Olympus America archives only the E-M1X, TG-6, E-M10 IV, E-M1 III and E-M1 Mark II Silver releases; the Silver release's $1,699.99 is the 2019 re-release price, not the 2016 launch, so the E-M1 II's stored $1999 is left uncited): USD for E-M1 II 1999, OM-5 1199 (the OM-5 PDF was not found; the Mark II one is a different camera), E-M5 III 1199, E-PL10 599, E-P7 799 (flagged grey-market estimate, never sold in North America), E-M1 III ASTRO and 24 older bodies (E-M5, E-M5 II, E-M10, E-M10 II, E-M10 III, PEN-F, E-P1 to E-P5, E-PL1 to E-PL9, E-PM1, E-PM2, TG-1 to TG-5). Olympus Japan sells at open price. AUD, CAD (other than above), JPY, SGD not searched.

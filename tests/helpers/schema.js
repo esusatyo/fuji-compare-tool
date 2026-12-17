@@ -260,7 +260,7 @@ function checkMount(obj, mountIds) {
 // Domains a launch price may be cited from: the makers' own. An archived copy is
 // judged by the page it holds. A new maker or domain is added here on purpose
 // (sony.mediaroom.com is Sony Electronics' own US newsroom, where its launch releases live).
-const MAKER_HOST = /(^|\.)(fujifilm|fujifilmusa|fujifilm-x|fujifilm-houseofphotography|canon|nikon|nikonusa|nikon-image|sony|panasonic|lumix|leica-camera|sigma-global|sigmaphoto|om-system|olympus|olympus-global|olympus-imaging)(\.(co|com))?\.[a-z]{2,3}$|\.canon$|^sony\.mediaroom\.com$/;
+const MAKER_HOST = /(^|\.)(fujifilm|fujifilmusa|fujifilm-x|fujifilm-houseofphotography|canon|nikon|nikonusa|nikon-image|sony|panasonic|lumix|leica-camera|sigma-global|sigmaphoto|om-system|olympus|olympus-global|olympus-imaging|olympusamerica|getolympus)(\.(co|com))?\.[a-z]{2,3}$|\.canon$|^sony\.mediaroom\.com$/;
 
 function isMakerUrl(url) {
   const archived = /^https:\/\/web\.archive\.org\/web\/\d+[a-z_]*\/(https?:\/\/.+)$/.exec(url || '');
