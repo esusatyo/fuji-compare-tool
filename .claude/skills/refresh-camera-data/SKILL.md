@@ -81,7 +81,7 @@ skill touches:
 }
 ```
 
-Pricing convention (owner rule 2026-10-24; see also `scripts/compute-prices.js` and the
+Pricing convention (owner rule 2026-10-24, tightened 2026-12-12; see also the
 [`check-prices-and-buy-links`](../check-prices-and-buy-links/SKILL.md) skill):
 **read as many reputable sources as practical, cite every one, and store the sensible
 price they agree on.** The stored figure is the regular list price (RRP/MSRP) a buyer
@@ -138,16 +138,14 @@ $X,499.99-vs-$X,498 convention (Sony press releases quote `$4,499.99` where the 
 is `$4,498`) are not findings. Pick the retail figure, apply it, mention it at most.
 
 **Regional prices.** Store a non-USD price only when a local price is confirmed from the
-local official store or a reputable local retailer, and cite it. **New lenses with no
-confirmed local price leave that currency `null` with `priceIncomplete: true`** — no
-ratio estimate (owner 2026-10-24); the site then shows the price tagged as USD. Current
-cameras still need all seven currencies (schema): fill the gaps with
-`node scripts/compute-prices.js <brand> cameras`, anchored on confirmed figures in
-`scripts/price-overrides/<brand>.json`. When a USD price changes, recompute only the
-regional figures that were ratio-derived from it
-(`node scripts/compute-prices.js <brand> lenses --recompute --ids=…`) and leave confirmed
-local figures alone. `compute-prices.js` rounds GBP to -1 for USD below about $56 — check
-cheap items by hand.
+local official store or a reputable local retailer, and **cite it in `priceSource` with
+the currency code and the figure in the note** (`GBP 1699: …`; `tests/data/prices-sourced.test.js`
+fails on a regional price no citation names). **A currency with no confirmed local price
+stays `null`, on cameras and lenses alike, and the item carries `priceIncomplete: true`**
+— no ratio estimate, no conversion from USD (owner 2026-12-12; `scripts/compute-prices.js`
+was removed); the site then shows "No A$ price published" with the US price underneath. When a USD price changes, a
+confirmed regional price stays as it is until its own source changes; never recompute
+one from the new USD.
 
 Buy links are **generated per-currency** by the engine (`amazonBuyUrl`) — there are no
 `buyUrl` fields to maintain; don't reintroduce them.
@@ -243,8 +241,8 @@ Use **WebSearch** and **WebFetch**. Work brand by brand. For each brand:
 - **Price changes** — for existing models still on sale (`discontinued:false`), check
   the current price against several sources per the pricing convention above (the
   official store plus major dealers), cite each one, and flag any USD delta. For non-USD
-  currencies in scope, update only where a confirmed local price exists; otherwise note
-  that it stays ratio-derived (or `null`).
+  currencies in scope, update only where a confirmed local price exists; otherwise the
+  currency stays `null`.
 
   **If one current item's price looks stale, check whether the whole brand moved.**
   Manufacturers often push a blanket USD increase across most of a lineup in a single
@@ -274,9 +272,8 @@ Use **WebSearch** and **WebFetch**. Work brand by brand. For each brand:
   own US store. When doing a price pass, spot-check whether the manufacturer's own
   product page for a `discontinued:true` model near the current tier still resolves
   with an active price — if it does, flip `discontinued` to `false` and backfill full
-  currency pricing (unlike lenses, cameras require all 7 currencies once current — no
-  `priceIncomplete` exemption; `scripts/compute-prices.js` fill mode plus a
-  `price-overrides/<brand>.json` entry for any confirmed regional figure covers this).
+  currency pricing from the maker's regional stores, each cited; a currency with no
+  published local price stays `null` and the camera carries `priceIncomplete: true`).
 - **URL changes** — verify `productUrl` still resolves to the right page. Note dead
   links and redirects. Don't churn `imageUrl` unless the current one is broken.
   (Buy links are generated from `asin` — missing/wrong ASINs are the
@@ -342,12 +339,12 @@ Produce a per-brand review grouped into three sections. Keep it scannable:
 
 ### New releases (N)
 - X-T6 (2026) — $1799 USD — https://fujifilm-x.com/...  [proposed slug: x-t6]
-  prices: USD 1799 / AUD … / EUR … (others ratio-derived)
+  prices: USD 1799 / AUD … / EUR … (others null until a local price is cited)
   mount: x   ← every new camera and lens records its mount id
 
 ### Price changes (N)
 - X100VI  USD 1599 → 1699   src: https://...
-- (AUD/EUR/… unchanged — ratio-derived)
+- (AUD/EUR/… unchanged)
 
 ### URL changes (N)
 - X-T5 productUrl 404s → https://...(new)   src: …
@@ -403,21 +400,7 @@ the user opts in). Then edit the relevant `<slug>/data.js`:
   `CAMERA_ORDER`, `DROPDOWN_GROUPS`, `LENS_ORDER`); grep the file for the slug pattern of
   a sibling to find every array it must be added to.
 
-For non-USD prices, `scripts/compute-prices.js` has two modes:
-- **Fill mode** (default) — for a brand-new **camera** where only USD is known, derives
-  every non-USD currency from scratch via regional ratios (current cameras need all
-  seven). Don't run it for new lenses: a lens with no confirmed local price stays
-  USD-only (`null` + `priceIncomplete: true`, owner 2026-10-24).
-- **Recompute mode** (`--recompute`, optionally `--ids=slug1,slug2` to target specific
-  entries) — for an EXISTING entry whose USD you just refreshed, re-derives every
-  currency field that's already a number, leaving nulls as nulls (so a
-  `priceIncomplete` lens that only has AUD/CAD populated gets just those two
-  refreshed, and a USD-only third-party entry is untouched beyond USD). Check first
-  that those figures really were ratio-derived; confirmed local prices must not be
-  recomputed. Settle the new USD figure per "How many sources" above first; the
-  script's job is just the arithmetic, not sourcing.
-
-Note which figures are derived vs confirmed either way.
+Non-USD prices are never computed. Fill a currency only from a cited maker or shop price; otherwise leave it `null` and set `priceIncomplete: true` (owner 2026-12-12).
 
 ### 6. Verify
 After edits, regenerate the SEO artifacts, then run the tests so a malformed entry is caught:
