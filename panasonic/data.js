@@ -554,7 +554,7 @@ const CAMERAS = {
     imageUrl:'https://shop.panasonic.com/cdn/shop/files/G97_MKIT_front_K.jpg',
     imageSource: { url:'https://shop.panasonic.com/products/lumix-g97-micro-four-thirds-mirrorless-camera-dc-g97mk', tier:'T1', note:'official Panasonic US shop product gallery, front view with kit lens, LUMIX G97 badge legible', date:'2026-08-17' },
     asin:'B0DQ9DFXLQ',
-    prices:{USD:849,AUD:1499,EUR:899,GBP:649,JPY:null,CAD:1299,SGD:null},
+    prices:{USD:849,AUD:1499,EUR:899,GBP:649,JPY:99000,CAD:1299,SGD:null},
     priceIncomplete:true,
     priceSource: [
       { url:'https://www.panasonic.com/au/consumer/lumix-cameras-video-cameras/lumix-cameras/lumix-g-cameras/dc-g97mgn.html', tier:'T1', title:'Panasonic Australia product page', note:'AUD 1499: DC-G97MGN kit, "Price (RRP)" 1499.00, no sale price shown (read 2026-12-13)', date:'2026-12-13' },
@@ -562,6 +562,7 @@ const CAMERAS = {
       { url:'https://www.panasonic.com/ca/consumer/cameras-camcorders/mirrorless-cameras/micro-four-thirds.html', tier:'T1', title:'Panasonic Canada', note:'CAD 1299: DC-G97M kit (Micro Four Thirds listing), "Price †" 1299.99, the suggested retail price for all provinces except Quebec (read 2026-12-13)', date:'2026-12-13' },
       { url:'https://shop.panasonic.com/products/lumix-g97-micro-four-thirds-mirrorless-camera-dc-g97mk', tier:'T1', title:'Panasonic US shop listing', note:'USD 849 confirmed: Panasonic US shop lists 849.99 (selling 547.99 on promotion; regular price used)', date:'2026-11-22' },
       { url:'https://www.parkcameras.com/shop/panasonic-lumix-g97-mirrorless-camera-body-black_p016247e', tier:'T3', title:'Park Cameras (UK)', note:'GBP 649: Park Cameras listing for the G97 body (black), shows one price of £649 with no was-price or sale marking; body only; in stock; read 2026-12-16', date:'2026-12-16' },
+      { url:'https://www.fujiya-camera.co.jp/shop/g/gC4549980888285/', tier:'T3', title:'Fujiya Camera (Japan)', note:'JPY 99000: Fujiya Camera listing for LUMIX G99II body (DC-G99M2, Japan model for G97), ￥99,000 (tax included), no was-price or sale marking, in stock; corroborated by Camera no Kitamura at 99,000円; read 2026-12-19', date:'2026-12-19' },
     ],
     specSources: [{ url:'https://panasonic.jp/dc/products/DC-G99D/spec.html', tier:'T1', title:'Panasonic Japan official specifications (DC-G99D)', note:'verify-specs 2026-11-15: sensor, dimensions, weight (with battery and card), monitor, viewfinder, Bluetooth re-read; burst = mechanical (incl. electronic 1st curtain, owner rule 2026-11-15) / electronic incl. SH modes', date:'2026-11-15' }],
     sensorMP:20.3, sensorType:'Micro Four Thirds CMOS', processor:'Venus Engine',
@@ -687,7 +688,7 @@ const CAMERAS = {
     imageUrl:'https://shop.panasonic.com/cdn/shop/files/lumix-2026-l10-galleryimages-2-260417.png',
     imageSource: { url:'https://shop.panasonic.com/products/lumix-l10-premium-point-shoot-digital-camera-24-75mm-zoom-lens', tier:'T1', note:'official Panasonic US shop product gallery, front view, LUMIX/Leica DC Vario-Summilux 1:1.7-2.8/10.9-34 ASPH markings legible and match the stored lens spec', date:'2026-08-17' },
     asin:'B0H1WSLJ8H',
-    prices:{USD:1599,AUD:2599,EUR:1499,GBP:1299,JPY:null,CAD:2099,SGD:null},
+    prices:{USD:1599,AUD:2599,EUR:1499,GBP:1299,JPY:209880,CAD:2099,SGD:null},
     priceIncomplete:true,
     priceSource: [
       { url:'https://www.panasonic.com/au/consumer/lumix-cameras-video-cameras/lumix-cameras/lumix-digital-cameras/dc-l10.html', tier:'T1', title:'Panasonic Australia product page', note:'AUD 2599: DC-L10 compact, "Price (RRP)" 2599.00, no sale price shown (read 2026-12-13)', date:'2026-12-13' },
@@ -695,6 +696,7 @@ const CAMERAS = {
       { url:'https://shop.panasonic.com/products/lumix-l10-premium-point-shoot-digital-camera-24-75mm-zoom-lens', tier:'T1', note:'"$1,599.99" on shop.panasonic.com (Aug 2026), confirming the stored $1,599 unchanged', date:'2026-08-23' },
       { url:'https://www.parkcameras.com/shop/panasonic-lumix-l10-compact-camera-silver_p012510s', tier:'T3', title:'Park Cameras (UK)', note:'GBP 1299: Park Cameras listing for the L10 (silver), shows one price of £1,299 with no was-price or sale marking; body only; in stock; read 2026-12-16', date:'2026-12-16' },
       { url:'https://www.thecamerastore.com/products/panasonic-lumix-l10', tier:'T3', title:'The Camera Store (Calgary)', note:'CAD 2099: The Camera Store listing for the LUMIX L10, price $2099.99 with no compare-at or sale price, .99 dropped as with the other CAD figures; in stock; read 2026-12-16', date:'2026-12-16' },
+      { url:'https://www.fujiya-camera.co.jp/shop/g/gC4550719162743/', tier:'T3', title:'Fujiya Camera (Japan)', note:'JPY 209880: Fujiya Camera listing for LUMIX L10 black (DC-L10-K), ￥209,880 (tax included), no was-price or sale marking (temporarily out of stock / orders paused); read 2026-12-19', date:'2026-12-19' },
     ],
     specSources: [{ url:'https://panasonic.jp/dc/products/DC-L10/spec.html', tier:'T1', title:'Panasonic Japan official specifications (DC-L10)', note:'verify-specs 2026-11-15: sensor, dimensions, weight (with battery and card), monitor, viewfinder, Bluetooth re-read; burst = mechanical (incl. electronic 1st curtain, owner rule 2026-11-15) / electronic incl. SH modes; battery = CIPA monitor / LVF figures (SD-card figure where the page lists CFexpress/XQD and SD separately)', date:'2026-11-15' }],
     sensorMP:20.4, sensorType:'Micro Four Thirds BSI CMOS', processor:'Venus Engine',
