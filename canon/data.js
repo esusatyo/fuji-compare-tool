@@ -271,7 +271,7 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Canon_EOS_R50_%2852694437103%29.jpg/500px-Canon_EOS_R50_%2852694437103%29.jpg',
     imageCredit:{author:"Henry Söderlund from Helsinki, Finland", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Canon_EOS_R50_(52694437103).jpg"},
     asin:'B0BTTVH7VF',
-    prices:{USD:779,AUD:null,EUR:745,GBP:749,JPY:111100,CAD:null,SGD:1029},
+    prices:{USD:779,AUD:1099,EUR:745,GBP:749,JPY:111100,CAD:null,SGD:1029},
     priceIncomplete:true,
     priceSource: [
       { url:'https://www.cpricewatch.com/price-changes/?p=08207', tier:'T4', title:'Canon USA store price (via Canon Price Watch)', note:'Canon Store regular $779.99 (its pre-sale "was" price on 2026-09-07); on sale at $729.99 at the time (fall instant rebate), not used; agrees with the B&H regular price recorded 2026-10-11. Canon Price Watch logs the Canon USA store price (usa.canon.com is geo-blocked from here)', date:'2026-10-19' },
@@ -280,6 +280,7 @@ const CAMERAS = {
       { url:'https://shop.sg.canon/products/eos-r50', tier:'T1', title:'Canon Singapore eShop', note:'SGD 1029: Canon Singapore eShop lists 1029 / 1029 (selling price 1029, compare-at 1029)', date:'2026-11-23' },
       { url:'https://www.canon.co.uk/store/canon-eos-r50-mirrorless-camera-body-black/5811C030/', tier:'T1', title:'Canon UK Store product page', note:'GBP 749: Canon UK Store list price 749.99 (page data price; no Was/Save line means no discount; .99 dropped)', date:'2026-12-13' },
       { url:'https://www.canon.de/store/canon-eos-r50-spiegelloses-kameragehaeuse-schwarz/5811C003/', tier:'T1', title:'Canon Germany Store', note:'EUR 745: Canon Germany Store lists 745 for the EOS R50 (black) body only (store price; no was-price or struck-through figure shown, the EOS/RF cashback is a separate promotion and is not deducted); read 2026-12-16', date:'2026-12-16' },
+      { url:'https://www.teds.com.au/products/canon-eos-r50-body-only', tier:'T3', title:'Ted\'s Cameras (Australia)', note:'AUD 1099: Ted\'s Cameras body-only listing (SKU 128604), A$1,099.95 with no was-price or sale marking (.95 dropped); new, in stock; read 2026-12-19', date:'2026-12-19' },
     ],
     specSources: [{ url:'https://www.canon.co.uk/cameras/eos-r50/specifications/', tier:'T1', title:'Canon UK official specifications', note:'verify-specs 2026-11-15: spec fields re-read; battery = Canon UK With LCD / With Viewfinder figures; mechanical burst includes electronic-1st-curtain rates (owner rule 2026-11-15)', date:'2026-11-15' }],
     sensorMP:24.2, sensorType:'APS-C CMOS', processor:'DIGIC X',
