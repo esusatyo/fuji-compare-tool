@@ -2872,10 +2872,10 @@ const LENSES = {
     priceSource: [
       { url:'https://ttartisan.store/products/100mm-f2-8macro', tier:'T1', title:'TTArtisan official store', note:'Canon RF / Black variant $339, no sale', date:'2026-10-19' },
       { url:'https://www.stkb.jp/shopdetail/000000002134/', tier:'T1', title:'Shoten Kobo online store (Japanese importer)', note:'JPY 69750 tax-included: Shoten Kobo (焦点工房, the Japanese importer) store price for 銘匠光学 TTArtisan 100mm f/2.8 MACRO 2X マクロレンズ; the page lists a RF-mount variant (in stock) with one price for every mount variant; no sale shown', date:'2026-12-17' },
-      { url:'https://thecamerastore.com/products/ttartisan-100mm-f2-8-ff-macro-canon-rf', tier:'T3', title:'The Camera Store (Calgary)', note:'CAD 460: The Camera Store (Calgary) regular price, no sale shown (listing: TTArtisan 100mm f2.8 FF Macro - Canon RF)', date:'2026-12-17' },
+      { url: 'https://thecamerastore.com/products/ttartisan-100mm-f2-8-ff-macro-canon-rf', tier: 'T3', title: 'The Camera Store (Calgary)', note: 'CAD 459: The Camera Store (Calgary) regular price $459.87 (.87 dropped; no sale shown) for TTArtisan 100mm f2.8 FF Macro - Canon RF; verified 2026-12-19', date: '2026-12-19' },
     ],
     asin:'B0DFPZDPC5',
-    prices:{USD:339,AUD:null,EUR:null,GBP:null,JPY:69750,CAD:460,SGD:null},
+    prices:{USD:339,AUD:null,EUR:null,GBP:null,JPY:69750,CAD:459,SGD:null},
     priceIncomplete:true,
     productUrl:'https://ttartisan.store/products/100mm-f2-8macro',
   },

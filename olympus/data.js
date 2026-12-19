@@ -3135,7 +3135,7 @@ const LENSES = {
     imageUrl:'https://laowa.com.au/wp-content/uploads/2022/12/0620MFT-01_webpage.jpg',
     imageSource: { url:'https://laowa.com.au/product/6mmmft/', tier:'T1', title:'Laowa Australia (official regional site)', note:'lens alone, front three-quarter view (file 0620MFT-01)', date:'2026-10-22' },
     asin:null,
-    prices:{USD:499,AUD:835,EUR:629,GBP:539,JPY:94050,CAD:799,SGD:719},
+    prices:{USD:499,AUD:835,EUR:629,GBP:539,JPY:94050,CAD:779,SGD:719},
     specSources: [{ url:'https://www.bhphotovideo.com/c/product/1748385-REG/x.html/specs', tier:'T3', title:'B&H - Laowa 6mm f/2 Zero-D (MFT) specs', note:'f/2-16, 13 elements in 3 groups (as published), 5 blades, 9cm, 0.18x, 58mm filter, 61 x 52mm, 187.1g, manual focus. Laowa Australia\'s page lists only the Ø58mm filter; announced 2022-12-21', date:'2026-10-22' }, { url:'https://laowa.com.au/product/6mmmft/', tier:'T1', title:'Laowa 6mm f/2 Zero-D MFT - Laowa Australia (official regional site)', note:'confirms the MFT lens and its Ø58mm filter thread; not on Laowa\'s US store at the time', date:'2026-10-22' }],
     priceSource: [
       { url:'https://www.bhphotovideo.com/c/product/1748385-REG/x.html', tier:'T3', title:'B&H Photo - Laowa 6mm f/2 Zero-D (MFT)', note:'B&H price $499, no strikethrough; not on Laowa\'s US store; non-USD not examined', date:'2026-10-22' },
@@ -3144,7 +3144,7 @@ const LENSES = {
       { url:'https://www.calumet.de/product/laowa-6mm-f2-zero-d-fuer-mft-mount', tier:'T3', title:'Calumet Germany', note:'EUR 629: manufacturer UVP printed by Calumet for LAOWA 6mm F2 Zero-D für MFT-Mount; Calumet sells at 559.81, not used', date:'2026-11-21' },
       { url:'https://www.wexphotovideo.com/laowa-6mm-f2-zero-d-lens-for-micro-four-thirds-3081610/', tier:'T3', title:'Wex Photo Video (UK)', note:'GBP 539: Wex Photo Video regular (was) price; on sale at 479, not used (laowa-6mm-f2-zero-d-lens-for-micro-four-thirds)', date:'2026-11-21' },
       { url:'https://www.cathayphoto.com.sg/cameras/lenses/laowa-6mm-f-2-zero-d-mft', tier:'T3', title:'Cathay Photo (Singapore)', note:'SGD 719: Cathay Photo price, no sale shown for "Laowa 6mm f/2 Zero-D (MFT)"', date:'2026-11-21' },
-      { url:'https://thecamerastore.com/products/laowa-6mm-f-2-zero-d-lens-micro-4-3-mount', tier:'T3', title:'The Camera Store (Calgary)', note:'CAD 799: The Camera Store regular (was) price 799.00 for "Laowa 6mm f/2 Zero-D lens Micro 4/3 mount"; current price 719 not used', date:'2026-12-17' },
+      { url: 'https://thecamerastore.com/products/laowa-6mm-f-2-zero-d-lens-micro-4-3-mount', tier: 'T3', title: 'The Camera Store (Calgary)', note: 'CAD 779: The Camera Store (Calgary) regular (was) price $779.00 (sale price $679.00 not used) for Laowa 6mm f/2 Zero-D Lens - Micro 4/3 Mount; verified 2026-12-19', date: '2026-12-19' },
     ],
     productUrl:'https://laowa.com.au/product/6mmmft/',
   },
