@@ -110,8 +110,7 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Sigma_BF_11_may_2025b.jpg/500px-Sigma_BF_11_may_2025b.jpg',
     imageCredit:{author:"昼落ち", licence:"CC0", licenceUrl:"http://creativecommons.org/publicdomain/zero/1.0/deed.en", source:"https://commons.wikimedia.org/wiki/File:Sigma_BF_11_may_2025b.jpg"},
     asin:'B0DY926Z1P',
-    prices:{USD:2199,AUD:3995,EUR:2189,GBP:1999,JPY:385000,CAD:2899,SGD:null},
-    priceIncomplete:true,
+    prices:{USD:2199,AUD:3995,EUR:2189,GBP:1999,JPY:385000,CAD:2899,SGD:2988},
     priceSource: [
       { url:'https://www.sigmaphoto.com/bf-camera', tier:'T1', title:'Sigma America store', note:'USD: body $2,199, read 2026-12-13', date:'2026-12-13' },
       { url:'https://sigmaphoto.com.au/products/c46900/sigma-bf-digital-camera---black', tier:'T1', title:'Sigma Australia (C.R. Kennedy, sole authorised distributor) store', note:'AUD: body A$3,995.00, no sale price shown (stored without cents); launch figure A$3,399 no longer current', date:'2026-12-13' },
@@ -119,6 +118,7 @@ const CAMERAS = {
       { url:'https://www.calumet.de/product/sigma-bf-schwarz', tier:'T3', title:'Calumet (Germany)', note:'EUR 2189: Calumet Germany listing of the black body, EUR 2189 with no sale or list-price difference shown; read 2026-12-16', date:'2026-12-16' },
       { url:'https://www.yodobashi.com/product/100000001009028818/', tier:'T3', title:'Yodobashi Camera (Japan)', note:'JPY 385000: Yodobashi.com listing for SIGMA BF black body, price shown ¥385,000 (tax included), no was-price or sale marking, points not deducted; body only; no maker price published (open price); read 2026-12-16', date:'2026-12-16' },
       { url:'https://www.parkcameras.com/shop/sigma-bf-camera-body-black_g012231q', tier:'T3', title:'Park Cameras (UK)', note:'GBP 1999: Park Cameras listing for the BF body (black; the silver listing shows the same price), shows one price of £1,999 with no was-price or sale marking; body only; in stock; read 2026-12-16', date:'2026-12-16' },
+      { url:'https://tkfoto.com.sg/products/sigma-bf-body-only', tier:'T3', title:'TK Foto (Singapore)', note:'SGD 2988: TK Foto Singapore listing for Sigma BF (Body Only), S$2,988.00 with no was-price or sale marking; in stock; matches Official Sigma Singapore (sigma-photo.com.sg) S$2,988; read 2026-12-19', date:'2026-12-19' },
     ],
     specSources: [{ url:'https://www.sigma-global.com/en/cameras/bf/', tier:'T1', title:'Sigma global product page (specifications)', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder, burst, video, battery re-read; electronic shutter only', date:'2026-11-15' }],
     sensorMP:24.6, sensorType:'Full-frame BSI CMOS', processor:'Not disclosed',

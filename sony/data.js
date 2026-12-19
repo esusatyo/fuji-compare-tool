@@ -894,7 +894,7 @@ const CAMERAS = {
     productUrl:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilmefx3a',
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Sony_FX3_with_Sony_FE_24mm_F1.4_GM_-_by_Henry_S%C3%B6derlund_%2851061907312%2C_cropped%29.jpg/500px-Sony_FX3_with_Sony_FE_24mm_F1.4_GM_-_by_Henry_S%C3%B6derlund_%2851061907312%2C_cropped%29.jpg',
     imageCredit:{author:"Henry Söderlund from Helsinki, Finland", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Sony_FX3_with_Sony_FE_24mm_F1.4_GM_-_by_Henry_S%C3%B6derlund_(51061907312,_cropped).jpg"}, asin:'B08WJKKD47',
-    prices:{USD:4298,AUD:null,EUR:4699,GBP:4399,JPY:693000,CAD:5599,SGD:null},
+    prices:{USD:4298,AUD:null,EUR:4699,GBP:4399,JPY:693000,CAD:5599,SGD:5959},
     priceIncomplete:true,
     priceSource: [
       { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilmefx3a', tier:'T1', title:'Sony Electronics store listing', note:'USD 4298 confirmed: Sony US store page data originalPrice 4299.99 (currently 3899.99 on promotion; regular price used)', date:'2026-11-22' },
@@ -902,6 +902,7 @@ const CAMERAS = {
       { url:'https://www.sony.ca/en/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilmefx3a', tier:'T1', title:'Sony Canada store listing', note:'CAD 5599: Sony Canada store page shows $5,599.99 struck through beside Save (current $5,199.99 on promotion); regular price stored, .99 dropped as with the other CAD figures; read 2026-12-13', date:'2026-12-13' },
       { url:'https://www.fotokoch.de/Sony-Alpha-FX3A-Cinema-Line-ILME-FX3A-Sony-FE-Mount_38984.html', tier:'T3', title:'Foto Koch (Germany)', note:'EUR 4699: Foto Koch listing for Sony Alpha FX3A Cinema Line (ILME-FX3A), Preis vor Aktion(en) 4.699,- (700€ Sofortrabatt to 3.999,- not used); body only; in stock; read 2026-12-19', date:'2026-12-19' },
       { url:'https://pur.store.sony.jp/ichigan/products/ILME-FX3A/ILME-FX3A_purchase/', tier:'T1', title:'Sony Store Japan', note:'JPY 693000: Official Sony Store Japan listing for ILME-FX3A body, 693,000円 (tax included), ships next day, My Sony 10% coupon not deducted; read 2026-12-19', date:'2026-12-19' },
+      { url:'https://www.cathayphoto.com.sg/cameras/cine-cameras/sony-ilme-fx3a-full-frame-cinema-line-camera-body-only', tier:'T3', title:'Cathay Photo Singapore', note:'SGD 5959: Cathay Photo Singapore listing for Sony ILME-FX3A body only, Regular price S$5,959.00 (sale price S$4,741.00 not used); in stock; corroborated by TK Foto at S$5,959.00; read 2026-12-19', date:'2026-12-19' },
     ],
     specSources: [{ url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilmefx3a', tier:'T1', title:'Sony USA specifications', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder, IBIS, Bluetooth re-read from the embedded spec sheet', date:'2026-11-15' }],
     sensorMP:12.1, sensorType:'Full-frame BSI CMOS', processor:'BIONZ XR',
