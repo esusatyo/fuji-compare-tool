@@ -416,10 +416,11 @@ const CAMERAS = {
     productUrl:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce9m2-b',
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Sony_Alpha_9_II_--_2024_--_8081.jpg/500px-Sony_Alpha_9_II_--_2024_--_8081.jpg',
     imageCredit:{author:"Anil Öztas", licence:"CC BY 4.0", licenceUrl:"https://creativecommons.org/licenses/by/4.0", source:"https://commons.wikimedia.org/wiki/File:Sony_Alpha_9_II_--_2024_--_8081.jpg"}, asin:'B07YP4MTJD',
-    prices:{USD:4499,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:4499,AUD:null,EUR:null,GBP:3999,JPY:null,CAD:null,SGD:null},
     priceIncomplete:true,
     priceSource: [
       { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce9m2-b', tier:'T1', title:'Sony Electronics store listing', note:'USD 4499 confirmed: Sony US store page data originalPrice 4499.99 (no promotion)', date:'2026-11-22' },
+      { url:'https://www.cameraworld.co.uk/sony-a9-ii-mirrorless-camera-body.html', tier:'T3', title:'CameraWorld (UK)', note:'GBP 3999: CameraWorld listing for Sony A9 II Mirrorless Camera Body (new, in stock, dispatched in 3-5 days), £3,999.00 with no was-price or sale marking; corroborated by Carmarthen Camera Centre at £3,999.00; read 2026-12-19', date:'2026-12-19' },
     ],
     specSources: [{ url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce9m2-b', tier:'T1', title:'Sony USA specifications', note:'verify-specs 2026-11-15: sensor, dimensions, weight, monitor, viewfinder, IBIS, Bluetooth, battery life (Viewfinder / LCD monitor, CIPA) re-read from the embedded spec sheet', date:'2026-11-15' }],
     sensorMP:24.2, sensorType:'Full-frame Stacked Exmor RS CMOS', processor:'BIONZ X',
