@@ -2072,7 +2072,7 @@ const LENSES = {
       { url: 'https://www.wexphotovideo.com/viltrox-af-9mm-f2-8-lens-for-nikon-z-3315837/', tier: 'T3', title: 'Wex Photo Video (UK)', note: 'GBP 197: Wex Photo Video (UK) regular price £197.00, no sale shown, for Viltrox AF 9mm f2.8 Lens for Nikon Z; verified 2026-12-19', date: '2026-12-19' },
       { url:'https://www.rollei.de/products/viltrox-objektiv-af-9mm-f-2-8-dx-nikon-z-mount-12080', tier:'T3', title:'Rollei Germany', note:'EUR 229: Rollei Germany regular price €229.00 for Viltrox AF 9mm f/2.8 DX (Nikon Z-Mount)', date:'2026-12-20' },
     ],
-    priceIncomplete:true, productUrl:'https://viltrox.com/products/af-9mm-f2-8-z',
+    productUrl:'https://viltrox.com/products/af-9mm-f2-8-z',
   },
 
   'viltrox-15mm-f17-air': {
@@ -2136,7 +2136,7 @@ const LENSES = {
       { url: 'https://www.wexphotovideo.com/viltrox-35mm-f1-7-af-lens-for-nikon-z-3216007/', tier: 'T3', title: 'Wex Photo Video (UK)', note: 'GBP 175: Wex Photo Video (UK) regular price £175.00, no sale shown, for Viltrox 35mm f1.7 AF Lens for Nikon Z; verified 2026-12-19', date: '2026-12-19' },
       { url:'https://www.rollei.de/products/objektiv-af-35-mm-nikon-z-11194', tier:'T3', title:'Rollei Germany', note:'EUR 199: Rollei Germany regular price €199.00 for Viltrox AF 35mm f/1.7 DX (Nikon Z-Mount)', date:'2026-12-20' },
     ],
-    priceIncomplete:true, productUrl:'https://viltrox.com/products/viltrox-af-35mm-f1-7-aps-c-lens-for-nikon-z-mount',
+    productUrl:'https://viltrox.com/products/viltrox-af-35mm-f1-7-aps-c-lens-for-nikon-z-mount',
   },
 
   'viltrox-23mm-f14': {
@@ -3898,7 +3898,7 @@ const LENSES = {
       { url:'https://www.stkb.jp/shopdetail/000000002207/', tier:'T1', title:'Shoten Kobo (焦点工房)', note:'JPY 33300 tax-included: Shoten Kobo (Japanese distributor) store price ¥33,300 (税込) for Viltrox AF 20mm F2.8 AIR (Nikon Z-mount option)', date:'2026-12-20' },
       { url:'https://www.tkfoto.com.sg/products/viltrox-af-20mm-f2-8', tier:'T3', title:'TK Foto (Singapore)', note:'SGD 199: TK Foto regular price S$199.00 for Viltrox AF 20mm F2.8 (Nikon Z Mount variant)', date:'2026-12-20' },
     ],
-    priceIncomplete:true, productUrl:'https://viltrox.com/products/viltrox-af-20mm-f2-8-full-frame-lens-for-nikon-z-mount',
+    productUrl:'https://viltrox.com/products/viltrox-af-20mm-f2-8-full-frame-lens-for-nikon-z-mount',
   },
 
   'viltrox-28mm-f18': {

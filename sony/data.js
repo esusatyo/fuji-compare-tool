@@ -3497,7 +3497,7 @@ const LENSES = {
       { url:'https://thecamerastore.com/products/viltrox-af-28mm-f4-5-sony-e', tier:'T3', title:'The Camera Store (Calgary)', note:'CAD 145: The Camera Store (Calgary) regular price; on sale at 116, not used (Viltrox AF 28mm f4.5 - Sony E)', date:'2026-11-21' },
       { url:'https://www.digidirect.com.au/products/viltrox-af-28mm-f-4-5-full-frame-lens-sony-e-mount', tier:'T3', title:'digiDIRECT (Australia)', note:'AUD 135: digiDIRECT (Australia) regular price (Viltrox AF 28mm f/4.5 Full-Frame Lens - Sony E-Mount)', date:'2026-11-21' },
       { url:'https://www.master-d.com.sg/viltrox-af-28mm-f4-5-full-frame-lens-fe-mount', tier:'T3', title:'Master D\'Imaging (Singapore)', note:'SGD 119: Master D\'Imaging price for "Viltrox AF 28mm F4.5 Full-Frame Lens (FE mount)", no sale shown; Alan Photo lists the same', date:'2026-11-21' },
-      { url:'https://www.stkb.jp/shopbrand/viltrox/', tier:'T1', title:'Shoten Kobo online store (Japanese importer)', note:'JPY 19800: Shoten Kobo (焦点工房, the Japanese importer) brand listing, tax-included store price (19,800円～, lowest variant) for Viltrox AF 28mm F4.5 AIR VCM ASPH ED; read 2026-12-16', date:'2026-12-16' },
+      { url:'https://www.stkb.jp/shopdetail/000000002210/', tier:'T1', title:'Shoten Kobo online store (Japanese importer)', note:'JPY 19800 tax-included: Shoten Kobo (焦点工房, the Japanese importer) store price ¥19,800 (税込) for Viltrox AF 28mm F4.5 AIR VCM ASPH ED (E/X/Z/Lマウント); verified exact product page 2026-12-20', date:'2026-12-20' },
     ],
     productUrl:'https://viltrox.com/products/28mm-f4-5-fe',
   },

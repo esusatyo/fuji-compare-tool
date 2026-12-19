@@ -3375,7 +3375,7 @@ const LENSES = {
       { url:'https://www.vistek.ca/store/452028', tier:'T3', title:'Vistek (Canada)', note:'CAD 849: Vistek regular price (sale 699 + "Save" 150.99; Black Friday price not used) (listing: Laowa 90mm f/2.8 2x Ultra Macro APO for L Mount); confirmed by Amplis (Laowa Canada) compare-at 855', date:'2026-11-21' },
       { url:'https://tkfoto.com.sg/products/laowa-90mm-f-2-8-2x-ultra-macro-apo', tier:'T3', title:'TK Foto (Singapore)', note:'SGD 710: TK Foto regular price S$710.00 (no sale shown) for Laowa 90mm f/2.8 2x Ultra Macro APO (L-Mount variant)', date:'2026-12-19' },
     ],
-    priceIncomplete:true, productUrl:'https://www.venuslens.net/product/laowa-90mm-f-2-8-2x-macro-apo/',
+    productUrl:'https://www.venuslens.net/product/laowa-90mm-f-2-8-2x-macro-apo/',
   },
 
   'laowa-15mm-f2-l': {
@@ -5462,7 +5462,7 @@ const LENSES = {
       { url:'https://www.cathayphoto.com.sg/cameras/lenses/laowa-7-5mm-f-2-0-mft-black-standard', tier:'T3', title:'Cathay Photo (Singapore)', note:'SGD 570: Cathay Photo price, no sale shown for "Laowa 7.5mm f/2 MFT Black (Standard)"', date:'2026-11-21' },
       { url:'https://www.carmarthencameras.com/products/laowa-7-5mm-f2-mft-lens-for-micro-four-thirds-ve7520mftstblk-black', tier:'T3', title:'Carmarthen Cameras (UK)', note:'GBP 539: Carmarthen Cameras regular price £539.00 (no sale shown) for Laowa 7.5mm f2 MFT Lens - Black', date:'2026-12-19' },
     ],
-    priceIncomplete:true, productUrl:'https://www.venuslens.net/product/laowa-7-5mm-f2/',
+    productUrl:'https://www.venuslens.net/product/laowa-7-5mm-f2/',
   },
 
   'laowa-90mm-f28-macro-mft': {
