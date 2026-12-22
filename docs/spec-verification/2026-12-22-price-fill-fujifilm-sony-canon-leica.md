@@ -1,0 +1,287 @@
+# 2026-12-22 price fill: fujifilm, sony, canon, leica (current items)
+
+Run for PR #120 (base c99e9a8a), local only, nothing pushed. **No price was filled and no stored value was changed in this run.** Every blank below stays blank.
+
+## What was checked
+
+- Maker lenses: Fujifilm SGD (XF 16-50, XC 15-45, XC 50-230, XC 13-33): the Fujifilm Academy Asia store (the only cited Fujifilm SGD source) has no page at the URL pattern its other lenses use (all four returned 404) and its search is disallowed in robots.txt, so none was used. T K Foto (SGD) lists the X-S20 and kits but no standalone copy of these lenses. Sony FE 28-60 SGD: only a7C kit listings at T K Foto, which are bundle prices, not the lens.
+- Leica SGD (SL 50 Summilux, Vario-Elmarit-SL 70-200, Vario-Elmar-SL 100-400, APO-Summicron-M 90, APO-Telyt-M 135, Summilux-M 90): Leica Store Singapore's full catalogue (read through its product listing, then search) has no standalone listing for any of them. The 70-200 and 100-400 appear only as lens-plus-extender sets, which are bundles, so not used. Leica JPY (3 lenses) and CAD/EUR (1 each): not reached.
+- Third-party lenses, all four brands: every blank lens (445 lens entries) was searched by name at the shops that expose a product search: Georges Cameras, Digidirect and Camera Electronic (AUD), The Camera Store (CAD), Harrison Cameras (GBP), T K Foto (SGD). About 580 raw hits were filtered by mount; the remainder were either a different lens (other aperture, Mark II, other generation), a different mount, a used or open-box unit, or an uncertain match. None was an exact lens and mount with a clear regular price, so none was filled. Near misses not used: Digidirect AUD 529 for "Viltrox AF 35mm f/1.8 II EVO" vs the stored "AF 35mm f/1.8 EVO FE" (USD 395; same lens not confirmed); The Camera Store CAD 99.95 (was) for a 7Artisans 25mm f/1.8 Sony E that is a different, cheaper lens than the stored "AF 25mm f/1.8 Lite" (USD 125); The Camera Store AF 35mm f/1.8 Sony E at CAD 335.10 against 418.87 compare-at (a converted-looking pair, regular price unclear).
+- Cameras: Canon EOS R50 / R100 / R50 V CAD: The Camera Store lists only kit packages. Sony a1 AUD (Camera Electronic 6,467 against a 8,699 compare-at) looks like old-stock clearance, not used. Other camera blanks (Sony a7 III AUD, a9 II, a7R IV, Canon R100 AUD, R3 / R5 / RP JPY, R5 GBP, Fujifilm X-S20 JPY): not reached.
+- Readable: leica-store.sg, thecamerastore.com, georges.com.au, digidirect.com.au, cameraelectronic.com.au, harrisoncameras.co.uk, tkfoto.com.sg, wexphotovideo.com product pages (JSON-LD). Not usable: wexphotovideo.com search (403), cathayphoto.com.sg and alanphoto.com.sg search (not a Shopify endpoint, not reached), Fujifilm Academy search (robots disallow), kamera-express.nl (Cloudflare block). No block was bypassed.
+
+## Remaining blanks (current items), counts per currency
+
+### fujifilm cameras
+
+- JPY: 1
+
+<details><summary>fujifilm cameras JPY (1)</summary>
+
+x-s20
+
+</details>
+
+### fujifilm lenses
+
+- SGD: 86
+- EUR: 34
+- JPY: 27
+- CAD: 61
+- GBP: 36
+- AUD: 46
+
+<details><summary>fujifilm lenses SGD (86)</summary>
+
+xf-16-50mm-f28-48, xc-15-45mm-f35-56, xc-50-230mm-f45-67, xc-13-33mm-f35-63, viltrox-33mm-f14, viltrox-56mm-f14, viltrox-85mm-f18-ii, ttartisan-27mm-f28, ttartisan-35mm-f18, ttartisan-56mm-f18, ttartisan-40mm-f28-macro, ttartisan-17mm-f14, ttartisan-23mm-f14, ttartisan-50mm-f12, ttartisan-75mm-f2, ttartisan-23mm-f18, ttartisan-air-17mm-f18, ttartisan-14mm-f35, ttartisan-25mm-f2, ttartisan-35mm-f095, ttartisan-50mm-f095, ttartisan-tilt-35mm-f14, ttartisan-10mm-f2-asph, ttartisan-35mm-f14, ttartisan-7-5mm-f2-fisheye, ttartisan-100mm-f28-macro, 7artisans-35mm-f14, 7artisans-27mm-f28, 7artisans-50mm-f18, 7artisans-25mm-f18, 7artisans-55mm-f14-ii, 7artisans-25mm-f18-lite, 7artisans-35mm-f18-lite, 7artisans-10mm-f28, 7artisans-6mm-f2, 7artisans-50mm-f12, 7artisans-10mm-f35, 7artisans-12mm-f28-ii, 7artisans-18mm-f63-ii, 7artisans-25mm-f095, 7artisans-50mm-f095, 7artisans-55mm-f14, 7artisans-50mm-f14-tilt, samyang-12mm-f2, samyang-75mm-f18, samyang-8mm-f28, samyang-10mm-f28, samyang-14mm-f28, samyang-16mm-f2, samyang-85mm-f14, samyang-85mm-f18, samyang-100mm-f28-macro, samyang-135mm-f2, samyang-300mm-f63, voigtlander-color-skopar-18mm-f28, voigtlander-nokton-23mm-f12, voigtlander-ultron-27mm-f2, voigtlander-nokton-35mm-f09, voigtlander-nokton-35mm-f12, voigtlander-macro-apo-ultron-35mm-f2, voigtlander-nokton-50mm-f12, laowa-4mm-f28-fisheye, laowa-aksen-45mm-f28, laowa-aksen-17-5mm-f17, laowa-4-5-10mm-f28-fisheye, laowa-8-16mm-f35-5, laowa-10mm-f4-cookie, laowa-12-24mm-f56-shift, meike-33mm-f14, meike-55mm-f18, meike-85mm-f18, meike-55mm-f14-golden, meike-25mm-f17-air, meike-25mm-f18, meike-50mm-f17-ff, meike-56mm-f17-air, sgimage-25mm-f18, sgimage-55mm-f18, sgimage-50mm-f14, sgimage-35mm-f12, sgimage-35mm-f095, sgimage-25mm-f18-mf, sgimage-24mm-f63, sgimage-12mm-f28, sgimage-7-5mm-f28-fisheye, sgimage-50mm-f18
+
+</details>
+
+<details><summary>fujifilm lenses EUR (34)</summary>
+
+viltrox-33mm-f14, viltrox-56mm-f14, viltrox-air-9mm-f28, viltrox-air-15mm-f17, 7artisans-55mm-f14-ii, 7artisans-55mm-f14, 7artisans-50mm-f14-tilt, samyang-10mm-f28, samyang-12mm-f2-ncscs, samyang-16mm-f2, samyang-85mm-f14, samyang-85mm-f18, samyang-135mm-f2, samyang-300mm-f63, laowa-aksen-17-5mm-f17, meike-33mm-f14, meike-55mm-f18, meike-85mm-f18, meike-55mm-f14-golden, meike-25mm-f17-air, meike-25mm-f18, meike-50mm-f17-ff, meike-56mm-f17-air, sgimage-25mm-f18, sgimage-55mm-f18, sgimage-50mm-f14, sgimage-35mm-f12, sgimage-35mm-f095, sgimage-25mm-f18-mf, sgimage-24mm-f63, sgimage-12mm-f28, sgimage-7-5mm-f28-fisheye, sgimage-50mm-f18, thypoch-simera-28mm-f14
+
+</details>
+
+<details><summary>fujifilm lenses JPY (27)</summary>
+
+viltrox-33mm-f14, viltrox-85mm-f18-ii, 7artisans-12mm-f28-ii, 7artisans-55mm-f14, samyang-12mm-f2, samyang-75mm-f18, samyang-8mm-f28, samyang-10mm-f28, samyang-12mm-f2-ncscs, samyang-14mm-f28, samyang-16mm-f2, samyang-85mm-f14, samyang-85mm-f18, samyang-100mm-f28-macro, samyang-135mm-f2, samyang-300mm-f63, laowa-aksen-45mm-f28, laowa-aksen-17-5mm-f17, meike-33mm-f14, meike-55mm-f18, meike-85mm-f18, meike-55mm-f14-golden, meike-25mm-f17-air, meike-25mm-f18, meike-50mm-f17-ff, meike-56mm-f17-air, thypoch-simera-28mm-f14
+
+</details>
+
+<details><summary>fujifilm lenses CAD (61)</summary>
+
+viltrox-33mm-f14, viltrox-56mm-f14, viltrox-air-15mm-f17, viltrox-28mm-f45-chip, viltrox-75mm-f18-evo, viltrox-90mm-f22-evo, ttartisan-40mm-f28-macro, ttartisan-17mm-f14, ttartisan-23mm-f14, ttartisan-75mm-f2, ttartisan-14mm-f35, ttartisan-35mm-f095, ttartisan-50mm-f095, ttartisan-tilt-35mm-f14, ttartisan-10mm-f2-asph, ttartisan-35mm-f14, 7artisans-35mm-f14, 7artisans-27mm-f28, 7artisans-50mm-f18, 7artisans-35mm-f18-lite, 7artisans-10mm-f28, 7artisans-6mm-f2, 7artisans-50mm-f12, 7artisans-10mm-f35, 7artisans-12mm-f28-ii, 7artisans-18mm-f63-ii, 7artisans-25mm-f095, 7artisans-50mm-f095, 7artisans-55mm-f14, 7artisans-50mm-f14-tilt, samyang-12mm-f2, samyang-75mm-f18, samyang-10mm-f28, samyang-14mm-f28, samyang-16mm-f2, samyang-85mm-f14, samyang-85mm-f18, samyang-100mm-f28-macro, samyang-135mm-f2, samyang-300mm-f63, laowa-aksen-45mm-f28, laowa-aksen-17-5mm-f17, meike-33mm-f14, meike-55mm-f18, meike-85mm-f18, meike-55mm-f14-golden, meike-25mm-f17-air, meike-25mm-f18, meike-50mm-f17-ff, meike-56mm-f17-air, sgimage-25mm-f18, sgimage-55mm-f18, sgimage-50mm-f14, sgimage-35mm-f12, sgimage-35mm-f095, sgimage-25mm-f18-mf, sgimage-24mm-f63, sgimage-12mm-f28, sgimage-7-5mm-f28-fisheye, sgimage-50mm-f18, thypoch-simera-28mm-f14
+
+</details>
+
+<details><summary>fujifilm lenses GBP (36)</summary>
+
+viltrox-56mm-f12, viltrox-75mm-f18-evo, viltrox-90mm-f22-evo, 7artisans-50mm-f095, 7artisans-55mm-f14, samyang-8mm-f28, samyang-10mm-f28, samyang-14mm-f28, samyang-16mm-f2, samyang-85mm-f14, samyang-85mm-f18, samyang-135mm-f2, samyang-300mm-f63, laowa-aksen-45mm-f28, laowa-aksen-17-5mm-f17, laowa-4-5-10mm-f28-fisheye, laowa-argus-33mm-f095, meike-33mm-f14, meike-55mm-f18, meike-85mm-f18, meike-55mm-f14-golden, meike-25mm-f17-air, meike-25mm-f18, meike-50mm-f17-ff, meike-56mm-f17-air, sgimage-25mm-f18, sgimage-55mm-f18, sgimage-50mm-f14, sgimage-35mm-f12, sgimage-35mm-f095, sgimage-25mm-f18-mf, sgimage-24mm-f63, sgimage-12mm-f28, sgimage-7-5mm-f28-fisheye, sgimage-50mm-f18, thypoch-simera-28mm-f14
+
+</details>
+
+<details><summary>fujifilm lenses AUD (46)</summary>
+
+viltrox-90mm-f22-evo, ttartisan-air-17mm-f18, 7artisans-35mm-f14, 7artisans-27mm-f28, 7artisans-50mm-f18, 7artisans-25mm-f18, 7artisans-55mm-f14-ii, 7artisans-25mm-f18-lite, 7artisans-35mm-f18-lite, 7artisans-10mm-f28, 7artisans-6mm-f2, 7artisans-50mm-f12, 7artisans-10mm-f35, 7artisans-12mm-f28-ii, 7artisans-18mm-f63-ii, 7artisans-25mm-f095, 7artisans-50mm-f095, 7artisans-55mm-f14, 7artisans-50mm-f14-tilt, samyang-8mm-f28, samyang-14mm-f28, samyang-16mm-f2, samyang-85mm-f14, samyang-85mm-f18, samyang-100mm-f28-macro, samyang-135mm-f2, samyang-300mm-f63, laowa-aksen-17-5mm-f17, meike-33mm-f14, meike-55mm-f18, meike-85mm-f18, meike-55mm-f14-golden, meike-25mm-f17-air, meike-25mm-f18, meike-50mm-f17-ff, meike-56mm-f17-air, sgimage-25mm-f18, sgimage-55mm-f18, sgimage-50mm-f14, sgimage-35mm-f12, sgimage-35mm-f095, sgimage-25mm-f18-mf, sgimage-24mm-f63, sgimage-12mm-f28, sgimage-7-5mm-f28-fisheye, sgimage-50mm-f18
+
+</details>
+
+### sony cameras
+
+- AUD: 2
+- EUR: 2
+- JPY: 1
+- CAD: 1
+- SGD: 2
+- GBP: 1
+
+<details><summary>sony cameras AUD (2)</summary>
+
+a1, a7-iii
+
+</details>
+
+<details><summary>sony cameras EUR (2)</summary>
+
+a9-ii, a7r-iv
+
+</details>
+
+<details><summary>sony cameras JPY (1)</summary>
+
+a9-ii
+
+</details>
+
+<details><summary>sony cameras CAD (1)</summary>
+
+a9-ii
+
+</details>
+
+<details><summary>sony cameras SGD (2)</summary>
+
+a9-ii, a7r-iv
+
+</details>
+
+<details><summary>sony cameras GBP (1)</summary>
+
+a7r-iv
+
+</details>
+
+### sony lenses
+
+- SGD: 125
+- CAD: 94
+- JPY: 50
+- AUD: 69
+- GBP: 58
+- EUR: 31
+
+<details><summary>sony lenses SGD (125)</summary>
+
+fe-28-60mm-f4-56, viltrox-33mm-f14, viltrox-28mm-f18, laowa-10mm-f4-cookie, laowa-acris-35mm-f28-macro, laowa-aksen-45mm-f28, laowa-aksen-17-5mm-f17, laowa-4-5-10mm-f28-fisheye, laowa-24mm-f2-tilt-shift, laowa-17mm-f4-tilt-shift, laowa-35mm-f28-tilt-shift-macro, laowa-8-15mm-f28-fisheye, laowa-55mm-f28-tilt-shift-macro, laowa-100mm-f28-tilt-shift-macro, laowa-12-24mm-f56-shift, laowa-8-16mm-f35-5, laowa-14mm-f4-rl, laowa-4mm-f28-fisheye, sgimage-25mm-f18, sgimage-55mm-f18, sgimage-50mm-f14, sgimage-35mm-f12, sgimage-35mm-f095, sgimage-25mm-f18-mf, sgimage-24mm-f63, sgimage-12mm-f28, sgimage-7-5mm-f28-fisheye, sgimage-50mm-f18, voigtlander-apo-lanthar-35mm-f2, voigtlander-apo-lanthar-50mm-f2, voigtlander-nokton-40mm-f12, voigtlander-apo-lanthar-28mm-f2, voigtlander-heliar-hyper-wide-10mm-f56, voigtlander-macro-apo-lanthar-110mm-f25, voigtlander-macro-apo-lanthar-65mm-f2, voigtlander-nokton-21mm-f14, voigtlander-nokton-28mm-f15, voigtlander-nokton-50mm-f12, voigtlander-nokton-50mm-f1, voigtlander-nokton-75mm-f15, voigtlander-nokton-classic-35mm-f14, voigtlander-portrait-heliar-75mm-f18, voigtlander-septon-40mm-f2, voigtlander-super-wide-heliar-15mm-f45-iii, zeiss-batis-85mm-f18, zeiss-batis-40mm-f2-cf, zeiss-batis-135mm-f28, zeiss-touit-12mm-f28, ttartisan-27mm-f28, ttartisan-17mm-f18-air, ttartisan-23mm-f18, ttartisan-35mm-f18-ii, ttartisan-40mm-f2, ttartisan-50mm-f18-neo, ttartisan-56mm-f18, ttartisan-75mm-f2, ttartisan-85mm-f18-neo, ttartisan-tilt-shift-17mm-f4-asph, ttartisan-14mm-f28-asph, ttartisan-tilt-35mm-f14, ttartisan-14mm-f35, ttartisan-35mm-f095, ttartisan-25mm-f2, ttartisan-35mm-f14, ttartisan-40mm-f28-macro, ttartisan-7-5mm-f2-fisheye, ttartisan-50mm-f12, ttartisan-23mm-f14, meike-23mm-f14, meike-35mm-f18-pro, meike-56mm-f17-air, meike-85mm-f14-ii, meike-35mm-f2, meike-24mm-f14, meike-85mm-f18-se-ii, meike-35mm-f14, meike-50mm-f2, meike-35mm-f17, meike-25mm-f18, meike-12mm-f28, 7artisans-27mm-f28, 7artisans-135mm-f18, 7artisans-25mm-f18-lite, 7artisans-35mm-f18-lite, 7artisans-50mm-f18-lite, 7artisans-50mm-f12, 7artisans-10mm-f28, 7artisans-35mm-f18, 7artisans-14mm-f28, 7artisans-75mm-f14, 7artisans-10mm-f35, 7artisans-24mm-f18, 7artisans-18mm-f56, 7artisans-10mm-f28-ii, 7artisans-60mm-f28-2x-macro, 7artisans-85mm-f18, 7artisans-50mm-f14-tilt, 7artisans-50mm-f18, 7artisans-9mm-f56, 7artisans-18mm-f63-ii, 7artisans-12mm-f28-ii, 7artisans-4mm-f28-fisheye, 7artisans-25mm-f18, 7artisans-25mm-f095, 7artisans-10mm-f28-fisheye, 7artisans-60mm-f28-ii-macro, samyang-35mm-f14-af, samyang-8mm-f28-fisheye-ii, samyang-85mm-f18-cs, samyang-85mm-f14-mf-ii, samyang-85mm-f14-mf, samyang-50mm-f14-mf, samyang-35mm-f14-mf, samyang-16mm-f2-mf, samyang-14mm-f28-mf-ii, samyang-14mm-f28-mf, samyang-135mm-f2-mf, samyang-12mm-f28-fisheye, samyang-12mm-f2-mf, samyang-10mm-f28-mf, samyang-100mm-f28-macro, samyang-300mm-f63-mirror, tamron-35-100mm-f28, tamron-24mm-f28-osd, tamron-20mm-f28-osd
+
+</details>
+
+<details><summary>sony lenses CAD (94)</summary>
+
+viltrox-56mm-f14, viltrox-13mm-f14, viltrox-33mm-f14, viltrox-90mm-f22-evo, viltrox-75mm-f18-evo, viltrox-55mm-f18-evo, viltrox-35mm-f18-evo, viltrox-50mm-f14-pro, viltrox-15mm-f17-air, viltrox-35mm-f14-pro, viltrox-56mm-f17-air, viltrox-28mm-f18, samyang-35mm-f18, samyang-75mm-f18, samyang-135mm-f18, laowa-aksen-17-5mm-f17, thypoch-voyager-24-50mm-f28, thypoch-simera-28mm-f14, thypoch-simera-35mm-f14, sgimage-25mm-f18, sgimage-55mm-f18, sgimage-50mm-f14, sgimage-35mm-f12, sgimage-35mm-f095, sgimage-25mm-f18-mf, sgimage-24mm-f63, sgimage-12mm-f28, sgimage-7-5mm-f28-fisheye, sgimage-50mm-f18, voigtlander-nokton-28mm-f15, zeiss-batis-40mm-f2-cf, zeiss-touit-12mm-f28, zeiss-touit-50mm-f28-macro, ttartisan-tilt-35mm-f14, ttartisan-14mm-f35, ttartisan-35mm-f095, ttartisan-35mm-f14, ttartisan-40mm-f28-macro, ttartisan-50mm-f12, ttartisan-23mm-f14, meike-23mm-f14, meike-35mm-f18-pro, meike-56mm-f17-air, meike-85mm-f14-ii, meike-35mm-f2, meike-24mm-f14, meike-85mm-f18-se-ii, meike-35mm-f14, meike-50mm-f2, meike-35mm-f17, meike-25mm-f18, meike-12mm-f28, 7artisans-135mm-f18, 7artisans-40mm-f25-lite, 7artisans-25mm-f18-lite, 7artisans-35mm-f18-lite, 7artisans-50mm-f18-lite, 7artisans-50mm-f12, 7artisans-10mm-f28, 7artisans-14mm-f28, 7artisans-75mm-f14, 7artisans-10mm-f35, 7artisans-18mm-f56, 7artisans-85mm-f18, 7artisans-50mm-f14-tilt, 7artisans-50mm-f18, 7artisans-9mm-f56, 7artisans-18mm-f63-ii, 7artisans-4mm-f28-fisheye, 7artisans-25mm-f095, samyang-24mm-f18, samyang-45mm-f18, samyang-60-180mm-f28, samyang-24-60mm-f28, samyang-85mm-f18-p, samyang-16mm-f28-p, samyang-14-24mm-f28, samyang-35-150mm-f2-28, samyang-24-70mm-f28, samyang-35mm-f14-p, samyang-85mm-f14-ii, samyang-35mm-f14-ii, samyang-50mm-f14-ii, samyang-12mm-f2-af, samyang-14mm-f28-af, samyang-18mm-f28-af, samyang-35mm-f14-af, samyang-85mm-f18-cs, samyang-35mm-f14-mf, samyang-16mm-f2-mf, samyang-14mm-f28-mf-ii, samyang-14mm-f28-mf, samyang-12mm-f2-mf, samyang-300mm-f63-mirror
+
+</details>
+
+<details><summary>sony lenses JPY (50)</summary>
+
+viltrox-33mm-f14, viltrox-85mm-f18-ii, viltrox-55mm-f18-evo, viltrox-35mm-f18-evo, viltrox-35mm-f14-pro, viltrox-28mm-f18, samyang-35mm-f18, samyang-75mm-f18, laowa-acris-35mm-f28-macro, laowa-aksen-17-5mm-f17, laowa-24mm-f2-tilt-shift, meike-23mm-f14, meike-35mm-f18-pro, meike-56mm-f17-air, meike-85mm-f14-ii, meike-35mm-f2, meike-24mm-f14, meike-85mm-f18-se-ii, meike-35mm-f14, meike-50mm-f2, meike-35mm-f17, meike-25mm-f18, meike-12mm-f28, 7artisans-18mm-f2-lite, 7artisans-60mm-f28-2x-macro, 7artisans-12mm-f28-ii, 7artisans-4mm-f28-fisheye, 7artisans-25mm-f095, 7artisans-10mm-f28-fisheye, 7artisans-60mm-f28-ii-macro, samyang-24-70mm-f28, samyang-35mm-f14-ii, samyang-12mm-f2-af, samyang-18mm-f28-af, samyang-35mm-f14-af, samyang-8mm-f28-fisheye-ii, samyang-85mm-f18-cs, samyang-85mm-f14-mf-ii, samyang-85mm-f14-mf, samyang-50mm-f14-mf, samyang-35mm-f14-mf, samyang-16mm-f2-mf, samyang-14mm-f28-mf-ii, samyang-14mm-f28-mf, samyang-135mm-f2-mf, samyang-12mm-f28-fisheye, samyang-12mm-f2-mf, samyang-10mm-f28-mf, samyang-100mm-f28-macro, samyang-300mm-f63-mirror
+
+</details>
+
+<details><summary>sony lenses AUD (69)</summary>
+
+viltrox-90mm-f22-evo, viltrox-35mm-f18-evo, viltrox-35mm-f14-pro, viltrox-75mm-f12-pro, laowa-aksen-17-5mm-f17, sgimage-25mm-f18, sgimage-55mm-f18, sgimage-50mm-f14, sgimage-35mm-f12, sgimage-35mm-f095, sgimage-25mm-f18-mf, sgimage-24mm-f63, sgimage-12mm-f28, sgimage-7-5mm-f28-fisheye, sgimage-50mm-f18, voigtlander-apo-lanthar-28mm-f2, voigtlander-septon-40mm-f2, zeiss-otus-ml-35mm-f14, ttartisan-85mm-f18-neo, meike-23mm-f14, meike-35mm-f18-pro, meike-56mm-f17-air, meike-85mm-f14-ii, meike-35mm-f2, meike-24mm-f14, meike-85mm-f18-se-ii, meike-35mm-f14, meike-50mm-f2, meike-35mm-f17, meike-25mm-f18, meike-12mm-f28, 7artisans-27mm-f28, 7artisans-18mm-f2-lite, 7artisans-10mm-f25-af-fisheye, 7artisans-135mm-f18, 7artisans-40mm-f25-lite, 7artisans-25mm-f18-lite, 7artisans-35mm-f18-lite, 7artisans-50mm-f18-lite, 7artisans-50mm-f12, 7artisans-10mm-f28, 7artisans-35mm-f18, 7artisans-14mm-f28, 7artisans-75mm-f14, 7artisans-10mm-f35, 7artisans-24mm-f18, 7artisans-18mm-f56, 7artisans-10mm-f28-ii, 7artisans-60mm-f28-2x-macro, 7artisans-85mm-f18, 7artisans-50mm-f14-tilt, 7artisans-50mm-f18, 7artisans-9mm-f56, 7artisans-18mm-f63-ii, 7artisans-12mm-f28-ii, 7artisans-4mm-f28-fisheye, 7artisans-25mm-f18, 7artisans-25mm-f095, 7artisans-10mm-f28-fisheye, 7artisans-60mm-f28-ii-macro, samyang-8mm-f28-fisheye-ii, samyang-85mm-f14-mf, samyang-50mm-f14-mf, samyang-16mm-f2-mf, samyang-14mm-f28-mf, samyang-12mm-f28-fisheye, samyang-12mm-f2-mf, samyang-10mm-f28-mf, samyang-300mm-f63-mirror
+
+</details>
+
+<details><summary>sony lenses GBP (58)</summary>
+
+viltrox-90mm-f22-evo, viltrox-75mm-f18-evo, viltrox-55mm-f18-evo, viltrox-50mm-f14-pro, viltrox-56mm-f12-pro, viltrox-85mm-f14-pro, viltrox-35mm-f14-pro, viltrox-35mm-f12-lab, viltrox-135mm-f18-lab, laowa-acris-35mm-f28-macro, laowa-aksen-45mm-f28, laowa-aksen-17-5mm-f17, laowa-4-5-10mm-f28-fisheye, laowa-argus-45mm-f095, laowa-argus-35mm-f095, sgimage-25mm-f18, sgimage-55mm-f18, sgimage-50mm-f14, sgimage-35mm-f12, sgimage-35mm-f095, sgimage-25mm-f18-mf, sgimage-24mm-f63, sgimage-12mm-f28, sgimage-7-5mm-f28-fisheye, sgimage-50mm-f18, voigtlander-apo-lanthar-35mm-f2, voigtlander-nokton-40mm-f12, voigtlander-macro-apo-lanthar-110mm-f25, voigtlander-nokton-50mm-f12, zeiss-batis-18mm-f28, zeiss-touit-50mm-f28-macro, ttartisan-23mm-f18, ttartisan-14mm-f28-asph, meike-23mm-f14, meike-35mm-f18-pro, meike-56mm-f17-air, meike-85mm-f14-ii, meike-35mm-f2, meike-24mm-f14, meike-85mm-f18-se-ii, meike-35mm-f14, meike-50mm-f2, meike-35mm-f17, meike-25mm-f18, meike-12mm-f28, 7artisans-18mm-f2-lite, 7artisans-10mm-f28-fisheye, samyang-14mm-f28-af, samyang-8mm-f28-fisheye-ii, samyang-85mm-f14-mf, samyang-50mm-f14-mf, samyang-35mm-f14-mf, samyang-14mm-f28-mf, samyang-135mm-f2-mf, samyang-12mm-f28-fisheye, samyang-10mm-f28-mf, samyang-100mm-f28-macro, samyang-300mm-f63-mirror
+
+</details>
+
+<details><summary>sony lenses EUR (31)</summary>
+
+samyang-35mm-f18, sgimage-25mm-f18, sgimage-55mm-f18, sgimage-50mm-f14, sgimage-35mm-f12, sgimage-35mm-f095, sgimage-25mm-f18-mf, sgimage-24mm-f63, sgimage-12mm-f28, sgimage-7-5mm-f28-fisheye, sgimage-50mm-f18, meike-23mm-f14, meike-35mm-f18-pro, meike-56mm-f17-air, meike-85mm-f14-ii, meike-35mm-f2, meike-24mm-f14, meike-85mm-f18-se-ii, meike-35mm-f14, meike-50mm-f2, meike-35mm-f17, meike-25mm-f18, meike-12mm-f28, 7artisans-10mm-f28-fisheye, samyang-85mm-f18-cs, samyang-85mm-f14-mf-ii, samyang-50mm-f14-mf, samyang-35mm-f14-mf, samyang-16mm-f2-mf, samyang-12mm-f28-fisheye, samyang-300mm-f63-mirror
+
+</details>
+
+### canon cameras
+
+- CAD: 3
+- AUD: 1
+- JPY: 3
+- GBP: 1
+
+<details><summary>canon cameras CAD (3)</summary>
+
+eos-r50, eos-r100, eos-r50v
+
+</details>
+
+<details><summary>canon cameras AUD (1)</summary>
+
+eos-r100
+
+</details>
+
+<details><summary>canon cameras JPY (3)</summary>
+
+eos-r3, eos-r5, eos-rp
+
+</details>
+
+<details><summary>canon cameras GBP (1)</summary>
+
+eos-r5
+
+</details>
+
+### canon lenses
+
+- SGD: 59
+- AUD: 16
+- GBP: 20
+- JPY: 7
+- CAD: 20
+- EUR: 2
+
+<details><summary>canon lenses SGD (59)</summary>
+
+tamron-17-70mm-f28, samyang-14mm-f28, samyang-12mm-f2-rf-s, samyang-85mm-f14-rf, laowa-10mm-f4-cookie, ttartisan-50mm-f14-asph, ttartisan-tilt-50mm-f14, ttartisan-500mm-f63, ttartisan-50mm-f12, ttartisan-50mm-f095, ttartisan-35mm-f14-apsc, ttartisan-23mm-f14-apsc, ttartisan-10mm-f2-asph-apsc, ttartisan-tilt-35mm-f14-apsc, ttartisan-tilt-shift-17mm-f4-asph, ttartisan-14mm-f28-asph, ttartisan-100mm-f28-2x-macro, ttartisan-7-5mm-f2-fisheye, ttartisan-40mm-f28-macro, ttartisan-11mm-f28-fisheye, 7artisans-9mm-f56, 7artisans-10mm-f28-ii, 7artisans-35mm-f14-iii, 7artisans-14mm-f28, 7artisans-75mm-f14, 7artisans-60mm-f28-2x-macro, 7artisans-10mm-f28-fisheye, 7artisans-60mm-f28-ii-macro, 7artisans-6mm-f2, laowa-aksen-45mm-f28, laowa-aksen-17-5mm-f17, laowa-4-5-10mm-f28-fisheye, laowa-24mm-f2-tilt-shift, laowa-17mm-f4-tilt-shift, laowa-35mm-f28-tilt-shift-macro, laowa-180mm-f45-macro, laowa-12mm-f28-lite-zero-d, laowa-8-15mm-f28-fisheye, laowa-15mm-f45-macro, laowa-55mm-f28-tilt-shift-macro, laowa-100mm-f28-tilt-shift-macro, laowa-12-24mm-f56-shift, laowa-10mm-f28, laowa-8-16mm-f35-5, laowa-argus-28mm-f12, laowa-argus-33mm-f095, laowa-15mm-f45-shift, laowa-14mm-f4-rl, laowa-11mm-f45-rl, laowa-65mm-f28-2x-macro, laowa-4mm-f28-fisheye, laowa-9mm-f28, laowa-25mm-f28-25-5x-macro, laowa-argus-25mm-f095, voigtlander-nokton-40mm-f12, voigtlander-nokton-50mm-f1, voigtlander-nokton-75mm-f15, voigtlander-nokton-classic-35mm-f14, voigtlander-portrait-heliar-75mm-f18
+
+</details>
+
+<details><summary>canon lenses AUD (16)</summary>
+
+samyang-14mm-f28, samyang-12mm-f2-rf-s, samyang-85mm-f14-rf, ttartisan-40mm-f28-macro, 7artisans-9mm-f56, 7artisans-10mm-f28-ii, 7artisans-35mm-f14-iii, 7artisans-14mm-f28, 7artisans-75mm-f14, 7artisans-60mm-f28-2x-macro, 7artisans-10mm-f28-fisheye, 7artisans-60mm-f28-ii-macro, 7artisans-6mm-f2, laowa-aksen-17-5mm-f17, voigtlander-nokton-classic-35mm-f14, voigtlander-portrait-heliar-75mm-f18
+
+</details>
+
+<details><summary>canon lenses GBP (20)</summary>
+
+samyang-14mm-f28, samyang-12mm-f2-rf-s, samyang-85mm-f14-rf, ttartisan-50mm-f12, ttartisan-50mm-f095, ttartisan-35mm-f14-apsc, ttartisan-23mm-f14-apsc, ttartisan-tilt-shift-17mm-f4-asph, ttartisan-14mm-f28-asph, ttartisan-100mm-f28-2x-macro, ttartisan-7-5mm-f2-fisheye, ttartisan-40mm-f28-macro, 7artisans-10mm-f28-fisheye, laowa-aksen-17-5mm-f17, laowa-argus-45mm-f095, laowa-argus-35mm-f095, laowa-argus-33mm-f095, laowa-11mm-f45-rl, laowa-9mm-f28, thypoch-simera-28mm-f14
+
+</details>
+
+<details><summary>canon lenses JPY (7)</summary>
+
+samyang-14mm-f28, samyang-12mm-f2-rf-s, samyang-85mm-f14-rf, 7artisans-60mm-f28-2x-macro, 7artisans-10mm-f28-fisheye, 7artisans-60mm-f28-ii-macro, laowa-aksen-17-5mm-f17
+
+</details>
+
+<details><summary>canon lenses CAD (20)</summary>
+
+samyang-14mm-f28, samyang-12mm-f2-rf-s, samyang-85mm-f14-rf, ttartisan-tilt-50mm-f14, ttartisan-500mm-f63, ttartisan-50mm-f12, ttartisan-50mm-f095, ttartisan-35mm-f14-apsc, ttartisan-23mm-f14-apsc, ttartisan-10mm-f2-asph-apsc, ttartisan-tilt-35mm-f14-apsc, ttartisan-7-5mm-f2-fisheye, ttartisan-40mm-f28-macro, 7artisans-9mm-f56, 7artisans-14mm-f28, 7artisans-75mm-f14, 7artisans-10mm-f28-fisheye, 7artisans-6mm-f2, laowa-aksen-17-5mm-f17, thypoch-simera-28mm-f14
+
+</details>
+
+<details><summary>canon lenses EUR (2)</summary>
+
+samyang-12mm-f2-rf-s, ttartisan-23mm-f14-apsc
+
+</details>
+
+### leica cameras
+
+- none
+
+### leica lenses
+
+- JPY: 9
+- SGD: 104
+- CAD: 50
+- EUR: 11
+- GBP: 39
+- AUD: 27
+
+<details><summary>leica lenses JPY (9)</summary>
+
+summilux-sl-50mm-f14-asph, apo-telyt-m-135mm-f34, summilux-m-90mm-f15-asph, laowa-aksen-17-5mm-f17-l, 7artisans-10mm-f28-fisheye-l, meike-85mm-f14-ii-l, meike-85mm-f18-se-ii-l, zeiss-distagon-15mm-f28-zm, thypoch-eureka-50mm-f2-m
+
+</details>
+
+<details><summary>leica lenses SGD (104)</summary>
+
+summilux-sl-50mm-f14-asph, vario-elmarit-sl-70-200mm-f28-asph, vario-elmar-sl-100-400mm-f5-63, apo-summicron-m-90mm-f2-asph, apo-telyt-m-135mm-f34, summilux-m-90mm-f15-asph, lumix-s-24mm-f1-8, lumix-s-18-40mm-f4-5-6-3, lumix-s-100-500mm-f5-7-1, laowa-15mm-f2-l, laowa-24mm-f2-tilt-shift-l, laowa-17mm-f4-tilt-shift-l, laowa-180mm-f45-macro-l, laowa-aksen-45mm-f28-l, laowa-aksen-17-5mm-f17-l, laowa-35mm-f28-tilt-shift-macro-l, laowa-11mm-f45-rl-l, laowa-12mm-f28-lite-zero-d-l, laowa-8-15mm-f28-fisheye-l, laowa-15mm-f45-macro-l, laowa-55mm-f28-tilt-shift-macro-l, laowa-100mm-f28-tilt-shift-macro-l, laowa-10mm-f28-l, laowa-argus-28mm-f12-l, laowa-58mm-f28-2x-macro-l, laowa-20mm-f4-shift-l, laowa-15mm-f45-shift-l, laowa-14mm-f4-rl-l, laowa-100mm-f28-2x-macro-l, laowa-10-18mm-f45-56-l, laowa-25mm-f28-25-5x-macro-l, viltrox-16mm-f18-l, viltrox-28mm-f45-l, viltrox-40mm-f25-air-l, samyang-14-24mm-f28-l, ttartisan-50mm-f18-neo-l, ttartisan-40mm-f2-l, ttartisan-14mm-f28-asph-l, ttartisan-75mm-f2-l, ttartisan-11mm-f28-fisheye-l, ttartisan-tilt-shift-17mm-f4-asph-l, 7artisans-35mm-f18-l, 7artisans-24mm-f18-l, 7artisans-40mm-f25-lite-l, 7artisans-135mm-f18-l, 7artisans-18mm-f56-l, 7artisans-10mm-f25-af-fisheye-l, 7artisans-75mm-f14-l, 7artisans-14mm-f28-l, 7artisans-50mm-f18-l, 7artisans-10mm-f28-ii-l, 7artisans-10mm-f28-fisheye-l, meike-85mm-f14-ii-l, meike-85mm-f18-se-ii-l, sgimage-24mm-f63-l, sgimage-50mm-f18-l, voigtlander-apo-lanthar-28mm-f2-vm, voigtlander-apo-lanthar-35mm-f2-vm, voigtlander-apo-lanthar-50mm-f2-vm, voigtlander-apo-lanthar-50mm-f35-type-i-vm, voigtlander-apo-lanthar-50mm-f35-type-ii-vm, voigtlander-apo-lanthar-90mm-f4-vm, voigtlander-apo-skopar-75mm-f28-vm, voigtlander-apo-ultron-90mm-f2-vm, voigtlander-color-skopar-28mm-f28-type-ii-vm, voigtlander-color-skopar-35mm-f25-p-ii-vm, voigtlander-color-skopar-35mm-f35-vm, voigtlander-color-skopar-50mm-f22-vm, voigtlander-color-skopar-21mm-f35-vm, voigtlander-heliar-classic-50mm-f15-vm, voigtlander-heliar-hyper-wide-10mm-f56-vm, voigtlander-nokton-21mm-f14-vm, voigtlander-nokton-35mm-f12-iv-vm, voigtlander-nokton-40mm-f12-ii-vm, voigtlander-nokton-50mm-f12-ii-vm, voigtlander-nokton-50mm-f1-vm, voigtlander-nokton-classic-35mm-f14-ii-vm, voigtlander-nokton-classic-40mm-f14-vm, voigtlander-nokton-28mm-f15-vm, voigtlander-nokton-35mm-f15-vm, voigtlander-nokton-50mm-f15-ii-vm, voigtlander-nokton-75mm-f15-vm, voigtlander-super-wide-heliar-15mm-f45-iii-vm, voigtlander-ultron-28mm-f2-vm, voigtlander-ultron-35mm-f2-vm, zeiss-distagon-15mm-f28-zm, zeiss-biogon-21mm-f28-zm, zeiss-biogon-25mm-f28-zm, zeiss-biogon-28mm-f28-zm, zeiss-distagon-35mm-f14-zm, zeiss-biogon-35mm-f2-zm, zeiss-c-biogon-35mm-f28-zm, zeiss-c-sonnar-50mm-f15-zm, zeiss-planar-50mm-f2-zm, ttartisan-m-50mm-f14-asph, ttartisan-m-50mm-f095, 7artisans-m-75mm-f125-ii, 7artisans-m-28mm-f14, laowa-9mm-f56-rl-m, laowa-11mm-f45-rl-m, laowa-14mm-f4-rl-m, laowa-15mm-f2-m, laowa-12-24mm-f56-m, laowa-15mm-f5-cookie-m
+
+</details>
+
+<details><summary>leica lenses CAD (50)</summary>
+
+apo-telyt-m-135mm-f34, laowa-180mm-f45-macro-l, laowa-aksen-17-5mm-f17-l, laowa-9mm-f56-rl-l, laowa-25mm-f28-25-5x-macro-l, viltrox-28mm-f45-l, viltrox-14mm-f4-air-l, viltrox-20mm-f28-air-l, viltrox-40mm-f25-air-l, viltrox-50mm-f2-air-l, samyang-14-24mm-f28-l, samyang-35-150mm-f2-28-l, ttartisan-40mm-f2-l, ttartisan-75mm-f2-l, ttartisan-11mm-f28-fisheye-l, 7artisans-24mm-f18-l, 7artisans-40mm-f25-lite-l, 7artisans-135mm-f18-l, 7artisans-18mm-f56-l, 7artisans-75mm-f14-l, 7artisans-14mm-f28-l, 7artisans-50mm-f18-l, 7artisans-10mm-f28-fisheye-l, meike-85mm-f14-ii-l, meike-85mm-f18-se-ii-l, sgimage-24mm-f63-l, sgimage-50mm-f18-l, voigtlander-apo-lanthar-50mm-f35-type-i-vm, voigtlander-apo-lanthar-50mm-f35-type-ii-vm, voigtlander-color-skopar-28mm-f28-type-ii-vm, voigtlander-color-skopar-35mm-f35-vm, voigtlander-color-skopar-21mm-f35-vm, voigtlander-heliar-classic-50mm-f15-vm, voigtlander-nokton-28mm-f15-vm, voigtlander-nokton-35mm-f15-vm, voigtlander-nokton-75mm-f15-vm, zeiss-distagon-15mm-f28-zm, zeiss-biogon-25mm-f28-zm, zeiss-biogon-28mm-f28-zm, zeiss-biogon-35mm-f2-zm, zeiss-c-biogon-35mm-f28-zm, zeiss-planar-50mm-f2-zm, 7artisans-m-75mm-f125-ii, 7artisans-m-28mm-f14, thypoch-simera-21mm-f14-m, thypoch-simera-28mm-f14-m, thypoch-simera-75mm-f14-m, thypoch-ksana-21mm-f35-m, thypoch-ksana-35mm-f2-m, thypoch-eureka-28mm-f28-m
+
+</details>
+
+<details><summary>leica lenses EUR (11)</summary>
+
+summilux-m-90mm-f15-asph, viltrox-20mm-f28-air-l, meike-85mm-f14-ii-l, meike-85mm-f18-se-ii-l, sgimage-24mm-f63-l, sgimage-50mm-f18-l, zeiss-distagon-15mm-f28-zm, ttartisan-m-50mm-f14-asph, 7artisans-m-28mm-f14, thypoch-simera-28mm-f14-m, thypoch-eureka-50mm-f2-m
+
+</details>
+
+<details><summary>leica lenses GBP (39)</summary>
+
+laowa-aksen-45mm-f28-l, laowa-14mm-f4-rl-l, viltrox-16mm-f18-l, viltrox-28mm-f45-l, viltrox-14mm-f4-air-l, viltrox-20mm-f28-air-l, viltrox-40mm-f25-air-l, viltrox-50mm-f2-air-l, ttartisan-14mm-f28-asph-l, ttartisan-75mm-f2-l, ttartisan-tilt-shift-17mm-f4-asph-l, 7artisans-35mm-f18-l, 7artisans-10mm-f28-fisheye-l, meike-85mm-f14-ii-l, meike-85mm-f18-se-ii-l, sgimage-24mm-f63-l, sgimage-50mm-f18-l, voigtlander-apo-lanthar-50mm-f35-type-i-vm, voigtlander-apo-lanthar-50mm-f35-type-ii-vm, voigtlander-apo-ultron-90mm-f2-vm, voigtlander-color-skopar-35mm-f35-vm, voigtlander-nokton-28mm-f15-vm, voigtlander-nokton-50mm-f15-ii-vm, voigtlander-ultron-28mm-f2-vm, voigtlander-ultron-35mm-f2-vm, zeiss-distagon-15mm-f28-zm, zeiss-biogon-21mm-f28-zm, zeiss-biogon-25mm-f28-zm, zeiss-biogon-28mm-f28-zm, zeiss-distagon-35mm-f14-zm, zeiss-biogon-35mm-f2-zm, zeiss-c-biogon-35mm-f28-zm, zeiss-c-sonnar-50mm-f15-zm, ttartisan-m-50mm-f095, 7artisans-m-28mm-f14, laowa-14mm-f4-rl-m, thypoch-simera-35mm-f14-m, thypoch-ksana-21mm-f35-m, thypoch-eureka-50mm-f2-m
+
+</details>
+
+<details><summary>leica lenses AUD (27)</summary>
+
+laowa-aksen-17-5mm-f17-l, samyang-14-24mm-f28-l, ttartisan-50mm-f18-neo-l, 7artisans-35mm-f18-l, 7artisans-24mm-f18-l, 7artisans-40mm-f25-lite-l, 7artisans-135mm-f18-l, 7artisans-18mm-f56-l, 7artisans-10mm-f25-af-fisheye-l, 7artisans-75mm-f14-l, 7artisans-14mm-f28-l, 7artisans-50mm-f18-l, 7artisans-10mm-f28-ii-l, 7artisans-10mm-f28-fisheye-l, meike-85mm-f14-ii-l, meike-85mm-f18-se-ii-l, sgimage-24mm-f63-l, sgimage-50mm-f18-l, voigtlander-apo-lanthar-90mm-f4-vm, zeiss-distagon-15mm-f28-zm, 7artisans-m-75mm-f125-ii, 7artisans-m-28mm-f14, thypoch-simera-28mm-f14-m, thypoch-simera-35mm-f14-m, thypoch-ksana-21mm-f35-m, thypoch-ksana-35mm-f2-m, thypoch-eureka-28mm-f28-m
+
+</details>
+
+## Reason for each remaining blank
+
+Reason code, applied per cell: **checked, no exact lens/mount listing** for the maker lenses and cameras named above and for third-party lenses that were searched at the six shops above; **not reached** for every other cell, in particular all JPY and EUR cells, SGD at Cathay Photo, Alan Photo and Cles, CAD at Amplis and Camtec, GBP at Wex and 7Artisans UK page-by-page, and all Meike, Yongnuo, SG-image, Thypoch and Laowa cells beyond the shop searches. The routes that earlier batches already exhausted (ledgers 2026-12-19 to 2026-12-20) were not repeated.
