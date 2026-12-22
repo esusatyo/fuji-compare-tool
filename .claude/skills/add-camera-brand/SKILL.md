@@ -200,11 +200,10 @@ group) and `npm run test:data`.
   - Do **not** rely on the older `scripts/fetch-images.js` (fuzzy name-match —
     returns wrong subjects). Lenses are rarely on Commons; expect most to stay on
     the placeholder card (allowlisted), which is fine.
-- **Pricing** — use cited local prices first. `scripts/compute-prices.js <brand> cameras`
-  estimates what is still missing for current cameras (approximate); never run its fill
-  mode on new lenses (owner 2026-10-24). Put any confirmed regional figures in
-  `scripts/price-overrides/<brand>.json`. Flag unconfirmable lens regional prices
-  `priceIncomplete: true`.
+- **Pricing** — only cited local prices (the currency code and figure in the
+  `priceSource` note). A currency with no cited maker or shop price stays `null` and the
+  item carries `priceIncomplete: true`; never estimate it from USD (owner 2026-12-12;
+  `scripts/compute-prices.js` was removed).
 - **Launch prices** — for a current camera whose list price has moved since release,
   the maker's own release price can go in `launchPrices` + `launchPriceSource`
   (maker-published only; `docs/data-methodology.md` → "Launch prices"). Optional.

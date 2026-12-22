@@ -60,9 +60,30 @@ clean them up with verify-specs. Never write public copy that says all the data 
 follows a rule without counting first.
 
 **Prices:** the regular price reputable stores agree on, each cited. Empty currencies are
-filled from the official regional store, else a trusted local retailer. New lenses get no
-ratio estimate; current cameras (all seven currencies required) and older entries may
-still hold `compute-prices.js` estimates.
+filled from the official regional store, else a trusted local retailer. **No price is ever
+worked out from another currency** (owner, 2026-12-12): a non-USD price is stored only when a
+`priceSource` note names its currency code and figure, otherwise it is `null` and the item
+carries `priceIncomplete: true`. The site then says "No A$ price published" with the US price as a small line underneath.
+`tests/data/prices-sourced.test.js` enforces this; `compute-prices.js` and its
+`price-overrides/` were removed. On 2026-12-12 the 2,654 uncited regional prices were
+blanked: 1,451 of them matched the script's ratios exactly, the other 1,203 were uncited
+(older estimates at earlier ratios, or hand-entered figures nobody had cited). They are in
+git history (the parent of the 2026-12-12 commit) for anyone who wants to re-source one.
+**Authorised shops where the maker publishes none** (owner, 2026-12-16): when the maker's regional
+page gives no usable price (an open price in Japan, no regular price at Sony UK), a current camera's
+price may come from reputable authorised camera shops in that country (Yodobashi, Map Camera, Kitamura
+or Bic Camera for JPY; Park Cameras or Clifton Cameras for GBP; Calumet, Foto Koch or Kamera Express
+for EUR; Ted's, Georges or Camera Pro for AUD; The Camera Store or Henry's for CAD; Cathay Photo or Alan
+Photo for SGD), at their regular price, body only, each cited with URL and date. A was-price or a list
+price counts as regular; a bare price counts when no sale is shown. Never a sale, bundle, grey-import or
+marketplace price, and never worked out or converted. Where shops disagree: the maker's price, then the
+shop already cited for that brand, then the regular price two authorised shops share, else the cell stays
+blank. Ledger: `docs/spec-verification/2026-12-16-current-camera-fill.md`.
+On 2026-12-13 the Researcher refilled current cameras' regional prices from the makers' own regional
+stores, each cited (ledgers: `docs/spec-verification/2026-12-13-*-regional-prices.md`). Blank share after
+that, counted on 2026-12-13: current cameras 195 of 588 regional prices, all cameras 956 of 1,410,
+lenses 4,574 of 9,198. Counted on 2026-12-22: current cameras 33 of 588 (announced bodies
+not yet on sale excluded), all cameras 746 of 1,410, lenses 2,217 of 9,198 (1,889 of 8,862 on current lenses).
 
 ## 2. Which number we store (normalisation conventions)
 
@@ -144,6 +165,14 @@ Discontinued cameras do not need it, because their `prices` is already the launc
 price. The X-T4 and X-T3 figures found on 2026-12-08 under the same source rule went
 there; their AUD, JPY and SGD are still empty. Most other discontinued prices predate
 that rule: on 2026-12-11 only those 2 of 134 discontinued cameras cited the maker.
+Batch 1 of closing that gap (2026-12-12, Fujifilm) raised it to 11 of 134, with 17 more
+cited in another currency only (all Fujifilm). Batch 2 (2026-12-13, 11 of the 15 Sony
+bodies, from Sony Electronics' US newsroom) raised it to 22 of 134, and the Nikon pass (2026-12-14: Z 7 and Z 6 from Nikon USA and Nikon Canada; the Z 50 was already cited) to 24 of 134, and the Canon pass (2026-12-15: EOS R and R6 from Canon USA and Canon Canada releases) to 26 of 134, and the Sigma pass (2026-12-16: fp L, fp, sd Quattro and sd Quattro H from Sigma America's release and archived product pages) to 30 of 134, and the Panasonic pass (2026-12-17: GH5 II and S5 from Panasonic USA, UK and Australia releases) to 32 of 134, and the Olympus pass (2026-12-17: E-M1X, TG-6, E-M10 IV, E-M1 III and OM-1 from Olympus America and OM Digital release pages; GBP/EUR for E-M5 III and E-PL10 from Olympus UK and Germany) to 37 of 134 and the Leica pass (2026-12-17: EUR launch prices for 20 bodies, from the German-language press releases on Leica Camera AG's newsroom; the Q2 was cited earlier the same way) adds 20 currency-only citations, 44 in all (the Leica Q2 EUR figure from Leica Camera AG's German press information adds a currency-only citation). "Cited" means the camera's USD price is
+written as `USD <figure>` in a `priceSource` note on a maker domain (archived copies
+included); "another currency only" means a maker note names some other stored currency.
+`tests/data/methodology.test.js` keeps the page's figures equal to the data. The ledger
+of every discontinued camera and what each currency cites is
+`docs/spec-verification/2026-12-12-discontinued-launch-prices.md`.
 
 ### Weather sealing (cameras and lenses)
 
@@ -295,7 +324,7 @@ Rows before 2026-11-14 were reconstructed on 2026-11-21 and 22 from git history 
 
 | Date | Decision | By | Trigger |
 |---|---|---|---|
-| 2026-06-20 | Missing regional prices = USD × regional ratio. **Superseded for new lenses 2026-10-24** | convention | compute-prices.js (6b9824c) |
+| 2026-06-20 | Missing regional prices = USD × regional ratio. **Superseded for new lenses 2026-10-24, for everything 2026-12-12** | convention | compute-prices.js (6b9824c) |
 | 2026-06-22 | Prices labeled RRP; regional gaps were ratio estimates from USD (row corrected 2026-11-22) | convention | currency mislabeling fix (8c0af58) |
 | 2026-06-25 | Two reputable sources per datum, retailers allowed. **Superseded 2026-08-05 / 2026-11-15** | convention | Sony onboarding (#2) |
 | 2026-07-03 | `focalLengthEquiv` crops: 1.5 X / Sony APS-C / DX, 1.6 RF-S, 2.0 MFT | convention | CLAUDE.md conventions (fc44c57) |
@@ -313,7 +342,7 @@ Rows before 2026-11-14 were reconstructed on 2026-11-21 and 22 from git history 
 | 2026-09-09 | Lens dimensions per mount; 19 Sigma L-Mount lenses fixed | convention | Sigma brand (#51) |
 | 2026-09-27 | `evfMag` = 35mm-equivalent | convention | Sept 2026 refresh follow-ups (#69) |
 | 2026-10-22 | Samyang / Rokinon store the current selling price | owner | third-party price audit |
-| 2026-10-24 | Price = agreed regular price across stores; new lenses get no ratio estimates, current cameras still may (row corrected 2026-11-22) | owner | third-party price audit |
+| 2026-10-24 | Price = agreed regular price across stores; new lenses get no ratio estimates, current cameras still may (row corrected 2026-11-22; the camera exception **superseded 2026-12-12**) | owner | third-party price audit |
 | 2026-11-13 | Announced items added as `preRelease`; price only if announced | owner | Sept–Nov releases (#87) |
 | 2026-11-13 | No cine lenses, for now | owner | Fujifilm GF19-35mm T3.5 |
 | 2026-11-13 | Sealing requires a maker claim; X-T50 → not sealed | convention | X-T50 (#92) |
@@ -342,5 +371,7 @@ Rows before 2026-11-14 were reconstructed on 2026-11-21 and 22 from git history 
 | 2026-11-21 | Fill empty currencies from the official regional store, else a trusted local retailer, cited | owner | November price check (#106) |
 | 2026-11-21 | 7Artisans UK: selling price when compare-at is more than 15% above it | owner | November price check (#106) |
 | 2026-12-08 | Current cameras may record `launchPrices` (cited in `launchPriceSource`, maker-published only) beside today's `prices` | owner | X-T5 launch prices for the X-T6 article |
+| 2026-12-12 | Estimated regional prices removed: every non-USD price needs a citation naming its currency and figure, else it is blank (`null` + `priceIncomplete`); no conversion from USD, for cameras or lenses. Supersedes 2026-06-20, 2026-06-22 and the camera exception in 2026-10-24 | owner | home page FAQ review (#117) |
 | 2026-12-11 | Nikon C30 stays excluded even where it records full resolution (Z70 stays 20 fps); Z50 II burst split into 11 mechanical / 15 silent mode | owner | Z70 vs Z50 II article |
 | 2026-12-13 | The footer's "last verified" date moves only after a full pass over every brand's specs and prices, is the last day of that pass, and is logged with what it covered and what it left out. Moved from 2026-10-11 to 2026-11-23 | owner (asked for the rule to be written down) | Home page FAQ PR #117 |
+| 2026-12-16 | Where the maker publishes no usable price, authorised regional camera shops' regular, body-only prices are used (cited, dated; no sale, bundle, grey-import or marketplace prices; no estimates); on disagreement maker, then the brand's cited shop, then two shops agreeing, else blank | owner | #120 current-camera price fill |

@@ -1,6 +1,6 @@
 # Compare Camera Specs
 
-> Compare Camera Specs is a free website for comparing cameras and lenses side by side: specs, size and weight, and list prices in 7 currencies (USD, AUD, EUR, GBP, JPY, CAD, SGD). It covers 235 cameras and 1,246 lenses (each lens counted once, even when several brands list it; the per-brand counts below include shared lenses) from Canon, Fujifilm, Leica, Nikon, Olympus, Panasonic, Sigma and Sony, including discontinued models but no DSLRs. Specs are checked against manufacturer documentation, with some older entries still to be re-checked; prices are approximate, and some regional ones are estimated from the US price.
+> Compare Camera Specs is a free website for comparing cameras and lenses side by side: specs, size and weight, and list prices in 7 currencies (USD, AUD, EUR, GBP, JPY, CAD, SGD). It covers 235 cameras and 1,246 lenses (each lens counted once, even when several brands list it; the per-brand counts below include shared lenses) from Canon, Fujifilm, Leica, Nikon, Olympus, Panasonic, Sigma and Sony, including discontinued models but no DSLRs. Specs are checked against manufacturer documentation, with some older entries still to be re-checked; every regional price comes from the camera maker or a cited shop and is left blank where none is published, never worked out from the US price.
 
 ## Compare
 
