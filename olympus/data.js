@@ -2927,11 +2927,12 @@ const LENSES = {
     imageUrl:'https://www.laowalenses.ca/wp-content/uploads/2026/07/01_VEAKSEN17517FE-CO-scaled-1-768x768.jpg',
     imageSource: { url:'https://www.laowalenses.ca/', tier:'T1', title:'Laowa Canada (official regional site)', note:'Sony FE version (file VEAKSEN17517FE), lens alone, front view; same photo as the Fujifilm entry; same photo as the Sony entry (Laowa uses one product photo for all mounts)', date:'2026-10-22' },
     asin:null,
-    prices:{USD:749,AUD:null,EUR:919,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:749,AUD:1249,EUR:919,GBP:null,JPY:null,CAD:null,SGD:null},
     specSources: [{ url:'https://www.venuslens.net/product/laowa-aksen-ultra-macro-apo/', tier:'T1', title:'Laowa Aksen 17.5mm f/1.7 5-10X Ultra Macro APO - Laowa (Venus Optics) official store', note:'shared Aksen page, 17.5mm f/1.7 5-10X table: f/1.7-5.6, 17/12, 11 blades, 5-10X, min working distance 22.48mm (entered as minFocusDist 2.25), no filter thread, ø70.2 x 127.5mm, 570g (one size for all mounts, MFT listed)', date:'2026-10-22' }, { url:'https://www.bhphotovideo.com/c/product/1992731-REG/x.html', tier:'T3', title:'B&H - Laowa Aksen 17.5mm f/1.7 5-10X Ultra Macro APO (MFT)', note:'Micro Four Thirds listing exists', date:'2026-10-22' }],
     priceSource: [
       { url:'https://www.venuslens.net/product/laowa-aksen-ultra-macro-apo/', tier:'T1', title:'Laowa (Venus Optics) official store', note:'"17.5mm f/1.7 5-10X / MFT / Non-coaxial version" variation regular $749 (coaxial version $849) (Woo Store API); non-USD not examined', date:'2026-10-22' },
       { url:'https://www.calumet.de/product/laowa-aksen-17-5mm-f1-7-5-10x-ultra-macro-apo-fuer-mft-mount', tier:'T3', title:'Calumet Germany', note:'EUR 919: Calumet regular price for LAOWA Aksen 17,5mm F1.7 5-10x Ultra Macro APO für MFT-Mount (no UVP or sale shown)', date:'2026-11-21' },
+      { url:'https://laowa.com.au/product/aksen/', tier:'T1', title:'Laowa Lenses Australia (Venus Optics)', note:'AUD 1249: Laowa Lenses Australia (the Laowa/Venus Optics Australian distributor) product page for Aksen 45mm f/2.8 and 17.5mm f/1.7 Ultra Macro APO; the \'17.5mm f/1.7 5-10X Ultra Macro APO (standard version)\' variation for mount MFT is A$1,249.00 (regular price equals price, no sale; variation read through the shop\'s own product API, page price range $1,249.00 – $2,449.00)', date:'2026-12-22' },
     ],
     priceIncomplete:true,
     productUrl:'https://www.venuslens.net/product/laowa-aksen-ultra-macro-apo/',
