@@ -231,7 +231,7 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Canon_EOS_R8_27_may_2023c.jpg/500px-Canon_EOS_R8_27_may_2023c.jpg',
     imageCredit:{author:"昼落ち", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Canon_EOS_R8_27_may_2023c.jpg"},
     asin:'B0BTTTH5G6',
-    prices:{USD:1649,AUD:2199,EUR:1499,GBP:1629,JPY:242000,CAD:2099,SGD:2349},
+    prices:{USD:1649,AUD:2199,EUR:1399,GBP:1629,JPY:242000,CAD:2099,SGD:2349},
     launchPrices:{USD:1499,AUD:null,EUR:1799,GBP:1699,JPY:264000,CAD:1999,SGD:2329},
     launchPriceSource: [
       { url:'https://web.archive.org/web/20231231055233/https://www.usa.canon.com/newsroom/2023/20230207-camera', tier:'T1', title:'Canon USA launch press release (archived)', note:'USD 1499: "estimated retail price of $1,499.00" body, release dated 2023-02-07', date:'2026-12-10' },
@@ -249,7 +249,7 @@ const CAMERAS = {
       { url:'https://www.usa.canon.com/shop/p/eos-r8', tier:'T1', title:'Canon USA store product page', note:'USD 1649: Canon USA store product page lists 1649 (regular price)', date:'2026-11-23' },
       { url:'https://shop.sg.canon/products/eos-r8', tier:'T1', title:'Canon Singapore eShop', note:'SGD 2349: Canon Singapore eShop lists 2349 / 1689 (selling price 1689, compare-at 2349)', date:'2026-11-23' },
       { url:'https://www.canon.co.uk/store/canon-eos-r8-mirrorless-camera-body/5803C017/', tier:'T1', title:'Canon UK Store', note:'GBP 1629: Canon UK Store lists 1629.99 (store price)', date:'2026-11-23' },
-      { url:'https://www.canon.de/store/canon-eos-r8-spiegelloses-kameragehaeuse/5803C003/', tier:'T1', title:'Canon Germany Store', note:'EUR 1499: Canon Germany Store lists 1.499,00 € for the body (was stored 1615, uncited)', date:'2026-12-10' },
+      { url:'https://www.canon.de/store/canon-eos-r8-spiegelloses-kameragehaeuse/5803C003/', tier:'T1', title:'Canon Germany Store', note:'EUR 1399: Canon Germany Store lists 1.399,00 € for the body, with no was-price (was stored 1499, the store price on 2026-12-10). The cashback shown is claimed separately with an RF lens and is not deducted', date:'2026-12-22' },
     ],
     sensorMP:24.2, sensorType:'Full-frame CMOS', processor:'DIGIC X',
     width:132.5, height:86.1, depth:70.0, weight:461, weatherSealed:true,

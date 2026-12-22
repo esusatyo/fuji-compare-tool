@@ -1,7 +1,8 @@
 // Article (dated, frozen): what reviewers say about the EOS R8 Mark II three
 // months after launch, next to the EOS R8, Dec 2026. Spec and price figures come
 // from the snapshot; what each reviewer said was read on the linked page on
-// 2026-12-10 and is paraphrased, apart from one short quote each.
+// 2026-12-10 (TechRadar, since updated, again on 2026-12-22) and is
+// paraphrased, apart from one short quote each.
 // Battery: the site stores every maker's CIPA-based shot count with power saving
 // off, so Canon and Nikon compare directly. Weather sealing is claimed by Canon
 // for both bodies, so it is never listed as a change.
@@ -25,7 +26,7 @@ const SAID = {
   ibis: ALL,
   joystick: ALL,
   battery: ALL,
-  autofocus: ['dpr', 'rt', 'pp', 'tdp', 'gx', 'dcw'], // TechRadar had two hours and repeats Canon's claim
+  autofocus: ['dpr', 'rt', 'pp', 'tdp', 'gx', 'dcw'], // TechRadar: a week's hands-on, but repeats Canon's claim rather than testing AF
   screens: ['dpr', 'rt', 'pp', 'cl', 'tr'], // small or dated viewfinder / screen
   oneSlot: ['rt', 'pp', 'cl', 'tdp', 'gx'],
 };
@@ -92,6 +93,7 @@ module.exports = {
   headline: 'Canon EOS R8 Mark II vs R8: what 8 reviews agree on, and who should upgrade',
   dek: 'Stabilization and a joystick, finally. Same little battery.',
   published: '2026-12-22',
+  flushTables: true,
   // The vs-page (and its size page) that links back here.
   covers: {
     pairs: ['canon/vs/eos-r8-ii-vs-eos-r8'],
@@ -254,7 +256,7 @@ ${k.table(['Reviewer', '<span class="gcol-main">In their words</span>', 'Based o
       [link('cl'), '"All of this makes the R8 II a compelling prospect."', 'Early review'],
       [link('tdp'), '"a significant upgrade to the already great EOS R8"', 'Early review, pre-production camera'],
       [link('dcw'), 'It "fixes nearly all of our biggest complaints about the original".', 'Hands-on only'],
-      [link('tr'), 'For Canon fans, it\'s "a solid upgrade of the EOS R8".', 'Hands-on only, two hours'],
+      [link('tr'), 'For Canon fans, it\'s "a solid upgrade of the EOS R8".', 'Hands-on only, one week'],
     ], { wrap: true })}
 
 <h2>Should you upgrade to the R8 Mark II?</h2>
