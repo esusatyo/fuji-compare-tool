@@ -4535,10 +4535,11 @@ const LENSES = {
     imageUrl:'https://www.laowalenses.ca/wp-content/uploads/2026/07/02_VEAKSEN4528FE-scaled-1-768x768.jpg',
     imageSource: { url:'https://www.laowalenses.ca/product/laowa-aksen-1-5x-5-10x-ultra-macro-apo/', tier:'T1', title:'Laowa Canada (official regional site)', note:'single-lens shot captioned "45mm f/2.8 1-5X" (the page sells both Aksen lenses). Replaced the venuslens.net image 2026-10-19: its Cloudflare serves a bot challenge instead of the image, so embedded requests fail in real browsers too', date:'2026-10-19' },
     asin:null,
-    prices:{USD:749,AUD:1249,EUR:919,GBP:null,JPY:null,CAD:1239,SGD:null},
+    prices:{USD:749,AUD:1249,EUR:919,GBP:null,JPY:151470,CAD:1239,SGD:null},
     priceIncomplete:true,
     specSources: [{ url:'https://www.venuslens.net/product/laowa-aksen-ultra-macro-apo/', tier:'T1', note:'weight/dimensions/optical formula/price; pre-order, confirmed shipping late Aug/early Sept 2026, cross-checked against B&H SKU VEAKSN4528FX', date:'2026-08-15' }],
     priceSource: [
+      { url:'https://www.syumitto.jp/SHOP/LAO0892V.html', tier:'T3', title:'Syumitto product page: LAOWA Aksen 45mm F2.8 1-5x Ultra Macro APO', note:'JPY 151470: Syumitto product page shows ¥137,700 (tax-inclusive ¥151,470), one price for every mount including Fuji X, maker price "open"; read 2026-12-22', date:'2026-12-22' },
       { url:'https://gosselinphoto.ca/products/laowa-aksen-45mm-f-28-1-5x-ultra-macro-apo-fujifilm-x-8864200', tier:'T3', title:'Gosselin Photo (Canada) product page', note:'CAD 1239: Gosselin Photo (Canada) product page shows C$1,239.00 for the Fujifilm X version, no sale marking; read 2026-12-22', date:'2026-12-22' },
       { url:'https://www.venuslens.net/product/laowa-aksen-ultra-macro-apo/', tier:'T1', title:'Laowa (Venus Optics) official store', note:'45mm f/2.8 1-5X, Fuji X, non-coaxial variation regular $749 (store API, read in a browser)', date:'2026-10-19' },
       { url:'https://www.digidirect.com.au/products/laowa-aksen-45mm-f-2-8-1-5x-ultra-macro-apo-fuji-x', tier:'T3', title:'digiDIRECT (Australia)', note:'AUD 1249: digiDIRECT (Australia) regular price, no sale shown (listing: Laowa Aksen 45mm f/2.8 1-5X Ultra Macro APO - Fuji X)', date:'2026-12-17' },
