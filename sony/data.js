@@ -358,9 +358,9 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Sony_A1_-_front_view_-_by_Henry_S%C3%B6derlund_%2850993589248%29.jpg/500px-Sony_A1_-_front_view_-_by_Henry_S%C3%B6derlund_%2850993589248%29.jpg',
     imageCredit:{author:"Henry Söderlund from Helsinki, Finland", licence:"CC BY 2.0", licenceUrl:"https://creativecommons.org/licenses/by/2.0", source:"https://commons.wikimedia.org/wiki/File:Sony_A1_-_front_view_-_by_Henry_S%C3%B6derlund_(50993589248).jpg"},
     asin:'B0BMKQ4PN3',
-    prices:{USD:6199,AUD:null,EUR:5099,GBP:4199,JPY:831110,CAD:7499,SGD:9169},
-    priceIncomplete:true,
+    prices:{USD:6199,AUD:5999,EUR:5099,GBP:4199,JPY:831110,CAD:7499,SGD:9169},
     priceSource: [
+      { url:'https://www.sony.com.au/interchangeable-lens-cameras/products/ilce-1', tier:'T1', title:'Sony Australia - ILCE-1 (Alpha 1)', note:'AUD 5999: Sony Australia product page ILCE-1 shows \'Current Price $5,999.00 (AUD inc. GST)\', with no struck-through was-price or coupon applied to that figure; the page flags low stock; read 2026-12-22', date:'2026-12-22' },
       { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce1-b', tier:'T1', title:'Sony Electronics store listing', note:'USD 6199 confirmed: Sony US store page data originalPrice 6199.99 (currently 5699.99 on promotion; regular price used)', date:'2026-11-22' },
       { url:'https://www.sony.ca/en/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce1-b', tier:'T1', title:'Sony Canada store listing', note:'CAD 7499: Sony Canada store page shows $7,499.99 struck through beside Save (current $6,999.99 on promotion); regular price stored, .99 dropped as with the other CAD figures; read 2026-12-13', date:'2026-12-13' },
       { url:'https://www.sony.com.sg/interchangeable-lens-cameras/products/ilce-1', tier:'T1', title:'Sony Singapore store listing', note:'SGD 9169: Sony Singapore store page shows Original Price S$9,169 (current S$7,799 on promotion); regular price stored; read 2026-12-13', date:'2026-12-13' },
@@ -471,9 +471,9 @@ const CAMERAS = {
     productUrl:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7m3-b',
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/2/2c/Sony_Alpha7_III_20_apr_2018f.jpg',
     imageCredit:{author:"昼落ち", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:Sony_Alpha7_III_20_apr_2018f.jpg"}, asin:'B07B43WPVK',
-    prices:{USD:1999,AUD:null,EUR:2299,GBP:1499,JPY:256140,CAD:2399,SGD:2959},
-    priceIncomplete:true,
+    prices:{USD:1999,AUD:1599,EUR:2299,GBP:1499,JPY:256140,CAD:2399,SGD:2959},
     priceSource: [
+      { url:'https://www.sony.com.au/interchangeable-lens-cameras/products/ilce-7m3', tier:'T1', title:'Sony Australia - ILCE-7M3 (Alpha 7 III)', note:'AUD 1599: Sony Australia product page ILCE-7M3 shows \'Current Price $1,599.00 (AUD inc. GST)\', with no struck-through was-price, coupon or bundle applied to that figure; the page flags low stock; read 2026-12-22', date:'2026-12-22' },
       { url:'https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7m3-b', tier:'T1', title:'Sony Electronics store listing', note:'USD 1999 confirmed: Sony US store page data originalPrice 1999.99 (currently 1399.99 on promotion; regular price used)', date:'2026-11-22' },
       { url:'https://www.sony.ca/en/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce7m3-b', tier:'T1', title:'Sony Canada store listing', note:'CAD 2399: Sony Canada store page shows $2,399.99 struck through beside Save (current $1,799.99 on promotion); regular price stored, .99 dropped as with the other CAD figures; read 2026-12-13', date:'2026-12-13' },
       { url:'https://www.cathayphoto.com.sg/cameras/interchangeable-lens-cameras/sony-a7-iii-body', tier:'T3', title:'Cathay Photo Singapore', note:'SGD 2959: Cathay Photo Singapore body-only listing; regular price S$2,959 shown struck through (current price lower); read 2026-12-16', date:'2026-12-16' },
@@ -4142,9 +4142,10 @@ const LENSES = {
     imageUrl:'https://cdn.shopify.com/s/files/1/0104/0380/7298/files/AF_75mm_F1.2_Pro_E.jpg',
     imageSource: { url:'https://viltrox.com/products/viltrox-75mm-f1-2-e-z-pro-lens', tier:'T1', title:'Viltrox official store', note:'first product image, lens alone; matches this listing\'s E-mount title', date:'2026-10-19' },
     asin:null,
-    prices:{USD:580,AUD:null,EUR:599,GBP:533,JPY:107100,CAD:840,SGD:708},
+    prices:{USD:580,AUD:900,EUR:599,GBP:533,JPY:107100,CAD:840,SGD:708},
     specSources: [{ url:'https://viltrox.com/products/viltrox-75mm-f1-2-e-z-pro-lens', tier:'T1', title:'Viltrox AF 75mm f/1.2 Pro official store page', note:'E-mount spec table: 16/11, 11 blades, 0.88m, 0.1x, ø77 filter, ø87 x 101mm, ≈675g; E-mount column of the E/Z/X table (Z: 102mm, ≈710g). Year from the store listing date (2023-07-26)', date:'2026-10-19' }, { url:'https://viltrox.com/products/viltrox-75mm-f1-2-e-z-pro-lens', tier:'T1', title:'Viltrox - AF 75mm F1.2 Pro (E/Z)', note:'"Professional-level waterproof and dust-proof structural design, avoiding dust and water droplets" - same text on the Nikon Z page. Corrected: weatherSealed false -> true.', date:'2026-11-07' }],
     priceSource: [
+      { url:'https://www.teds.com.au/products/viltrox-af-75mm-f1-2-lens-sony-e-mount', tier:'T3', title:'Ted\'s Cameras - Viltrox AF 75mm F1.2 Lens - Sony E Mount', note:'AUD 900: Ted\'s Cameras product page shows A$899.95 (rounded to the whole dollar), the shop\'s listed price with no sale marking; the description matches this lens (16 elements in 11 groups, weather-resistant, E-mount); read 2026-12-22', date:'2026-12-22' },
       { url:'https://viltrox.com/products/viltrox-75mm-f1-2-e-z-pro-lens', tier:'T1', title:'Viltrox official store', note:'regular price $580; read from the store\'s products.json', date:'2026-10-19' },
       { url:'https://www.stkb.jp/shopdetail/000000002221/', tier:'T1', title:'Shoten Kobo online store (Japanese importer)', note:'JPY 107100 tax-included: Shoten Kobo (焦点工房, the Japanese importer) store price for Viltrox AF 75mm F1.2 PRO STM ED IF; no sale shown', date:'2026-11-21' },
       { url:'https://www.cathayphoto.com.sg/cameras/lenses/viltrox-af-75mm-f1-2-xf-pro-sony-e-mount', tier:'T3', title:'Cathay Photo (Singapore)', note:'SGD 708: Cathay Photo price, no sale shown for "Viltrox AF 75mm F1.2 Pro (Sony E)"', date:'2026-11-21' },
@@ -4152,7 +4153,6 @@ const LENSES = {
       { url:'https://www.rollei.de/products/viltrox-objektiv-af-75-sony-e-mount-11048', tier:'T3', title:'Rollei Germany', note:'EUR 599: Rollei Germany regular price €599.00 for Viltrox AF 75mm f/1.2 Pro (Sony E-Mount); Pergear Germany agrees at €599.00', date:'2026-12-20' },
       { url:'https://thecamerastore.com/products/viltrox-75mm-f1-2-xf-pro-sony-e', tier:'T3', title:'The Camera Store (Canada)', note:'CAD 840: The Camera Store regular price C$840.00 for Viltrox 75mm f/1.2 Pro (Sony E)', date:'2026-12-20' },
     ],
-    priceIncomplete:true,
     productUrl:'https://viltrox.com/products/viltrox-75mm-f1-2-e-z-pro-lens',
   },
 
