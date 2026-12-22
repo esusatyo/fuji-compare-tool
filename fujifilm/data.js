@@ -3183,10 +3183,10 @@ const LENSES = {
     imageUrl:'https://cdn.shopify.com/s/files/1/0104/0380/7298/files/AF_56mm_F1.2_Pro_XF-img6.jpg',
     imageSource: { url:'https://viltrox.com/products/af-56mm-f1-2-xf', tier:'T1', note:'official Viltrox store page, barrel reads "AF 56/1.2 XF VILTROX Pro"; an earlier candidate image (img3) on this same page turned out to show the Sony E-mount SKU (barrel read "AF 56/1.2 E") mounted on a Sony body — rejected, used this one instead', date:'2026-08-17' },
     asin:'B0FLY6529Q',
-    prices:{USD:580,AUD:899,EUR:649,GBP:null,JPY:108000,CAD:840,SGD:758},
-    priceIncomplete:true,
+    prices:{USD:580,AUD:899,EUR:649,GBP:517,JPY:108000,CAD:840,SGD:758},
     specSources: [{ url:'https://viltrox.com/products/af-56mm-f1-2-xf', tier:'T1', note:'weight/dimensions/optical formula/mount confirmation', date:'2026-08-15' }],
     priceSource: [
+      { url:'https://www.wexphotovideo.com/viltrox-af-56mm-f1-2-pro-lens-for-fujifilm-x-3294542/', tier:'T3', title:'Wex Photo Video (UK)', note:'GBP 517: Wex Photo Video product page for the Viltrox AF 56mm f1.2 PRO lens for Fujifilm X, £517.00, no sale or was-price shown; in stock; read 2026-12-22', date:'2026-12-22' },
       { url:'https://viltrox.com/products/af-56mm-f1-2-xf', tier:'T1', title:'Viltrox official store', note:'regular price $580 = compare-at; on sale at $522 at the time, not used; read from the store\'s products.json', date:'2026-10-19' },
       { url:'https://thecamerastore.com/products/viltrox-af-56mm-f1-2-pro-aps-c-x', tier:'T3', title:'The Camera Store (Canada)', note:'CAD 840: The Camera Store regular price (struck-through was-price where one is shown, otherwise the price shown; .99 dropped; read 2026-12-16)', date:'2026-12-16' },
       { url:'https://www.stkb.jp/shopdetail/000000002314/', tier:'T1', title:'Shoten Kobo online store (Japanese importer)', note:'JPY 108000 tax-included: Shoten Kobo (焦点工房, the Japanese importer) store price for Viltrox AF 56mm F1.2 PRO「E/Z/Xマウント」大口径 ポートレート レンズ; the page lists a X-mount variant (in stock) with one price for every mount variant; no sale shown', date:'2026-12-17' },
