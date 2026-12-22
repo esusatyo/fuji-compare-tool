@@ -362,3 +362,45 @@ Checked, no usable fill, per source:
 ## Correction, 2026-12-22: Viltrox 35mm f/1.8 EVO
 
 Viltrox's store "AF 35mm F1.8 EVO" and the shops' "AF 35mm F1.8 II EVO" are one lens (13 elements in 10 groups; Japan release 28 April 2026). The earlier AF 35mm f/1.8 without "EVO" is a different lens. So II EVO pages count for both the Sony E and Nikon Z entries, which replaces the "same lens not confirmed" near miss above. Filled: JPY 89000 on both (distributor's suggested retail price), Sony E AUD 529 (digiDirect) and CAD 579 (Gosselin). Nikon Z `year` corrected 2023 to 2026.
+
+## Corrections, 2026-12-22: Sony AUD and Fujifilm XF 200mm (owner approved)
+
+Every page below was opened on 22 December. Cents are dropped.
+
+**Sony lenses, AUD: sony.com.au replaced.** Sony Australia's page can show a sale price with no was-price, so it was
+stored as if it were regular. Each figure is now the was-price both Georges and Ted's show for the lens alone (two of
+the Georges addresses mention a bonus kit; the product and its crossed-out price are the lens alone).
+
+| Lens | Was stored | Now |
+|---|---|---|
+| FE 14mm f/1.8 GM | 1649 | 1899 |
+| FE 35mm f/1.4 GM | 1699 | 1999 |
+| FE 50mm f/1.2 GM | 2199 | 2499 |
+| FE 24mm f/2.8 G | 599 | 899 |
+| FE 40mm f/2.5 G | 699 | 899 |
+| FE 50mm f/2.5 G | 799 | 899 |
+| FE 70-200mm f/2.8 GM OSS II | 2668 | 3299 |
+| FE 16-35mm f/2.8 GM II | 2699 | 3199 |
+| FE 16-35mm f/4 PZ G | 1155 | 1399 |
+| FE 20-70mm f/4 G | 1149 | 1399 |
+| FE 24-70mm f/2.8 GM II | 2268 | blank |
+
+The 24-70mm is blank because no two shops share a regular price: Georges 2,699, Ted's 2,649, Videocraft 2,899,
+Camera Electronic 2,718.
+
+**Sony cameras, AUD.** A1 5999 to 6999 (owner; Ted's 6,999.95 with no markdown, Videocraft was 6,999). A7 III 1599 to
+blank: the shops disagree (Videocraft was 2,199, Videoguys 2,299).
+
+**Citations only, price unchanged.** A7S III AUD 4399 (Ted's and Georges was-price); FE 28-60mm AUD 849 (Georges,
+no markdown); A7 IV EUR 2099 (Calumet, struck through); A7C II EUR 1999 (Hartlauer, struck through; Calumet strikes
+1,899 for the same body).
+
+**Fujifilm XF 200mm f/2, owner decision 2026-12-22: no bundle prices.** The lens is sold only with the XF1.4X TC F2 WR.
+AUD 7299, EUR 4999, GBP 4399, CAD 6749, JPY 1048850 and SGD 9169 are blank and their citations removed. The AUD, EUR,
+GBP and CAD notes named the set. Japan's specification page lists the teleconverter among the included items
+(同梱品), so the yen price is for the set. The Singapore store page names the lens alone and says nothing about the
+teleconverter; it was blanked because Fujifilm lists the teleconverter as an included accessory and no lens-only
+version exists. USD 6000 is unchanged: the schema requires a US price, and the owner has not decided on it.
+
+**Kept, owner decision 2026-12-22:** Canon EOS R3, R5 and RP keep their yen prices and are not marked discontinued,
+because only Canon Japan says they are.
