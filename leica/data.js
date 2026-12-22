@@ -4647,9 +4647,10 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2026, discontinued:false,
     imageUrl:'https://viltrox.com/cdn/shop/files/AF_20mm_F2.8_Air_L-front_view.png',
     imageSource: { url:'https://viltrox.com/products/af-20mm-f2-8-l', tier:'T1', note:'official Viltrox store, L-mount-only product page; front-view product photo from the same page', date:'2026-10-11' }, asin:'B0HJ7T1MPD',
-    prices:{USD:176,AUD:269,EUR:null,GBP:null,JPY:33300,CAD:null,SGD:199},
+    prices:{USD:176,AUD:269,EUR:189,GBP:null,JPY:33300,CAD:null,SGD:199},
     specSources: [{ url:'https://viltrox.com/products/af-20mm-f2-8-l', tier:'T1', title:'Viltrox AF 20mm F2.8 Air L official product page', note:'Spec table: L-mount; 10/8 (2 ED, 1 HR, 2 aspherical) elements/groups; F2.8-F16; 7 blades; 0.19m minimum focus; 0.17x max magnification; 64x52.3mm; approx. 159g; 52mm filter; STM + lead screw. (The page\'s separate "Max Aperture: F4.0" row is identical on all four Air L pages and is ignored as a template error.) Announced 2026-09-22; no weather sealing claimed', date:'2026-10-11' }],
     priceSource: [
+      { url:'https://www.rollei.de/products/viltrox-af-20mm-f-2-8-l', tier:'T3', title:'Rollei Germany product page', note:'EUR 189: Rollei Germany product page shows €189.00 for the L-Mount version (compare-at the same, no sale marking); read 2026-12-22', date:'2026-12-22' },
       { url:'https://viltrox.com/products/af-20mm-f2-8-l', tier:'T1', title:'Viltrox official store', note:'$176.00 on viltrox.com (2026-10-11; press coverage swapped the 20mm and 40mm prices). Non-USD not examined', date:'2026-10-11' },
       { url:'https://www.stkb.jp/shopdetail/000000002207/', tier:'T1', title:'Shoten Kobo online store (Japanese importer)', note:'JPY 33300 tax-included: Shoten Kobo (焦点工房, the Japanese importer) store price for Viltrox AF 20mm F2.8 AIR STM ASPH ED IF; no sale shown', date:'2026-11-21' },
       { url:'https://www.digidirect.com.au/products/viltrox-af-20mm-f-2-8-full-frame-lens-leica-l-mount', tier:'T3', title:'digiDIRECT (Australia)', note:'AUD 269: digiDIRECT selling price (no compare-at shown) for Viltrox AF 20mm f/2.8 Full-Frame Lens - Leica L-Mount', date:'2026-11-22' },

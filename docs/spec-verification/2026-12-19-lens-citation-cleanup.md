@@ -45,7 +45,7 @@ exact model, read as an ordinary visit in Chrome, at the regular price.
 | Canon Germany | 33 | 33 | |
 | Nikon Canada | 26 | 26 | |
 | Nikon Australia | 32 | 32 | |
-| Sigma Singapore | 61 | 50 | 11: the lens page does not offer that mount; the official price list has one price per lens |
+| Sigma Singapore | 61 | 61 | 0: the 11 price-list citations were replaced by product-page citations on 2026-12-22 (the figures matched) |
 | Panasonic Australia (lenses) | 36 | 36 | |
 | Panasonic Canada (lenses) | 34 | 28 | 6 (`H-H020A`, `H-H025`, `H-HS043`, two brand files each): lens page shows no price; the listing shows one for that model |
 | Panasonic Canada (cameras) | 8 | 8 | |
@@ -73,7 +73,7 @@ The Sigma 20mm f/1.4 product page (S$1358) and the price list (S$1988) disagree 
 product page is stored. The Sony file's Sigma 12mm citation, already on `main`, still shows
 S$788 from the price list and was not changed.
 
-Listing citations already on `main` were left alone: 130 to `sigma-photo.com.sg/lenses`,
+Listing citations already on `main` were left alone: 130 to `sigma-photo.com.sg/lenses` (all since replaced by product pages, 2026-12-22),
 4 to Panasonic Australia's G lens page, 1 to a Fujifilm Canada campaign page, and the search
 URLs noted below.
 

@@ -82,8 +82,8 @@ blank. Ledger: `docs/spec-verification/2026-12-16-current-camera-fill.md`.
 On 2026-12-13 the Researcher refilled current cameras' regional prices from the makers' own regional
 stores, each cited (ledgers: `docs/spec-verification/2026-12-13-*-regional-prices.md`). Blank share after
 that, counted on 2026-12-13: current cameras 195 of 588 regional prices, all cameras 956 of 1,410,
-lenses 4,574 of 9,198. Counted on 2026-12-22: current cameras 41 of 588 (announced bodies
-not yet on sale excluded), all cameras 754 of 1,410, lenses 2,268 of 9,198 (1,940 of 8,862 on current lenses).
+lenses 4,574 of 9,198. Counted on 2026-12-22: current cameras 40 of 588 (announced bodies
+not yet on sale excluded), all cameras 753 of 1,410, lenses 2,237 of 9,198 (1,909 of 8,862 on current lenses).
 
 ## 2. Which number we store (normalisation conventions)
 
