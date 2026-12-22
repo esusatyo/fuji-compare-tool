@@ -8722,9 +8722,10 @@ const LENSES = {
     imageUrl:'https://tamron-americas.com/wp-content/uploads/2026/02/a078s-sideview.png',
     imageSource: { url:'https://tamron-americas.com/product/35-100mm-f-2-8-di-iii-vxd/', tier:'T1', title:'Tamron Americas', note:'side-view product image (the first catalogue image carries an EISA award badge, not used); lens alone', date:'2026-10-19' },
     asin:null,
-    prices:{USD:899,AUD:1206,EUR:899,GBP:799,JPY:134640,CAD:1249,SGD:null},
+    prices:{USD:899,AUD:1206,EUR:899,GBP:799,JPY:134640,CAD:1249,SGD:1380},
     specSources: [{ url:'https://tamron-americas.com/product/35-100mm-f-2-8-di-iii-vxd/', tier:'T1', title:'Tamron A078 specifications', note:'15 elements in 13 groups, 9 (circular diaphragm), MOD 0.22m (8.7") (Wide) / 0.65m (25.6") (Tele), mag 1:3.3 (Wide) / 1:5.9 (Tele), filter ø67mm, diameter ø80.6mm; length 119.2mm/4.7" (Sony), 121.5mm/4.8" (Nikon); weight 565g/19.9oz (Sony), 575g/20.3oz (Nikon) (Sony values used). \'Moisture-Resistant\' feature → weatherSealed', date:'2026-10-19' }, { url:'https://tamron-americas.com/launch-announcement-35-100-lens/', tier:'NEWS', title:'Announcement', note:'announced 2026-02-19', date:'2026-10-19' }],
     priceSource: [
+      { url:'https://shop.cles.com.sg/products/a078s-tamron-35-100mm-f-2-8-di-iii-vxd-for-sony-e', tier:'T3', title:'Cles Distribution (Tamron Singapore distributor)', note:'SGD 1380: Cles Distribution (Tamron Singapore warranty distributor) online shop product page for the Tamron 35-100mm f/2.8 Di III VXD Lens (Sony E, A078S) shows S$1,330 against a struck-through S$1,380; the was-price is stored as the regular price, the lower figure is a promotion; read 2026-12-22', date:'2026-12-22' },
       { url:'https://tamron-americas.com/product/35-100mm-f-2-8-di-iii-vxd/', tier:'T1', title:'Tamron Americas', note:'Sony E option data-us-price $899', date:'2026-10-19' },
       { url:'https://tamron-americas.com/product/35-100mm-f-2-8-di-iii-vxd/', tier:'T1', title:'Tamron Americas store (Canada price)', note:'CAD 1249: Tamron Americas regular Canadian price for the Sony E mount', date:'2026-11-21' },
       { url:'https://www.calumet.de/product/tamron-35-100mm-f2-8-di-iii-vxd-fuer-sony-e-mount', tier:'T3', title:'Calumet Germany', note:'EUR 899: Calumet regular price for Tamron 35-100mm F2.8 Di III VXD für Sony E-Mount (no UVP or sale shown)', date:'2026-11-21' },
@@ -8732,7 +8733,6 @@ const LENSES = {
       { url:'https://www.digidirect.com.au/products/tamron-35-100mm-f-2-8-di-iii-vxd-for-sony-e', tier:'T3', title:'digiDIRECT (Australia)', note:'AUD 1206: digiDIRECT (Australia) regular price (Tamron 35-100mm F/2.8 Di III VXD for Sony E)', date:'2026-11-21' },
       { url:'https://shop.kitamura.jp/ec/pd/4960371007021', tier:'T3', title:'Camera no Kitamura (Japan)', note:'JPY 134640 tax-included: Kitamura regular price for タムロン 35-100mm F/2.8 Di III VXD ソニーE用(Model A078S); the maker sets no Japanese list price (open price)', date:'2026-11-21' },
     ],
-    priceIncomplete:true,
     productUrl:'https://tamron-americas.com/product/35-100mm-f-2-8-di-iii-vxd/',
   },
 
@@ -8866,9 +8866,10 @@ const LENSES = {
     imageUrl:'https://tamron-americas.com/wp-content/uploads/2026/04/f051-1200-x-1200-wht.webp',
     imageSource: { url:'https://tamron-americas.com/product/24mm-f-2-8-di-iii-osd-m12/', tier:'T1', title:'Tamron Americas', note:'first product image from the Tamron Americas catalogue; lens alone', date:'2026-10-19' },
     asin:null,
-    prices:{USD:249,AUD:469,EUR:211,GBP:189,JPY:37170,CAD:349,SGD:null},
+    prices:{USD:249,AUD:469,EUR:211,GBP:189,JPY:37170,CAD:349,SGD:337},
     specSources: [{ url:'https://tamron-americas.com/product/24mm-f-2-8-di-iii-osd-m12/', tier:'T1', title:'Tamron F051 specifications', note:'10 elements in 9 groups, 7 (circular diaphragm), MOD 0.12m (4.7"), mag 1:2, filter ø67mm, diameter ø73mm; length 64mm/2.5"; weight 215g/7.6oz (Sony values used). \'Moisture-Resistant\' feature → weatherSealed', date:'2026-10-19' }, { url:'https://www.ephotozine.com/article/tamron-20mm--24mm--35mm-f-2-8-di-iii-osd-m1-2-lenses-announced--34140', tier:'NEWS', title:'Announcement', note:'announced Oct 2019, on sale Dec 2019', date:'2026-10-19' }, { url:'https://www.tamron.com/global/consumer/lenses/f050/', tier:'T1', title:'Tamron - 20mm F/2.8 Di III OSD M1:2 (F050)', note:'Tamron: "OSD (Optimized Silent Drive) DC motor" - the OSD primes use a DC motor; labelled as such to match the other Tamron motor labels (Stepping Motor for RXD, Linear Motor for VXD). Corrected: afType \'OSD\' -> \'DC Motor\'.', date:'2026-11-07' }],
     priceSource: [
+      { url:'https://shop.cles.com.sg/products/f051se-tamron-24mm-f-2-8-di-iii-osd-m1-2-for-sony-e', tier:'T3', title:'Cles Distribution (Tamron Singapore distributor)', note:'SGD 337: Cles Distribution (Tamron Singapore warranty distributor) online shop product page for the Tamron 24mm F/2.8 DI III OSD M1:2 for SONY E (F051SE) shows S$257 against a struck-through S$337 (matches the S$337 MAP on Cles\'s promotion page); the was-price is stored as the regular price, the lower figure is a promotion; read 2026-12-22', date:'2026-12-22' },
       { url:'https://tamron-americas.com/product/24mm-f-2-8-di-iii-osd-m12/', tier:'T1', title:'Tamron Americas', note:'Sony E option data-us-price $249', date:'2026-10-19' },
       { url:'https://tamron-americas.com/product/24mm-f-2-8-di-iii-osd-m12/', tier:'T1', title:'Tamron Americas store (Canada price)', note:'CAD 349: Tamron Americas regular Canadian price for the Sony E mount', date:'2026-11-21' },
       { url:'https://www.calumet.de/product/tamron-24mm-f2-8-di-iii-osd-fuer-sony-e-mount', tier:'T3', title:'Calumet Germany', note:'EUR 211.27: Calumet regular price for Tamron 24mm F2.8 Di III OSD für Sony E-Mount (no UVP or sale shown)', date:'2026-11-21' },
@@ -8876,7 +8877,6 @@ const LENSES = {
       { url:'https://shop.kitamura.jp/ec/pd/4960371006659', tier:'T3', title:'Camera no Kitamura (Japan)', note:'JPY 37170 tax-included: Kitamura regular price for タムロン 24mm F2.8 Di III OSD M1:2 ソニーEマウント用(Model F051SF); the maker sets no Japanese list price (open price)', date:'2026-11-21' },
       { url:'https://www.camerahouse.com.au/tamron-24mm-f-2-8-di-iii-rxd-m1-2-sony-e-mount', tier:'T3', title:'Camera House (Australia)', note:'AUD 469: Camera House (Australia) regular price (listing: Tamron 24mm f/2.8 Di III OSD M1:2 Lens - Sony FE)', date:'2026-11-21' },
     ],
-    priceIncomplete:true,
     productUrl:'https://tamron-americas.com/product/24mm-f-2-8-di-iii-osd-m12/',
   },
 
@@ -8890,9 +8890,10 @@ const LENSES = {
     imageUrl:'https://tamron-americas.com/wp-content/uploads/2026/04/f050-1200-x-1200-wht.webp',
     imageSource: { url:'https://tamron-americas.com/product/20mm-f-2-8-di-iii-osd-m12/', tier:'T1', title:'Tamron Americas', note:'first product image from the Tamron Americas catalogue; lens alone', date:'2026-10-19' },
     asin:null,
-    prices:{USD:299,AUD:419,EUR:249,GBP:199,JPY:37170,CAD:399,SGD:null},
+    prices:{USD:299,AUD:419,EUR:249,GBP:199,JPY:37170,CAD:399,SGD:408},
     specSources: [{ url:'https://tamron-americas.com/product/20mm-f-2-8-di-iii-osd-m12/', tier:'T1', title:'Tamron F050 specifications', note:'10 elements in 9 groups, 7 (circular diaphragm), MOD 0.11m (4.3"), mag 1:2, filter ø67mm, diameter ø73mm; length 64mm/2.5"; weight 220g/7.8oz (Sony values used). \'Moisture-Resistant\' feature → weatherSealed', date:'2026-10-19' }, { url:'https://www.ephotozine.com/article/tamron-20mm--24mm--35mm-f-2-8-di-iii-osd-m1-2-lenses-announced--34140', tier:'NEWS', title:'Announcement', note:'announced Oct 2019, on sale Jan 2020', date:'2026-10-19' }, { url:'https://www.tamron.com/global/consumer/lenses/f050/', tier:'T1', title:'Tamron - 20mm F/2.8 Di III OSD M1:2 (F050)', note:'Tamron: "OSD (Optimized Silent Drive) DC motor" - the OSD primes use a DC motor; labelled as such to match the other Tamron motor labels (Stepping Motor for RXD, Linear Motor for VXD). Corrected: afType \'OSD\' -> \'DC Motor\'.', date:'2026-11-07' }],
     priceSource: [
+      { url:'https://shop.cles.com.sg/products/f050se-tamron-20mm-f-2-8-di-iii-osd-m1-2-for-sony-e', tier:'T3', title:'Cles Distribution (Tamron Singapore distributor)', note:'SGD 408: Cles Distribution (Tamron Singapore warranty distributor) online shop product page for the Tamron 20mm F/2.8 DI III OSD M1:2 for SONY E (F050SE) shows S$328 against a struck-through S$408; the was-price is stored as the regular price, the lower figure is a promotion; read 2026-12-22', date:'2026-12-22' },
       { url:'https://tamron-americas.com/product/20mm-f-2-8-di-iii-osd-m12/', tier:'T1', title:'Tamron Americas', note:'Sony E option data-us-price $299', date:'2026-10-19' },
       { url:'https://tamron-americas.com/product/20mm-f-2-8-di-iii-osd-m12/', tier:'T1', title:'Tamron Americas store (Canada price)', note:'CAD 399: Tamron Americas regular Canadian price for the Sony E mount', date:'2026-11-21' },
       { url:'https://www.calumet.de/product/tamron-20mm-f2-8-di-iii-osd-fuer-sony-e-mount', tier:'T3', title:'Calumet Germany', note:'EUR 249: Calumet regular price for Tamron 20mm F2.8 Di III OSD für Sony E-Mount (no UVP or sale shown)', date:'2026-11-21' },
@@ -8900,7 +8901,6 @@ const LENSES = {
       { url:'https://shop.kitamura.jp/ec/pd/4960371006642', tier:'T3', title:'Camera no Kitamura (Japan)', note:'JPY 37170 tax-included: Kitamura regular price for タムロン 20mm F2.8 Di III OSD M1:2 ソニーEマウント用(Model F050SF); the maker sets no Japanese list price (open price)', date:'2026-11-21' },
       { url:'https://www.cameraelectronic.com.au/products/tamron-20mm-f-2-8-di-iii-osd-m-1-2-lens-for-sony-e', tier:'T3', title:'Camera Electronic (Australia)', note:'AUD 419: Camera Electronic (Australia) regular price (listing: Tamron 20mm f/2.8 Di III OSD M 1:2 Lens for Sony E)', date:'2026-11-21' },
     ],
-    priceIncomplete:true,
     productUrl:'https://tamron-americas.com/product/20mm-f-2-8-di-iii-osd-m12/',
   },
 

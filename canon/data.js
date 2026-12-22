@@ -2339,9 +2339,9 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:null, year:2026, discontinued:false,
     imageUrl:'https://www.tamron.com/global/consumer/pc_file/file/b070_thumb.webp',
     asin:'B0H6Y347BF',
-    prices:{USD:749,AUD:999,EUR:649,GBP:549,JPY:168300,CAD:949,SGD:null},
-    priceIncomplete:true,
+    prices:{USD:749,AUD:999,EUR:649,GBP:549,JPY:168300,CAD:949,SGD:1120},
     priceSource: [
+      { url:'https://shop.cles.com.sg/products/b070r-tamron-17-70mm-f-2-8-di-iii-a-vc-rxd-aps-c-mirrorless-for-canon-rf', tier:'T3', title:'Cles Distribution (Tamron Singapore distributor)', note:'SGD 1120: Cles Distribution (Tamron Singapore warranty distributor) online shop product page for the Tamron 17-70mm F/2.8 Di III-A VC RXD (APS-C Mirrorless) for Canon RF (B070R) shows S$1,070 against a struck-through S$1,120; the was-price is stored as the regular price, the lower figure is a promotion; read 2026-12-22', date:'2026-12-22' },
       { url:'https://tamron-americas.com/product/17-70mm-f-2-8-di-iii-a-vc-rxd/', tier:'T1', title:'Tamron Americas store', note:'CAD 999 -> 949: Tamron Americas lists the Canon rf version at US $749 / CA $949 regular. Read 2026-10-11', date:'2026-10-11' },
       { url: 'https://www.wexphotovideo.com/tamron-17-70mm-f2-8-di-iii-a-vc-rxd-lens-for-canon-rf-3340053/', tier: 'T3', title: 'Wex Photo Video (UK)', note: 'GBP 549: Wex Photo Video (UK) regular price £549.00, no sale shown, for Tamron 17-70mm F2.8 Di III-A VC RXD Lens for Canon RF; verified 2026-12-19', date: '2026-12-19' },
       { url: 'https://www.calumet.de/product/tamron-17-70mm-f2-8-di-iii-a-vc-rxd-fuer-canon-rf-mount', tier: 'T3', title: 'Calumet Germany', note: 'EUR 649: Calumet Germany regular price €649.00, no sale shown, for Tamron 17-70mm F2.8 Di III-A VC RXD für Canon RF-Mount; verified 2026-12-19', date: '2026-12-19' },
