@@ -2037,11 +2037,12 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:null, year:2017, discontinued:false,
     imageUrl:'https://shop.panasonic.com/cdn/shop/products/lywykq5ti5tovd6gbfes.jpg',
     imageSource: { url:'https://shop.panasonic.com/products/g-series-200mm-f2-8-asph-leica-1-4x-teleconverter', tier:'T1', note:'official Panasonic shop.panasonic.com product page; barrel reads "LEICA...ELMARIT 1:2.8/200" with tripod-collar foot matching the spec sheet', date:'2026-08-17' },
-    prices:{USD:2997,AUD:4299,EUR:null,GBP:null,JPY:462000,CAD:4499,SGD:null},
+    prices:{USD:2997,AUD:4299,EUR:null,GBP:2299,JPY:462000,CAD:4499,SGD:null},
     priceSource: [
       { url:'https://panasonic.jp/dc/products/H-ES200.html', tier:'T1', title:'Panasonic Japan product page', note:'JPY 462000: メーカー希望小売価格 (manufacturer\'s suggested retail price), tax included', date:'2026-11-21' },
       { url:'https://www.panasonic.com/au/consumer/lumix-cameras-video-cameras/lumix-camera-lenses/lumix-g-lenses/h-es200gc.html', tier:'T1', title:'Panasonic Australia product page', note:'AUD 4299: Panasonic Australia product page for H-ES200GC lists $4299, no sale shown; read 2026-12-22', date:'2026-12-22' },
       { url:'https://www.panasonic.com/ca/consumer/cameras-camcorders/interchangeable-lenses/micro-four-thirds/h-es200.html', tier:'T1', title:'Panasonic Canada product page', note:'CAD 4499: Panasonic Canada product page for H-ES200, "Price †" 4499.99, the suggested retail price for all provinces except Quebec; read 2026-12-22', date:'2026-12-22' },
+      { url:'https://www.harrisoncameras.co.uk/products/panasonic-200mm-f2-8-dg-lens-h-es200e', tier:'T3', title:'Harrison Cameras (UK)', note:'GBP 2299: Harrison Cameras product page for Panasonic 200mm f2.8 DG Lens (H-ES200E), £2,299.00 with no was-price or sale marking (listed out of stock)', date:'2026-12-22' },
     ],
     priceIncomplete:true,
     productUrl:'https://shop.panasonic.com/products/g-series-200mm-f2-8-asph-leica-1-4x-teleconverter',
