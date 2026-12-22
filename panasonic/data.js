@@ -522,7 +522,7 @@ const CAMERAS = {
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Panasonic_Lumix_DC-G100D_25_may_2024.jpg/500px-Panasonic_Lumix_DC-G100D_25_may_2024.jpg',
     imageCredit:{author:"昼落ち", licence:"CC0", licenceUrl:"http://creativecommons.org/publicdomain/zero/1.0/deed.en", source:"https://commons.wikimedia.org/wiki/File:Panasonic_Lumix_DC-G100D_25_may_2024.jpg"},
     asin:'B0CQCDTT82',
-    prices:{USD:749,AUD:1299,EUR:699,GBP:619,JPY:null,CAD:999,SGD:null},
+    prices:{USD:749,AUD:1299,EUR:699,GBP:619,JPY:89100,CAD:999,SGD:null},
     priceIncomplete:true,
     priceSource: [
       { url:'https://www.panasonic.com/au/consumer/lumix-cameras-video-cameras/lumix-cameras/lumix-g-cameras/dc-g100dkgnk.html', tier:'T1', title:'Panasonic Australia product page', note:'AUD 1299: DC-G100DKGNK kit with 12-32mm, "Price (RRP)" 1299.00, no sale price shown (read 2026-12-13)', date:'2026-12-13' },
@@ -530,6 +530,7 @@ const CAMERAS = {
       { url:'https://store.eu.panasonic.com/de-de/dc-g100dk-wechselobjektivkamera-kit', tier:'T1', title:'Panasonic Germany store product page', note:'EUR 699: DC-G100DKEGK kit with 12-32mm, UVP 699,00 € (the store\'s was-price; any current discount not used) (read 2026-12-22)', date:'2026-12-22' },
       { url:'https://www.panasonic.com/ca/consumer/cameras-camcorders/mirrorless-cameras/micro-four-thirds/dc-g100dk.html', tier:'T1', title:'Panasonic Canada product page', note:'CAD 999: Panasonic Canada product page for DC-G100DK (kit, as stored before), "Price †" 999.99, the suggested retail price for all provinces except Quebec; read 2026-12-22', date:'2026-12-22' },
       { url:'https://shop.panasonic.com/products/g100d-mirrorless-camera-12-32mm-f3-5-5-6-lens', tier:'T1', title:'Panasonic US store listing', note:'USD $747 -> $749: shop.panasonic.com lists without-grip kit regular price $749.99 (promo $597.99) (Shopify catalog JSON, 2026-10-10). Single official source; non-USD not examined', date:'2026-10-10' },
+      { url:'https://panasonic.jp/dc/products/DC-G100DK/shopping.html', tier:'T1', title:'Panasonic Japan online store - DC-G100DK', note:'JPY 89100 tax-included: Panasonic Japan\'s own online store price for the DC-G100DK lens kit (12-32mm, same kit as the other regions); the maker\'s recommended price is \'open price\' (オープン価格), so its own store price is the maker figure; no sale marking, buyable (not 生産終了)', date:'2026-12-22' },
     ],
     specSources: [{ url:'https://panasonic.jp/dc/products/DC-G100DV/spec.html', tier:'T1', title:'Panasonic Japan official specifications (DC-G100DV)', note:'verify-specs 2026-11-15: sensor, dimensions, weight (with battery and card), monitor, viewfinder, Bluetooth re-read; burst = mechanical (incl. electronic 1st curtain, owner rule 2026-11-15) / electronic incl. SH modes; battery = CIPA monitor / LVF figures (SD-card figure where the page lists CFexpress/XQD and SD separately)', date:'2026-11-15' }],
     sensorMP:20.3, sensorType:'Micro Four Thirds CMOS', processor:'Venus Engine',

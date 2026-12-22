@@ -4813,7 +4813,7 @@ const LENSES = {
       { url:'https://ttartisan.store/products/ttartisan-af-50mm-f1-8-neo', tier:'T1', note:'official TTArtisan store; "Neo" line — simplified design with no focus/aperture rings, glass-fiber composite body. Spec table: focal 50mm, F1.8-F16, Full-frame, 7 blades, 52mm filter, 0.48m MFD, 12E/8G, 45° AoV, weight "Around 156~167g" (stored as 162g midpoint); mount selector lists Sony E/Nikon Z/L mount; Z-mount dims from the page\'s own Size diagram image (E 51.5×61mm, Z 54×66mm, L 50×64mm). A customer review explicitly names "Nikon Zf"', date:'2026-08-31' },
     ],
     asin:'B0H4G16VTV',
-    prices:{USD:89,AUD:159,EUR:99,GBP:89,JPY:null,CAD:139,SGD:null},
+    prices:{USD:89,AUD:159,EUR:99,GBP:89,JPY:18900,CAD:139,SGD:null},
     priceIncomplete:true,
     priceSource: [
       { url:'https://ttartisan.store/products/ttartisan-af-50mm-f1-8-neo', tier:'T1', title:'TTArtisan official store', note:'USD 89 confirmed: TTArtisan store price, no sale shown (Nikon Z)', date:'2026-11-23' },
@@ -4822,6 +4822,7 @@ const LENSES = {
       { url:'https://thecamerastore.com/products/ttartisan-af-50mm-f1-8-neo-nikon-z', tier:'T3', title:'The Camera Store (Canada)', note:'CAD 139: The Camera Store regular price for TTArtisan AF 50mm f/1.8 Neo Nikon Z (struck-through was-price where one is shown, otherwise the price shown; read 2026-12-16)', date:'2026-12-16' },
       { url: 'https://www.wexphotovideo.com/ttartisan-af-50mm-f1-8-lens-neo-for-nikon-z-3341873/', tier: 'T3', title: 'Wex Photo Video (UK)', note: 'GBP 89: Wex Photo Video (UK) regular price £89.00, no sale shown, for TTArtisan AF 50mm f1.8 Lens Neo for Nikon Z; verified 2026-12-19', date: '2026-12-19' },
       { url:'https://www.pergear.de/products/ttartisan-af-50mm-f1-8-neo', tier:'T3', title:'Pergear Germany', note:'EUR 99: Pergear Germany regular price €99.00 for TTArtisan AF 50mm f/1.8 Neo (Nikon Z / Schwarz variant)', date:'2026-12-20' },
+      { url:'https://www.stkb.jp/shopdetail/000000003650/', tier:'T1', title:'Shoten Kobo online store (Japanese importer)', note:'JPY 18900 tax-included: Shoten Kobo (焦点工房, the Japanese importer) store price for TTArtisan Neo AF 50mm f/1.8 (Sony E / Nikon Z / L mount listing, product code TT-50F18AF); regular price, not marked as a sale; Map Camera\'s Nikon Z page shows the same ¥18,900', date:'2026-12-22' },
     ],
     productUrl:'https://ttartisan.store/products/ttartisan-af-50mm-f1-8-neo',
     imageUrl:'https://ttartisan.store/cdn/shop/files/SKU-E_15b3b488-3a04-4359-85aa-913a9c735cfb.jpg',
