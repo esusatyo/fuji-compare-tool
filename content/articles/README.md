@@ -13,6 +13,12 @@ published at `/articles/<slug>` with the period in the slug. Unlike a guide
 
 The only later edit is a link to the newer edition.
 
+## Offering the figures as a download
+
+Export `csv(snap)` returning the text and it is written to `articles/<slug>.csv`; link it in
+the body with `kit.download('…')`. Build it from the snapshot only, and give prices in their
+own currency (a converted figure belongs in a percentage column, never a price column).
+
 ## Linking the comparison pages back to the article
 
 If the article is about a comparison, declare it:

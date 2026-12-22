@@ -43,11 +43,10 @@ skill touches:
 }
 ```
 
-Pricing convention (see also `scripts/compute-prices.js` and the
+Pricing convention (see also the
 [`check-prices-and-buy-links`](../check-prices-and-buy-links/SKILL.md) skill):
 **USD tracks the current US list price (RRP/MSRP)** — not transient street/sale prices;
-non-USD figures are approximate, derived from USD by regional ratios unless a real local
-RRP is confirmed. US-only changes (e.g. tariff hikes) change USD only. Only overwrite a
+non-USD figures only where a local price is confirmed and cited. Owner rule 2026-12-12: regional prices are never estimated from USD; a currency with no cited maker or shop price stays `null` and the item carries `priceIncomplete: true` (`scripts/compute-prices.js` was removed). US-only changes (e.g. tariff hikes) change USD only. Only overwrite a
 non-USD figure when you have a confirmed local RRP, and note it.
 
 **Prices shown should be the RRP — check the manufacturer's own official store first,
@@ -186,7 +185,7 @@ Use **WebSearch** and **WebFetch**. Work brand by brand. For each brand:
 - **Price changes** — for existing models still on sale (`discontinued:false`), check
   current RRP. Anchor on the official store / a major retailer. Flag any USD delta;
   for non-USD currencies in scope, update only where a confirmed local RRP exists,
-  otherwise note that it stays ratio-derived.
+  otherwise the currency stays `null`.
 
   **If one current item's price looks stale, check whether the whole brand moved.**
   Manufacturers often push a blanket USD increase across most of a lineup in a single
@@ -216,9 +215,7 @@ Use **WebSearch** and **WebFetch**. Work brand by brand. For each brand:
   own US store. When doing a price pass, spot-check whether the manufacturer's own
   product page for a `discontinued:true` model near the current tier still resolves
   with an active price — if it does, flip `discontinued` to `false` and backfill full
-  currency pricing (unlike lenses, cameras require all 7 currencies once current — no
-  `priceIncomplete` exemption; `scripts/compute-prices.js` fill mode plus a
-  `price-overrides/<brand>.json` entry for any confirmed regional figure covers this).
+  currency pricing from the maker's regional stores, each cited; an unpublished currency stays `null` with `priceIncomplete: true`.
 - **URL changes** — verify `productUrl` still resolves to the right page. Note dead
   links and redirects. Don't churn `imageUrl` unless the current one is broken.
   (Buy links are generated from `asin` — missing/wrong ASINs are the
@@ -283,11 +280,11 @@ Produce a per-brand review grouped into three sections. Keep it scannable:
 
 ### New releases (N)
 - X-T6 (2026) — $1799 USD — https://fujifilm-x.com/...  [proposed slug: x-t6]
-  prices: USD 1799 / AUD … / EUR … (others ratio-derived)
+  prices: USD 1799 / AUD … / EUR … (others null until a local price is cited)
 
 ### Price changes (N)
 - X100VI  USD 1599 → 1699   src: https://...
-- (AUD/EUR/… unchanged — ratio-derived)
+- (AUD/EUR/… unchanged)
 
 ### URL changes (N)
 - X-T5 productUrl 404s → https://...(new)   src: …
@@ -336,19 +333,7 @@ the user opts in). Then edit the relevant `<slug>/data.js`:
   `CAMERA_ORDER`, `DROPDOWN_GROUPS`, `LENS_ORDER`); grep the file for the slug pattern of
   a sibling to find every array it must be added to.
 
-For non-USD prices, `scripts/compute-prices.js` has two modes:
-- **Fill mode** (default) — for a brand-new entry where only USD is known, derives
-  every non-USD currency from scratch via regional ratios.
-- **Recompute mode** (`--recompute`, optionally `--ids=slug1,slug2` to target specific
-  entries) — for an EXISTING entry whose USD you just refreshed, re-derives every
-  currency field that's already a number, leaving nulls as nulls (so a
-  `priceIncomplete` lens that only has AUD/CAD populated gets just those two
-  refreshed, and a USD-only third-party entry is untouched beyond USD). A single
-  credible source for the new USD figure is enough before running this — see the "one
-  source is enough for a routine price" rule above; the script's job is just the
-  arithmetic, not sourcing.
-
-Note which figures are derived vs confirmed either way.
+Non-USD prices are never computed. Owner rule 2026-12-12: regional prices are never estimated from USD; a currency with no cited maker or shop price stays `null` and the item carries `priceIncomplete: true` (`scripts/compute-prices.js` was removed).
 
 ### 6. Verify
 After edits, run the data tests so a malformed entry is caught:

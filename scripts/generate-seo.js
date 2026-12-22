@@ -2565,12 +2565,11 @@ function homeFaq(site, { brandNames, nCams, nLenses }) {
     {
       id: 'prices',
       q: 'Where do the prices come from?',
-      // The estimates sentence is repeated in llmsTxt()'s summary; keep the two in step
-      // (tests/data/llms-txt.test.js fails if only one of them mentions estimates).
-      // One sentence per element, so the price clean-up (#120) can change just its own.
-      a: [`Prices on ${who} are list prices (RRP) collected mainly from camera makers and established retailers, in ${CURRENCY_CODES.length} currencies: ${prose(CURRENCY_CODES)}. `,
-        'Some regional prices are estimates worked out from the US price, so check the shop before you buy. ',
-        'Where there is no local price, the site shows the US price labelled USD, and the ',
+      // The no-estimates sentence is repeated in llmsTxt()'s summary; keep the two in step
+      // (tests/data/llms-txt.test.js fails if they disagree). One sentence per element.
+      a: [`Prices on ${who} are list prices (RRP) in ${CURRENCY_CODES.length} currencies: ${prose(CURRENCY_CODES)}. `,
+        'Every regional price comes from the camera maker or a cited shop, and is left blank where none is published; none is worked out from the US price. ',
+        'Where there is no local price, the site says no price is published in that currency and shows the US price in small print underneath, and the ',
         { text: 'methodology page', href: './methodology', id: 'methodology' },
         ' explains how prices are chosen.'],
     },
@@ -2634,7 +2633,7 @@ function llmsTxt(site, { brands, nCams, nLenses, content }) {
   return [
     `# ${site.siteName}`,
     // Restates the FAQ's price answer: change the two together.
-    `> ${site.siteName} is a free website for comparing cameras and lenses side by side: specs, size and weight, and list prices in ${CURRENCY_CODES.length} currencies (${CURRENCY_CODES.join(', ')}). It covers ${n(nCams)} cameras and ${n(nLenses)} lenses (each lens counted once, even when several brands list it; the per-brand counts below include shared lenses) from ${prose(brands.map(b => b.name))}, including discontinued models but no DSLRs. Specs are checked against manufacturer documentation, with some older entries still to be re-checked; prices are approximate, and some regional ones are estimated from the US price.`,
+    `> ${site.siteName} is a free website for comparing cameras and lenses side by side: specs, size and weight, and list prices in ${CURRENCY_CODES.length} currencies (${CURRENCY_CODES.join(', ')}). It covers ${n(nCams)} cameras and ${n(nLenses)} lenses (each lens counted once, even when several brands list it; the per-brand counts below include shared lenses) from ${prose(brands.map(b => b.name))}, including discontinued models but no DSLRs. Specs are checked against manufacturer documentation, with some older entries still to be re-checked; every regional price comes from the camera maker or a cited shop and is left blank where none is published, never worked out from the US price.`,
     section('Compare', [
       link('Home', '', 'Search for any camera and compare up to four side by side.'),
       link('Compare cameras across brands', 'compare/', 'Two to four cameras from any brand in one spec table.'),
@@ -3155,6 +3154,8 @@ function buildSite({ today = new Date().toISOString().slice(0, 10) } = {}) {
   for (const { page, ...rendered } of content) {
     files.set(`${page.url}.html`, guidePageHTML(site, page, rendered, addCard(guideShareCard(page))));
     sitemapPaths.push(`${page.url}.html`);
+    // The page's figures as a download; not a sitemap page.
+    if (rendered.csv) files.set(`${page.url}.csv`, rendered.csv);
   }
   for (const kind of Object.keys(Articles.KINDS)) {
     const pages = content.filter(c => c.page.kind === kind).map(c => c.page);
