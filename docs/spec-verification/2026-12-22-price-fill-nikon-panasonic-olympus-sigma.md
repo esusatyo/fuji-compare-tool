@@ -2,7 +2,7 @@
 
 Local branch `price-fill-b`, pushed to `esusatyo/remove-estimated-prices`. Scope: current lenses and current-camera blanks in `nikon`, `panasonic`, `olympus`, `sigma`. `sigma/data.js` had no blank regional price.
 
-## Filled (21 cells)
+## Filled (19 cells)
 
 | Item | Currency | Figure | Source (product page) |
 |---|---|---|---|
