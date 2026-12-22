@@ -13,6 +13,24 @@ published at `/articles/<slug>` with the period in the slug. Unlike a guide
 
 The only later edit is a link to the newer edition.
 
+## The comparison box
+
+Every article shows a box under its answer paragraph. For an article about one pair,
+export `compareBox(snap)`:
+
+```js
+compareBox: s => ({
+  pair: 'nikon/vs/z70-vs-z50-ii',            // the button's vs-page
+  names: ['Nikon Z70', 'Nikon Z50 II'],
+  rows: [['Weight', ['682 g', '550 g']]],    // about three, built from the snapshot
+  also: [{ page: 'nikon/vs/z70-vs-z8', text: 'Z70 vs Z8' }], // optional
+}),
+```
+
+Values come from the snapshot and match the article's own text; a row with a missing value
+is left out. The pair's size page is linked by itself. Without `compareBox` the article
+gets "Compare any two cameras side by side", linking to `/compare/`.
+
 ## Offering the figures as a download
 
 Export `csv(snap)` returning the text and it is written to `articles/<slug>.csv`; link it in

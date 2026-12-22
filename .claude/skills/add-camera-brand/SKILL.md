@@ -261,3 +261,8 @@ ending in a green checkpoint; commit after each. If interrupted, the next sessio
 resumes at the first incomplete batch with no lost context. Track progress in an
 OpenSpec change's `tasks.md` (see `openspec/changes/add-sony-brand/` for the
 template that drove the Sony onboarding).
+
+## The feed ledger
+
+Any camera added here needs its `/feed.xml` date: run `node scripts/record-new-cameras.js`,
+then `node scripts/generate-seo.js`, and commit `content/camera-ledger.json` with the data.

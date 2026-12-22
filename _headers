@@ -32,6 +32,10 @@
 /llms.txt
   Content-Type: text/plain; charset=utf-8
 
+# The Atom feed of new articles, guides and cameras.
+/feed.xml
+  Content-Type: application/atom+xml; charset=utf-8
+
 # Share cards (og:image). Fetched by social-platform crawlers, never by
 # page loads; a card only changes when its page's data does.
 /og/*

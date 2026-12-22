@@ -24,6 +24,10 @@
 // left/right edges and paragraph spacing (engine.css, .guide--flush); without it
 // tables spread wider than the text on big screens.
 //
+// An article may export compareBox(snap): the "Compare side by side" box under
+// its answer paragraph (content/articles/README.md). Without one it gets a
+// plain link to the compare tool.
+//
 // A page may also export csv(snap) → text: the figures it used, written next to
 // it as <slug>.csv and linked with kit.download().
 //
@@ -258,6 +262,50 @@ ${table ? `<details><summary>Show as a table</summary>${kit.table(table.head, ta
   return { kit, links };
 }
 
+// ─── Comparison box (articles) ───────────────
+// Sits under the answer paragraph, or before the first section heading when a
+// page has none, so a phone reader meets it early and the verdict stays on top.
+// box (from the article's compareBox): { pair: a vs-page path, names: [a, b],
+// rows: [[label, [a, b]]], also: [{ page, text }] }. A row with a missing
+// value is left out. `sizePage` is the pair's size page, when it has one.
+// No box: a plain link to the compare tool.
+// "Fujifilm X-T6" wraps between maker and model, never at the model's hyphen.
+const modelHeading = name => {
+  const [maker, ...model] = name.split(' ');
+  return `<th scope="col">${esc(maker)} <span class="acompare-model">${esc(model.join(' '))}</span></th>`;
+};
+
+function compareBoxHTML(page, box, sizePage = null) {
+  const link = (target, text, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="../${target}" data-goatcounter-click="article-compare:${page.slug}:${esc(target)}" data-goatcounter-title="Article compare box: ${esc(text)}">${esc(text)}</a>`;
+  if (!box) {
+    return `<aside class="acompare acompare--plain" aria-label="Compare cameras">
+  ${link('compare/', 'Compare any two cameras side by side', 'acompare-cta')}
+</aside>`;
+  }
+  const rows = box.rows.filter(([, values]) => values.every(v => v !== null && v !== undefined && v !== ''));
+  const more = [
+    ...(sizePage ? [link(sizePage, 'See the sizes to scale')] : []),
+    ...(box.also || []).map(x => link(x.page, x.text)),
+  ];
+  return `<aside class="acompare" aria-label="Compare ${esc(box.names.join(' and '))}">
+  <table>
+    <thead><tr><td></td>${box.names.map(modelHeading).join('')}</tr></thead>
+    <tbody>
+${rows.map(([label, values]) => `      <tr><th scope="row">${esc(label)}</th>${values.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('\n')}
+    </tbody>
+  </table>
+  ${link(box.pair, 'Compare side by side', 'acompare-cta')}${more.length ? `
+  <p class="acompare-more">${more.join(' <span aria-hidden="true">&middot;</span> ')}</p>` : ''}
+</aside>`;
+}
+
+function insertCompareBox(body, html) {
+  const answer = /<p class="guide-answer">[\s\S]*?<\/p>/.exec(body);
+  const heading = body.indexOf('<h2');
+  const at = answer ? answer.index + answer[0].length : heading < 0 ? body.length : heading;
+  return `${body.slice(0, at)}\n${html}\n${body.slice(at)}`;
+}
+
 // Render one page's body and evaluate its claims.
 function renderContent(page, brandData, root = ROOT) {
   const snap = pageSnapshot(page, brandData, root);
@@ -266,7 +314,8 @@ function renderContent(page, brandData, root = ROOT) {
   const description = page.mod.description(snap);
   const claims = page.mod.claims(snap).map(([text, ok]) => ({ text, ok: !!ok }));
   const csv = page.mod.csv ? page.mod.csv(snap) : null;
-  return { snap, body, description, claims, links, csv };
+  const compareBox = page.kind === 'article' && page.mod.compareBox ? page.mod.compareBox(snap) : null;
+  return { snap, body, description, claims, links, csv, compareBox };
 }
 
-module.exports = { KINDS, DATE_ISO, DATE_TEXT, esc, longDate, loadContent, pageSnapshot, snapshotFile, makeKit, renderContent };
+module.exports = { KINDS, DATE_ISO, DATE_TEXT, esc, longDate, loadContent, pageSnapshot, snapshotFile, makeKit, renderContent, compareBoxHTML, insertCompareBox };

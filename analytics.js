@@ -26,6 +26,8 @@
 //   save-image:<page>                 (size.js: "Save image" pressed in the tool; on a size page the key is <brand|cross>/<pair>)
 //   size-seen:<pathname>              (a size drawing entered the viewport)
 //   mount-pick:<home|index|brand>:<mount>  mount-camera:<mount>:<brand>:<slug>  mount-lens:<mount>:<brand>:<slug>  mount-brand:<mount>:<brand>   (static links to and on /mount/ pages)
+//   article-compare:<article-slug>:<path>  (the comparison box in an article)
+//   rss-follow:<home|articles>        (the "Follow new articles and cameras (RSS)" link)
 //   home-promo:<article-slug>         (the one-line article promo above the homepage picker)
 //   size-hub  size-to-interactive:<pair>  size-to-vs:<pair>  size-related:<pair>   (static links)
 //   kit-body:<brand>:<slug>  kit-lens:<brand>:<slug>   (kit builder: a body picked, a lens added)
