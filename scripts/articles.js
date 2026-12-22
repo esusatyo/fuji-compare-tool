@@ -24,6 +24,9 @@
 // left/right edges and paragraph spacing (engine.css, .guide--flush); without it
 // tables spread wider than the text on big screens.
 //
+// A page may also export csv(snap) → text: the figures it used, written next to
+// it as <slug>.csv and linked with kit.download().
+//
 // Pure: no generator imports, so generate-seo.js and tests can both use it.
 'use strict';
 const fs = require('fs');
@@ -122,6 +125,10 @@ function makeKit(page) {
       const host = new URL(url).hostname.replace(/^www\./, '');
       return `<a href="${esc(url)}" target="_blank" rel="noopener" data-goatcounter-click="${page.event}:${page.slug}:source:${esc(host)}" data-goatcounter-title="${page.label} source: ${esc(host)}">${text}</a>`;
     },
+    // The page's own CSV (the module's csv export).
+    download(text) {
+      return `<a href="../${page.url}.csv" download data-goatcounter-click="${page.event}:${page.slug}:csv" data-goatcounter-title="${page.label} download: CSV">${text}</a>`;
+    },
     // head: column labels; rows: arrays of cell HTML; the `rowHeader` column
     // becomes <th scope="row">. `wrap: true` lets cells wrap, for tables of
     // sentences rather than names and numbers.
@@ -215,6 +222,38 @@ ${table ? `<details><summary>Show as a table</summary>${kit.table(table.head, ta
 <figcaption>${caption}</figcaption>
 </figure>`;
     },
+    // Two values per group around a zero line, in the line chart's style: a dot
+    // each, joined, the higher one labelled above and the lower one below (one
+    // label when they round to the same figure). For gaps either side of a
+    // reference price. groups: [{ label, short, a, b }]; series: [aName, bName].
+    dumbbell({ title, desc, caption, groups, series, yMin, yMax, yStep, fmt }) {
+      const pctY = y => Number((((yMax - y) / (yMax - yMin)) * 100).toFixed(2));
+      const pctX = i => Number((((i + 0.5) / groups.length) * 100).toFixed(2));
+      const id = `${page.slug}-chart-${++charts}`;
+      const grid = [], yticks = [];
+      for (let v = yMin; v <= yMax; v += yStep) {
+        grid.push(`<line class="${v === 0 ? 'gline-zero' : 'gline-grid'}" x1="0" x2="100" y1="${pctY(v)}" y2="${pctY(v)}"/>`);
+        yticks.push(`<span class="gline-ytick" style="top:${pctY(v)}%">${esc(fmt(v))}</span>`);
+      }
+      const marks = groups.map((g, i) => {
+        if (Math.min(g.a, g.b) < yMin || Math.max(g.a, g.b) > yMax) throw new Error(`${page.url}: ${g.label} falls outside the chart`);
+        const x = pctX(i);
+        const dot = (v, n) => `<span class="gline-dot gline-dot--c${n}" style="left:${x}%;top:${pctY(v)}%"></span>`;
+        const label = (v, side) => `<span class="gline-label gline-label--${side === 'above' ? 'above' : 'under'}" style="left:${x}%;top:${pctY(v)}%"><b>${esc(fmt(v))}</b></span>`;
+        const labels = fmt(g.a) === fmt(g.b) ? label(g.a, 'above') : label(Math.max(g.a, g.b), 'above') + label(Math.min(g.a, g.b), 'below');
+        return dot(g.a, 1) + dot(g.b, 2) + labels
+          + `<span class="gline-year" style="left:${x}%"><span class="gline-long">${esc(g.label)}</span><span class="gline-short" aria-hidden="true">${esc(g.short || g.label)}</span></span>`;
+      }).join('');
+      const links = groups.map((g, i) => `<line class="gline-link" x1="${pctX(i)}" x2="${pctX(i)}" y1="${pctY(g.a)}" y2="${pctY(g.b)}"/>`).join('');
+      return `<figure class="gline-chart gline-chart--pairs">
+<div class="gbar-legend">${series.map((n, i) => `<span><i class="gbar-c${i + 1}"></i>${esc(n)}</span>`).join('')}</div>
+<div class="gline-plot">
+<svg class="gline" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-labelledby="${id}-t ${id}-d" focusable="false"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)}</desc>${grid.join('')}${links}</svg>
+<div class="gline-text" aria-hidden="true">${yticks.join('')}${marks}</div>
+</div>
+<figcaption>${caption}</figcaption>
+</figure>`;
+    },
   };
   return { kit, links };
 }
@@ -226,7 +265,8 @@ function renderContent(page, brandData, root = ROOT) {
   const body = page.mod.render(snap, kit);
   const description = page.mod.description(snap);
   const claims = page.mod.claims(snap).map(([text, ok]) => ({ text, ok: !!ok }));
-  return { snap, body, description, claims, links };
+  const csv = page.mod.csv ? page.mod.csv(snap) : null;
+  return { snap, body, description, claims, links, csv };
 }
 
 module.exports = { KINDS, DATE_ISO, DATE_TEXT, esc, longDate, loadContent, pageSnapshot, snapshotFile, makeKit, renderContent };

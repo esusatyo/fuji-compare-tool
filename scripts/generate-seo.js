@@ -3154,6 +3154,8 @@ function buildSite({ today = new Date().toISOString().slice(0, 10) } = {}) {
   for (const { page, ...rendered } of content) {
     files.set(`${page.url}.html`, guidePageHTML(site, page, rendered, addCard(guideShareCard(page))));
     sitemapPaths.push(`${page.url}.html`);
+    // The page's figures as a download; not a sitemap page.
+    if (rendered.csv) files.set(`${page.url}.csv`, rendered.csv);
   }
   for (const kind of Object.keys(Articles.KINDS)) {
     const pages = content.filter(c => c.page.kind === kind).map(c => c.page);

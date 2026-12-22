@@ -52,6 +52,11 @@ test('every link in a guide reaches an existing, indexable page', () => {
       if (/^https?:/.test(href)) continue;
       assert.ok(href.startsWith('../'), `${page.url}: internal link not relative to the root: ${href}`);
       const [p, hash] = href.slice(3).split('#');
+      // A page's CSV download is a generated file, not a page.
+      if (p.endsWith('.csv')) {
+        if (!files.has(p)) problems.push(`${page.url}: ${href} is not generated`);
+        continue;
+      }
       const file = p === '' || p.endsWith('/') ? `${p}index.html` : `${p}.html`;
       if (!files.has(file) && !fs.existsSync(path.join(ROOT, file))) problems.push(`${page.url}: ${href} has no page`);
       else if (!indexable.has(p)) problems.push(`${page.url}: ${href} is not indexable (not in the sitemap)`);

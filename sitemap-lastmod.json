@@ -1,15 +1,15 @@
 {
   "": {
-    "hash": "c1e7c26bf4f3018c",
-    "lastmod": "2026-12-13"
+    "hash": "5e4562b67a434806",
+    "lastmod": "2026-12-22"
   },
   "about": {
     "hash": "0a264622b985e078",
     "lastmod": "2026-12-13"
   },
   "articles/": {
-    "hash": "47c7fc81e43bb93b",
-    "lastmod": "2026-12-13"
+    "hash": "217a22a06b499d8a",
+    "lastmod": "2026-12-22"
   },
   "articles/camera-specs-we-got-wrong-2026": {
     "hash": "34d6caeefb450f32",
@@ -26,6 +26,10 @@
   "articles/small-site-vs-spec-databases-2026": {
     "hash": "4bf7dc14dac5b337",
     "lastmod": "2026-12-13"
+  },
+  "articles/where-cameras-cost-the-most-december-2026": {
+    "hash": "4d3ddd6645adeb29",
+    "lastmod": "2026-12-22"
   },
   "canon/": {
     "hash": "4351f791f98b3f45",
