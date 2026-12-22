@@ -3453,10 +3453,11 @@ const LENSES = {
     imageUrl:'https://ttartisan.store/cdn/shop/files/SKU-X_7223aeb4-9f39-484c-8c4c-085279454348.jpg',
     imageSource: { url:'https://ttartisan.store/products/af-17mm-f1-8-air', tier:'T1', note:'official TTArtisan store page — page defaults to the Sony E variant (image filename "SKU-E...", Fuji X shown sold out but selectable); clicking the Fuji X mount option swaps the gallery to a "SKU-X..." filename, used that one instead of the default', date:'2026-08-17' },
     asin:'B0GRV9FD9F',
-    prices:{USD:148,AUD:null,EUR:179,GBP:149,JPY:31500,CAD:219,SGD:null},
+    prices:{USD:148,AUD:269,EUR:179,GBP:149,JPY:31500,CAD:219,SGD:null},
     priceIncomplete:true,
     specSources: [{ url:'https://ttartisan.store/products/af-17mm-f1-8-air', tier:'T1', note:'mount/price confirmation', date:'2026-08-15' }, { url:'https://www.bhphotovideo.com/c/product/1964451-REG/ttartisan_af1718_x_b_af_17mm_f_1_8_air.html/specs', tier:'T3', note:'dimensions/optical formula (SKU AF1718-X-B)', date:'2026-08-15' }],
     priceSource: [
+      { url:'https://www.georges.com.au/products/ttartisan-17mm-f-1-8-air-lens', tier:'T3', title:'Georges Cameras (Australia) product page', note:'AUD 269: Georges Cameras (Australia) product page shows A$258.00 now against a struck-through A$269.00 for the Fujifilm X variant (the Sony E variant is A$249.00 against the same A$269.00); the was-price is stored as regular (the now-price is a promotion); read 2026-12-22', date:'2026-12-22' },
       { url:'https://ttartisan.store/products/af-17mm-f1-8-air', tier:'T1', title:'TTArtisan official store', note:'regular price $148 (Fuji X variant); read from the store\'s products.json', date:'2026-10-19' },
       { url:'https://thecamerastore.com/products/ttartisan-af-17mm-f1-8-air-x', tier:'T3', title:'The Camera Store (Canada)', note:'CAD 219: The Camera Store regular price (struck-through was-price where one is shown, otherwise the price shown; .99 dropped; read 2026-12-16)', date:'2026-12-16' },
       { url:'https://www.stkb.jp/shopdetail/000000002456/', tier:'T1', title:'Shoten Kobo online store (Japanese importer)', note:'JPY 31500 tax-included: Shoten Kobo (焦点工房, the Japanese importer) store price for 銘匠光学 TTArtisan AF 17mm f/1.8 Air「ソニーE/ニコンZ/富士フイルムX」広角単焦点レンズ; the page lists a X-mount variant (in stock) with one price for every mount variant; no sale shown', date:'2026-12-17' },
