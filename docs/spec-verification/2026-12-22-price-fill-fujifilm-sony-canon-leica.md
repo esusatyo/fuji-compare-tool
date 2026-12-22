@@ -305,3 +305,20 @@ Reason code, applied per cell: **checked, no exact lens/mount listing** for the 
 - **Not reached:** maker stores for CAD/AUD/EUR/JPY, Henry's, Teds, Park Cameras, Yodobashi, Kitamura, Foto Erhardt, and most camera blanks. All other blanks in the counts below fall here.
 
 **Blank counts now (current items):** fujifilm lenses SGD 86, JPY 27, CAD 61, EUR 32, GBP 35, AUD 46 (camera JPY 1); sony lenses SGD 122, CAD 94, JPY 50, AUD 69, GBP 55, EUR 30 (cameras AUD 2, EUR 2, JPY 1, CAD 1, SGD 2, GBP 1); canon lenses SGD 58, AUD 16, GBP 19, JPY 7, CAD 20, EUR 2 (cameras CAD 3, AUD 1, JPY 3, GBP 1); leica lenses JPY 9, SGD 104, CAD 50, EUR 11, GBP 30, AUD 27.
+
+## Third run (2026-12-22): sources not reached before
+
+**Filled (3 cells)**
+- AUD, Ted's Cameras: sony Viltrox AF 75mm f/1.2 (E) A$899.95 → 900 (rounded; page matches the 16/11 construction; compare-at figure on the page is lower than the price, so no sale is implied).
+- AUD, Sony Australia (maker): sony a7 III A$1,599 and a1 A$5,999, each shown as "Current Price" with no was-price; both flagged low stock, so they may be run-out prices, noted in the citation.
+
+**Checked, nothing usable (reasons)**
+- Sony AU a9 II and a7R IV product pages return 404 (no longer sold by the maker), so those cells stay blank for AUD; a9 II and a7R IV EUR/SGD/GBP/CAD/JPY likewise have no current maker price.
+- Canon Australia sells the EOS R100 only as kits (A$1,099 single kit, A$1,399 twin kit); the data stores body-only prices, so AUD stays blank. Canon R50, R100 and R50 V CAD: kit packages only at The Camera Store (earlier run). EOS R5 (original) in Japan: Yodobashi shows sale ended; EOS R3 / RP JPY not found at a current maker or shop listing.
+- Yodobashi: Samyang maker page (15 products) holds none of the current JPY blanks; AF 75mm f/1.8 FE page says sale ended (¥32,800 end-of-sale price, not used). Fujifilm X-S20 body is not listed at Yodobashi; Bic Camera blocks the browser (access refused, not bypassed).
+- Ted's: Samyang collection (48 products) has no match for the AUD blanks (those are older MF lenses); 7artisans at Ted's is secondhand only; no Voigtländer, Laowa Aksen, Thypoch Simera 28/35, Zeiss Otus ML or TTArtisan 40mm RF macro matches; secondhand listings are never used.
+- 7artisans.co.uk (GBP): its SKUs are mark-II or APS-C variants, not the lenses in the data (35mm f/1.8 AF only for Sony E, 10mm f/2.8 only as MK II), so no GBP fill.
+- Hot Rod Cameras (CAD): Cloudflare challenge, not bypassed. Henry's: no product pages findable by search. Park Cameras: search is blocked (403). Teds rate-limited scripted requests, so the rest was read in Chrome.
+- Not reached: Kitamura, Foto Erhardt (search URL not found), Sony CA/JP stores, Fujifilm Mall, Leica CA/AU/EU/JP shops beyond the earlier checks. The run stopped under the 25-reads-for-fewer-than-3-cells rule.
+
+**Blank counts after this run** (current items, all brands, 6 currencies): cameras 41 of 588 (CAD 5, AUD 5, JPY 10, GBP 5, SGD 11, EUR 5); lenses 1,940 of 8,862 (SGD 666, CAD 383, AUD 292, GBP 276, JPY 175, EUR 148). Of all items: cameras 754 of 1,410, lenses 2,268 of 9,198.
