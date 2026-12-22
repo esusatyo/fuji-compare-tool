@@ -91,7 +91,7 @@ module.exports = {
   title: 'Canon EOS R8 Mark II vs R8: What 8 Reviews Agree On (2026)',
   headline: 'Canon EOS R8 Mark II vs R8: what 8 reviews agree on, and who should upgrade',
   dek: 'Stabilization and a joystick, finally. Same little battery.',
-  published: '2026-12-11',
+  published: '2026-12-22',
   // The vs-page (and its size page) that links back here.
   covers: {
     pairs: ['canon/vs/eos-r8-ii-vs-eos-r8'],

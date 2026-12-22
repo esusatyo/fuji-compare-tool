@@ -102,7 +102,7 @@
     "maxBurstMech": 15,
     "maxBurstElec": 30,
     "maxVideoRes": "4K / 60P",
-    "cardSlots": "1× CFexpress/SD UHS-II + 1× SD UHS-II",
+    "cardSlots": "2× SD UHS-II",
     "bluetooth": "5.0",
     "batteryLifeLcd": 660,
     "batteryLifeEvf": 380
