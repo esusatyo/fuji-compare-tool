@@ -28,7 +28,7 @@ function resolveHref(fromFile, href) {
   if (!h) return null;
   let target = posix.normalize(posix.join(posix.dirname(fromFile), h));
   if (target.endsWith('/')) return target + 'index.html';
-  if (!target.endsWith('.html')) target += '.html';
+  if (!target.endsWith('.html') && !target.endsWith('.csv')) target += '.html';
   return target;
 }
 

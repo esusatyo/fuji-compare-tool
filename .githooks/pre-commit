@@ -38,7 +38,7 @@ echo "pre-commit: staged changes affect generated output — regenerating..."
 # vs-pages, sitemap + its lastmod manifest, robots.txt, llms.txt) — scoped to what
 # it manages, not the whole tree, so unrelated dirty files elsewhere are
 # never swept in.
-git add -A -- '*.html' 'sitemap.xml' 'sitemap-lastmod.json' 'robots.txt' 'llms.txt'
+git add -A -- '*.html' 'sitemap.xml' 'sitemap-lastmod.json' 'robots.txt' 'llms.txt' 'articles/*.csv'
 
 # Re-render any share card (og:image) whose inputs changed. Needs Chrome;
 # without it, skip — the test gate below then fails naming the stale cards

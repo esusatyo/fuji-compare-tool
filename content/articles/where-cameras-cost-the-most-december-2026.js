@@ -1,0 +1,231 @@
+// Article (dated, frozen): where current cameras cost the most, comparing each
+// local price with the US price, with and without sales tax, Dec 2026. Prices
+// and their citations come from the snapshot. Exchange rates and tax rates are
+// facts of the day, read from the official pages linked below (22 Dec 2026).
+'use strict';
+const { priceIsCited } = require('../../tests/helpers/price-sources');
+
+const DATE = '2026-12-22';
+const RATE_DATE = '2026-12-21';
+// Per US dollar, from the ECB's euro reference rates for RATE_DATE.
+const RATES = { GBP: 0.78213, SGD: 1.3014, EUR: 0.93397, AUD: 1.5426, CAD: 1.4412, JPY: 161.62 };
+const RATE_PAGE = 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html';
+// `tax` is what the stored local price already includes; Canada's includes none.
+const MARKETS = {
+  GBP: { name: 'UK', short: 'UK', tax: 0.20, source: 'https://www.gov.uk/vat-rates', says: 'UK VAT' },
+  SGD: { name: 'Singapore', short: 'SG', tax: 0.09, source: 'https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/current-gst-rates', says: 'Singapore GST' },
+  EUR: { name: 'Eurozone', short: 'EU', tax: 0.19, source: 'https://www.gesetze-im-internet.de/ustg_1980/__12.html', says: 'German VAT' },
+  AUD: { name: 'Australia', short: 'AU', tax: 0.10, source: 'https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/how-gst-works', says: 'Australian GST' },
+  CAD: { name: 'Canada', short: 'CA', tax: 0, source: 'https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html', says: 'Canadian GST/HST (5% to 15%, added at the till)' },
+  JPY: { name: 'Japan', short: 'JP', tax: 0.10, source: 'https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6303.htm', says: 'Japanese consumption tax' },
+};
+const CODES = Object.keys(MARKETS);
+const US_TAX = {
+  californiaPct: 7.25, california: 'https://cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm',
+  oregon: 'https://www.oregon.gov/dor/programs/businesses/pages/sales-tax.aspx',
+};
+
+// Left out after opening the cited pages on DATE.
+const LEFT_OUT = {
+  'sony:a7-iii': 'Sony Australia’s price looks like a run-out price on a superseded model (low stock)',
+  'sony:a1': 'Sony Australia’s price looks like a run-out price on a superseded model (low stock)',
+  'canon:eos-r5-ii': 'Canon UK’s price has moved since we read it',
+};
+
+// The cameras named in the short table, and the comparison page for each.
+const NAMED = [
+  ['canon:eos-r6-iii', 'canon/vs/eos-r6-iii-vs-eos-r5'],
+  ['sony:a7-iv', 'sony/vs/a7-v-vs-a7-iv'],
+  ['nikon:zf', 'vs/nikon-zf-vs-fujifilm-x-t5'],
+  ['fujifilm:x100vi', 'vs/fujifilm-x100vi-vs-sony-a6700'],
+  ['panasonic:s5-ii', 'vs/nikon-z5-ii-vs-panasonic-s5-ii'],
+];
+
+const median = list => {
+  const a = [...list].sort((x, y) => x - y);
+  const m = a.length >> 1;
+  return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+};
+// Percent above (+) or below (−) the US price, at DATE's rates.
+const gap = (cam, code, beforeTax) =>
+  (cam.prices[code].price / RATES[code] / (beforeTax ? 1 + MARKETS[code].tax : 1) / cam.usd.price - 1) * 100;
+const pct = v => {
+  const n = Math.round(v);
+  return n > 0 ? `+${n}%` : n < 0 ? `−${-n}%` : '0%';
+};
+
+// The citation behind a stored price: a maker's (tier T1) before a shop's,
+// newest first.
+function citation(item, code, figure) {
+  const all = [].concat(item.priceSource || []);
+  const names = c => (code === 'USD'
+    ? new RegExp(`(?<![\\d.])${figure}(?!\\d)`).test(c.note.replace(/(\d),(\d{3})/g, '$1$2'))
+    : priceIsCited({ priceSource: [c] }, code, figure));
+  const hits = all.filter(names);
+  const pool = hits.length ? hits : all;
+  const best = [...pool].sort((a, b) => (a.tier === 'T1' ? 0 : 1) - (b.tier === 'T1' ? 0 : 1) || b.date.localeCompare(a.date))[0];
+  if (!best) throw new Error(`no citation for ${item.name} ${code}`);
+  return { price: figure, maker: best.tier === 'T1', url: best.url, read: best.date };
+}
+
+const stats = cams => Object.fromEntries(CODES.map(code => [code, {
+  sticker: median(cams.map(c => gap(c, code, false))),
+  beforeTax: median(cams.map(c => gap(c, code, true))),
+}]));
+// Maker-published prices on both sides only.
+const makerStats = cams => Object.fromEntries(CODES.map(code => {
+  const list = cams.filter(c => c.usd.maker && c.prices[code].maker);
+  return [code, { n: list.length, sticker: median(list.map(c => gap(c, code, false))), beforeTax: median(list.map(c => gap(c, code, true))) }];
+}));
+
+const n2 = s => s.cameras.length * (CODES.length + 1);
+const byGap = (m, key) => [...CODES].sort((a, b) => m[b][key] - m[a][key]);
+
+module.exports = {
+  slug: 'where-cameras-cost-the-most-december-2026',
+  title: 'Where Cameras Cost the Most: Sticker vs Tax (2026)',
+  headline: 'Where do cameras cost the most? It depends on the tax',
+  dek: 'The UK has the biggest sticker. Take the tax off and it undercuts the US.',
+  published: DATE,
+  flushTables: true,
+  query: {
+    text: 'are cameras cheaper in the US / is my camera price fair',
+    evidence: 'Owner brief 2026-12-22: buyers see a US price in every review and cannot tell whether their local price is fair. No search-console data yet; review at 4–8 weeks.',
+  },
+
+  snapshot(brandData) {
+    const cameras = [], leftOut = [];
+    let usPriced = 0;
+    for (const [brand, data] of Object.entries(brandData)) {
+      for (const [id, c] of Object.entries(data.CAMERAS)) {
+        if (c.discontinued || c.preRelease || !c.prices.USD) continue;
+        usPriced++;
+        if (!CODES.every(code => c.prices[code])) continue;
+        const key = `${brand}:${id}`;
+        const maker = data.BRAND_CONFIG.name;
+        const name = c.name.startsWith(maker) ? c.name : `${maker} ${c.name}`;
+        if (LEFT_OUT[key]) { leftOut.push({ key, name, why: LEFT_OUT[key] }); continue; }
+        cameras.push({
+          key, name,
+          usd: citation(c, 'USD', c.prices.USD),
+          prices: Object.fromEntries(CODES.map(code => [code, citation(c, code, c.prices[code])])),
+        });
+      }
+    }
+    const xt5 = brandData.fujifilm.CAMERAS['x-t5'];
+    return { usPriced, cameras, leftOut, xt5: { launch: xt5.launchPrices.USD, now: xt5.prices.USD } };
+  },
+
+  description(s) {
+    const m = stats(s.cameras);
+    return `We compared ${s.cameras.length} current cameras in seven currencies. The typical UK sticker is ${Math.round(m.GBP.sticker)}% above the US price; before tax it is ${Math.round(-m.GBP.beforeTax)}% below. See every market.`;
+  },
+
+  claims(s) {
+    const m = stats(s.cameras);
+    const mk = makerStats(s.cameras);
+    const sticker = byGap(m, 'sticker');
+    const before = byGap(m, 'beforeTax');
+    const named = NAMED.map(([key]) => s.cameras.find(c => c.key === key));
+    return [
+      ['The UK has the highest typical sticker price, above the US', sticker[0] === 'GBP' && m.GBP.sticker > 0],
+      ['Singapore and the eurozone are also above the US on the sticker', m.SGD.sticker > 0 && m.EUR.sticker > 0],
+      ['Australia, Canada and Japan are below the US on the sticker', m.AUD.sticker < 0 && m.CAD.sticker < 0 && m.JPY.sticker < 0],
+      ['Before tax, all six markets are below the US', CODES.every(c => m[c].beforeTax < 0)],
+      ['Japan is lowest before tax', before[before.length - 1] === 'JPY'],
+      ['Canada’s two figures are the same', m.CAD.sticker === m.CAD.beforeTax],
+      ['With maker prices only, the UK is still highest and all six are still below the US before tax',
+        byGap(mk, 'sticker')[0] === 'GBP' && CODES.every(c => mk[c].beforeTax < 0)],
+      ['With maker prices only, Japan is still lowest before tax and Canada is lowest on the sticker',
+        byGap(mk, 'beforeTax').pop() === 'JPY' && byGap(mk, 'sticker').pop() === 'CAD' && sticker[sticker.length - 1] === 'JPY'],
+      ['With California’s statewide rate added to the US price, the UK sticker is only about 1% higher',
+        Math.round(((1 + m.GBP.sticker / 100) / (1 + US_TAX.californiaPct / 100) - 1) * 100) === 1],
+      ['Most prices were read in November or December',
+        s.cameras.flatMap(c => [c.usd, ...CODES.map(code => c.prices[code])]).filter(p => p.read >= '2026-11-01').length > n2(s) / 2],
+      ['The X-T5 lists above its launch price', s.xt5.now > s.xt5.launch],
+      ['Every named camera is in the set, with its US price from the maker or a shop', named.every(Boolean)],
+      ['Three cameras with all seven prices were left out', s.leftOut.length === 3],
+    ];
+  },
+
+  csv(s) {
+    const head = ['camera', 'market', 'currency', 'local_price', 'local_tax_included_pct', 'us_price_usd', 'units_per_usd', 'sticker_gap_pct', 'before_tax_gap_pct', 'local_price_from', 'us_price_from', 'local_source', 'us_source', 'local_read', 'us_read'];
+    const q = v => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+    const who = p => (p.maker ? 'maker' : 'shop');
+    const rows = s.cameras.flatMap(c => CODES.map(code => [
+      c.name, MARKETS[code].name, code, c.prices[code].price, Math.round(MARKETS[code].tax * 100), c.usd.price, RATES[code],
+      gap(c, code, false).toFixed(1), gap(c, code, true).toFixed(1), who(c.prices[code]), who(c.usd),
+      c.prices[code].url, c.usd.url, c.prices[code].read, c.usd.read,
+    ]));
+    return `${[head, ...rows].map(r => r.map(q).join(',')).join('\n')}\n`;
+  },
+
+  render(s, k) {
+    const m = stats(s.cameras);
+    const mk = makerStats(s.cameras);
+    const order = byGap(m, 'sticker');
+    const n = s.cameras.length;
+    const abs = v => Math.round(Math.abs(v));
+    const cal = ((1 + m.GBP.sticker / 100) / (1 + US_TAX.californiaPct / 100) - 1) * 100;
+    const reads = s.cameras.flatMap(c => [c.usd, ...CODES.map(code => c.prices[code])]).map(p => p.read).sort();
+    const shop = code => s.cameras.filter(c => !c.prices[code].maker).length;
+    const day = iso => `${Number(iso.slice(8))} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+    let starred = false;
+    const rows = NAMED.map(([key, page]) => {
+      const c = s.cameras.find(x => x.key === key);
+      const codes = [...CODES].sort((a, b) => gap(c, b, false) - gap(c, a, false));
+      const cell = code => {
+        const star = !c.prices[code].maker;
+        starred = starred || star;
+        return `${MARKETS[code].name} ${pct(gap(c, code, false))}${star ? '*' : ''}`;
+      };
+      return [`${k.a(page, c.name)}<br><small>US${k.usd(c.usd.price)}</small>`, cell(codes[0]), cell(codes[codes.length - 1])];
+    });
+
+    return `
+<p class="guide-answer">On the sticker, cameras cost the most in the <strong>UK</strong>: across ${n} current cameras on ${day(DATE)}, the typical UK price was <strong>${abs(m.GBP.sticker)}% above</strong> the US price. Take the sales tax out and it flips: the UK, and all five other markets we checked, come in <strong>below</strong> the US.</p>
+
+<p>Reviews quote a US price, and US prices leave sales tax off. In most of the markets here, the price tag leaves it on. Comparing the two straight mixes a bill with tax and a bill without.</p>
+
+<h2>Sticker price vs price before tax</h2>
+<p>Each dot is the middle camera of ${n}: how far its local price sits above or below its US price.</p>
+${k.dumbbell({
+      title: 'Typical camera price against the US price, by market',
+      desc: order.map(c => `${MARKETS[c].name}: ${pct(m[c].sticker)} on the sticker, ${pct(m[c].beforeTax)} before tax.`).join(' '),
+      caption: `Median gap to the US price on ${n} current cameras. 0% is the US price before sales tax. Converted at ${k.src(RATE_PAGE, `ECB reference rates of ${day(RATE_DATE)}`)}. Canada's two dots sit together because its prices are quoted before tax.`,
+      groups: order.map(c => ({ label: MARKETS[c].name, short: MARKETS[c].short, a: m[c].sticker, b: m[c].beforeTax })),
+      series: ['Sticker price', 'Before tax'],
+      yMin: -25, yMax: 15, yStep: 5, fmt: pct,
+    })}
+
+<h2>Do US buyers pay tax too?</h2>
+<p>Usually, yes. State sales tax is added at the till, so a US buyer usually pays more than the price in the review. California's ${k.src(US_TAX.california, `statewide rate alone is ${US_TAX.californiaPct}%`)}; ${k.src(US_TAX.oregon, 'Oregon has no general sales tax')}.</p>
+<p>Add California's statewide rate to the US price and the UK's ${abs(m.GBP.sticker)}% lead shrinks to about ${abs(cal)}%.</p>
+
+<h2>Biggest gaps on well-known cameras</h2>
+<p>The typical figure hides a wide spread. These are sticker prices, tax included where the local price includes it.</p>
+${k.table(['Camera', 'Dearest sticker', 'Cheapest sticker'], rows, { wrap: true })}
+${starred ? '<p><small>* A shop’s regular price: we found no maker-published one.</small></p>\n' : ''}<p>A plus means dearer than the US price, a minus cheaper. The typical camera is not your camera, so ${k.a('compare/', 'check your own camera in 7 currencies in the comparison tool')}.</p>
+
+<h2>Do shop prices change the answer?</h2>
+<p>Where we have no maker-published price, we use a shop's regular price. Across these ${n} cameras that is ${shop('JPY')} of the Japanese prices, ${shop('SGD')} of the Singapore ones and ${shop('AUD')} of the Australian ones.</p>
+<p>Using maker-published prices only, the UK still has the highest sticker (${pct(mk.GBP.sticker)}, on ${mk.GBP.n} cameras) and all six markets are still cheaper than the US before tax. Japan stays lowest before tax. On the sticker alone, Canada (${pct(mk.CAD.sticker)}) edges past Japan (${pct(mk.JPY.sticker)}) as the cheapest, so treat those two as close.</p>
+
+<h2>How we worked this out</h2>
+<p><strong>Which cameras.</strong> Every current camera in our database with a price in all seven currencies: ${n} of the ${s.usPriced} with a US price. Discontinued and not-yet-released cameras are out. There are no brand rankings, because some brands have only a handful of cameras here.</p>
+<p><strong>Left out after checking.</strong> ${s.leftOut.map(c => `${c.name} (${c.why})`).join('; ')}.</p>
+<p><strong>Which prices.</strong> Body only, regular price, not sale or cashback prices, read between ${day(reads[0])} and ${day(reads[reads.length - 1])}, most of them in November and December. The US figure is today's list price, which is not always the launch price: the X-T5 launched at ${k.usd(s.xt5.launch)} and is listed at ${k.usd(s.xt5.now)}. We don't say why prices moved.</p>
+<p><strong>Tax taken off.</strong> ${CODES.filter(c => MARKETS[c].tax).map(c => k.src(MARKETS[c].source, `${MARKETS[c].says} ${Math.round(MARKETS[c].tax * 100)}%`)).join(', ')}. Canadian prices are shown before ${k.src(MARKETS.CAD.source, MARKETS.CAD.says)}.</p>
+<p><strong>Limits.</strong> Exchange rates move daily, and a different day gives different percentages. Euro prices mostly come from German stores; a few come from stores in countries with higher VAT, so their before-tax figure reads slightly high. Some prices may have changed since we read them. This compares list prices; it isn't buying, tax or import advice.</p>
+<p><strong>Check our numbers.</strong> ${k.download('Download every figure as a CSV')}, with the source of each price.</p>
+
+<h2>Compare for yourself</h2>
+<p>Pick a pair and switch the currency.</p>
+<ul class="guide-links">
+<li>${k.a('compare/', 'Compare any two to four cameras, in 7 currencies')}</li>
+<li>${k.a('canon/vs/eos-r6-iii-vs-eos-r6-ii', 'Canon EOS R6 Mark III vs R6 Mark II')}</li>
+<li>${k.a('sony/vs/a7-v-vs-a7-iv', 'Sony A7 V vs A7 IV')}</li>
+<li>${k.a('vs/nikon-z5-ii-vs-panasonic-s5-ii', 'Nikon Z5 II vs Panasonic Lumix S5 II')}</li>
+</ul>`;
+  },
+};

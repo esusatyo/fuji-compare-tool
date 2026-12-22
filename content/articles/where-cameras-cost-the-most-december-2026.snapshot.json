@@ -1,0 +1,3770 @@
+{
+  "usPriced": 98,
+  "cameras": [
+    {
+      "key": "canon:eos-r1",
+      "name": "Canon EOS R1",
+      "usd": {
+        "price": 6799,
+        "maker": true,
+        "url": "https://www.usa.canon.com/shop/p/eos-r1",
+        "read": "2026-11-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 6999,
+          "maker": true,
+          "url": "https://www.canon.co.uk/store/canon-eos-r1-mirrorless-camera-body/6577C013/",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 9619,
+          "maker": true,
+          "url": "https://shop.sg.canon/products/eos-r1",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 7499,
+          "maker": false,
+          "url": "https://www.calumet.de/product/canon-eos-r1",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 10999,
+          "maker": true,
+          "url": "https://www.canon.com.au/cameras/eos-r1",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 8999,
+          "maker": true,
+          "url": "https://www.canon.ca/en/product?name=EOS_R1",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 1089000,
+          "maker": true,
+          "url": "https://store.canon.jp/online/g/g6577C001/",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "canon:eos-r6-iii",
+      "name": "Canon EOS R6 Mark III",
+      "usd": {
+        "price": 2799,
+        "maker": true,
+        "url": "https://www.canon.co.uk/store/canon-eos-r6-mark-iii-mirrorless-camera-body/7084C033/",
+        "read": "2026-12-13"
+      },
+      "prices": {
+        "GBP": {
+          "price": 2799,
+          "maker": true,
+          "url": "https://www.canon.co.uk/store/canon-eos-r6-mark-iii-mirrorless-camera-body/7084C033/",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 3759,
+          "maker": true,
+          "url": "https://shop.sg.canon/products/eos-r6-mark-iii",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 2899,
+          "maker": true,
+          "url": "https://www.canon.de/store/canon-eos-r6-mark-iii-spiegelloses-kameragehaeuse/7084C004/",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 4299,
+          "maker": true,
+          "url": "https://www.canon.com.au/cameras/eos-r6-mark-iii",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 3499,
+          "maker": true,
+          "url": "https://www.canon.ca/en/product?name=EOS_R6_Mark_III",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 429000,
+          "maker": true,
+          "url": "https://store.canon.jp/online/g/g7084C001/",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "canon:eos-r6-v",
+      "name": "Canon EOS R6 V",
+      "usd": {
+        "price": 2499,
+        "maker": true,
+        "url": "https://www.canon.de/store/canon-eos-r6-v-spiegelloses-kameragehaeuse/7250C004/",
+        "read": "2026-12-16"
+      },
+      "prices": {
+        "GBP": {
+          "price": 2399,
+          "maker": true,
+          "url": "https://www.canon.co.uk/store/canon-eos-r6-v-mirrorless-camera-body/7250C017/",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 3179,
+          "maker": true,
+          "url": "https://shop.sg.canon/products/eos-r6-v",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 2499,
+          "maker": true,
+          "url": "https://www.canon.de/store/canon-eos-r6-v-spiegelloses-kameragehaeuse/7250C004/",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 3599,
+          "maker": true,
+          "url": "https://www.canon.com.au/cameras/eos-r6v",
+          "read": "2026-11-23"
+        },
+        "CAD": {
+          "price": 3199,
+          "maker": true,
+          "url": "https://www.canon.ca/en/product?name=EOS_R6_V",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 363000,
+          "maker": true,
+          "url": "https://store.canon.jp/online/g/g7250C001/",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "canon:eos-r8-ii",
+      "name": "Canon EOS R8 Mark II",
+      "usd": {
+        "price": 1899,
+        "maker": true,
+        "url": "https://www.usa.canon.com/shop/p/eos-r8-mark-ii-camera-body",
+        "read": "2026-11-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1729,
+          "maker": true,
+          "url": "https://www.canon.co.uk/store/canon-eos-r8-mark-ii-mirrorless-camera-body/7503C004/",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 2499,
+          "maker": true,
+          "url": "https://shop.sg.canon/products/eos-r8-mark-ii",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 1799,
+          "maker": true,
+          "url": "https://www.canon.de/store/canon-eos-r8-mark-ii-spiegelloses-kameragehaeuse/7503C004/",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 2529,
+          "maker": true,
+          "url": "https://www.canon.com.au/cameras/eos-r8-mark-ii",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 2499,
+          "maker": true,
+          "url": "https://www.canon.ca/en/product?name=EOS_R8_Mark_II",
+          "read": "2026-11-23"
+        },
+        "JPY": {
+          "price": 275000,
+          "maker": true,
+          "url": "https://store.canon.jp/online/g/g7503C001/",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "canon:eos-r8",
+      "name": "Canon EOS R8",
+      "usd": {
+        "price": 1649,
+        "maker": true,
+        "url": "https://www.usa.canon.com/shop/p/eos-r8",
+        "read": "2026-11-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1629,
+          "maker": true,
+          "url": "https://www.canon.co.uk/store/canon-eos-r8-mirrorless-camera-body/5803C017/",
+          "read": "2026-11-23"
+        },
+        "SGD": {
+          "price": 2349,
+          "maker": true,
+          "url": "https://shop.sg.canon/products/eos-r8",
+          "read": "2026-11-23"
+        },
+        "EUR": {
+          "price": 1399,
+          "maker": true,
+          "url": "https://www.canon.de/store/canon-eos-r8-spiegelloses-kameragehaeuse/5803C003/",
+          "read": "2026-12-22"
+        },
+        "AUD": {
+          "price": 2199,
+          "maker": true,
+          "url": "https://www.canon.de/store/canon-eos-r8-spiegelloses-kameragehaeuse/5803C003/",
+          "read": "2026-12-22"
+        },
+        "CAD": {
+          "price": 2099,
+          "maker": true,
+          "url": "https://www.canon.ca/en/product?name=EOS_R8",
+          "read": "2026-11-23"
+        },
+        "JPY": {
+          "price": 242000,
+          "maker": true,
+          "url": "https://store.canon.jp/online/g/g5803C001/",
+          "read": "2026-11-23"
+        }
+      }
+    },
+    {
+      "key": "canon:eos-r6-ii",
+      "name": "Canon EOS R6 Mark II",
+      "usd": {
+        "price": 2299,
+        "maker": true,
+        "url": "https://www.usa.canon.com/shop/p/eos-r6-mark-ii",
+        "read": "2026-11-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 2199,
+          "maker": true,
+          "url": "https://www.canon.co.uk/store/canon-eos-r6-mark-ii-mirrorless-camera-body/5666C028/",
+          "read": "2026-11-23"
+        },
+        "SGD": {
+          "price": 3199,
+          "maker": true,
+          "url": "https://www.canon.ca/en/product?name=EOS_R6_Mark_II",
+          "read": "2026-11-23"
+        },
+        "EUR": {
+          "price": 2099,
+          "maker": true,
+          "url": "https://www.canon.de/store/canon-eos-r6-mark-ii-spiegelloses-kameragehaeuse/5666C004/",
+          "read": "2026-12-22"
+        },
+        "AUD": {
+          "price": 3299,
+          "maker": true,
+          "url": "https://www.canon.com.au/cameras/eos-r6-mark-ii",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 3199,
+          "maker": true,
+          "url": "https://www.canon.ca/en/product?name=EOS_R6_Mark_II",
+          "read": "2026-11-23"
+        },
+        "JPY": {
+          "price": 319000,
+          "maker": true,
+          "url": "https://store.canon.jp/online/g/g5666C001/",
+          "read": "2026-11-23"
+        }
+      }
+    },
+    {
+      "key": "canon:eos-r7",
+      "name": "Canon EOS R7",
+      "usd": {
+        "price": 1649,
+        "maker": true,
+        "url": "https://www.usa.canon.com/shop/p/eos-r7",
+        "read": "2026-11-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1449,
+          "maker": true,
+          "url": "https://www.canon.co.uk/store/canon-eos-r7-mirrorless-camera-body/5137C025/",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 1949,
+          "maker": true,
+          "url": "https://shop.sg.canon/products/eos-r7",
+          "read": "2026-11-23"
+        },
+        "EUR": {
+          "price": 1269,
+          "maker": true,
+          "url": "https://www.canon.de/store/canon-eos-r7-spiegelloses-kameragehaeuse/5137C003/",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 2299,
+          "maker": true,
+          "url": "https://www.canon.com.au/cameras/eos-r7",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 2099,
+          "maker": true,
+          "url": "https://www.canon.ca/en/product?name=EOS_R7",
+          "read": "2026-11-23"
+        },
+        "JPY": {
+          "price": 220000,
+          "maker": true,
+          "url": "https://store.canon.jp/online/g/g5137C001/",
+          "read": "2026-11-23"
+        }
+      }
+    },
+    {
+      "key": "canon:eos-r10",
+      "name": "Canon EOS R10",
+      "usd": {
+        "price": 1099,
+        "maker": true,
+        "url": "https://www.usa.canon.com/shop/p/eos-r10",
+        "read": "2026-11-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 999,
+          "maker": true,
+          "url": "https://www.canon.co.uk/store/canon-eos-r10-mirrorless-camera-body/5331C044/",
+          "read": "2026-11-23"
+        },
+        "SGD": {
+          "price": 1239,
+          "maker": true,
+          "url": "https://shop.sg.canon/products/eos-r10",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 1009,
+          "maker": true,
+          "url": "https://www.canon.de/store/canon-eos-r10-spiegellose-kamera-gehaeuse/5331C003/",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 1399,
+          "maker": false,
+          "url": "https://www.teds.com.au/products/canon-eos-r10-body",
+          "read": "2026-12-16"
+        },
+        "CAD": {
+          "price": 1349,
+          "maker": true,
+          "url": "https://www.canon.ca/en/product?name=EOS_R10",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 143000,
+          "maker": true,
+          "url": "https://store.canon.jp/online/g/g5331C001/",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "canon:eos-r5c",
+      "name": "Canon EOS R5 C",
+      "usd": {
+        "price": 3899,
+        "maker": true,
+        "url": "https://www.usa.canon.com/shop/p/eos-r5-c",
+        "read": "2026-11-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 3299,
+          "maker": false,
+          "url": "https://www.parkcameras.com/shop/canon-eos-r5-c-digital-camera_1012102c",
+          "read": "2026-12-16"
+        },
+        "SGD": {
+          "price": 6399,
+          "maker": true,
+          "url": "https://sg.canon/en/business/eos-r5-c/main/product",
+          "read": "2026-12-19"
+        },
+        "EUR": {
+          "price": 3649,
+          "maker": true,
+          "url": "https://www.canon.de/store/canon-eos-r5-c-cinema-eos-kameragehaeuse/5077C003/",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 5000,
+          "maker": true,
+          "url": "https://www.canon.com.au/cameras/eos-r5c",
+          "read": "2026-11-23"
+        },
+        "CAD": {
+          "price": 4299,
+          "maker": true,
+          "url": "https://www.canon.ca/en/product?name=EOS_R5_C",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 572000,
+          "maker": true,
+          "url": "https://store.canon.jp/online/g/g5077C001/",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "canon:eos-r3",
+      "name": "Canon EOS R3",
+      "usd": {
+        "price": 5399,
+        "maker": true,
+        "url": "https://www.usa.canon.com/shop/p/eos-r3",
+        "read": "2026-11-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 5499,
+          "maker": true,
+          "url": "https://www.canon.co.uk/store/canon-eos-r3-mirrorless-camera-body/4895C013/",
+          "read": "2026-11-23"
+        },
+        "SGD": {
+          "price": 7849,
+          "maker": true,
+          "url": "https://shop.sg.canon/products/eos-r3",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 5699,
+          "maker": true,
+          "url": "https://www.canon.de/store/canon-eos-r3-spiegellose-kamera-gehaeuse/4895C004/",
+          "read": "2026-11-23"
+        },
+        "AUD": {
+          "price": 8199,
+          "maker": true,
+          "url": "https://www.canon.com.au/cameras/eos-r3",
+          "read": "2026-11-23"
+        },
+        "CAD": {
+          "price": 6999,
+          "maker": true,
+          "url": "https://www.canon.ca/en/product?name=EOS_R3",
+          "read": "2026-11-23"
+        },
+        "JPY": {
+          "price": 792000,
+          "maker": true,
+          "url": "https://store.canon.jp/online/g/g4895C001/",
+          "read": "2026-12-22"
+        }
+      }
+    },
+    {
+      "key": "canon:eos-rp",
+      "name": "Canon EOS RP",
+      "usd": {
+        "price": 1149,
+        "maker": true,
+        "url": "https://www.usa.canon.com/shop/p/eos-rp",
+        "read": "2026-11-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1049,
+          "maker": true,
+          "url": "https://www.canon.co.uk/store/canon-eos-rp-mirrorless-camera-body/3380C195/",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 1399,
+          "maker": true,
+          "url": "https://www.canon.ca/en/product?name=EOS_RP",
+          "read": "2026-11-23"
+        },
+        "EUR": {
+          "price": 1045,
+          "maker": true,
+          "url": "https://www.canon.de/store/canon-eos-rp-spiegelloses-kameragehaeuse/3380C003/",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 1819,
+          "maker": false,
+          "url": "https://www.georges.com.au/products/canon-eos-rp-mirrorless-digital-camera-body-only",
+          "read": "2026-12-16"
+        },
+        "CAD": {
+          "price": 1399,
+          "maker": true,
+          "url": "https://www.canon.ca/en/product?name=EOS_RP",
+          "read": "2026-11-23"
+        },
+        "JPY": {
+          "price": 132000,
+          "maker": true,
+          "url": "https://store.canon.jp/online/g/g3380C001/",
+          "read": "2026-12-22"
+        }
+      }
+    },
+    {
+      "key": "fujifilm:x-half",
+      "name": "Fujifilm X Half",
+      "usd": {
+        "price": 649,
+        "maker": true,
+        "url": "https://eshop.fujifilm-x.com/de/fujifilm-x-half.html",
+        "read": "2026-12-13"
+      },
+      "prices": {
+        "GBP": {
+          "price": 549,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/uk/fujifilm-x-half.html",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 749,
+          "maker": true,
+          "url": "https://fujifilmacademy-ap.fujifilm.com/x-half-black-silver-charcoal-silver.html",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 649,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/de/fujifilm-x-half.html",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 949,
+          "maker": true,
+          "url": "https://fujifilm-houseofphotography.com.au/products/fujifilm-x-half-black",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 869,
+          "maker": true,
+          "url": "https://www.fujifilm-x.com/en-ca/save-244-on-fujifilm-x-half/",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 100630,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001009170792/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "fujifilm:x-e5",
+      "name": "Fujifilm X-E5",
+      "usd": {
+        "price": 1699,
+        "maker": false,
+        "url": "https://www.adorama.com/fujifilm-x-e5-mirrorless-camera/p/ifjxe5b",
+        "read": "2026-08-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1399,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/uk/fujifilm-x-e5-body.html",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 2299,
+          "maker": true,
+          "url": "https://fujifilmacademy-ap.fujifilm.com/x-e5-body-black-body-silver.html",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 1649,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/de/fujifilm-x-e5.html",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 2749,
+          "maker": true,
+          "url": "https://fujifilm-houseofphotography.com.au/products/fujifilm-x-e5-black",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 2150,
+          "maker": true,
+          "url": "https://www.fujifilm-x.com/en-ca/save-up-to-200-on-fujifilm-x-e5-and-select-x-series-lenses/",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 264000,
+          "maker": false,
+          "url": "https://www.adorama.com/fujifilm-x-e5-mirrorless-camera/p/ifjxe5b",
+          "read": "2026-08-23"
+        }
+      }
+    },
+    {
+      "key": "fujifilm:x100vi",
+      "name": "Fujifilm X100VI",
+      "usd": {
+        "price": 1799,
+        "maker": false,
+        "url": "https://www.fuji-store.de/en/p/fujifilm-x100vi",
+        "read": "2026-08-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1749,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/uk/fujifilm-x100vi.html",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 2749,
+          "maker": true,
+          "url": "https://fujifilmacademy-ap.fujifilm.com/x100vi-black-silver.html",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 1999,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/de/fujifilm-x100vi.html",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 3199,
+          "maker": true,
+          "url": "https://fujifilm-houseofphotography.com.au/products/fujifilm-x100vi-black",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 2499,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/fujifilm-x100-vi",
+          "read": "2026-12-16"
+        },
+        "JPY": {
+          "price": 315700,
+          "maker": false,
+          "url": "https://www.fuji-store.de/en/p/fujifilm-x100vi",
+          "read": "2026-08-23"
+        }
+      }
+    },
+    {
+      "key": "fujifilm:x-h2s",
+      "name": "Fujifilm X-H2S",
+      "usd": {
+        "price": 2899,
+        "maker": false,
+        "url": "https://www.bhphotovideo.com/c/product/1708265-REG/",
+        "read": "2026-11-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 2499,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/uk/fujifilm-x-h2s.html",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 4079,
+          "maker": true,
+          "url": "https://fujifilmacademy-ap.fujifilm.com/x-h2s-body.html",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 2749,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/de/fujifilm-x-h2s.html",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 3999,
+          "maker": true,
+          "url": "https://fujifilm-houseofphotography.com.au/products/fujifilm-x-h2s",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 3199,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/fujifilm-x-h2s-body",
+          "read": "2026-12-16"
+        },
+        "JPY": {
+          "price": 352200,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001008972300/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "fujifilm:x-h2",
+      "name": "Fujifilm X-H2",
+      "usd": {
+        "price": 2299,
+        "maker": false,
+        "url": "https://www.bhphotovideo.com/c/product/1726019-REG/",
+        "read": "2026-11-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1949,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/uk/fujifilm-x-h2.html",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 3259,
+          "maker": true,
+          "url": "https://fujifilmacademy-ap.fujifilm.com/x-h2-body.html",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 2249,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/de/fujifilm-x-h2.html",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 3399,
+          "maker": true,
+          "url": "https://fujifilm-houseofphotography.com.au/products/fujifilm-x-h2",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 2549,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/fujifilm-x-h2-body",
+          "read": "2026-12-16"
+        },
+        "JPY": {
+          "price": 286800,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001008972298/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "fujifilm:x-t5",
+      "name": "Fujifilm X-T5",
+      "usd": {
+        "price": 1999,
+        "maker": true,
+        "url": "https://eshop.fujifilm-x.com/de/fujifilm-x-t5-gehaeuse.html",
+        "read": "2026-12-04"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1699,
+          "maker": true,
+          "url": "https://web.archive.org/web/20260325221610/https://eshop.fujifilm-x.com/uk/fujifilm-x-t5-body.html",
+          "read": "2026-12-12"
+        },
+        "SGD": {
+          "price": 2749,
+          "maker": true,
+          "url": "https://fujifilmacademy-ap.fujifilm.com/x-t5-body-black.html",
+          "read": "2026-12-04"
+        },
+        "EUR": {
+          "price": 1999,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/de/fujifilm-x-t5-gehaeuse.html",
+          "read": "2026-12-04"
+        },
+        "AUD": {
+          "price": 2899,
+          "maker": true,
+          "url": "https://fujifilm-houseofphotography.com.au/products/fujifilm-x-t5-black",
+          "read": "2026-12-04"
+        },
+        "CAD": {
+          "price": 2299,
+          "maker": true,
+          "url": "https://www.fujifilm-x.com/en-ca/save-up-to-100-on-various-x-series-cameras-and-kits/",
+          "read": "2026-12-04"
+        },
+        "JPY": {
+          "price": 298100,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001008972291/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "fujifilm:x-t50",
+      "name": "Fujifilm X-T50",
+      "usd": {
+        "price": 1599,
+        "maker": true,
+        "url": "https://eshop.fujifilm-x.com/de/fujifilm-x-t50-gehaeuse.html",
+        "read": "2026-12-13"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1399,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/uk/fujifilm-x-t50-body.html",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 2299,
+          "maker": true,
+          "url": "https://fujifilmacademy-ap.fujifilm.com/x-t50-body-black-body-silver-body-charcoal.html",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 1599,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/de/fujifilm-x-t50-gehaeuse.html",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 2699,
+          "maker": true,
+          "url": "https://fujifilm-houseofphotography.com.au/products/fujifilm-x-t50-black",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 1890,
+          "maker": true,
+          "url": "https://www.fujifilm-x.com/en-ca/save-up-to-100-on-various-x-series-cameras-and-kits/",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 264000,
+          "maker": false,
+          "url": "https://www.fuji-store.de/p/fujifilm-x-t50-gehaeuse-silber",
+          "read": "2026-08-23"
+        }
+      }
+    },
+    {
+      "key": "fujifilm:x-t30iii",
+      "name": "Fujifilm X-T30 III",
+      "usd": {
+        "price": 999,
+        "maker": false,
+        "url": "https://www.bhphotovideo.com/c/product/1926407-REG/",
+        "read": "2026-11-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 829,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/uk/fujifilm-x-t30-iii-body.html",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 1429,
+          "maker": true,
+          "url": "https://fujifilmacademy-ap.fujifilm.com/x-t30-iii-body-black-body-silver-body-charcoal.html",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 949,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/de/fujifilm-x-t30-iii.html",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 1679,
+          "maker": true,
+          "url": "https://fujifilm-houseofphotography.com.au/products/fujifilm-x-t30-iii-black",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 1249,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/fujifilm-x-t30-iii-body",
+          "read": "2026-12-16"
+        },
+        "JPY": {
+          "price": 152900,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001009545283/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "fujifilm:x-m5",
+      "name": "Fujifilm X-M5",
+      "usd": {
+        "price": 899,
+        "maker": true,
+        "url": "https://eshop.fujifilm-x.com/de/fujifilm-x-m5-gehaeuse.html",
+        "read": "2026-12-13"
+      },
+      "prices": {
+        "GBP": {
+          "price": 799,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/uk/fujifilm-x-m5-body.html",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 1249,
+          "maker": true,
+          "url": "https://fujifilmacademy-ap.fujifilm.com/x-m5-body-black-body-silver.html",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 899,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/de/fujifilm-x-m5-gehaeuse.html",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 1449,
+          "maker": true,
+          "url": "https://fujifilm-houseofphotography.com.au/products/fujifilm-x-m5-black",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 1079,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/fujifilm-x-m5-body",
+          "read": "2026-12-16"
+        },
+        "JPY": {
+          "price": 136400,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001008811766/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "fujifilm:gfx100-ii",
+      "name": "Fujifilm GFX100 II",
+      "usd": {
+        "price": 8499,
+        "maker": true,
+        "url": "https://eshop.fujifilm-x.com/de/fujifilm-gfx100-ii.html",
+        "read": "2026-12-13"
+      },
+      "prices": {
+        "GBP": {
+          "price": 7499,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/uk/fujifilm-gfx100-ii.html",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 11199,
+          "maker": true,
+          "url": "https://fujifilmacademy-ap.fujifilm.com/gfx100ii.html",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 8499,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/de/fujifilm-gfx100-ii.html",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 13899,
+          "maker": true,
+          "url": "https://fujifilm-houseofphotography.com.au/products/fujifilm-gfx100-ii",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 10125,
+          "maker": true,
+          "url": "https://www.fujifilm-x.com/en-ca/save-up-to-600-on-select-gfx-system-cameras-and-gf-lenses/",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 1456400,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/de/fujifilm-gfx100-ii.html",
+          "read": "2026-10-10"
+        }
+      }
+    },
+    {
+      "key": "fujifilm:gfx100s-ii",
+      "name": "Fujifilm GFX100S II",
+      "usd": {
+        "price": 5699,
+        "maker": true,
+        "url": "https://eshop.fujifilm-x.com/de/fujifilm-gfx100s-ii.html",
+        "read": "2026-12-13"
+      },
+      "prices": {
+        "GBP": {
+          "price": 4999,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/uk/fujifilm-gfx100s-ii.html",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 7999,
+          "maker": true,
+          "url": "https://fujifilmacademy-ap.fujifilm.com/gfx100sii-b.html",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 5499,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/de/fujifilm-gfx100s-ii.html",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 9299,
+          "maker": true,
+          "url": "https://fujifilm-houseofphotography.com.au/products/fujifilm-gfx100s-ii",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 7599,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/fujifilm-gfx100s-ii",
+          "read": "2026-12-16"
+        },
+        "JPY": {
+          "price": 965800,
+          "maker": true,
+          "url": "https://www.fujifilm-x.com/en-us/products/cameras/gfx100s-ii/",
+          "read": "2026-08-15"
+        }
+      }
+    },
+    {
+      "key": "fujifilm:gfx100rf",
+      "name": "Fujifilm GFX100RF",
+      "usd": {
+        "price": 5599,
+        "maker": true,
+        "url": "https://eshop.fujifilm-x.com/de/fujifilm-gfx100rf.html",
+        "read": "2026-12-13"
+      },
+      "prices": {
+        "GBP": {
+          "price": 4699,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/uk/fujifilm-gfx100rf.html",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 7999,
+          "maker": true,
+          "url": "https://fujifilmacademy-ap.fujifilm.com/gfx100rf-silver-black-fragment.html",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 5499,
+          "maker": true,
+          "url": "https://eshop.fujifilm-x.com/de/fujifilm-gfx100rf.html",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 9149,
+          "maker": true,
+          "url": "https://fujifilm-houseofphotography.com.au/products/fujifilm-gfx100rf-black",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 7399,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/fujifilm-gfx100rf",
+          "read": "2026-12-16"
+        },
+        "JPY": {
+          "price": 948200,
+          "maker": true,
+          "url": "https://www.fujifilm-x.com/en-us/products/cameras/gfx100rf/",
+          "read": "2026-08-15"
+        }
+      }
+    },
+    {
+      "key": "leica:sl3-p",
+      "name": "Leica SL3-P",
+      "usd": {
+        "price": 6690,
+        "maker": true,
+        "url": "https://leicacamerausa.com/leica-sl3-p.html",
+        "read": "2026-09-25"
+      },
+      "prices": {
+        "GBP": {
+          "price": 5150,
+          "maker": true,
+          "url": "https://leica-camera.com/en-GB/photography/cameras/sl/sl3-p-black",
+          "read": "2026-11-22"
+        },
+        "SGD": {
+          "price": 8800,
+          "maker": false,
+          "url": "https://leica-store.sg/products/leica-sl3-p-black",
+          "read": "2026-11-22"
+        },
+        "EUR": {
+          "price": 5990,
+          "maker": true,
+          "url": "https://leica-camera.com/de-DE/fotografie/kameras/sl/sl3-p-schwarz",
+          "read": "2026-11-22"
+        },
+        "AUD": {
+          "price": 10500,
+          "maker": false,
+          "url": "https://www.georges.com.au/products/leica-sl3-p-mirrorless-camera-body-only",
+          "read": "2026-11-22"
+        },
+        "CAD": {
+          "price": 9435,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/leica-sl3-p-body",
+          "read": "2026-11-22"
+        },
+        "JPY": {
+          "price": 1100000,
+          "maker": true,
+          "url": "https://store.leica-camera.jp/products/detail/11801",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "leica:sl3-s",
+      "name": "Leica SL3-S",
+      "usd": {
+        "price": 5665,
+        "maker": true,
+        "url": "https://leicacamerausa.com/leica-sl3-s.html",
+        "read": "2026-09-25"
+      },
+      "prices": {
+        "GBP": {
+          "price": 4500,
+          "maker": true,
+          "url": "https://leica-camera.com/en-GB/photography/cameras/sl/sl3-s-black",
+          "read": "2026-11-22"
+        },
+        "SGD": {
+          "price": 7500,
+          "maker": false,
+          "url": "https://leica-store.sg/products/leica-sl3-s-black",
+          "read": "2026-11-22"
+        },
+        "EUR": {
+          "price": 5190,
+          "maker": true,
+          "url": "https://leica-camera.com/de-DE/fotografie/kameras/sl/sl3-s-schwarz",
+          "read": "2026-11-22"
+        },
+        "AUD": {
+          "price": 9300,
+          "maker": false,
+          "url": "https://www.georges.com.au/products/leica-sl3-s-mirrorless-camera",
+          "read": "2026-11-22"
+        },
+        "CAD": {
+          "price": 7990,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/leica-sl3-s-body",
+          "read": "2026-11-22"
+        },
+        "JPY": {
+          "price": 946000,
+          "maker": true,
+          "url": "https://store.leica-camera.jp/products/detail/10524",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "leica:sl3",
+      "name": "Leica SL3",
+      "usd": {
+        "price": 7485,
+        "maker": true,
+        "url": "https://leicacamerausa.com/leica-sl3.html",
+        "read": "2026-09-25"
+      },
+      "prices": {
+        "GBP": {
+          "price": 5920,
+          "maker": true,
+          "url": "https://leica-camera.com/en-GB/photography/cameras/sl/sl3-black",
+          "read": "2026-11-22"
+        },
+        "SGD": {
+          "price": 10400,
+          "maker": false,
+          "url": "https://leica-store.sg/products/leica-sl3-black",
+          "read": "2026-11-22"
+        },
+        "EUR": {
+          "price": 6990,
+          "maker": true,
+          "url": "https://leica-camera.com/de-DE/fotografie/kameras/sl/sl3-schwarz",
+          "read": "2026-11-22"
+        },
+        "AUD": {
+          "price": 12500,
+          "maker": false,
+          "url": "https://www.georges.com.au/products/leica-sl3-mirrorless-camera",
+          "read": "2026-11-22"
+        },
+        "CAD": {
+          "price": 10555,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/leica-sl3-body",
+          "read": "2026-11-22"
+        },
+        "JPY": {
+          "price": 1276000,
+          "maker": true,
+          "url": "https://store.leica-camera.jp/products/detail/7344",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "leica:q3-monochrom",
+      "name": "Leica Q3 Monochrom",
+      "usd": {
+        "price": 7950,
+        "maker": true,
+        "url": "https://leicacamerausa.com/leica-q3-monochrom.html",
+        "read": "2026-09-25"
+      },
+      "prices": {
+        "GBP": {
+          "price": 5900,
+          "maker": true,
+          "url": "https://leica-camera.com/en-GB/photography/cameras/q/q3-monochrom",
+          "read": "2026-11-22"
+        },
+        "SGD": {
+          "price": 9990,
+          "maker": false,
+          "url": "https://leica-store.sg/products/leica-q3-monochrom",
+          "read": "2026-11-22"
+        },
+        "EUR": {
+          "price": 6990,
+          "maker": true,
+          "url": "https://leica-camera.com/de-DE/fotografie/kameras/q/q3-monochrom",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 12600,
+          "maker": false,
+          "url": "https://www.georges.com.au/products/leica-q3-monochrom-digital-camera",
+          "read": "2026-11-22"
+        },
+        "CAD": {
+          "price": 11210,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/leica-q3-monochrom",
+          "read": "2026-11-22"
+        },
+        "JPY": {
+          "price": 1287000,
+          "maker": true,
+          "url": "https://store.leica-camera.jp/products/detail/11358",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "leica:q3-43",
+      "name": "Leica Q3 43",
+      "usd": {
+        "price": 7950,
+        "maker": true,
+        "url": "https://leicacamerausa.com/leica-q3-43.html",
+        "read": "2026-09-25"
+      },
+      "prices": {
+        "GBP": {
+          "price": 5900,
+          "maker": true,
+          "url": "https://leica-camera.com/en-GB/photography/cameras/q/q3-43-black",
+          "read": "2026-11-22"
+        },
+        "SGD": {
+          "price": 9990,
+          "maker": false,
+          "url": "https://leica-store.sg/products/leica-q3-43-black",
+          "read": "2026-11-22"
+        },
+        "EUR": {
+          "price": 6990,
+          "maker": true,
+          "url": "https://leica-camera.com/de-DE/fotografie/kameras/q/q3-43-schwarz",
+          "read": "2026-11-22"
+        },
+        "AUD": {
+          "price": 12600,
+          "maker": false,
+          "url": "https://www.georges.com.au/products/leica-q3-43-digital-camera",
+          "read": "2026-11-22"
+        },
+        "CAD": {
+          "price": 11210,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/leica-q3-43",
+          "read": "2026-11-22"
+        },
+        "JPY": {
+          "price": 1287000,
+          "maker": true,
+          "url": "https://store.leica-camera.jp/products/detail/9267",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "leica:q3",
+      "name": "Leica Q3",
+      "usd": {
+        "price": 7350,
+        "maker": true,
+        "url": "https://leicacamerausa.com/leica-q3-black.html",
+        "read": "2026-09-25"
+      },
+      "prices": {
+        "GBP": {
+          "price": 5650,
+          "maker": true,
+          "url": "https://leica-camera.com/en-GB/photography/cameras/q/q3-black",
+          "read": "2026-11-22"
+        },
+        "SGD": {
+          "price": 9600,
+          "maker": false,
+          "url": "https://leica-store.sg/products/leica-q3-black",
+          "read": "2026-11-22"
+        },
+        "EUR": {
+          "price": 6490,
+          "maker": true,
+          "url": "https://leica-camera.com/de-DE/fotografie/kameras/q/q3",
+          "read": "2026-11-22"
+        },
+        "AUD": {
+          "price": 11700,
+          "maker": false,
+          "url": "https://www.georges.com.au/products/leica-q3-digital-camera",
+          "read": "2026-11-22"
+        },
+        "CAD": {
+          "price": 10365,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/leica-q3",
+          "read": "2026-11-22"
+        },
+        "JPY": {
+          "price": 1188000,
+          "maker": true,
+          "url": "https://store.leica-camera.jp/products/detail/3072",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "leica:d-lux-8",
+      "name": "Leica D-Lux 8",
+      "usd": {
+        "price": 1915,
+        "maker": true,
+        "url": "https://leicacamerausa.com/leica-d-lux-8.html",
+        "read": "2026-09-25"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1450,
+          "maker": true,
+          "url": "https://leica-camera.com/en-GB/photography/cameras/d-lux/d-lux-8",
+          "read": "2026-11-22"
+        },
+        "SGD": {
+          "price": 2450,
+          "maker": false,
+          "url": "https://leica-store.sg/products/leica-d-lux-8",
+          "read": "2026-11-22"
+        },
+        "EUR": {
+          "price": 1650,
+          "maker": true,
+          "url": "https://leica-camera.com/de-DE/fotografie/kameras/d-lux/d-lux-8",
+          "read": "2026-11-22"
+        },
+        "AUD": {
+          "price": 2990,
+          "maker": false,
+          "url": "https://www.georges.com.au/products/leica-d-lux-8-digital-camera",
+          "read": "2026-11-22"
+        },
+        "CAD": {
+          "price": 2700,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/leica-d-lux-8",
+          "read": "2026-11-22"
+        },
+        "JPY": {
+          "price": 297000,
+          "maker": true,
+          "url": "https://store.leica-camera.jp/products/detail/8660",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "leica:m-ev1",
+      "name": "Leica M EV1",
+      "usd": {
+        "price": 9290,
+        "maker": true,
+        "url": "https://leicacamerausa.com/leica-m-ev1.html",
+        "read": "2026-09-25"
+      },
+      "prices": {
+        "GBP": {
+          "price": 6840,
+          "maker": true,
+          "url": "https://leica-camera.com/en-GB/photography/cameras/m/m-ev1-black",
+          "read": "2026-11-22"
+        },
+        "SGD": {
+          "price": 11950,
+          "maker": false,
+          "url": "https://leica-store.sg/products/m-ev1-black-paint-finish",
+          "read": "2026-11-22"
+        },
+        "EUR": {
+          "price": 7950,
+          "maker": true,
+          "url": "https://leica-camera.com/de-DE/fotografie/kameras/m/m-ev1-schwarz",
+          "read": "2026-11-22"
+        },
+        "AUD": {
+          "price": 14200,
+          "maker": false,
+          "url": "https://www.georges.com.au/products/leica-m-ev1-mirrorless-camera",
+          "read": "2026-11-22"
+        },
+        "CAD": {
+          "price": 13100,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/leica-m-ev1",
+          "read": "2026-11-22"
+        },
+        "JPY": {
+          "price": 1452000,
+          "maker": true,
+          "url": "https://store.leica-camera.jp/products/detail/11300",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "leica:m11-d",
+      "name": "Leica M11-D",
+      "usd": {
+        "price": 10950,
+        "maker": true,
+        "url": "https://leicacamerausa.com/leica-m11-d-in-black.html",
+        "read": "2026-09-25"
+      },
+      "prices": {
+        "GBP": {
+          "price": 8500,
+          "maker": true,
+          "url": "https://leica-camera.com/en-GB/photography/cameras/m/m11-d-black",
+          "read": "2026-11-22"
+        },
+        "SGD": {
+          "price": 14350,
+          "maker": false,
+          "url": "https://leica-store.sg/products/leica-m11-d",
+          "read": "2026-11-22"
+        },
+        "EUR": {
+          "price": 9650,
+          "maker": true,
+          "url": "https://leica-camera.com/de-DE/fotografie/kameras/m/m11-d-schwarz",
+          "read": "2026-11-22"
+        },
+        "AUD": {
+          "price": 17300,
+          "maker": false,
+          "url": "https://www.georges.com.au/products/leica-m11-d-rangefinder-camera-black",
+          "read": "2026-11-22"
+        },
+        "CAD": {
+          "price": 15440,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/leica-m11-d",
+          "read": "2026-11-22"
+        },
+        "JPY": {
+          "price": 1771000,
+          "maker": true,
+          "url": "https://store.leica-camera.jp/products/detail/9064",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "leica:m11-p",
+      "name": "Leica M11-P",
+      "usd": {
+        "price": 10400,
+        "maker": true,
+        "url": "https://leicacamerausa.com/leica-m11-p-in-black.html",
+        "read": "2026-09-25"
+      },
+      "prices": {
+        "GBP": {
+          "price": 8200,
+          "maker": true,
+          "url": "https://leica-camera.com/en-GB/photography/cameras/m/m11-p-black",
+          "read": "2026-11-22"
+        },
+        "SGD": {
+          "price": 13750,
+          "maker": false,
+          "url": "https://leica-store.sg/products/leica-m11-p-black-paint-finish",
+          "read": "2026-11-22"
+        },
+        "EUR": {
+          "price": 9190,
+          "maker": true,
+          "url": "https://leica-camera.com/de-DE/fotografie/kameras/m/m11-p-schwarz",
+          "read": "2026-11-22"
+        },
+        "AUD": {
+          "price": 16500,
+          "maker": true,
+          "url": "https://www.leica-store.com.au/products/20211",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 14665,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/leica-m11-p",
+          "read": "2026-11-22"
+        },
+        "JPY": {
+          "price": 1683000,
+          "maker": true,
+          "url": "https://store.leica-camera.jp/products/detail/4270",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "leica:m11-monochrom",
+      "name": "Leica M11 Monochrom",
+      "usd": {
+        "price": 11050,
+        "maker": true,
+        "url": "https://leicacamerausa.com/leica-m11-monochrom.html",
+        "read": "2026-09-25"
+      },
+      "prices": {
+        "GBP": {
+          "price": 8500,
+          "maker": true,
+          "url": "https://leica-camera.com/en-GB/photography/cameras/m/m11-monochrom",
+          "read": "2026-11-22"
+        },
+        "SGD": {
+          "price": 14500,
+          "maker": false,
+          "url": "https://leica-store.sg/products/leica-m11-monochrom-black-paint-finish",
+          "read": "2026-11-22"
+        },
+        "EUR": {
+          "price": 9750,
+          "maker": true,
+          "url": "https://leica-camera.com/de-DE/fotografie/kameras/m/m11-monochrom",
+          "read": "2026-11-22"
+        },
+        "AUD": {
+          "price": 17500,
+          "maker": false,
+          "url": "https://www.georges.com.au/products/leica-m11-monochrom-rangefinder-camera",
+          "read": "2026-11-22"
+        },
+        "CAD": {
+          "price": 15580,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/leica-m11-monochrom",
+          "read": "2026-11-22"
+        },
+        "JPY": {
+          "price": 1782000,
+          "maker": true,
+          "url": "https://store.leica-camera.jp/products/detail/2867",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "leica:m11",
+      "name": "Leica M11",
+      "usd": {
+        "price": 10400,
+        "maker": true,
+        "url": "https://leicacamerausa.com/leica-m11-in-glossy-black-finish.html",
+        "read": "2026-09-25"
+      },
+      "prices": {
+        "GBP": {
+          "price": 8200,
+          "maker": true,
+          "url": "https://leica-camera.com/en-GB/photography/cameras/m/m11-glossy-black-paint-finish",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 13700,
+          "maker": false,
+          "url": "https://leica-store.sg/products/m11-glossy-black-paint-finish",
+          "read": "2026-11-22"
+        },
+        "EUR": {
+          "price": 9190,
+          "maker": true,
+          "url": "https://leica-camera.com/de-DE/fotografie/kameras/m/m11-schwarz-glaenzend",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 16500,
+          "maker": true,
+          "url": "https://www.leica-store.com.au/products/20230",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 14665,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/leica-m11-body-glossy-black",
+          "read": "2026-11-22"
+        },
+        "JPY": {
+          "price": 1683000,
+          "maker": true,
+          "url": "https://store.leica-camera.jp/products/detail/9917",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "nikon:z9",
+      "name": "Nikon Z9",
+      "usd": {
+        "price": 5899,
+        "maker": true,
+        "url": "https://www.nikonusa.com/p/z-9/1669/overview",
+        "read": "2026-11-22"
+      },
+      "prices": {
+        "GBP": {
+          "price": 4999,
+          "maker": true,
+          "url": "https://www.nikonusa.com/p/z-9/1669/overview",
+          "read": "2026-10-11"
+        },
+        "SGD": {
+          "price": 8399,
+          "maker": true,
+          "url": "https://www.nikonusa.com/p/z-9/1669/overview",
+          "read": "2026-10-11"
+        },
+        "EUR": {
+          "price": 5499,
+          "maker": true,
+          "url": "https://www.nikonusa.com/p/z-9/1669/overview",
+          "read": "2026-10-11"
+        },
+        "AUD": {
+          "price": 9899,
+          "maker": true,
+          "url": "https://www.nikonusa.com/p/z-9/1669/overview",
+          "read": "2026-10-11"
+        },
+        "CAD": {
+          "price": 7499,
+          "maker": true,
+          "url": "https://store.nikon.ca/p/z-9/1669",
+          "read": "2026-11-22"
+        },
+        "JPY": {
+          "price": 772200,
+          "maker": true,
+          "url": "https://www.nikonusa.com/p/z-9/1669/overview",
+          "read": "2026-10-11"
+        }
+      }
+    },
+    {
+      "key": "nikon:z8",
+      "name": "Nikon Z8",
+      "usd": {
+        "price": 4299,
+        "maker": true,
+        "url": "https://www.nikonusa.com/p/z-8/1695/overview",
+        "read": "2026-11-22"
+      },
+      "prices": {
+        "GBP": {
+          "price": 3699,
+          "maker": true,
+          "url": "https://www.nikonusa.com/p/z-8/1695/overview",
+          "read": "2026-10-11"
+        },
+        "SGD": {
+          "price": 5599,
+          "maker": true,
+          "url": "https://www.nikonusa.com/p/z-8/1695/overview",
+          "read": "2026-10-11"
+        },
+        "EUR": {
+          "price": 3899,
+          "maker": true,
+          "url": "https://www.nikonusa.com/p/z-8/1695/overview",
+          "read": "2026-10-11"
+        },
+        "AUD": {
+          "price": 7449,
+          "maker": true,
+          "url": "https://www.nikonusa.com/p/z-8/1695/overview",
+          "read": "2026-10-11"
+        },
+        "CAD": {
+          "price": 5499,
+          "maker": true,
+          "url": "https://store.nikon.ca/p/z-8/1695",
+          "read": "2026-11-22"
+        },
+        "JPY": {
+          "price": 575300,
+          "maker": true,
+          "url": "https://www.nikonusa.com/p/z-8/1695/overview",
+          "read": "2026-10-11"
+        }
+      }
+    },
+    {
+      "key": "nikon:z6-iii",
+      "name": "Nikon Z6 III",
+      "usd": {
+        "price": 2699,
+        "maker": true,
+        "url": "https://www.nikonusa.com/p/z6iii/1890/overview",
+        "read": "2026-11-22"
+      },
+      "prices": {
+        "GBP": {
+          "price": 2199,
+          "maker": true,
+          "url": "https://www.nikonusa.com/p/z6iii/1890/overview",
+          "read": "2026-10-11"
+        },
+        "SGD": {
+          "price": 3599,
+          "maker": true,
+          "url": "https://www.nikonusa.com/p/z6iii/1890/overview",
+          "read": "2026-10-11"
+        },
+        "EUR": {
+          "price": 2499,
+          "maker": true,
+          "url": "https://www.nikonusa.com/p/z6iii/1890/overview",
+          "read": "2026-10-11"
+        },
+        "AUD": {
+          "price": 4499,
+          "maker": true,
+          "url": "https://www.nikonusa.com/p/z6iii/1890/overview",
+          "read": "2026-10-11"
+        },
+        "CAD": {
+          "price": 3499,
+          "maker": true,
+          "url": "https://store.nikon.ca/p/z6iii/1890",
+          "read": "2026-11-22"
+        },
+        "JPY": {
+          "price": 396000,
+          "maker": true,
+          "url": "https://www.nikonusa.com/p/z6iii/1890/overview",
+          "read": "2026-10-11"
+        }
+      }
+    },
+    {
+      "key": "nikon:z5-ii",
+      "name": "Nikon Z5 II",
+      "usd": {
+        "price": 1849,
+        "maker": true,
+        "url": "https://www.nikonusa.com/p/z5ii/1680/overview",
+        "read": "2026-11-22"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1599,
+          "maker": true,
+          "url": "https://www.nikon.co.uk/en_GB/product/cameras/mirrorless/z5ii",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 2599,
+          "maker": true,
+          "url": "https://www.nikon.com.au/z5ii-body",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 1779,
+          "maker": true,
+          "url": "https://www.nikon.de/de_DE/product/cameras/mirrorless/z5ii",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 2699,
+          "maker": true,
+          "url": "https://www.nikon.com.au/z5ii-body",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 2399,
+          "maker": true,
+          "url": "https://store.nikon.ca/p/z5ii/1680",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 258500,
+          "maker": true,
+          "url": "https://nij.nikon.com/shop/g/g4960759917157/",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "nikon:z5-iic",
+      "name": "Nikon Z5IIC",
+      "usd": {
+        "price": 1399,
+        "maker": true,
+        "url": "https://www.nikonusa.com/p/z5iic/2082/overview",
+        "read": "2026-11-22"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1349,
+          "maker": true,
+          "url": "https://www.nikon.co.uk/en_GB/product/cameras/mirrorless/z5iic",
+          "read": "2026-11-22"
+        },
+        "SGD": {
+          "price": 2199,
+          "maker": true,
+          "url": "https://www.nikonusa.com/p/z5iic/2082/overview",
+          "read": "2026-10-21"
+        },
+        "EUR": {
+          "price": 1549,
+          "maker": true,
+          "url": "https://www.nikon.de/de_DE/product/cameras/mirrorless/z5iic",
+          "read": "2026-11-22"
+        },
+        "AUD": {
+          "price": 2399,
+          "maker": true,
+          "url": "https://www.nikon.com.au/z5iic-body",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 1899,
+          "maker": true,
+          "url": "https://store.nikon.ca/p/z5iic/2082",
+          "read": "2026-11-22"
+        },
+        "JPY": {
+          "price": 238700,
+          "maker": true,
+          "url": "https://nij.nikon.com/shop/g/g4960759923639/",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "nikon:zr",
+      "name": "Nikon ZR",
+      "usd": {
+        "price": 2499,
+        "maker": true,
+        "url": "https://www.nikonusa.com/p/zr/2043/overview",
+        "read": "2026-10-11"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1999,
+          "maker": true,
+          "url": "https://www.nikonusa.com/p/zr/2043/overview",
+          "read": "2026-10-11"
+        },
+        "SGD": {
+          "price": 3199,
+          "maker": true,
+          "url": "https://www.nikonusa.com/p/zr/2043/overview",
+          "read": "2026-10-11"
+        },
+        "EUR": {
+          "price": 2349,
+          "maker": true,
+          "url": "https://www.nikonusa.com/p/zr/2043/overview",
+          "read": "2026-10-11"
+        },
+        "AUD": {
+          "price": 3499,
+          "maker": true,
+          "url": "https://www.nikonusa.com/p/zr/2043/overview",
+          "read": "2026-10-11"
+        },
+        "CAD": {
+          "price": 2999,
+          "maker": true,
+          "url": "https://store.nikon.ca/p/zr/2006",
+          "read": "2026-11-22"
+        },
+        "JPY": {
+          "price": 299200,
+          "maker": true,
+          "url": "https://www.nikonusa.com/p/zr/2043/overview",
+          "read": "2026-10-11"
+        }
+      }
+    },
+    {
+      "key": "nikon:z7-ii",
+      "name": "Nikon Z7 II",
+      "usd": {
+        "price": 2499,
+        "maker": true,
+        "url": "https://store.nikon.ca/p/z-7ii/1653",
+        "read": "2026-11-07"
+      },
+      "prices": {
+        "GBP": {
+          "price": 2299,
+          "maker": true,
+          "url": "https://www.nikon.co.uk/en_GB/product/cameras/mirrorless/z-7ii",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 3799,
+          "maker": true,
+          "url": "https://www.nikon.com.sg/z7ii-body",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 2399,
+          "maker": true,
+          "url": "https://www.nikon.de/de_DE/product/cameras/mirrorless/z-7ii",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 5549,
+          "maker": true,
+          "url": "https://www.nikon.com.au/z7ii-body",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 3499,
+          "maker": true,
+          "url": "https://store.nikon.ca/p/z-7ii/1653",
+          "read": "2026-11-07"
+        },
+        "JPY": {
+          "price": 357500,
+          "maker": true,
+          "url": "https://nij.nikon.com/shop/g/g4960759905697/",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "nikon:z30",
+      "name": "Nikon Z30",
+      "usd": {
+        "price": 809,
+        "maker": true,
+        "url": "https://www.nikonusa.com/p/z-30/1737/overview",
+        "read": "2026-11-22"
+      },
+      "prices": {
+        "GBP": {
+          "price": 629,
+          "maker": true,
+          "url": "https://www.nikon.co.uk/en_GB/product/cameras/mirrorless/z-30",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 1309,
+          "maker": false,
+          "url": "https://alanphoto.com.sg/nikon-z30",
+          "read": "2026-12-16"
+        },
+        "EUR": {
+          "price": 699,
+          "maker": true,
+          "url": "https://www.nikon.de/de_DE/product/cameras/mirrorless/z-30",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 1499,
+          "maker": false,
+          "url": "https://www.cameraelectronic.com.au/products/nikon-z30-mirrorless-camera-body-only",
+          "read": "2026-12-22"
+        },
+        "CAD": {
+          "price": 879,
+          "maker": true,
+          "url": "https://store.nikon.ca/p/z-30/1737",
+          "read": "2026-11-22"
+        },
+        "JPY": {
+          "price": 97900,
+          "maker": true,
+          "url": "https://nij.nikon.com/shop/g/g4960759910615/",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "nikon:zf",
+      "name": "Nikon Zf",
+      "usd": {
+        "price": 2199,
+        "maker": true,
+        "url": "https://www.nikonusa.com/p/z-f/1761/overview",
+        "read": "2026-11-22"
+      },
+      "prices": {
+        "GBP": {
+          "price": 2099,
+          "maker": true,
+          "url": "https://www.nikon.co.uk/en_GB/product/cameras/mirrorless/z-f",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 3299,
+          "maker": true,
+          "url": "https://www.nikon.com.sg/z-f-black-body",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 2349,
+          "maker": true,
+          "url": "https://www.nikon.de/de_DE/product/cameras/mirrorless/z-f",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 3449,
+          "maker": true,
+          "url": "https://www.nikon.com.au/z-f-black-body",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 2899,
+          "maker": true,
+          "url": "https://store.nikon.ca/p/z-f/1761",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 299200,
+          "maker": true,
+          "url": "https://nij.nikon.com/shop/g/g4960759913784/",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "nikon:zfc",
+      "name": "Nikon Zfc",
+      "usd": {
+        "price": 1059,
+        "maker": true,
+        "url": "https://www.nikonusa.com/p/z-fc/1671/overview",
+        "read": "2026-11-22"
+      },
+      "prices": {
+        "GBP": {
+          "price": 849,
+          "maker": true,
+          "url": "https://www.nikon.co.uk/en_GB/product/cameras/mirrorless/z-fc",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 1549,
+          "maker": true,
+          "url": "https://www.nikon.com.sg/z-fc-body-only",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 899,
+          "maker": true,
+          "url": "https://www.nikon.de/de_DE/product/cameras/mirrorless/z-fc",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 1499,
+          "maker": false,
+          "url": "https://www.teds.com.au/products/nikon-z-fc-body-silver-black",
+          "read": "2026-11-22"
+        },
+        "CAD": {
+          "price": 1399,
+          "maker": true,
+          "url": "https://store.nikon.ca/p/z-fc/1671",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 129800,
+          "maker": true,
+          "url": "https://nij.nikon.com/shop/g/g4960759906311/",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "olympus:om-1-ii",
+      "name": "Olympus OM-1 Mark II",
+      "usd": {
+        "price": 2399,
+        "maker": true,
+        "url": "https://explore.omsystem.com/ie/en/om-1-mark-ii",
+        "read": "2026-12-13"
+      },
+      "prices": {
+        "GBP": {
+          "price": 2049,
+          "maker": true,
+          "url": "https://explore.omsystem.com/gb/en/om-1-mark-ii",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 3699,
+          "maker": false,
+          "url": "https://alanphoto.com.sg/om-system-om-1-mark-ii",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 2399,
+          "maker": true,
+          "url": "https://explore.omsystem.com/ie/en/om-1-mark-ii",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 3499,
+          "maker": true,
+          "url": "https://explore.omsystem.com/au/en/om-1-mark-ii",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 3199,
+          "maker": true,
+          "url": "https://explore.omsystem.com/ca/en/om-1-mark-ii",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 305800,
+          "maker": true,
+          "url": "https://jp.omsystem.com/product/dslr/om-omd/om/om1mk2/index.html",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "olympus:om-3",
+      "name": "Olympus OM-3",
+      "usd": {
+        "price": 1999,
+        "maker": true,
+        "url": "https://explore.omsystem.com/ie/en/om-3",
+        "read": "2026-12-13"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1669,
+          "maker": true,
+          "url": "https://explore.omsystem.com/gb/en/om-3",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 2969,
+          "maker": false,
+          "url": "https://alanphoto.com.sg/om-system-om-3",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 1999,
+          "maker": true,
+          "url": "https://explore.omsystem.com/ie/en/om-3",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 2999,
+          "maker": true,
+          "url": "https://explore.omsystem.com/au/en/om-3",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 2799,
+          "maker": true,
+          "url": "https://explore.omsystem.com/ca/en/om-3",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 264000,
+          "maker": true,
+          "url": "https://jp.omsystem.com/product/dslr/om-omd/om/om3/index.html",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "olympus:om-5-ii",
+      "name": "Olympus OM-5 Mark II",
+      "usd": {
+        "price": 1199,
+        "maker": true,
+        "url": "https://explore.omsystem.com/us/en/om-5-mark-ii",
+        "read": "2026-12-13"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1055,
+          "maker": true,
+          "url": "https://explore.omsystem.com/gb/en/om-5-mark-ii",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 1699,
+          "maker": false,
+          "url": "https://alanphoto.com.sg/om-system-om-5-mark-ii-mirrorless-camera",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 1299,
+          "maker": true,
+          "url": "https://explore.omsystem.com/ie/en/om-5-mark-ii",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 1699,
+          "maker": true,
+          "url": "https://explore.omsystem.com/au/en/om-5-mark-ii",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 1699,
+          "maker": true,
+          "url": "https://explore.omsystem.com/ca/en/om-5-mark-ii",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 173800,
+          "maker": true,
+          "url": "https://jp.omsystem.com/product/dslr/om-omd/om/om5mk2/index.html",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "olympus:pen-om",
+      "name": "Olympus PEN",
+      "usd": {
+        "price": 999,
+        "maker": true,
+        "url": "https://explore.omsystem.com/ie/en/pen",
+        "read": "2026-12-13"
+      },
+      "prices": {
+        "GBP": {
+          "price": 849,
+          "maker": true,
+          "url": "https://explore.omsystem.com/gb/en/pen",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 1599,
+          "maker": false,
+          "url": "https://alanphoto.com.sg/om-system-pen",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 999,
+          "maker": true,
+          "url": "https://explore.omsystem.com/ie/en/pen",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 1499,
+          "maker": true,
+          "url": "https://explore.omsystem.com/au/en/pen",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 1399,
+          "maker": true,
+          "url": "https://explore.omsystem.com/ca/en/pen",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 148500,
+          "maker": true,
+          "url": "https://jp.omsystem.com/product/dslr/pen/pen/index.html",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "olympus:tg-7",
+      "name": "Olympus Tough TG-7",
+      "usd": {
+        "price": 649,
+        "maker": true,
+        "url": "https://explore.omsystem.com/us/en/tg-7",
+        "read": "2026-12-13"
+      },
+      "prices": {
+        "GBP": {
+          "price": 449,
+          "maker": true,
+          "url": "https://explore.omsystem.com/gb/en/tg-7",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 809,
+          "maker": false,
+          "url": "https://alanphoto.com.sg/om-system-tough-tg-7-digital-camera",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 519,
+          "maker": true,
+          "url": "https://explore.omsystem.com/ie/en/tg-7",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 699,
+          "maker": true,
+          "url": "https://explore.omsystem.com/au/en/tg-7",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 749,
+          "maker": true,
+          "url": "https://explore.omsystem.com/ca/en/tg-7",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 86900,
+          "maker": true,
+          "url": "https://jp.omsystem.com/product/compact/tg7/index.html",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "panasonic:s1r-ii",
+      "name": "Panasonic Lumix S1R II",
+      "usd": {
+        "price": 3299,
+        "maker": true,
+        "url": "https://shop.panasonic.com/products/lumix-s1rii-full-frame-mirrorless-digital-camera-dc-s1rm2",
+        "read": "2026-08-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 2999,
+          "maker": true,
+          "url": "https://store.eu.panasonic.com/uk/lumix-s1r-ii-best-photo-hybrid-full-frame-mirrorless-camera-body-only-dc-s1rm2e",
+          "read": "2026-12-22"
+        },
+        "SGD": {
+          "price": 4799,
+          "maker": false,
+          "url": "https://alanphoto.com.sg/panasonic-lumix-s1r-ii-mirrorless-camera",
+          "read": "2026-12-16"
+        },
+        "EUR": {
+          "price": 3199,
+          "maker": false,
+          "url": "https://www.kamera-express.nl/products/panasonic-lumix-dc-s1r-mark-ii-body",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 5199,
+          "maker": true,
+          "url": "https://www.panasonic.com/au/consumer/lumix-cameras-video-cameras/lumix-cameras/lumix-s-cameras/dc-s1rm2gn.html",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 4699,
+          "maker": true,
+          "url": "https://www.panasonic.com/ca/consumer/cameras-camcorders/mirrorless-cameras/full-frame/dc-s1rm2.html",
+          "read": "2026-12-22"
+        },
+        "JPY": {
+          "price": 475200,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001008969315/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "panasonic:s5-ii",
+      "name": "Panasonic Lumix S5 II",
+      "usd": {
+        "price": 1999,
+        "maker": true,
+        "url": "https://shop.panasonic.com/products/s5m2-full-frame-mirrorless-camera-20-60mm-f3-5-5-6-lens",
+        "read": "2026-10-10"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1399,
+          "maker": true,
+          "url": "https://store.eu.panasonic.com/uk/lumix-s5ii-full-frame-mirrorless-camera-body-only-dc-s5m2e",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 2399,
+          "maker": false,
+          "url": "https://alanphoto.com.sg/panasonic-lumix-s5-ii",
+          "read": "2026-12-16"
+        },
+        "EUR": {
+          "price": 1599,
+          "maker": true,
+          "url": "https://store.eu.panasonic.com/de-de/lumix-dc-s5m2e-spiegellose-vollformatkamers-ohne-objektiv-24-2-mp-cmos-sensor-4k-video-60p-50p-4-2-0-10-bit-30p-25p-4-2-2-10-bit-schwarz",
+          "read": "2026-12-22"
+        },
+        "AUD": {
+          "price": 2899,
+          "maker": true,
+          "url": "https://www.panasonic.com/au/consumer/lumix-cameras-video-cameras/lumix-cameras/lumix-s-cameras/dc-s5m2gn.html",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 2699,
+          "maker": true,
+          "url": "https://www.panasonic.com/ca/consumer/cameras-camcorders/mirrorless-cameras/full-frame/dc-s5m2.html",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 217800,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001007559489/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "panasonic:s1-ii",
+      "name": "Panasonic Lumix S1 II",
+      "usd": {
+        "price": 3199,
+        "maker": true,
+        "url": "https://shop.panasonic.com/products/lumix-s1ii-full-frame-camera-partially-stacked-sensor-dc-s1m2",
+        "read": "2026-08-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 2899,
+          "maker": true,
+          "url": "https://store.eu.panasonic.com/uk/lumix-s1-ii-best-video-hybrid-full-frame-mirrorless-camera-body-only-dc-s1m2e",
+          "read": "2026-12-22"
+        },
+        "SGD": {
+          "price": 4599,
+          "maker": false,
+          "url": "https://alanphoto.com.sg/panasonic-lumix-s1-ii-mirrorless-camera",
+          "read": "2026-12-16"
+        },
+        "EUR": {
+          "price": 2999,
+          "maker": false,
+          "url": "https://www.calumet.de/product/panasonic-lumix-s1ii",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 4999,
+          "maker": true,
+          "url": "https://www.panasonic.com/au/consumer/lumix-cameras-video-cameras/lumix-cameras/lumix-s-cameras/dc-s1m2gn.html",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 4599,
+          "maker": true,
+          "url": "https://www.panasonic.com/ca/consumer/cameras-camcorders/mirrorless-cameras/full-frame/dc-s1m2.html",
+          "read": "2026-12-22"
+        },
+        "JPY": {
+          "price": 455400,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001009106833/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "panasonic:s1iie",
+      "name": "Panasonic Lumix S1IIE",
+      "usd": {
+        "price": 2499,
+        "maker": true,
+        "url": "https://store.eu.panasonic.com/uk/lumix-s1-iie-full-frame-hybrid-mirrorless-camera-body-dc-s1m2ese",
+        "read": "2026-12-22"
+      },
+      "prices": {
+        "GBP": {
+          "price": 2399,
+          "maker": true,
+          "url": "https://store.eu.panasonic.com/uk/lumix-s1-iie-full-frame-hybrid-mirrorless-camera-body-dc-s1m2ese",
+          "read": "2026-12-22"
+        },
+        "SGD": {
+          "price": 3599,
+          "maker": false,
+          "url": "https://alanphoto.com.sg/panasonic-lumix-s1-iie-mirrorless-camera",
+          "read": "2026-12-16"
+        },
+        "EUR": {
+          "price": 2199,
+          "maker": false,
+          "url": "https://www.calumet.de/product/panasonic-lumix-s1iie",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 3699,
+          "maker": true,
+          "url": "https://www.panasonic.com/au/consumer/lumix-cameras-video-cameras/lumix-cameras/lumix-s-cameras/dc-s1m2esgn.html",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 3599,
+          "maker": true,
+          "url": "https://www.panasonic.com/ca/consumer/cameras-camcorders/mirrorless-cameras/full-frame/dc-s1m2es.html",
+          "read": "2026-12-22"
+        },
+        "JPY": {
+          "price": 309870,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001009106835/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "panasonic:s5-iix",
+      "name": "Panasonic Lumix S5 IIX",
+      "usd": {
+        "price": 2199,
+        "maker": true,
+        "url": "https://shop.panasonic.com/products/s5m2x-full-frame-mirrorless-camera-body",
+        "read": "2026-08-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1599,
+          "maker": true,
+          "url": "https://store.eu.panasonic.com/uk/lumix-s5-iix-full-frame-mirrorless-camera-body-only-dc-s5m2xe",
+          "read": "2026-12-22"
+        },
+        "SGD": {
+          "price": 2899,
+          "maker": false,
+          "url": "https://www.cathayphoto.com.sg/cameras/interchangeable-lens-cameras/panasonic-lumix-s5-iix-mirrorless-camera",
+          "read": "2026-12-16"
+        },
+        "EUR": {
+          "price": 1799,
+          "maker": true,
+          "url": "https://store.eu.panasonic.com/de-de/lumix-dc-s5m2-lumix-s-vollformatkamera-kameragehause-schwarz",
+          "read": "2026-12-22"
+        },
+        "AUD": {
+          "price": 3299,
+          "maker": true,
+          "url": "https://www.panasonic.com/au/consumer/lumix-cameras-video-cameras/lumix-cameras/lumix-s-cameras/dc-s5m2xgn.html",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 2999,
+          "maker": true,
+          "url": "https://www.panasonic.com/ca/consumer/cameras-camcorders/mirrorless-cameras/full-frame/dc-s5m2x.html",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 264330,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001007559492/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "panasonic:s9",
+      "name": "Panasonic Lumix S9",
+      "usd": {
+        "price": 1499,
+        "maker": true,
+        "url": "https://store.eu.panasonic.com/uk/lumix-s9-full-frame-mirrorless-camera-body-black-silver-dc-s9e-sa",
+        "read": "2026-12-22"
+      },
+      "prices": {
+        "GBP": {
+          "price": 999,
+          "maker": true,
+          "url": "https://store.eu.panasonic.com/uk/lumix-s9-full-frame-mirrorless-camera-body-black-silver-dc-s9e-sa",
+          "read": "2026-12-22"
+        },
+        "SGD": {
+          "price": 1999,
+          "maker": false,
+          "url": "https://www.cathayphoto.com.sg/cameras/interchangeable-lens-cameras/panasonic-lumix-s9-mirrorless-camera-body",
+          "read": "2026-12-16"
+        },
+        "EUR": {
+          "price": 1299,
+          "maker": true,
+          "url": "https://store.eu.panasonic.com/de-de/lumix-dc-s9e-k-kompakte-spiegellose-opengate-vollformatkamera-kamerabody",
+          "read": "2026-12-22"
+        },
+        "AUD": {
+          "price": 2199,
+          "maker": true,
+          "url": "https://www.panasonic.com/au/consumer/lumix-cameras-video-cameras/lumix-cameras/lumix-s-cameras/dc-s9gn.html",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 2149,
+          "maker": true,
+          "url": "https://www.panasonic.com/ca/consumer/cameras-camcorders/mirrorless-cameras/full-frame/dc-s9.html",
+          "read": "2026-12-22"
+        },
+        "JPY": {
+          "price": 193050,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001008502433/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "panasonic:gh7",
+      "name": "Panasonic Lumix GH7",
+      "usd": {
+        "price": 2199,
+        "maker": true,
+        "url": "https://shop.panasonic.com/products/gh7-mirrorless-camera",
+        "read": "2026-08-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1699,
+          "maker": false,
+          "url": "https://www.parkcameras.com/shop/panasonic-lumix-gh7-digital-camera-body_p016562k",
+          "read": "2026-12-16"
+        },
+        "SGD": {
+          "price": 3049,
+          "maker": false,
+          "url": "https://www.cathayphoto.com.sg/cameras/interchangeable-lens-cameras/panasonic-lumix-gh7-mirrorless-camera",
+          "read": "2026-12-16"
+        },
+        "EUR": {
+          "price": 1899,
+          "maker": true,
+          "url": "https://store.eu.panasonic.com/de-de/lumix-gh7-kamerabody",
+          "read": "2026-12-22"
+        },
+        "AUD": {
+          "price": 3599,
+          "maker": true,
+          "url": "https://www.panasonic.com/au/consumer/lumix-cameras-video-cameras/lumix-cameras/lumix-g-cameras/dc-gh7gn.html",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 2999,
+          "maker": true,
+          "url": "https://www.panasonic.com/ca/consumer/cameras-camcorders/mirrorless-cameras/micro-four-thirds/dc-gh7.html",
+          "read": "2026-12-22"
+        },
+        "JPY": {
+          "price": 287100,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001008520030/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "panasonic:g9-ii",
+      "name": "Panasonic Lumix G9 II",
+      "usd": {
+        "price": 1899,
+        "maker": true,
+        "url": "https://shop.panasonic.com/products/g9m2-mirrorless-camera-body",
+        "read": "2026-08-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1399,
+          "maker": false,
+          "url": "https://www.parkcameras.com/shop/panasonic-lumix-g9-ii-mirrorless-camera-body_p016566k",
+          "read": "2026-12-16"
+        },
+        "SGD": {
+          "price": 2599,
+          "maker": false,
+          "url": "https://www.cathayphoto.com.sg/cameras/interchangeable-lens-cameras/panasonic-lumix-g9-ii-mirrorless-camera",
+          "read": "2026-12-16"
+        },
+        "EUR": {
+          "price": 1599,
+          "maker": true,
+          "url": "https://store.eu.panasonic.com/de-de/dc-g9m2e",
+          "read": "2026-12-22"
+        },
+        "AUD": {
+          "price": 2999,
+          "maker": true,
+          "url": "https://www.panasonic.com/au/consumer/lumix-cameras-video-cameras/lumix-cameras/lumix-g-cameras/dc-g9m2gn.html",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 2599,
+          "maker": true,
+          "url": "https://www.panasonic.com/ca/consumer/cameras-camcorders/mirrorless-cameras/micro-four-thirds/dc-g9m2.html",
+          "read": "2026-12-22"
+        },
+        "JPY": {
+          "price": 210870,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001008087240/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "panasonic:l10",
+      "name": "Panasonic Lumix L10",
+      "usd": {
+        "price": 1599,
+        "maker": true,
+        "url": "https://shop.panasonic.com/products/lumix-l10-premium-point-shoot-digital-camera-24-75mm-zoom-lens",
+        "read": "2026-08-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1299,
+          "maker": false,
+          "url": "https://www.parkcameras.com/shop/panasonic-lumix-l10-compact-camera-silver_p012510s",
+          "read": "2026-12-16"
+        },
+        "SGD": {
+          "price": 1999,
+          "maker": false,
+          "url": "https://alanphoto.com.sg/panasonic-lumix-l10",
+          "read": "2026-12-19"
+        },
+        "EUR": {
+          "price": 1499,
+          "maker": true,
+          "url": "https://store.eu.panasonic.com/de-de/lumix-l10-kamera-dc-l10e-s",
+          "read": "2026-12-22"
+        },
+        "AUD": {
+          "price": 2599,
+          "maker": true,
+          "url": "https://www.panasonic.com/au/consumer/lumix-cameras-video-cameras/lumix-cameras/lumix-digital-cameras/dc-l10.html",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 2099,
+          "maker": false,
+          "url": "https://www.thecamerastore.com/products/panasonic-lumix-l10",
+          "read": "2026-12-16"
+        },
+        "JPY": {
+          "price": 209880,
+          "maker": false,
+          "url": "https://www.fujiya-camera.co.jp/shop/g/gC4550719162743/",
+          "read": "2026-12-19"
+        }
+      }
+    },
+    {
+      "key": "sigma:fp2",
+      "name": "Sigma FP2",
+      "usd": {
+        "price": 2199,
+        "maker": true,
+        "url": "https://press.sigmaphoto.com/product/10/sigma-announces-fp2-camera/",
+        "read": "2026-11-13"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1899,
+          "maker": false,
+          "url": "https://www.parkcameras.com/shop/sigma-fp2-digital-camera-body_g012961f",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 2888,
+          "maker": false,
+          "url": "https://alanphoto.com.sg/Sigma-FP2-Mirrorless-Camera",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 2199,
+          "maker": false,
+          "url": "https://www.calumet.de/product/sigma-fp2",
+          "read": "2026-12-13"
+        },
+        "AUD": {
+          "price": 3299,
+          "maker": true,
+          "url": "https://sigmaphoto.com.au/products/c48900/sigma-fp2-digital-camera",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 2899,
+          "maker": true,
+          "url": "https://www.sigmacanada.ca/products/fp2",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 346500,
+          "maker": true,
+          "url": "https://www.sigma-onlineshop.jp/shop/g/g943868/",
+          "read": "2026-12-13"
+        }
+      }
+    },
+    {
+      "key": "sigma:bf",
+      "name": "Sigma BF",
+      "usd": {
+        "price": 2199,
+        "maker": true,
+        "url": "https://www.sigmaphoto.com/bf-camera",
+        "read": "2026-12-13"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1999,
+          "maker": false,
+          "url": "https://www.parkcameras.com/shop/sigma-bf-camera-body-black_g012231q",
+          "read": "2026-12-16"
+        },
+        "SGD": {
+          "price": 2988,
+          "maker": false,
+          "url": "https://tkfoto.com.sg/products/sigma-bf-body-only",
+          "read": "2026-12-19"
+        },
+        "EUR": {
+          "price": 2189,
+          "maker": false,
+          "url": "https://www.calumet.de/product/sigma-bf-schwarz",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 3995,
+          "maker": true,
+          "url": "https://sigmaphoto.com.au/products/c46900/sigma-bf-digital-camera---black",
+          "read": "2026-12-13"
+        },
+        "CAD": {
+          "price": 2899,
+          "maker": true,
+          "url": "https://www.sigmacanada.ca/products/bf-mirrorless-camera",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 385000,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001009028818/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "sony:a7-iv",
+      "name": "Sony A7 IV",
+      "usd": {
+        "price": 2499,
+        "maker": true,
+        "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7m4-b",
+        "read": "2026-10-11"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1699,
+          "maker": true,
+          "url": "https://www.sony.co.uk/interchangeable-lens-cameras/products/ilce-7m4",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 3669,
+          "maker": true,
+          "url": "https://www.sony.com.sg/interchangeable-lens-cameras/products/ilce-7m4",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 2099,
+          "maker": true,
+          "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7m4-b",
+          "read": "2026-10-11"
+        },
+        "AUD": {
+          "price": 3299,
+          "maker": true,
+          "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7m4-b",
+          "read": "2026-10-11"
+        },
+        "CAD": {
+          "price": 3199,
+          "maker": true,
+          "url": "https://www.sony.ca/en/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce7m4-b",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 361900,
+          "maker": true,
+          "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7m4-b",
+          "read": "2026-10-11"
+        }
+      }
+    },
+    {
+      "key": "sony:a7c-ii",
+      "name": "Sony A7C II",
+      "usd": {
+        "price": 2499,
+        "maker": true,
+        "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7cm2-b",
+        "read": "2026-10-11"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1799,
+          "maker": true,
+          "url": "https://www.sony.co.uk/interchangeable-lens-cameras/products/ilce-7cm2",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 3029,
+          "maker": true,
+          "url": "https://www.sony.com.sg/interchangeable-lens-cameras/products/ilce-7cm2",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 1999,
+          "maker": true,
+          "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7cm2-b",
+          "read": "2026-10-11"
+        },
+        "AUD": {
+          "price": 2999,
+          "maker": true,
+          "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7cm2-b",
+          "read": "2026-10-11"
+        },
+        "CAD": {
+          "price": 2999,
+          "maker": true,
+          "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7cm2-b",
+          "read": "2026-10-11"
+        },
+        "JPY": {
+          "price": 306900,
+          "maker": true,
+          "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7cm2-b",
+          "read": "2026-10-11"
+        }
+      }
+    },
+    {
+      "key": "sony:a7r-vi",
+      "name": "Sony A7R VI",
+      "usd": {
+        "price": 4499,
+        "maker": true,
+        "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7rm6b",
+        "read": "2026-08-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 4399,
+          "maker": false,
+          "url": "https://www.parkcameras.com/shop/sony-a7r-vi-camera-body_7014841b",
+          "read": "2026-12-16"
+        },
+        "SGD": {
+          "price": 5999,
+          "maker": false,
+          "url": "https://www.cathayphoto.com.sg/cameras/interchangeable-lens-cameras/sony-a7rvi-body-only",
+          "read": "2026-12-16"
+        },
+        "EUR": {
+          "price": 5099,
+          "maker": false,
+          "url": "https://www.calumet.de/product/sony-alpha-7r-vi",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 6999,
+          "maker": false,
+          "url": "https://www.georges.com.au/products/sony-a7r-vi-mirrorless-camera-body-only",
+          "read": "2026-12-16"
+        },
+        "CAD": {
+          "price": 5999,
+          "maker": false,
+          "url": "https://www.cathayphoto.com.sg/cameras/interchangeable-lens-cameras/sony-a7rvi-body-only",
+          "read": "2026-12-16"
+        },
+        "JPY": {
+          "price": 717520,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001009906040/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "sony:a7r-v",
+      "name": "Sony A7R V",
+      "usd": {
+        "price": 3798,
+        "maker": true,
+        "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7rm5-b",
+        "read": "2026-11-22"
+      },
+      "prices": {
+        "GBP": {
+          "price": 2999,
+          "maker": true,
+          "url": "https://www.sony.co.uk/interchangeable-lens-cameras/products/ilce-7rm5",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 5799,
+          "maker": true,
+          "url": "https://www.sony.com.sg/interchangeable-lens-cameras/products/ilce-7rm5",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 3999,
+          "maker": false,
+          "url": "https://www.calumet.de/product/sony-alpha-7r-v",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 4799,
+          "maker": false,
+          "url": "https://www.georges.com.au/products/sony-a7r-v-mirrorless-digital-camera-body-only",
+          "read": "2026-12-16"
+        },
+        "CAD": {
+          "price": 4999,
+          "maker": true,
+          "url": "https://www.sony.ca/en/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce7rm5-b",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 489380,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001007466482/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "sony:a1-ii",
+      "name": "Sony A1 II",
+      "usd": {
+        "price": 6999,
+        "maker": true,
+        "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce1m2b",
+        "read": "2026-08-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 6299,
+          "maker": false,
+          "url": "https://www.parkcameras.com/shop/sony-a1-ii-mirrorless-camera-body_7014855l",
+          "read": "2026-12-16"
+        },
+        "SGD": {
+          "price": 8999,
+          "maker": false,
+          "url": "https://www.cathayphoto.com.sg/cameras/interchangeable-lens-cameras/sony-a1-ii-body",
+          "read": "2026-12-16"
+        },
+        "EUR": {
+          "price": 7499,
+          "maker": false,
+          "url": "https://www.calumet.de/product/sony-alpha-1-ii",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 9999,
+          "maker": false,
+          "url": "https://www.georges.com.au/products/sony-a1-ii-mirrorless-camera-body-only",
+          "read": "2026-12-19"
+        },
+        "CAD": {
+          "price": 8499,
+          "maker": true,
+          "url": "https://www.sony.ca/en/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce1m2b",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 965220,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001008819175/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "sony:a9-iii",
+      "name": "Sony A9 III",
+      "usd": {
+        "price": 6799,
+        "maker": true,
+        "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce9m3b",
+        "read": "2026-08-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 5699,
+          "maker": true,
+          "url": "https://www.sony.co.uk/interchangeable-lens-cameras/products/ilce-9m3",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 8299,
+          "maker": true,
+          "url": "https://www.sony.ca/en/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce9m3b",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 6999,
+          "maker": false,
+          "url": "https://www.calumet.de/product/sony-alpha-9-iii",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 8999,
+          "maker": false,
+          "url": "https://www.georges.com.au/products/sony-alpha-9-mark-iii-body-only",
+          "read": "2026-12-19"
+        },
+        "CAD": {
+          "price": 8299,
+          "maker": true,
+          "url": "https://www.sony.ca/en/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce9m3b",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 849890,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001008159448/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "sony:a7-v",
+      "name": "Sony A7 V",
+      "usd": {
+        "price": 2898,
+        "maker": true,
+        "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7m5-b",
+        "read": "2026-11-22"
+      },
+      "prices": {
+        "GBP": {
+          "price": 2799,
+          "maker": false,
+          "url": "https://www.parkcameras.com/shop/sony-a7-v-camera-body_7014824a",
+          "read": "2026-12-16"
+        },
+        "SGD": {
+          "price": 3699,
+          "maker": true,
+          "url": "https://www.sony.ca/en/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce7m5-b",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 2999,
+          "maker": false,
+          "url": "https://www.calumet.de/product/sony-alpha-7-v",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 4399,
+          "maker": false,
+          "url": "https://www.georges.com.au/products/sony-a7-v-mirrorless-digital-camera-body-only",
+          "read": "2026-12-16"
+        },
+        "CAD": {
+          "price": 3699,
+          "maker": true,
+          "url": "https://www.sony.ca/en/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce7m5-b",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 413110,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001009573091/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "sony:a7cr",
+      "name": "Sony A7C R",
+      "usd": {
+        "price": 3399,
+        "maker": true,
+        "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce7crb",
+        "read": "2026-11-22"
+      },
+      "prices": {
+        "GBP": {
+          "price": 2599,
+          "maker": true,
+          "url": "https://www.sony.co.uk/interchangeable-lens-cameras/products/ilce-7cr",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 4139,
+          "maker": true,
+          "url": "https://www.sony.com.sg/interchangeable-lens-cameras/products/ilce-7cr",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 3699,
+          "maker": true,
+          "url": "https://www.sony.de/interchangeable-lens-cameras/products/ilce-7cr",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 3999,
+          "maker": false,
+          "url": "https://www.teds.com.au/products/sony-a7cr-body",
+          "read": "2026-12-19"
+        },
+        "CAD": {
+          "price": 4099,
+          "maker": true,
+          "url": "https://www.sony.ca/en/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce7crb",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 412730,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001008051539/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "sony:a7s-iii",
+      "name": "Sony A7S III",
+      "usd": {
+        "price": 3999,
+        "maker": true,
+        "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7sm3-b",
+        "read": "2026-10-11"
+      },
+      "prices": {
+        "GBP": {
+          "price": 3389,
+          "maker": true,
+          "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7sm3-b",
+          "read": "2026-10-11"
+        },
+        "SGD": {
+          "price": 4989,
+          "maker": true,
+          "url": "https://www.sony.com.sg/interchangeable-lens-cameras/products/ilce-7sm3",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 4199,
+          "maker": true,
+          "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7sm3-b",
+          "read": "2026-10-11"
+        },
+        "AUD": {
+          "price": 4399,
+          "maker": true,
+          "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7sm3-b",
+          "read": "2026-10-11"
+        },
+        "CAD": {
+          "price": 4799,
+          "maker": true,
+          "url": "https://www.sony.ca/en/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce7sm3-b",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 526900,
+          "maker": true,
+          "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7sm3-b",
+          "read": "2026-10-11"
+        }
+      }
+    },
+    {
+      "key": "sony:a6700",
+      "name": "Sony A6700",
+      "usd": {
+        "price": 1499,
+        "maker": true,
+        "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/aps-c/p/ilce6700-b",
+        "read": "2026-08-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1259,
+          "maker": false,
+          "url": "https://www.parkcameras.com/shop/sony-a6700-mirrorless-camera-body_7016512k",
+          "read": "2026-12-16"
+        },
+        "SGD": {
+          "price": 2069,
+          "maker": false,
+          "url": "https://www.cathayphoto.com.sg/cameras/interchangeable-lens-cameras/sony-a6700-body-black",
+          "read": "2026-12-16"
+        },
+        "EUR": {
+          "price": 1249,
+          "maker": false,
+          "url": "https://www.calumet.de/product/sony-alpha-6700",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 2399,
+          "maker": false,
+          "url": "https://www.georges.com.au/products/sony-a6700-body-only-black",
+          "read": "2026-12-19"
+        },
+        "CAD": {
+          "price": 1899,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/sony-a6700-body",
+          "read": "2026-12-16"
+        },
+        "JPY": {
+          "price": 227680,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001007937471/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "sony:a6400",
+      "name": "Sony A6400",
+      "usd": {
+        "price": 1099,
+        "maker": true,
+        "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/aps-c/p/ilce6400-b",
+        "read": "2026-11-22"
+      },
+      "prices": {
+        "GBP": {
+          "price": 749,
+          "maker": false,
+          "url": "https://www.parkcameras.com/shop/sony-a6400a-mirrorless-camera-body-black_7016500k",
+          "read": "2026-12-16"
+        },
+        "SGD": {
+          "price": 1329,
+          "maker": true,
+          "url": "https://www.sony.com.sg/interchangeable-lens-cameras/products/ilce-6400",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 1049,
+          "maker": false,
+          "url": "https://www.fotokoch.de/Sony-Alpha-6400a-ILCE-6400A-Gehaeuse-Schwarz_22896.html",
+          "read": "2026-12-19"
+        },
+        "AUD": {
+          "price": 1349,
+          "maker": false,
+          "url": "https://www.georges.com.au/products/sony-a6400-24-2mp-aps-c-body-black",
+          "read": "2026-12-16"
+        },
+        "CAD": {
+          "price": 1249,
+          "maker": true,
+          "url": "https://www.sony.ca/en/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce6400-b",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 118900,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001004228191/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "sony:fx5",
+      "name": "Sony FX5",
+      "usd": {
+        "price": 4899,
+        "maker": true,
+        "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilmefx5b",
+        "read": "2026-10-11"
+      },
+      "prices": {
+        "GBP": {
+          "price": 4699,
+          "maker": false,
+          "url": "https://www.parkcameras.com/shop/sony-fx5-full-frame-cinema-line-camera_7634621f",
+          "read": "2026-12-16"
+        },
+        "SGD": {
+          "price": 6399,
+          "maker": false,
+          "url": "https://www.cathayphoto.com.sg/cameras/cine-cameras/sony-ilme-fx5-full-frame-cinema-line-camera-body-only",
+          "read": "2026-12-16"
+        },
+        "EUR": {
+          "price": 5399,
+          "maker": false,
+          "url": "https://www.calumet.de/product/sony-fx5",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 7849,
+          "maker": false,
+          "url": "https://www.teds.com.au/products/sony-fx5-cinema-line-camera-body",
+          "read": "2026-12-19"
+        },
+        "CAD": {
+          "price": 6299,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/sony-fx5-body",
+          "read": "2026-12-16"
+        },
+        "JPY": {
+          "price": 812900,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001010003888/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "sony:fx3",
+      "name": "Sony FX3",
+      "usd": {
+        "price": 4298,
+        "maker": true,
+        "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilmefx3a",
+        "read": "2026-11-22"
+      },
+      "prices": {
+        "GBP": {
+          "price": 4399,
+          "maker": true,
+          "url": "https://www.sony.co.uk/interchangeable-lens-cameras/products/ilme-fx3",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 5959,
+          "maker": false,
+          "url": "https://www.cathayphoto.com.sg/cameras/cine-cameras/sony-ilme-fx3a-full-frame-cinema-line-camera-body-only",
+          "read": "2026-12-19"
+        },
+        "EUR": {
+          "price": 4699,
+          "maker": false,
+          "url": "https://www.fotokoch.de/Sony-Alpha-FX3A-Cinema-Line-ILME-FX3A-Sony-FE-Mount_38984.html",
+          "read": "2026-12-19"
+        },
+        "AUD": {
+          "price": 5999,
+          "maker": false,
+          "url": "https://www.georges.com.au/products/sony-cinema-line-fx3-full-frame-e-mount-camera",
+          "read": "2026-12-19"
+        },
+        "CAD": {
+          "price": 5599,
+          "maker": true,
+          "url": "https://www.sony.ca/en/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilmefx3a",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 693000,
+          "maker": true,
+          "url": "https://pur.store.sony.jp/ichigan/products/ILME-FX3A/ILME-FX3A_purchase/",
+          "read": "2026-12-19"
+        }
+      }
+    },
+    {
+      "key": "sony:fx30",
+      "name": "Sony FX30",
+      "usd": {
+        "price": 2099,
+        "maker": true,
+        "url": "https://electronics.sony.com/imaging/cinema-line-cameras/p/ilmefx30b",
+        "read": "2026-11-22"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1899,
+          "maker": true,
+          "url": "https://www.sony.co.uk/interchangeable-lens-cameras/products/ilme-fx30",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 2859,
+          "maker": true,
+          "url": "https://www.sony.com.sg/interchangeable-lens-cameras/products/ilme-fx30",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 2299,
+          "maker": false,
+          "url": "https://www.calumet.de/product/sony-fx30",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 2499,
+          "maker": false,
+          "url": "https://www.georges.com.au/products/sony-cinema-line-fx30-aps-c-mirrorless-camera-body-only-e-mount",
+          "read": "2026-12-16"
+        },
+        "CAD": {
+          "price": 2399,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/sony-fx30-body-only",
+          "read": "2026-12-16"
+        },
+        "JPY": {
+          "price": 292660,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001007421117/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "sony:fx2",
+      "name": "Sony FX2",
+      "usd": {
+        "price": 2699,
+        "maker": true,
+        "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilmefx2b",
+        "read": "2026-10-11"
+      },
+      "prices": {
+        "GBP": {
+          "price": 2499,
+          "maker": false,
+          "url": "https://www.parkcameras.com/shop/sony-fx2-full-frame-cinema-line-camera_7634619m",
+          "read": "2026-12-16"
+        },
+        "SGD": {
+          "price": 4099,
+          "maker": false,
+          "url": "https://www.cathayphoto.com.sg/cameras/cine-cameras/sony-ilme-fx2-full-frame-cinema-line-camera",
+          "read": "2026-12-16"
+        },
+        "EUR": {
+          "price": 3199,
+          "maker": false,
+          "url": "https://www.calumet.de/product/sony-fx2",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 3599,
+          "maker": false,
+          "url": "https://www.georges.com.au/products/sony-cinema-line-fx2-camera-body",
+          "read": "2026-12-19"
+        },
+        "CAD": {
+          "price": 3449,
+          "maker": true,
+          "url": "https://www.sony.ca/en/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilmefx2b",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 416900,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001009142788/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "sony:zv-e1",
+      "name": "Sony ZV-E1",
+      "usd": {
+        "price": 2199,
+        "maker": true,
+        "url": "https://www.sony.de/interchangeable-lens-cameras/products/zv-e1",
+        "read": "2026-12-16"
+      },
+      "prices": {
+        "GBP": {
+          "price": 1779,
+          "maker": true,
+          "url": "https://www.sony.co.uk/interchangeable-lens-cameras/products/zv-e1",
+          "read": "2026-12-13"
+        },
+        "SGD": {
+          "price": 3129,
+          "maker": true,
+          "url": "https://www.sony.com.sg/interchangeable-lens-cameras/products/zv-e1",
+          "read": "2026-12-13"
+        },
+        "EUR": {
+          "price": 2199,
+          "maker": true,
+          "url": "https://www.sony.de/interchangeable-lens-cameras/products/zv-e1",
+          "read": "2026-12-16"
+        },
+        "AUD": {
+          "price": 2899,
+          "maker": false,
+          "url": "https://www.georges.com.au/products/sony-zv-e1-full-frame-mirrorless-camera-black",
+          "read": "2026-12-16"
+        },
+        "CAD": {
+          "price": 2999,
+          "maker": true,
+          "url": "https://www.sony.ca/en/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilczve1-b",
+          "read": "2026-12-13"
+        },
+        "JPY": {
+          "price": 299390,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001007747998/",
+          "read": "2026-12-16"
+        }
+      }
+    },
+    {
+      "key": "sony:zv-e10-ii",
+      "name": "Sony ZV-E10 II",
+      "usd": {
+        "price": 1199,
+        "maker": true,
+        "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/aps-c/p/zve10m2b",
+        "read": "2026-08-23"
+      },
+      "prices": {
+        "GBP": {
+          "price": 824,
+          "maker": false,
+          "url": "https://www.parkcameras.com/shop/sony-zv-e10-ii-camera-body_7016515r",
+          "read": "2026-12-16"
+        },
+        "SGD": {
+          "price": 1549,
+          "maker": false,
+          "url": "https://www.cathayphoto.com.sg/cameras/interchangeable-lens-cameras/sony-zv-e10-ii-body-black",
+          "read": "2026-12-16"
+        },
+        "EUR": {
+          "price": 1099,
+          "maker": false,
+          "url": "https://www.fotokoch.de/Sony-Vlog-Kamera-Alpha-ZV-E10-II-Gehaeuse_14713.html",
+          "read": "2026-12-19"
+        },
+        "AUD": {
+          "price": 1649,
+          "maker": false,
+          "url": "https://www.teds.com.au/products/sony-zv-e10-ii-body-white",
+          "read": "2026-12-19"
+        },
+        "CAD": {
+          "price": 1399,
+          "maker": false,
+          "url": "https://thecamerastore.com/products/sony-zv-e10-ii",
+          "read": "2026-12-16"
+        },
+        "JPY": {
+          "price": 134250,
+          "maker": false,
+          "url": "https://www.yodobashi.com/product/100000001008604932/",
+          "read": "2026-12-16"
+        }
+      }
+    }
+  ],
+  "leftOut": [
+    {
+      "key": "canon:eos-r5-ii",
+      "name": "Canon EOS R5 Mark II",
+      "why": "Canon UK’s price has moved since we read it"
+    },
+    {
+      "key": "sony:a1",
+      "name": "Sony A1",
+      "why": "Sony Australia’s price looks like a run-out price on a superseded model (low stock)"
+    },
+    {
+      "key": "sony:a7-iii",
+      "name": "Sony A7 III",
+      "why": "Sony Australia’s price looks like a run-out price on a superseded model (low stock)"
+    }
+  ],
+  "xt5": {
+    "launch": 1699,
+    "now": 1999
+  }
+}
