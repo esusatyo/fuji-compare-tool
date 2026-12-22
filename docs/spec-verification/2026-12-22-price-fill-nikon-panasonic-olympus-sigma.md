@@ -137,3 +137,7 @@ Checked and left blank, with the reason:
   - Nikon Singapore: the Z 6II body-only page now returns 404 (a promo flyer only shows S$3,099 against a U.P. of S$3,599, not usable); Z50II is sold only as kits, no body-only price.
   - Singapore Voigtlander stockists seen (eToren, Kamerastore) were an out-of-stock page and a used/grey reseller, so not cited.
   - Remaining SGD cells stay null with priceIncomplete.
+
+## Correction, 2026-12-22: Viltrox 35mm f/1.8 EVO
+
+The "original vs II EVO ambiguity" above is resolved: our entry is the II EVO (the store's "EVO"), and the earlier non-EVO lens is a different product. JPY 89000 filled from the distributor's press release (suggested retail price). Details in the Fujifilm/Sony/Canon/Leica ledger.
