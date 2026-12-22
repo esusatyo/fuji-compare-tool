@@ -632,6 +632,25 @@ button.cam-image-wrap--empty:hover { border-color: var(--col-accent, var(--accen
   text-align: center;
 }
 
+/* No price published in the selected currency: muted text like other missing
+   data, with the US figure as a small line under it. */
+.slot-price--blank {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--text-secondary);
+}
+.price-us {
+  display: block;
+  font-size: 10px;
+  line-height: 1.3;
+  color: var(--text-secondary);
+  opacity: 0.85;
+}
+.price-blank { color: var(--text-secondary); }
+.slot-price.discontinued .price-us { display: inline; margin-left: 4px; }
+
 /* Pill buttons: accent/0.18 fill + accent text (handoff badge treatment);
    hover inverts to a solid accent with dark text. */
 .slot-link {
@@ -1628,6 +1647,7 @@ footer a:hover { text-decoration: underline; }
 .guide h2 { font-size: 22px; line-height: 1.25; margin: 40px 0 10px; }
 .guide p { margin: 0 0 14px; }
 .guide a { color: var(--accent-primary); }
+.guide-correction { font-size: 14px; color: var(--text-secondary); border: 1px dashed var(--border); border-radius: var(--radius-btn); padding: 10px 14px; margin: 0 0 16px; }
 .guide-answer { background: var(--bg-surface); border: 1px solid var(--border); border-left: 4px solid var(--accent-primary);
                 border-radius: var(--radius-btn); padding: 14px 16px; margin: 0 0 8px !important; }
 .guide-links { margin: 0 0 14px 20px; }
@@ -1689,11 +1709,21 @@ footer a:hover { text-decoration: underline; }
 .gline-label--above { transform: translate(-50%, -100%); margin-top: -13px; text-align: center; }
 .gline-label--below { transform: translate(-5px, 0); margin-top: 13px; text-align: left; }
 .gline-chart figcaption { font-size: 13px; color: var(--text-secondary); margin-top: 6px; }
+/* The paired-dot chart (kit.dumbbell): the line chart's plot, two series. */
+.gline-chart--pairs .gbar-legend { margin-bottom: 0; }
+.gline-chart--pairs .gline-plot { height: 300px; margin: 24px 4px 40px 46px; }
+.gline-zero { stroke: var(--text-secondary); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.gline-link { stroke: color-mix(in srgb, var(--text-secondary) 60%, transparent); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.gline-dot--c2 { background: var(--chart-2); }
+.gline-chart--pairs .gline-label--under { transform: translate(-50%, 0); margin-top: 11px; }
+.gline-short { display: none; }
 .guide-index { list-style: none; display: grid; gap: 14px; }
 @media (max-width: 599px) {
   .guide { font-size: 16px; }
   .guide h1 { font-size: 28px; }
   .guide h2 { font-size: 20px; }
+  .gline-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .gline-short { display: inline; }
   .gbar-row { grid-template-columns: minmax(88px, 38%) 1fr; gap: 8px; }
   /* A price table: five currency columns have to fit a phone. */
   .guide-table:has(.gcol-price) { font-size: 13px; }

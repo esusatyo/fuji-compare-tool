@@ -157,11 +157,7 @@ group) and `npm run test:data`.
   - Do **not** rely on the older `scripts/fetch-images.js` (fuzzy name-match —
     returns wrong subjects). Lenses are rarely on Commons; expect most to stay on
     the placeholder card (allowlisted), which is fine.
-- **Pricing** — `scripts/compute-prices.js <brand> [cameras|lenses]` derives
-  missing regional RRPs from USD (approximate; skips discontinued and
-  `priceIncomplete` items). Put any confirmed regional figures in
-  `scripts/price-overrides/<brand>.json`. Flag unconfirmable lens regional prices
-  `priceIncomplete: true`.
+- **Pricing** — Owner rule 2026-12-12: regional prices are never estimated from USD; a currency with no cited maker or shop price stays `null` and the item carries `priceIncomplete: true` (`scripts/compute-prices.js` was removed).
 - **ASINs** — fill missing `asin`s with the **check-prices-and-buy-links** skill
   (search amazon.com by the brand's model code, e.g. Sony `SEL…`, and pick the
   plain product listing — not a bundle/Renewed/International) so Buy buttons hit

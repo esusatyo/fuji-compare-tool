@@ -115,6 +115,7 @@ module.exports = {
     const full = s.brands.filter(b => b.cited === b.cameras).map(b => b.name);
     const list = a => a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}` : a[0];
     return `
+<p class="guide-correction"><strong>Correction, 13 December 2026.</strong> Below, we said some of our regional prices are worked out from the US price. That is no longer true: since 12 December 2026 every price we show comes from the manufacturer or a cited shop, and a currency with no such price is left blank. ${k.a('methodology', 'The methodology page')} has the rule and the date. The rest of this article is as published on 9 December.</p>
 <p class="guide-answer">A big spec database lists more cameras than anyone can easily check by hand. We list fewer, and <strong>${pct(s.itemsCited, s.items)}%</strong> of our ${n(s.items)} cameras and lenses cite a manufacturer document: a spec page, manual or press release. Being small makes that kind of checking possible.</p>
 
 <p>That's not a dig at the big sites. It's a trade-off: they win on coverage, we try to win on checking. And because a careful site can still be wrong, we publish ${k.a('methodology', 'the rules we check by')}.</p>

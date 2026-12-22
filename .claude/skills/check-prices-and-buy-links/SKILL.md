@@ -144,9 +144,11 @@ so they stay in lockstep.
   street prices, not list prices.
 - **Non-USD** values: a confirmed local price from the local official store or
   a reputable local retailer, cited. New lenses without one stay `null` with
-  `priceIncomplete: true` (shown on the site tagged as USD). Older entries
-  still hold ratio-derived figures (`scripts/compute-prices.js`); recompute
-  those when their USD changes. See step 2 for catching local prices
+  `priceIncomplete: true` (shown on the site as "No A$ price published", US price underneath); so do cameras
+  (owner 2026-12-12: no estimates, no conversions; `compute-prices.js` was
+  removed). Name the currency code and figure in the citation note
+  (`GBP 1699: …`) — `tests/data/prices-sourced.test.js` fails on a regional
+  price no citation names. See step 2 for catching local prices
   opportunistically without a dedicated per-currency pass.
 - US tariff-driven price changes are **US-only** — change `USD` and leave the
   other currencies unless you confirm a matching local change.
@@ -256,9 +258,9 @@ so they stay in lockstep.
      launch at the exact same price point). Before editing, confirm the
      match is unique to your target; if not, widen the edit to include a
      line that is unique to it (e.g. `name:` or `asin:`).
-   - For a brand-new **camera** where only USD is known, you may run
-     `node scripts/compute-prices.js <brand> cameras` (note what's derived). A new
-     lens keeps missing currencies `null`: no ratio estimate (owner 2026-10-24).
+   - A new camera or lens with only USD known keeps the other currencies `null`
+     with `priceIncomplete: true`: no ratio estimate (owner 2026-10-24, extended
+     to cameras 2026-12-12).
 
 5. **Update tests if needed.** The data tests assert *shape*, not specific price
    values, so routine price edits don't require test changes. Add/adjust a test

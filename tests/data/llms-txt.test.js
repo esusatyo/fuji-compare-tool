@@ -42,13 +42,19 @@ test('llms.txt is uploaded, served as UTF-8 plain text, and not blocked', () => 
   assert.doesNotMatch(files.get('robots.txt'), /Disallow/);
 });
 
-// The same fact is stated in the FAQ and in llms.txt's summary. When the price
-// clean-up (#120) removes the regional estimates, both must change together.
-test('llms.txt and the home FAQ agree on whether regional prices are estimates', () => {
+// The same fact is stated in the FAQ and in llms.txt's summary: since 12 Dec 2026 every
+// regional price comes from the maker or a cited shop and is blank where none is
+// published (docs/data-methodology.md). Both must say so, and neither may say prices
+// are estimated or worked out from the US price.
+test('llms.txt and the home FAQ both say regional prices come from the maker or a cited shop, with none estimated', () => {
   const faqPrices = faqText(homeFaq(site, { brandNames: ['A'], nCams: 1, nLenses: 1 }).find(f => f.id === 'prices').a);
   const summary = txt.split('\n\n')[1];
-  assert.equal(/estimate/i.test(summary), /estimate/i.test(faqPrices),
-    'one of llms.txt and the FAQ price answer still says regional prices are estimates, the other does not');
+  for (const [name, text] of [['llms.txt summary', summary], ['FAQ price answer', faqPrices]]) {
+    assert.match(text, /regional price comes from the camera maker or a cited shop/, `${name} should say where regional prices come from`);
+    assert.match(text, /left blank where none is published/, `${name} should say a missing price is blank`);
+    assert.doesNotMatch(text, /estimate|approximate/i, `${name} still describes prices as estimated or approximate`);
+  }
+  assert.match(faqPrices, /no price is published in that currency/, 'the FAQ explains what the site shows for a blank');
 });
 
 test('llms.txt says its lens count is per lens, not the sum of the brand counts', () => {

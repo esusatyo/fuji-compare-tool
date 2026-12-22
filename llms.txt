@@ -1,6 +1,6 @@
 # Compare Camera Specs
 
-> Compare Camera Specs is a free website for comparing cameras and lenses side by side: specs, size and weight, and list prices in 7 currencies (USD, AUD, EUR, GBP, JPY, CAD, SGD). It covers 235 cameras and 1,246 lenses (each lens counted once, even when several brands list it; the per-brand counts below include shared lenses) from Canon, Fujifilm, Leica, Nikon, Olympus, Panasonic, Sigma and Sony, including discontinued models but no DSLRs. Specs are checked against manufacturer documentation, with some older entries still to be re-checked; prices are approximate, and some regional ones are estimated from the US price.
+> Compare Camera Specs is a free website for comparing cameras and lenses side by side: specs, size and weight, and list prices in 7 currencies (USD, AUD, EUR, GBP, JPY, CAD, SGD). It covers 235 cameras and 1,246 lenses (each lens counted once, even when several brands list it; the per-brand counts below include shared lenses) from Canon, Fujifilm, Leica, Nikon, Olympus, Panasonic, Sigma and Sony, including discontinued models but no DSLRs. Specs are checked against manufacturer documentation, with some older entries still to be re-checked; every regional price comes from the camera maker or a cited shop and is left blank where none is published, never worked out from the US price.
 
 ## Compare
 
@@ -30,6 +30,7 @@
 ## Articles
 
 - [All articles](https://comparecameraspecs.com/articles/): Dated pieces, each true as of its publication date.
+- [Where do cameras cost the most? It depends on the tax](https://comparecameraspecs.com/articles/where-cameras-cost-the-most-december-2026): Published 2026-12-22. We compared 76 current cameras in seven currencies. The typical UK sticker is 8% above the US price; before tax it is 10% below. All seven markets inside.
 - [Nikon Z70: where it fits between the Z50 II and Z8, and against Canon and Fujifilm](https://comparecameraspecs.com/articles/nikon-z70-where-it-fits-2026): Published 2026-12-12. Where the Nikon Z70 fits: what it takes from the Z8, what it adds over the Z50 II, how it stacks up against Canon and Fujifilm, and what reviewers say.
 - [The camera specs we got wrong (and why it happens)](https://comparecameraspecs.com/articles/camera-specs-we-got-wrong-2026): Published 2026-12-09. A Canon EOS R1 listed 455 g too heavy, cameras missing their viewfinders, a body wearing its sibling's size: what checking specs against manufacturers found.
 - [Fujifilm X-T6 vs X-T5: what 7 reviews agree on, and who should upgrade](https://comparecameraspecs.com/articles/fujifilm-x-t6-vs-x-t5-reviews-2026): Published 2026-12-09. Seven early Fujifilm X-T6 reviews, boiled down: autofocus is the upgrade, image quality is not. See who should buy it and who should keep an X-T5.
