@@ -10,8 +10,10 @@ containing a `data.js`).
 
 ## Commands
 
+For routine work run only the files that cover your change (`node --test --test-concurrency=2 <files>`); see CLAUDE.md, "Running tests and processes".
+
 ```bash
-npm test          # Tier 1 + 2 — offline, fast, safe for pre-commit / CI
+npm test          # Tier 1 + 2 + Worker — full suite: CI / when the owner asks, not routine work (concurrency 2)
 npm run test:data # Tier 1 only (data validation)
 npm run test:logic# Tier 2 only (engine logic)
 npm run test:links# Tier 3 — network link/image liveness (opt-in, see below)
