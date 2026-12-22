@@ -1,0 +1,384 @@
+# Price fill, Nikon / Panasonic / OM System (Olympus) / Sigma, 2026-12-22
+
+Branch `price-fill-b` (local, not pushed), from `c99e9a8a`. Scope: current lenses and current-camera blanks in `nikon`, `panasonic`, `olympus`, `sigma` data files. `sigma/data.js` has no blank regional price.
+
+## Filled (5 cells)
+
+| Item | Currency | Figure | Source |
+|---|---|---|---|
+| nikon `viltrox-27mm-f12` (Z) | AUD | 899 | Ted's Cameras product page, shop price 899.95, no sale shown (its compare-at, 849.95, is lower than the price) |
+| panasonic + olympus `lumix-g-20mm-f1-7-ii` | AUD | 499 | Ted's Cameras product page, 499.95, no sale shown, out of stock |
+
+Corrections: none.
+
+## Checked, not usable (examples)
+
+- Master D'Imaging SGD for `omsystem-12-40mm-f28-pro` (panasonic and olympus files): its page is the original 12-40mm f/2.8 PRO (OM-EZM1240PRO), the item is the PRO II; not stored.
+- Ted's `Yongnuo YN 50mm f1.8 AF lens - Nikon`: page does not say Z or F mount; not used for `yongnuo-50mm-f18` / `yongnuo-50mm-f18-da`.
+- TK Foto (SGD): carries Nikon, Viltrox, Laowa, Thypoch, Tamron; no blank item had a page for its exact mount (Laowa AF 15/180/12/10/58 list Sony FE and Nikon Z but none is a blank cell; the macro and zoom pages list no Z/L/MFT variant for the blank items). Its Nikon prices are sale prices with compare-at; blank Nikon SGD lenses (Z DX 16-50, 50-250, 40mm SE) are not listed.
+- Alan Photo / Master D (SGD): Panasonic G lenses and the other OM System lenses in the blank list are not listed (only H-H030E, already filled).
+- Panasonic UK store page for H-FS12032 (read in Chrome): spec only, no price shown; other Panasonic regional pages for discontinued lenses are likewise spec-only or blocked to non-browser fetches (403).
+- Cameras (Z6 II AUD/SGD, Z5 JPY, Z50 II SGD, Z30 AUD, S1H, GH6, G100D, G97, BS1H, BGH1, OM-3 Astro): Ted's, digiDIRECT and Georges list only used, open-box, refurbished or kit/bundle stock; no regular body-only price. Not rechecked elsewhere.
+
+## Not reached
+
+Time budget: the blank list is 351 items / about 920 cells. The shop catalogues I could read (TK Foto, Ted's, digiDIRECT, Georges, The Camera Store, 7Artisans UK/US, TTArtisan store) were matched by focal length, aperture and mount against every blank; the single clean matches are the filled cells above. Everything below was not individually opened, either because no readable shop in that currency lists the lens for that mount (previous passes had already used the readable shops) or not reached. Meike, Yongnuo, SG-image: no regional shop found in AUD/EUR/GBP/CAD/SGD (maker stores are USD only); Samyang MFT, 7Artisans, TTArtisan, Voigtländer, Laowa, Viltrox, Thypoch, Zeiss, Leica lenses: not reached beyond the catalogue matching described.
+
+## Remaining blanks (item: currencies), after this run
+
+### nikon
+- `z6-ii` (camera): AUD, SGD
+- `z5` (camera): JPY
+- `z50-ii` (camera): SGD
+- `z30` (camera): AUD
+- `z-24-70mm-f2-8-s` (Nikon): JPY
+- `z-40mm-f2-se` (Nikon): SGD
+- `z-dx-16-50mm-vr` (Nikon): SGD
+- `z-dx-50-250mm-vr` (Nikon): SGD
+- `viltrox-33mm-f14` (Viltrox): JPY, SGD
+- `viltrox-56mm-f14` (Viltrox): SGD
+- `viltrox-85mm-f18-ii` (Viltrox): JPY, CAD
+- `viltrox-90mm-f22-evo` (Viltrox): AUD, GBP, CAD
+- `viltrox-75mm-f18-evo` (Viltrox): AUD, GBP, CAD
+- `viltrox-56mm-f12-pro` (Viltrox): AUD, GBP, CAD, SGD
+- `viltrox-15mm-f17-air` (Viltrox): CAD
+- `viltrox-25mm-f17-air` (Viltrox): AUD
+- `viltrox-23mm-f14` (Viltrox): JPY, SGD
+- `viltrox-75mm-f12-pro` (Viltrox): AUD
+- `viltrox-56mm-f17-air` (Viltrox): AUD
+- `tamron-12-20mm-f28` (Tamron): SGD
+- `laowa-10mm-f4-cookie` (Laowa): SGD
+- `laowa-12mm-f28-lite-zero-d` (Laowa): JPY
+- `laowa-8-15mm-f28-fisheye` (Laowa): JPY, SGD
+- `laowa-15mm-f45-macro` (Laowa): EUR, GBP, JPY
+- `laowa-15mm-f5-cookie` (Laowa): EUR, JPY
+- `laowa-8-16mm-f35-5` (Laowa): AUD, SGD
+- `laowa-65mm-f28-2x-macro` (Laowa): SGD
+- `laowa-10-18mm-f45-56` (Laowa): CAD
+- `laowa-25mm-f28-25-5x-macro` (Laowa): JPY
+- `laowa-argus-33mm-f095` (Laowa): GBP, SGD
+- `laowa-24mm-f2-tilt-shift` (Laowa): JPY, SGD
+- `laowa-17mm-f4-tilt-shift` (Laowa): GBP, JPY, SGD
+- `laowa-35mm-f28-tilt-shift-macro` (Laowa): GBP, JPY, SGD
+- `laowa-55mm-f28-tilt-shift-macro` (Laowa): AUD, GBP, JPY, SGD
+- `laowa-100mm-f28-tilt-shift-macro` (Laowa): JPY, SGD
+- `laowa-15mm-f45-shift` (Laowa): SGD
+- `laowa-20mm-f4-shift` (Laowa): SGD
+- `laowa-12-24mm-f56-shift` (Laowa): SGD
+- `laowa-85mm-f56-2x-macro` (Laowa): GBP
+- `laowa-aksen-45mm-f28` (Laowa): GBP, SGD
+- `laowa-aksen-17-5mm-f17` (Laowa): AUD, GBP, JPY, CAD, SGD
+- `laowa-4-5-10mm-f28-fisheye` (Laowa): GBP, SGD
+- `laowa-11mm-f45-rl` (Laowa): CAD, SGD
+- `laowa-14mm-f4-rl` (Laowa): GBP, SGD
+- `laowa-argus-35mm-f095` (Laowa): GBP
+- `laowa-argus-45mm-f095` (Laowa): GBP
+- `laowa-9mm-f28` (Laowa): SGD
+- `laowa-12-24mm-f56` (Laowa): GBP
+- `laowa-4mm-f28-fisheye` (Laowa): SGD
+- `laowa-argus-25mm-f095` (Laowa): SGD
+- `samyang-14mm-f28` (Samyang): GBP, JPY, CAD, SGD
+- `samyang-85mm-f14` (Samyang): JPY, CAD, SGD
+- `viltrox-24mm-f18` (Viltrox): AUD, JPY
+- `viltrox-35mm-f18-evo` (Viltrox): AUD, GBP, JPY, CAD
+- `viltrox-40mm-f25-air` (Viltrox): AUD
+- `viltrox-85mm-f20-evo` (Viltrox): AUD
+- `viltrox-85mm-f14-pro` (Viltrox): AUD, GBP, CAD
+- `viltrox-26mm-f28-evo` (Viltrox): AUD
+- `viltrox-55mm-f18-evo` (Viltrox): GBP, JPY, CAD
+- `viltrox-50mm-f14-pro` (Viltrox): GBP, CAD
+- `viltrox-35mm-f14-pro` (Viltrox): AUD, GBP, JPY, CAD
+- `viltrox-35mm-f12-lab` (Viltrox): AUD
+- `viltrox-135mm-f18-lab` (Viltrox): AUD, GBP
+- `viltrox-14mm-f4-air` (Viltrox): AUD
+- `viltrox-28mm-f45` (Viltrox): CAD
+- `viltrox-50mm-f2-air` (Viltrox): AUD, GBP
+- `viltrox-28mm-f18` (Viltrox): EUR, JPY, CAD, SGD
+- `viltrox-20mm-f18-mf` (Viltrox): AUD, JPY, CAD, SGD
+- `voigtlander-apo-lanthar-50mm-f2` (Voigtländer): SGD
+- `voigtlander-nokton-40mm-f12` (Voigtländer): SGD
+- `voigtlander-super-wide-heliar-15mm-f45` (Voigtländer): SGD
+- `voigtlander-nokton-d23mm-f12` (Voigtländer): SGD
+- `voigtlander-nokton-28mm-f15` (Voigtländer): SGD
+- `voigtlander-apo-lanthar-28mm-f2` (Voigtländer): SGD
+- `voigtlander-nokton-d35mm-f12` (Voigtländer): SGD
+- `voigtlander-macro-apo-ultron-d35mm-f2` (Voigtländer): CAD, SGD
+- `voigtlander-apo-lanthar-35mm-f2` (Voigtländer): GBP, SGD
+- `voigtlander-septon-40mm-f2` (Voigtländer): AUD, SGD
+- `voigtlander-nokton-50mm-f10` (Voigtländer): SGD
+- `voigtlander-macro-apo-lanthar-65mm-f2` (Voigtländer): CAD, SGD
+- `voigtlander-portrait-heliar-75mm-f18` (Voigtländer): AUD, SGD
+- `voigtlander-nokton-75mm-f15` (Voigtländer): AUD, SGD
+- `voigtlander-nokton-classic-35mm-f14` (Voigtländer): AUD, SGD
+- `zeiss-otus-ml-35mm-f14` (Zeiss): AUD
+- `zeiss-otus-ml-50mm-f14` (Zeiss): SGD
+- `thypoch-simera-28mm-f14` (Thypoch): CAD
+- `thypoch-simera-35mm-f14` (Thypoch): GBP, CAD
+- `thypoch-simera-50mm-f14` (Thypoch): JPY, CAD, SGD
+- `sgimage-25mm-f18` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `sgimage-55mm-f18` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `sgimage-50mm-f14` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `sgimage-35mm-f12` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `sgimage-35mm-f095` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `sgimage-25mm-f18-mf` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `sgimage-24mm-f63` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `sgimage-12mm-f28` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `sgimage-7-5mm-f28-fisheye` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `sgimage-50mm-f18` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `yongnuo-35mm-f2` (Yongnuo): AUD, EUR, GBP, JPY, CAD, SGD
+- `yongnuo-50mm-f18` (Yongnuo): AUD, EUR, GBP, JPY, CAD, SGD
+- `ttartisan-27mm-f28` (TTArtisan): GBP, SGD
+- `ttartisan-17mm-f18-air` (TTArtisan): GBP, SGD
+- `ttartisan-23mm-f18` (TTArtisan): EUR, GBP, SGD
+- `ttartisan-35mm-f18-ii` (TTArtisan): SGD
+- `ttartisan-40mm-f2` (TTArtisan): SGD
+- `ttartisan-50mm-f18-neo` (TTArtisan): JPY, SGD
+- `ttartisan-56mm-f18` (TTArtisan): GBP, JPY, SGD
+- `ttartisan-75mm-f2` (TTArtisan): SGD
+- `ttartisan-85mm-f18-neo` (TTArtisan): AUD, SGD
+- `ttartisan-50mm-f12` (TTArtisan): CAD, SGD
+- `ttartisan-tilt-35mm-f14` (TTArtisan): CAD, SGD
+- `ttartisan-14mm-f28-asph` (TTArtisan): GBP, SGD
+- `ttartisan-40mm-f28-macro` (TTArtisan): CAD, SGD
+- `ttartisan-tilt-shift-17mm-f4-asph` (TTArtisan): GBP, SGD
+- `ttartisan-35mm-f14` (TTArtisan): CAD, SGD
+- `ttartisan-11mm-f28-fisheye` (TTArtisan): SGD
+- `7artisans-27mm-f28` (7Artisans): AUD, SGD
+- `7artisans-10mm-f28` (7Artisans): AUD, CAD, SGD
+- `7artisans-25mm-f18-lite` (7Artisans): AUD, GBP, CAD, SGD
+- `7artisans-35mm-f18-lite` (7Artisans): AUD, GBP, CAD, SGD
+- `7artisans-50mm-f18-lite` (7Artisans): AUD, GBP, CAD, SGD
+- `7artisans-35mm-f18` (7Artisans): AUD, GBP, SGD
+- `7artisans-40mm-f25-lite` (7Artisans): AUD, EUR, CAD, SGD
+- `7artisans-50mm-f18` (7Artisans): AUD, CAD, SGD
+- `7artisans-85mm-f18` (7Artisans): AUD, CAD, SGD
+- `7artisans-10mm-f28-ii` (7Artisans): AUD, SGD
+- `7artisans-75mm-f14` (7Artisans): AUD, CAD, SGD
+- `7artisans-18mm-f56` (7Artisans): AUD, CAD, SGD
+- `7artisans-10mm-f25-af-fisheye` (7Artisans): AUD, SGD
+- `7artisans-24mm-f18` (7Artisans): AUD, SGD
+- `7artisans-135mm-f18` (7Artisans): AUD, CAD, SGD
+- `7artisans-14mm-f28` (7Artisans): AUD, CAD, SGD
+- `7artisans-10mm-f35` (7Artisans): AUD, CAD, SGD
+- `7artisans-10mm-f28-fisheye` (7Artisans): AUD, EUR, GBP, JPY, CAD, SGD
+- `7artisans-25mm-f18` (7Artisans): AUD, GBP, CAD, SGD
+- `7artisans-9mm-f56` (7Artisans): AUD, CAD, SGD
+- `7artisans-60mm-f28-2x-macro` (7Artisans): AUD, JPY, SGD
+- `7artisans-18mm-f63-ii` (7Artisans): AUD, CAD, SGD
+- `meike-85mm-f18-se-ii` (Meike): AUD, EUR, GBP, JPY, CAD, SGD
+- `meike-85mm-f14-ii` (Meike): AUD, EUR, GBP, JPY, CAD, SGD
+- `meike-56mm-f17-air` (Meike): AUD, EUR, GBP, JPY, CAD, SGD
+- `meike-23mm-f14` (Meike): AUD, EUR, GBP, JPY, CAD, SGD
+- `meike-35mm-f2` (Meike): AUD, EUR, GBP, JPY, CAD, SGD
+- `yongnuo-11mm-f18` (Yongnuo): AUD, EUR, GBP, JPY, CAD, SGD
+- `yongnuo-23mm-f14` (Yongnuo): AUD, EUR, GBP, JPY, CAD, SGD
+- `yongnuo-33mm-f14` (Yongnuo): AUD, EUR, GBP, JPY, CAD, SGD
+- `yongnuo-35mm-f18` (Yongnuo): AUD, EUR, GBP, JPY, CAD, SGD
+- `yongnuo-50mm-f18-da` (Yongnuo): AUD, EUR, GBP, JPY, CAD, SGD
+- `yongnuo-56mm-f14` (Yongnuo): AUD, EUR, GBP, JPY, CAD, SGD
+- `yongnuo-85mm-f18` (Yongnuo): AUD, EUR, GBP, JPY, CAD, SGD
+- `meike-24mm-f14` (Meike): AUD, EUR, GBP, JPY, CAD, SGD
+- `meike-35mm-f18-pro` (Meike): AUD, EUR, GBP, JPY, CAD, SGD
+- `meike-50mm-f18` (Meike): AUD, EUR, GBP, JPY, CAD, SGD
+- `meike-85mm-f18-pro` (Meike): AUD, EUR, GBP, JPY, CAD, SGD
+
+### panasonic
+- `s1h` (camera): AUD, EUR, GBP, CAD, SGD
+- `gh6` (camera): AUD, EUR, JPY, SGD
+- `g100d` (camera): JPY, SGD
+- `g97` (camera): SGD
+- `bs1h` (camera): JPY, SGD
+- `bgh1` (camera): EUR, GBP, JPY, SGD
+- `lumix-s-24mm-f1-8` (Panasonic): SGD
+- `lumix-s-18-40mm-f4-5-6-3` (Panasonic): SGD
+- `lumix-s-100-500mm-f5-7-1` (Panasonic): SGD
+- `leica-dg-9mm-f1-7` (Panasonic): SGD
+- `leica-dg-15mm-f1-7` (Panasonic): SGD
+- `lumix-g-20mm-f1-7-ii` (Panasonic): SGD
+- `lumix-g-25mm-f1-7` (Panasonic): SGD
+- `leica-dg-42-5mm-f1-2-nocticron` (Panasonic): SGD
+- `leica-dg-45mm-f28-macro` (Panasonic): SGD
+- `leica-dg-200mm-f2-8` (Panasonic): GBP, SGD
+- `lumix-g-14mm-f2-5-ii` (Panasonic): EUR, GBP, CAD, SGD
+- `lumix-g-fisheye-8mm-f3-5` (Panasonic): CAD, SGD
+- `lumix-g-7-14mm-f4` (Panasonic): SGD
+- `lumix-g-x-pz-14-42mm-f3-5-5-6` (Panasonic): SGD
+- `lumix-g-35-100mm-f4-5-6` (Panasonic): SGD
+- `lumix-g-12-35mm-f2-8-ii` (Panasonic): EUR, GBP, CAD, SGD
+- `leica-dg-35-100mm-f2-8-power-ois` (Panasonic): SGD
+- `leica-dg-25-50mm-f1-7` (Panasonic): SGD
+- `leica-dg-12-60mm-f2-8-4` (Panasonic): SGD
+- `lumix-g-12-60mm-f3-5-5-6` (Panasonic): SGD
+- `lumix-g-12-32mm-f3-5-5-6` (Panasonic): GBP, SGD
+- `lumix-g-14-140mm-f3-5-5-6-ii` (Panasonic): SGD
+- `summilux-sl-50mm-f14-asph` (Leica): JPY, SGD
+- `vario-elmarit-sl-70-200mm-f28-asph` (Leica): SGD
+- `vario-elmar-sl-100-400mm-f5-63` (Leica): SGD
+- `laowa-15mm-f2-l` (Laowa): SGD
+- `laowa-180mm-f45-macro-l` (Laowa): SGD
+- `laowa-24mm-f2-tilt-shift-l` (Laowa): SGD
+- `laowa-17mm-f4-tilt-shift-l` (Laowa): SGD
+- `laowa-aksen-45mm-f28-l` (Laowa): GBP, SGD
+- `laowa-aksen-17-5mm-f17-l` (Laowa): AUD, JPY, CAD, SGD
+- `laowa-35mm-f28-tilt-shift-macro-l` (Laowa): SGD
+- `laowa-11mm-f45-rl-l` (Laowa): SGD
+- `laowa-12mm-f28-lite-zero-d-l` (Laowa): SGD
+- `laowa-8-15mm-f28-fisheye-l` (Laowa): SGD
+- `laowa-15mm-f45-macro-l` (Laowa): SGD
+- `laowa-55mm-f28-tilt-shift-macro-l` (Laowa): SGD
+- `laowa-100mm-f28-tilt-shift-macro-l` (Laowa): SGD
+- `laowa-10mm-f28-l` (Laowa): SGD
+- `laowa-argus-28mm-f12-l` (Laowa): SGD
+- `laowa-58mm-f28-2x-macro-l` (Laowa): SGD
+- `laowa-20mm-f4-shift-l` (Laowa): SGD
+- `laowa-15mm-f45-shift-l` (Laowa): SGD
+- `laowa-14mm-f4-rl-l` (Laowa): GBP, SGD
+- `laowa-9mm-f56-rl-l` (Laowa): CAD
+- `laowa-100mm-f28-2x-macro-l` (Laowa): SGD
+- `laowa-10-18mm-f45-56-l` (Laowa): SGD
+- `laowa-25mm-f28-25-5x-macro-l` (Laowa): CAD, SGD
+- `viltrox-16mm-f18-l` (Viltrox): GBP, SGD
+- `viltrox-28mm-f45-l` (Viltrox): GBP, CAD, SGD
+- `viltrox-14mm-f4-air-l` (Viltrox): GBP, CAD
+- `viltrox-20mm-f28-air-l` (Viltrox): EUR, GBP, CAD
+- `viltrox-40mm-f25-air-l` (Viltrox): GBP, CAD, SGD
+- `viltrox-50mm-f2-air-l` (Viltrox): GBP, CAD
+- `samyang-14-24mm-f28-l` (Samyang): AUD, CAD, SGD
+- `samyang-35-150mm-f2-28-l` (Samyang): CAD
+- `ttartisan-50mm-f18-neo-l` (TTArtisan): AUD, SGD
+- `ttartisan-40mm-f2-l` (TTArtisan): CAD, SGD
+- `ttartisan-14mm-f28-asph-l` (TTArtisan): GBP, SGD
+- `ttartisan-75mm-f2-l` (TTArtisan): GBP, CAD, SGD
+- `ttartisan-11mm-f28-fisheye-l` (TTArtisan): CAD, SGD
+- `ttartisan-tilt-shift-17mm-f4-asph-l` (TTArtisan): GBP, SGD
+- `7artisans-35mm-f18-l` (7Artisans): AUD, GBP, SGD
+- `7artisans-24mm-f18-l` (7Artisans): AUD, CAD, SGD
+- `7artisans-40mm-f25-lite-l` (7Artisans): AUD, CAD, SGD
+- `7artisans-135mm-f18-l` (7Artisans): AUD, CAD, SGD
+- `7artisans-18mm-f56-l` (7Artisans): AUD, CAD, SGD
+- `7artisans-10mm-f25-af-fisheye-l` (7Artisans): AUD, SGD
+- `7artisans-75mm-f14-l` (7Artisans): AUD, CAD, SGD
+- `7artisans-14mm-f28-l` (7Artisans): AUD, CAD, SGD
+- `7artisans-50mm-f18-l` (7Artisans): AUD, CAD, SGD
+- `7artisans-10mm-f28-ii-l` (7Artisans): AUD, SGD
+- `7artisans-10mm-f28-fisheye-l` (7Artisans): AUD, GBP, JPY, CAD, SGD
+- `meike-85mm-f14-ii-l` (Meike): AUD, EUR, GBP, JPY, CAD, SGD
+- `meike-85mm-f18-se-ii-l` (Meike): AUD, EUR, GBP, JPY, CAD, SGD
+- `sgimage-24mm-f63-l` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `sgimage-50mm-f18-l` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `omsystem-12-40mm-f28-pro` (OM System): SGD
+- `omsystem-14-42mm-f35-56-iii` (OM System): SGD
+- `omsystem-40-150mm-f4-56-r` (OM System): SGD
+- `voigtlander-nokton-25mm-f095` (Voigtländer): GBP, SGD
+- `laowa-90mm-f28-macro-mft` (Laowa): SGD
+- `voigtlander-nokton-10-5mm-f095` (Voigtländer): SGD
+- `voigtlander-nokton-17-5mm-f095` (Voigtländer): GBP, SGD
+- `voigtlander-nokton-42-5mm-f095` (Voigtländer): SGD
+- `voigtlander-nokton-60mm-f095` (Voigtländer): SGD
+- `voigtlander-super-nokton-29mm-f08` (Voigtländer): CAD, SGD
+- `laowa-aksen-45mm-f28-mft` (Laowa): GBP, SGD
+- `laowa-aksen-17-5mm-f17-mft` (Laowa): AUD, GBP, JPY, CAD, SGD
+- `laowa-4-5-10mm-f28-fisheye-mft` (Laowa): SGD
+- `laowa-argus-25mm-f095-mft` (Laowa): SGD
+- `laowa-argus-18mm-f095-mft` (Laowa): SGD
+- `sgimage-7-5mm-f28-fisheye-mft` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `sgimage-12mm-f28-mft` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `sgimage-25mm-f18-mf-mft` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `sgimage-35mm-f12-mft` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `sgimage-35mm-f095-mft` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `sgimage-50mm-f14-mft` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `sgimage-50mm-f18-mft` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `samyang-14mm-f28-mf-mft` (Samyang): GBP, JPY, CAD, SGD
+- `samyang-8mm-f35-fisheye-mft` (Samyang): AUD, EUR, GBP, JPY, CAD, SGD
+- `samyang-10mm-f28-mf-mft` (Samyang): AUD, GBP, JPY, SGD
+- `samyang-16mm-f2-mf-mft` (Samyang): EUR, GBP, JPY, CAD, SGD
+- `samyang-85mm-f14-mf-mft` (Samyang): AUD, EUR, GBP, JPY, CAD, SGD
+- `samyang-100mm-f28-macro-mft` (Samyang): GBP, JPY, CAD, SGD
+- `samyang-135mm-f2-mf-mft` (Samyang): EUR, GBP, JPY, CAD, SGD
+- `samyang-12mm-f2-mf-mft` (Samyang): GBP, JPY, CAD, SGD
+- `samyang-85mm-f18-cs-mft` (Samyang): EUR, GBP, JPY, CAD, SGD
+- `samyang-300mm-f63-mirror-mft` (Samyang): AUD, EUR, GBP, JPY, CAD, SGD
+- `samyang-14mm-f28-mf-ii-mft` (Samyang): EUR, GBP, JPY, CAD, SGD
+- `samyang-85mm-f14-mf-ii-mft` (Samyang): EUR, JPY, CAD, SGD
+- `samyang-7-5mm-f35-fisheye-mft` (Samyang): GBP, JPY, SGD
+- `ttartisan-35mm-f14-mft` (TTArtisan): CAD, SGD
+- `ttartisan-50mm-f12-mft` (TTArtisan): CAD, SGD
+- `ttartisan-40mm-f28-macro-mft` (TTArtisan): CAD, SGD
+- `ttartisan-7-5mm-f2-fisheye-mft` (TTArtisan): GBP, CAD, SGD
+- `ttartisan-tilt-35mm-f14-mft` (TTArtisan): CAD, SGD
+- `7artisans-25mm-f18-mft` (7Artisans): AUD, SGD
+- `7artisans-60mm-f28-ii-macro-mft` (7Artisans): AUD, JPY, CAD, SGD
+- `7artisans-4mm-f28-fisheye-mft` (7Artisans): AUD, JPY, CAD, SGD
+- `7artisans-18mm-f63-ii-mft` (7Artisans): AUD, CAD, SGD
+- `7artisans-50mm-f14-tilt-mft` (7Artisans): AUD, CAD, SGD
+- `7artisans-10mm-f35-mft` (7Artisans): AUD, CAD, SGD
+- `7artisans-6mm-f2-mft` (7Artisans): AUD, CAD, SGD
+
+### olympus
+- `om-3-astro` (camera): SGD
+- `omsystem-12-40mm-f28-pro` (OM System): SGD
+- `omsystem-14-42mm-f35-56-iii` (OM System): SGD
+- `omsystem-40-150mm-f4-56-r` (OM System): SGD
+- `leica-dg-200mm-f2-8` (Panasonic): EUR, GBP, SGD
+- `leica-dg-45mm-f28-macro` (Panasonic): SGD
+- `leica-dg-42-5mm-f1-2-nocticron` (Panasonic): SGD
+- `leica-dg-15mm-f1-7` (Panasonic): SGD
+- `leica-dg-9mm-f1-7` (Panasonic): SGD
+- `leica-dg-12-60mm-f2-8-4` (Panasonic): SGD
+- `leica-dg-35-100mm-f2-8-power-ois` (Panasonic): SGD
+- `leica-dg-25-50mm-f1-7` (Panasonic): SGD
+- `lumix-g-14mm-f2-5-ii` (Panasonic): EUR, GBP, CAD, SGD
+- `lumix-g-20mm-f1-7-ii` (Panasonic): SGD
+- `lumix-g-25mm-f1-7` (Panasonic): SGD
+- `lumix-g-fisheye-8mm-f3-5` (Panasonic): CAD, SGD
+- `lumix-g-12-32mm-f3-5-5-6` (Panasonic): GBP, SGD
+- `lumix-g-12-60mm-f3-5-5-6` (Panasonic): SGD
+- `lumix-g-14-140mm-f3-5-5-6-ii` (Panasonic): SGD
+- `lumix-g-35-100mm-f4-5-6` (Panasonic): SGD
+- `lumix-g-7-14mm-f4` (Panasonic): SGD
+- `lumix-g-12-35mm-f2-8-ii` (Panasonic): EUR, GBP, CAD, SGD
+- `lumix-g-x-pz-14-42mm-f3-5-5-6` (Panasonic): SGD
+- `laowa-90mm-f28-macro-mft` (Laowa): SGD
+- `voigtlander-nokton-25mm-f095` (Voigtländer): GBP, SGD
+- `voigtlander-nokton-10-5mm-f095` (Voigtländer): SGD
+- `voigtlander-nokton-17-5mm-f095` (Voigtländer): GBP, SGD
+- `voigtlander-nokton-42-5mm-f095` (Voigtländer): SGD
+- `voigtlander-nokton-60mm-f095` (Voigtländer): SGD
+- `voigtlander-super-nokton-29mm-f08` (Voigtländer): CAD, SGD
+- `laowa-aksen-45mm-f28-mft` (Laowa): GBP, SGD
+- `laowa-aksen-17-5mm-f17-mft` (Laowa): AUD, GBP, JPY, CAD, SGD
+- `laowa-4-5-10mm-f28-fisheye-mft` (Laowa): SGD
+- `laowa-argus-25mm-f095-mft` (Laowa): SGD
+- `laowa-argus-18mm-f095-mft` (Laowa): SGD
+- `sgimage-7-5mm-f28-fisheye-mft` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `sgimage-12mm-f28-mft` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `sgimage-25mm-f18-mf-mft` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `sgimage-35mm-f12-mft` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `sgimage-35mm-f095-mft` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `sgimage-50mm-f14-mft` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `sgimage-50mm-f18-mft` (SG-image): AUD, EUR, GBP, CAD, SGD
+- `samyang-14mm-f28-mf-mft` (Samyang): AUD, GBP, JPY, CAD, SGD
+- `samyang-8mm-f35-fisheye-mft` (Samyang): AUD, EUR, GBP, JPY, CAD, SGD
+- `samyang-10mm-f28-mf-mft` (Samyang): AUD, GBP, JPY, SGD
+- `samyang-16mm-f2-mf-mft` (Samyang): EUR, GBP, JPY, CAD, SGD
+- `samyang-85mm-f14-mf-mft` (Samyang): AUD, EUR, GBP, JPY, CAD, SGD
+- `samyang-100mm-f28-macro-mft` (Samyang): GBP, JPY, CAD, SGD
+- `samyang-135mm-f2-mf-mft` (Samyang): EUR, GBP, JPY, CAD, SGD
+- `samyang-12mm-f2-mf-mft` (Samyang): GBP, JPY, CAD, SGD
+- `samyang-85mm-f18-cs-mft` (Samyang): EUR, GBP, JPY, CAD, SGD
+- `samyang-300mm-f63-mirror-mft` (Samyang): AUD, EUR, GBP, JPY, CAD, SGD
+- `samyang-14mm-f28-mf-ii-mft` (Samyang): EUR, GBP, JPY, CAD, SGD
+- `samyang-85mm-f14-mf-ii-mft` (Samyang): EUR, JPY, CAD, SGD
+- `samyang-7-5mm-f35-fisheye-mft` (Samyang): AUD, GBP, JPY, CAD, SGD
+- `ttartisan-35mm-f14-mft` (TTArtisan): CAD, SGD
+- `ttartisan-50mm-f12-mft` (TTArtisan): CAD, SGD
+- `ttartisan-40mm-f28-macro-mft` (TTArtisan): CAD, SGD
+- `ttartisan-7-5mm-f2-fisheye-mft` (TTArtisan): GBP, CAD, SGD
+- `ttartisan-tilt-35mm-f14-mft` (TTArtisan): CAD, SGD
+- `7artisans-25mm-f18-mft` (7Artisans): AUD, SGD
+- `7artisans-60mm-f28-ii-macro-mft` (7Artisans): AUD, JPY, CAD, SGD
+- `7artisans-4mm-f28-fisheye-mft` (7Artisans): AUD, JPY, CAD, SGD
+- `7artisans-18mm-f63-ii-mft` (7Artisans): AUD, CAD, SGD
+- `7artisans-50mm-f14-tilt-mft` (7Artisans): AUD, CAD, SGD
+- `7artisans-10mm-f35-mft` (7Artisans): AUD, CAD, SGD
+- `7artisans-6mm-f2-mft` (7Artisans): AUD, CAD, SGD

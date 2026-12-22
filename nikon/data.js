@@ -1912,7 +1912,7 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2024, discontinued:false,
     imageUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/VILTROX_AF_27mm_F1.2_Pro_20250517112908.jpg/500px-VILTROX_AF_27mm_F1.2_Pro_20250517112908.jpg',
     imageCredit:{author:"TurnOnTheNight", licence:"CC BY-SA 4.0", licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0", source:"https://commons.wikimedia.org/wiki/File:VILTROX_AF_27mm_F1.2_Pro_20250517112908.jpg"}, asin:'B0CWGMJQC9',
-    prices:{USD:578,AUD:null,EUR:589,GBP:530,JPY:107100,CAD:839,SGD:728},
+    prices:{USD:578,AUD:899,EUR:589,GBP:530,JPY:107100,CAD:839,SGD:728},
     specSources: [{ url:'https://viltrox.com/products/viltrox-af-27mm-f1-2-aps-c-lens-for-nikno-z-mount', tier:'T1', title:'Viltrox AF 27mm F1.2 Pro for Nikon Z - official store', note:'per-mount comparison table, "AF 27/1.2 Pro Z" column: φ82x94mm, 605g, 0.28m, 0.15X, φ67mm filter, 15/11, 11 blades, F1.2-F16, STM. Weight/length were the E column\'s 560g / 92mm until 2026-10-21', date:'2026-10-21' }],
     priceSource: [
       { url:'https://viltrox.com/products/viltrox-af-27mm-f1-2-aps-c-lens-for-nikno-z-mount', tier:'T1', title:'Viltrox official store', note:'Z listing $578.00, no markdown (store products.json); non-USD not examined', date:'2026-10-21' },
@@ -1921,8 +1921,8 @@ const LENSES = {
       { url:'https://www.cathayphoto.com.sg/cameras/lenses/viltrox-af-27mm-f1-2-pro-nikon-z-mount', tier:'T3', title:'Cathay Photo (Singapore)', note:'SGD 728: Cathay Photo price, no sale shown for "Viltrox AF 27mm F1.2 Pro (Nikon Z)"', date:'2026-11-21' },
       { url:'https://thecamerastore.com/products/viltrox-af-27mm-f1-2-nikon-z', tier:'T3', title:'The Camera Store (Canada)', note:'CAD 839: The Camera Store regular price for Viltrox AF 27mm f/1.2 Nikon Z (struck-through was-price where one is shown, otherwise the price shown; read 2026-12-16)', date:'2026-12-16' },
       { url: 'https://www.wexphotovideo.com/viltrox-27mm-f1-2-pro-lens-for-nikon-z-3155330/', tier: 'T3', title: 'Wex Photo Video (UK)', note: 'GBP 530: Wex Photo Video (UK) regular price £530.00, no sale shown, for Viltrox 27mm f1.2 PRO Lens for Nikon Z; verified 2026-12-19', date: '2026-12-19' },
-    ],
-    priceIncomplete:true, productUrl:'https://viltrox.com/products/viltrox-af-27mm-f1-2-aps-c-lens-for-nikno-z-mount',
+      { url:'https://www.teds.com.au/products/viltrox-af-27mm-f1-2-af-lens-nikon-z', tier:'T3', title:'Ted\'s Cameras (Australia)', note:'AUD 899: Ted\'s Cameras (Australia) shop price 899.95 for Viltrox AF 27mm F1.2 AF Lens - Nikon Z (no sale shown; stored without the cents, as for other Ted\'s prices; read 2026-12-22)', date:'2026-12-22' },
+    ], productUrl:'https://viltrox.com/products/viltrox-af-27mm-f1-2-aps-c-lens-for-nikno-z-mount',
   },
 
   'viltrox-33mm-f14': {
