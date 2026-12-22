@@ -2935,9 +2935,10 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2020, discontinued:false,
     imageUrl:'https://cdn.shopify.com/s/files/1/0104/0380/7298/files/AF33mm_F1.4_XF-589642.png',
     asin:'B0895VTB8F',
-    prices:{USD:239,AUD:419,EUR:null,GBP:279,JPY:null,CAD:null,SGD:null},
+    prices:{USD:239,AUD:419,EUR:269,GBP:279,JPY:null,CAD:null,SGD:null},
     priceIncomplete:true,
     priceSource: [
+      { url:'https://www.calumet.de/product/viltrox-33mm-f1-4-af-fujifilm-x-mount-schwarz', tier:'T3', title:'Calumet Germany', note:'EUR 269: Calumet Germany product page for the Viltrox 33mm F1.4 AF Fujifilm X-Mount schwarz (Art.-Nr. VIL33MMFJ), 269,00 € inkl. MwSt., no UVP or discount shown (listed as sold out at the time); read 2026-12-22', date:'2026-12-22' },
       { url:'https://www.bhphotovideo.com/c/product/1619636-REG/x.html', tier:'T3', title:'B&H - Viltrox AF 33mm f/1.4 XF Lens for FUJIFILM X', note:'USD $279 -> $239: B&H price $239 with no strikethrough. Previously the viltrox.com compare-at (regular price $279 (Black variant) = compare-at; on sale at $239 at the time, not used; read from the store\'s products.json). USD is the price a dealer actually charges (owner rule 2026-10-22); the maker store\'s compare-at is not used; non-USD not examined', date:'2026-10-22' },
       { url:'https://www.digidirect.com.au/products/viltrox-af-33mm-f-1-4-aps-c-lens-fujifilm-x-mount', tier:'T3', title:'digiDIRECT (Australia)', note:'AUD 419: digiDIRECT (Australia) regular price, no sale shown (listing: Viltrox AF 33mm f/1.4 APS-C Lens - Fujifilm X-Mount)', date:'2026-12-17' },
       { url:'https://harrisoncameras.co.uk/products/viltrox-33mm-f1-4-fuji-xf-lens-black-vil-af33f14xf-b', tier:'T3', title:'Harrison Cameras (UK)', note:'GBP 279: Harrison Cameras regular price £279.00, no sale shown, for Viltrox AF 33mm F1.4 STM Lens for Fujifilm X - Black', date:'2026-12-20' },
@@ -4218,10 +4219,13 @@ const LENSES = {
     weatherSealed:false, ois:false, oisStops:null, year:2012, discontinued:false,
     imageUrl:null,
     asin:'B00T48C98A',
-    prices:{USD:449,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:449,AUD:null,EUR:550,GBP:null,JPY:null,CAD:null,SGD:null},
     priceIncomplete:true,
     specSources: [{ url:'https://samyangus.com/products/135mm-f2-0-full-frame-telephoto', tier:'T1', note:'weight/dimensions/optical formula/price, via product JSON compare_at_price', date:'2026-08-15' }],
-    priceSource: { url:'https://www.bhphotovideo.com/c/search?q=Rokinon%20135mm%20f%2F2.0%20FUJIFILM%20X', tier:'T3', title:'B&H - Samyang 135mm f/2.0 (FUJIFILM X)', note:'USD $599 -> $449: B&H\'s current price for the FUJIFILM X version (lowest new listing, B&H search results for this mount; crossed-out $549). Owner rule 2026-10-22 for Samyang: use the selling price - Samyang/Rokinon list prices are discounted almost permanently at Samyang\'s US store and at B&H, and B&H\'s two listings of one lens often show different "regular" prices. Previously: regular price $599 (Fuji X variant) = compare-at; on sale at $388 at the time, not used; read from the store\'s products.json (samyangus.com); non-USD not examined', date:'2026-10-22' },
+    priceSource: [
+      { url:'https://www.calumet.de/product/samyang-135mm-f2-0-ed-umc-fujifilm-x-mount', tier:'T3', title:'Calumet Germany', note:'EUR 550: Calumet Germany product page for the Samyang 135mm F2.0 ED UMC Fujifilm X-Mount (Art.-Nr. SMYF1112210101), 549,99 € inkl. MwSt., no UVP or discount shown (sold out at the time), stored as the whole euro (owner rule for Samyang: the selling price); read 2026-12-22', date:'2026-12-22' },
+      { url:'https://www.bhphotovideo.com/c/search?q=Rokinon%20135mm%20f%2F2.0%20FUJIFILM%20X', tier:'T3', title:'B&H - Samyang 135mm f/2.0 (FUJIFILM X)', note:'USD $599 -> $449: B&H\'s current price for the FUJIFILM X version (lowest new listing, B&H search results for this mount; crossed-out $549). Owner rule 2026-10-22 for Samyang: use the selling price - Samyang/Rokinon list prices are discounted almost permanently at Samyang\'s US store and at B&H, and B&H\'s two listings of one lens often show different "regular" prices. Previously: regular price $599 (Fuji X variant) = compare-at; on sale at $388 at the time, not used; read from the store\'s products.json (samyangus.com); non-USD not examined', date:'2026-10-22' },
+    ],
     productUrl:'https://samyangus.com/products/135mm-f2-0-full-frame-telephoto',
   },
   'samyang-300mm-f63': {
