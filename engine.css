@@ -1577,11 +1577,21 @@ footer a:hover { text-decoration: underline; }
 .gline-label--above { transform: translate(-50%, -100%); margin-top: -13px; text-align: center; }
 .gline-label--below { transform: translate(-5px, 0); margin-top: 13px; text-align: left; }
 .gline-chart figcaption { font-size: 13px; color: var(--text-secondary); margin-top: 6px; }
+/* The paired-dot chart (kit.dumbbell): the line chart's plot, two series. */
+.gline-chart--pairs .gbar-legend { margin-bottom: 0; }
+.gline-chart--pairs .gline-plot { height: 300px; margin: 24px 4px 40px 46px; }
+.gline-zero { stroke: var(--text-secondary); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.gline-link { stroke: color-mix(in srgb, var(--text-secondary) 60%, transparent); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.gline-dot--c2 { background: var(--chart-2); }
+.gline-chart--pairs .gline-label--under { transform: translate(-50%, 0); margin-top: 11px; }
+.gline-short { display: none; }
 .guide-index { list-style: none; display: grid; gap: 14px; }
 @media (max-width: 599px) {
   .guide { font-size: 16px; }
   .guide h1 { font-size: 28px; }
   .guide h2 { font-size: 20px; }
+  .gline-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .gline-short { display: inline; }
   .gbar-row { grid-template-columns: minmax(88px, 38%) 1fr; gap: 8px; }
   /* A price table: five currency columns have to fit a phone. */
   .guide-table:has(.gcol-price) { font-size: 13px; }
