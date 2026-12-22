@@ -404,3 +404,12 @@ version exists. USD 6000 is unchanged: the schema requires a US price, and the o
 
 **Kept, owner decision 2026-12-22:** Canon EOS R3, R5 and RP keep their yen prices and are not marked discontinued,
 because only Canon Japan says they are.
+
+**Added 2026-12-23 (owner), from the sony.com.au audit and the Videoguys check.** Pages opened that day.
+
+- **E 50mm f/1.8 OSS, AUD 399 to 549.** Ted's was 549.95 and Georges 549 (black). Replaces the Sony Australia store
+  list price.
+- **FE 12-24mm f/4 G, AUD 2599 to 2699.** Ted's 2,699.95 with no markdown; Georges was 2,699. Both are the f/4 G
+  (SEL1224G), not the f/2.8 GM. Replaces Videoguys.
+- **FE 8-14mm f/3.5 Fisheye G, AUD 2299 to blank.** The shops disagree (Ted's 2,099.95, Georges was 2,499), so no
+  regular price is shared. The Sony Australia price citation is removed.
