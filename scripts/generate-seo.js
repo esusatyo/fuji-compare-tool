@@ -1371,7 +1371,7 @@ function finderRowHTML(kind, row, { rank = null } = {}) {
   const r = row.rec;
   const num = rank != null ? `<td class="finder-rank">${rank}</td>` : '';
   const cells = row.cells.map(v => `<td>${v == null || v === '' ? '—' : esc(v)}</td>`).join('');
-  return `<tr${Finder.rowAttrs(kind, r)}>${num}<th scope="row"><a href="${r.href}">${esc(r.name)}</a>${discTag(row.item)}</th>${cells}<td class="finder-price">${esc(Finder.priceText(r, 'USD'))}</td></tr>`;
+  return `<tr${Finder.rowAttrs(kind, r)}>${num}<th scope="row"><a href="${r.href}">${esc(r.name)}</a>${discTag(row.item)}</th><td class="finder-price">${esc(Finder.priceText(r, 'USD'))}</td>${cells}</tr>`;
 }
 
 function finderTableHTML(kind, rows, opts = {}) {
@@ -1379,7 +1379,7 @@ function finderTableHTML(kind, rows, opts = {}) {
   const rank = opts.ranked ? '<th scope="col" class="finder-rank">#</th>' : '';
   return `<div class="seo-table-wrap">
       <table class="seo-table mount-table finder-table">
-        <thead><tr>${rank}<th scope="col">${Noun}</th>${FINDER_COLS[kind].map(c => `<th scope="col">${esc(c)}</th>`).join('')}<th scope="col" id="${opts.ranked ? '' : 'finder-price-head'}">Price (USD)</th></tr></thead>
+        <thead><tr>${rank}<th scope="col">${Noun}</th><th scope="col" id="${opts.ranked ? '' : 'finder-price-head'}">Price (USD)</th>${FINDER_COLS[kind].map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
         <tbody${opts.ranked ? '' : ' id="finder-rows"'}>
 ${rows.map((row, i) => finderRowHTML(kind, row, { rank: opts.ranked ? i + 1 : null })).join('\n')}
         </tbody>

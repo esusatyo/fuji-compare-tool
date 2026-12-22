@@ -22,6 +22,9 @@
   const SYMBOL = { USD: '$', AUD: 'A$', EUR: '€', GBP: '£', JPY: '¥', CAD: 'C$', SGD: 'S$' };
   const COMPARE_MIN = 2;
   const COMPARE_MAX = 4;
+  // How many cameras /compare/ shows at this width: engine.js effectiveSlots
+  // restated, since this page loads no engine. A test compares the two.
+  const compareLimit = width => (width >= 600 ? COMPARE_MAX : COMPARE_MIN);
 
   // ── Derived categories ─────────────────────
   // Sensor format from the free-text `sensorType`. First match wins, so the
@@ -587,7 +590,10 @@
     function updatePicks() {
       if (!bar) return;
       const ids = picked();
-      const full = ids.length >= COMPARE_MAX;
+      const limit = compareLimit(win.innerWidth);
+      const full = ids.length >= limit;
+      // Ticks made on a wider screen are kept; the link waits until they fit.
+      const over = ids.length - limit;
       for (const r of rows) {
         const box = r.tr.querySelector('input[name="pick"]');
         if (box) box.disabled = full && !box.checked;
@@ -595,8 +601,9 @@
       bar.hidden = ids.length === 0;
       barText.textContent = ids.length < COMPARE_MIN
         ? `${ids.length} selected — pick ${COMPARE_MIN - ids.length} more to compare`
-        : `${ids.length} selected${full ? ` (up to ${COMPARE_MAX})` : ''}`;
-      const ready = ids.length >= COMPARE_MIN;
+        : over > 0 ? `${ids.length} selected — this screen compares ${limit}, untick ${over}`
+          : `${ids.length} selected${full ? ` (up to ${limit})` : ''}`;
+      const ready = ids.length >= COMPARE_MIN && over <= 0;
       barLink.setAttribute('aria-disabled', ready ? 'false' : 'true');
       barLink.classList.toggle('disabled', !ready);
       barLink.href = ready ? `${barLink.dataset.base}#cameras=${ids.join(',')}` : barLink.dataset.base;
@@ -621,9 +628,10 @@
       });
       barLink.addEventListener('click', e => {
         const n = picked().length;
-        if (n < COMPARE_MIN) { e.preventDefault(); return; }
+        if (n < COMPARE_MIN || n > compareLimit(win.innerWidth)) { e.preventDefault(); return; }
         track(`finder-compare:${n}`, `Finder: compare ${n} cameras`);
       });
+      win.addEventListener('resize', updatePicks);
       const reset = doc.getElementById('finder-compare-clear');
       if (reset) reset.addEventListener('click', () => {
         for (const box of tbody.querySelectorAll('input[name="pick"]:checked')) box.checked = false;
@@ -643,7 +651,7 @@
   }
 
   const api = {
-    CURRENCIES, COMPARE_MIN, COMPARE_MAX, SENSOR_FORMATS, FILTERS, SORTS, DEFAULT_SORT, FIELDS,
+    CURRENCIES, COMPARE_MIN, COMPARE_MAX, compareLimit, SENSOR_FORMATS, FILTERS, SORTS, DEFAULT_SORT, FIELDS,
     sensorFormat, hasViewfinder, isAutofocus, focalRange, record, rowAttrs, readRow,
     emptyState, parseState, formatState, stateFromPairs, matches, sortItems, run, usesPrice,
     money, priceText, summary, presetState, boot,

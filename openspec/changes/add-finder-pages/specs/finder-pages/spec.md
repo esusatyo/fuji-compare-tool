@@ -51,7 +51,7 @@ The filter, sort, currency and discontinued state SHALL be written to the URL ha
 - **THEN** the page shows that filter and order
 
 ### Requirement: Compare from the camera finder
-The camera finder SHALL let a visitor tick two to four cameras and open the cross-brand comparison on them.
+The camera finder SHALL let a visitor tick two to four cameras and open the cross-brand comparison on them. The most that can be compared SHALL be what `/compare/` shows at that width (two below 600px). Cameras ticked on a wider screen SHALL stay ticked, and the link SHALL be held until they fit.
 
 #### Scenario: Three cameras
 - **WHEN** three rows are ticked and "Compare these" is used

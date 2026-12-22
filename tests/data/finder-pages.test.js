@@ -293,3 +293,17 @@ test('every generated page and the engine footer link both finders', () => {
   const engine = fs.readFileSync(path.join(ROOT, 'engine.js'), 'utf8');
   assert.ok(engine.includes('<a href="../cameras/">Camera finder</a>') && engine.includes('<a href="../lenses/">Lens finder</a>'));
 });
+
+test('the price is the column right after the name, so it shows without scrolling sideways', () => {
+  const pages = [...files.keys()].filter(rel => /^(cameras|lenses)\/[^/]+\.html$/.test(rel));
+  assert.ok(pages.length > 2, 'finder and list pages');
+  for (const rel of pages) {
+    const d = doc(rel);
+    const heads = [...d.querySelectorAll('.finder-table thead th')];
+    const name = heads.findIndex(th => /^(Camera|Lens)$/.test(th.textContent));
+    assert.match(heads[name + 1].textContent, /^Price \(/, rel);
+    for (const tr of d.querySelectorAll('.finder-table tbody tr')) {
+      assert.ok(tr.querySelector('th').nextElementSibling.classList.contains('finder-price'), `${rel} ${tr.dataset.id}`);
+    }
+  }
+});

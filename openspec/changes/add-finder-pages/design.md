@@ -26,7 +26,8 @@ attributes, the URL grammar, the presets' validation, and the tests.
 fails on any camera that does not classify); lens (`fixed` or a mount id); price (max);
 weight (max); megapixels (min); `ibis`, `weatherSealed`, viewfinder (`evfType` present, or a Leica M rangefinder);
 year (min); discontinued switch. Columns shown: name (link to the brand page on that
-camera), brand, announced, sensor, megapixels, stabilisation, viewfinder, weight, price.
+camera), price, brand, announced, sensor, megapixels, stabilisation, viewfinder, weight.
+Price comes right after the name so it shows without sideways scrolling.
 Left out on purpose: burst (not one basis across brands) and battery life (22 cameras have
 none).
 

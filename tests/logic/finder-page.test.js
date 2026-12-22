@@ -201,3 +201,48 @@ test('the compare link opens the comparison page on exactly the ticked cameras',
   const { window } = loadCompare({ hash: href.slice(href.indexOf('#')) });
   assert.deepEqual([0, 1, 2].map(i => slotValue(window, i)), pickIds);
 });
+
+// /compare/ shows fewer cameras on a narrow screen, so the finder's cap has to
+// be the engine's own rule.
+test('the compare cap is the number of cameras /compare/ shows at that width', () => {
+  const { loadCompare } = require('../helpers/load-compare');
+  const { engine } = loadCompare();
+  for (const width of [320, 390, 599, 600, 1280]) {
+    assert.equal(Finder.compareLimit(width), engine.effectiveSlots(Finder.COMPARE_MAX, width), `width ${width}`);
+  }
+});
+
+const tickBox = (p, box, on = true) => { box.checked = on; box.dispatchEvent(new p.window.Event('change', { bubbles: true })); };
+
+test('compare on a phone: two cameras at most, and the bar says so', async () => {
+  const p = await load('cameras', { width: 390 });
+  const boxes = p.visible().slice(0, 3).map(tr => tr.querySelector('input[name="pick"]'));
+  tickBox(p, boxes[0]);
+  tickBox(p, boxes[1]);
+  assert.equal(p.doc.getElementById('finder-compare-text').textContent, '2 selected (up to 2)');
+  assert.ok(boxes[2].disabled, 'a third camera cannot be ticked');
+});
+
+test('compare: narrowing the window keeps the extra ticks and holds the link until they fit', async () => {
+  const p = await load('cameras', { width: 1280 });
+  const boxes = p.visible().slice(0, 3).map(tr => tr.querySelector('input[name="pick"]'));
+  boxes.forEach(b => tickBox(p, b));
+  const resize = width => {
+    Object.defineProperty(p.window, 'innerWidth', { value: width, configurable: true });
+    p.window.dispatchEvent(new p.window.Event('resize'));
+  };
+  const text = p.doc.getElementById('finder-compare-text');
+  const link = p.doc.getElementById('finder-compare-link');
+  resize(390);
+  assert.ok(boxes.every(b => b.checked), 'no tick is dropped');
+  assert.equal(text.textContent, '3 selected — this screen compares 2, untick 1');
+  assert.equal(link.getAttribute('aria-disabled'), 'true');
+  link.click();
+  assert.ok(!p.events.some(e => e.startsWith('finder-compare:')));
+  tickBox(p, boxes[2], false);
+  assert.equal(link.getAttribute('href'), `../compare/#cameras=${boxes[0].value},${boxes[1].value}`);
+  tickBox(p, boxes[2]);
+  resize(1280);
+  assert.equal(text.textContent, '3 selected');
+  assert.equal(link.getAttribute('aria-disabled'), 'false');
+});
