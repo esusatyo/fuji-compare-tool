@@ -28,7 +28,57 @@ and zero CAPTCHA or anti-bot bypasses.
 
 - **Stray `*-E` sed backup files removed:** `docs/data-methodology.md-E`, `methodology.html-E` (`*-E` added to `.gitignore`).
 - **33 newly filled 2026-12-19 camera prices:** all 33 verified to carry exact product-page URLs, matching currency codes, and matching stored figures (`tests/data/prices-sourced.test.js` passes).
-- **Remaining weak/category/search URLs on PR #120:** **0** brand-landing-page, category-page, collection-page, results-page, or search-page URLs added on PR #120 remain across all 8 brand `data.js` files. *(Note: 63 pre-existing Oct 2026 `bhphotovideo.com/c/search?...` citations from `origin/main` — 57 USD-only and 6 pre-existing Voigtländer notes — were left untouched outside PR #120 scope.)*
+- **Remaining weak/category/search URLs on PR #120:** *corrected 2026-12-22.* This ledger
+  first said 0 remained. That was wrong: maker listing pages covering many products were
+  still cited. See the 22 December ledger below.
+
+## Maker listing citations, 2026-12-22
+
+287 price citations this PR added pointed at maker listing, category or campaign pages
+(Canon UK and Germany, Nikon Canada and Australia, Sigma Singapore, Panasonic Australia,
+Canada, UK and Germany, Fujifilm Canada). Each was checked against the maker's page for the
+exact model, read as an ordinary visit in Chrome, at the regular price.
+
+| Source | Listing cells | Moved to product page | Kept, with reason |
+|---|---:|---:|---|
+| Canon UK | 38 | 38 | |
+| Canon Germany | 33 | 33 | |
+| Nikon Canada | 26 | 26 | |
+| Nikon Australia | 32 | 32 | |
+| Sigma Singapore | 61 | 50 | 11: the lens page does not offer that mount; the official price list has one price per lens |
+| Panasonic Australia (lenses) | 36 | 36 | |
+| Panasonic Canada (lenses) | 34 | 28 | 6 (`H-H020A`, `H-H025`, `H-HS043`, two brand files each): lens page shows no price; the listing shows one for that model |
+| Panasonic Canada (cameras) | 8 | 8 | |
+| Panasonic UK and Germany (cameras) | 14 | 14 | |
+| Fujifilm Canada (cameras) | 5 | 0 | 5 (X half, X-E5, X-T50, X-S20, GFX100 II): no price on the product pages; the campaign pages state each body's regular price |
+| **Total** | **287** | **265** | **22** |
+
+No cell was blanked. Also checked: the Canon Germany EUR prices for three bodies that
+earlier returned 403 (R7 1269 confirmed).
+
+Changed prices:
+
+| Item | Currency | Was | Now | Source |
+|---|---|---:|---:|---|
+| `canon/sigma-12mm-f14` | SGD | 788 | 798 | https://www.sigma-photo.com.sg/product-page/12mm-f1-4-dc-c |
+| `fujifilm/sigma-12mm-f14` | SGD | 788 | 798 | https://www.sigma-photo.com.sg/product-page/12mm-f1-4-dc-c |
+| `leica/sigma-20mm-f14-dg` | SGD | 1988 | 1358 | https://www.sigma-photo.com.sg/product-page/20mm-f1-4-dg-dn-art |
+| `panasonic/sigma-20mm-f14-dg` | SGD | 1988 | 1358 | https://www.sigma-photo.com.sg/product-page/20mm-f1-4-dg-dn-art |
+| `sigma/sigma-20mm-f14-dg` | SGD | 1988 | 1358 | https://www.sigma-photo.com.sg/product-page/20mm-f1-4-dg-dn-art |
+| `sony/sigma-20mm-f14-dg` | SGD | 1988 | 1358 | https://www.sigma-photo.com.sg/product-page/20mm-f1-4-dg-dn-art |
+| `canon/eos-r8` | EUR | 1115 | 1399 | https://www.canon.de/store/canon-eos-r8-spiegelloses-kameragehaeuse/5803C003/ |
+| `canon/eos-r6-ii` | EUR | 1799 | 2099 | https://www.canon.de/store/canon-eos-r6-mark-ii-spiegelloses-kameragehaeuse/5666C004/ |
+
+The Sigma 20mm f/1.4 product page (S$1358) and the price list (S$1988) disagree widely; the
+product page is stored. The Sony file's Sigma 12mm citation, already on `main`, still shows
+S$788 from the price list and was not changed.
+
+Listing citations already on `main` were left alone: 130 to `sigma-photo.com.sg/lenses`,
+4 to Panasonic Australia's G lens page, 1 to a Fujifilm Canada campaign page, and the search
+URLs noted below.
+
+*(63 pre-existing Oct 2026 `bhphotovideo.com/c/search?...` citations from `origin/main`
+(57 USD-only and 6 pre-existing Voigtländer notes) were left untouched outside PR #120 scope.)*
 
 ## Post-cleanup blank counts (for Stage 2)
 

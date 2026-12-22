@@ -3176,14 +3176,14 @@ const LENSES = {
     weatherSealed:true, ois:false, oisStops:null, year:2022, discontinued:false,
     imageUrl:'https://www.sigma-global.com/lenses/a022_20_14_product_img01.png',
     asin:'B0B92CBXFF',
-    prices:{USD:989,AUD:1843,EUR:1039,GBP:899,JPY:114660,CAD:1349,SGD:1988},
+    prices:{USD:989,AUD:1843,EUR:1039,GBP:899,JPY:114660,CAD:1349,SGD:1358},
     priceSource: [
       { url:'https://www.sigmacanada.ca/products/20mm-f1-4-dg-dn-art', tier:'T1', title:'Sigma Canada store', note:'CAD 1349: Sigma Canada store regular price for the L-Mount variant', date:'2026-11-21' },
       { url:'https://sigmaphoto.com.au/products/4414969/sigma-20mm-f-1-4-dg-dn-art-lens-for-l-mount', tier:'T1', title:'Sigma Australia store', note:'AUD 1843: Sigma Australia (official distributor) store price, no sale shown (Sigma 20mm f/1.4 DG DN Art Lens for L-Mount)', date:'2026-11-21' },
       { url:'https://www.sigma-foto.de/20mm-f1-4-dg-dn-art', tier:'T1', title:'Sigma Germany store', note:'EUR 1039: Sigma Germany official store regular price (L variant)', date:'2026-11-21' },
       { url:'https://www.wexphotovideo.com/sigma-20mm-f1-4-dg-dn-art-lens-for-l-mount-3059361/', tier:'T3', title:'Wex Photo Video (UK)', note:'GBP 899: Wex Photo Video price, no sale shown (sigma-20mm-f1-4-dg-dn-art-lens-for-l-mount)', date:'2026-11-21' },
       { url:'https://shop.kitamura.jp/ec/pd/0085126414696', tier:'T3', title:'Camera no Kitamura (Japan)', note:'JPY 114660 tax-included: Kitamura regular price for シグマ 20mm F1.4 DG DN Art Lマウント用; the maker sets no Japanese list price (open price)', date:'2026-11-21' },
-      { url:'https://www.sigma-photo.com.sg/lenses', tier:'T1', title:'Sigma Marketing (Singapore) official site', note:'SGD 1988: Sigma Marketing (Singapore) official lens price list, "20mm F1.4 DG DN | A" (one price for all mounts); read 2026-12-16', date:'2026-12-16' },
+      { url:'https://www.sigma-photo.com.sg/product-page/20mm-f1-4-dg-dn-art', tier:'T1', title:'Sigma Marketing (Singapore) product page', note:'SGD 1358: Sigma Marketing (Singapore) product page "20MM F1.4 DG DN | A" shows S$1358 with no sale and offers the L-MOUNT; read 2026-12-22; the official price list still shows S$1988, not used', date:'2026-12-22' },
     ],
     productUrl:'https://www.sigma-global.com/en/lenses/a022_20_14/',
   },
@@ -3358,7 +3358,7 @@ const LENSES = {
     prices:{USD:769,AUD:1200,EUR:729,GBP:659,JPY:99990,CAD:1079,SGD:1088},
     priceSource: [
       { url:'https://www.sigmaphoto.com/20mm-f2-dg-dn-c', tier:'T1', title:'Sigma America store', note:'USD 769: Sigma America store price for the L-Mount option, no sale shown', date:'2026-11-23' },
-      { url:'https://www.sigma-photo.com.sg/lenses', tier:'T1', title:'Sigma Marketing (Singapore) official site', note:'SGD 1088: Sigma Marketing (Singapore) official lens price list, "20mm F2 DG DN | C" (one price for all mounts); read 2026-12-16', date:'2026-12-16' },
+      { url:'https://www.sigma-photo.com.sg/product-page/20mm-f2-dg-contemporary', tier:'T1', title:'Sigma Marketing (Singapore) product page', note:'SGD 1088: Sigma Marketing (Singapore) product page "20mm F2 DG | C" shows S$1088 with no sale and offers the L-MOUNT; read 2026-12-22', date:'2026-12-22' },
       { url:'https://www.sigmacanada.ca/products/20mm-f2-dg-contemporary', tier:'T1', title:'Sigma Canada store', note:'CAD 1079: Sigma Canada store price for the L-Mount variants (1079.95, cents dropped), no sale shown', date:'2026-12-16' },
       { url:'https://www.georges.com.au/products/sigma-20mm-f-2-dg-contemporary-lens', tier:'T3', title:'Georges Cameras (Australia)', note:'AUD 1200: Georges Cameras listing (L Mount variant offered) regular (struck-through) price A$1200, current price lower; equals Sigma Australia list price', date:'2026-12-16' },
       { url:'https://www.calumet.de/product/sigma-20mm-f2-dg-contemporary-fuer-l-mount', tier:'T3', title:'Calumet Germany', note:'EUR 729: Calumet Germany regular price (inkl. MwSt.) for the L-Mount version (UVP 729,00 struck through); read 2026-12-16', date:'2026-12-16' },
@@ -3380,7 +3380,7 @@ const LENSES = {
     asin:'B09FRS8RRH',
     prices:{USD:719,AUD:1100,EUR:639,GBP:579,JPY:76290,CAD:969,SGD:938},
     priceSource: [
-      { url:'https://www.sigma-photo.com.sg/lenses', tier:'T1', title:'Sigma Marketing (Singapore) official site', note:'SGD 938: Sigma Marketing (Singapore) official lens price list, "24mm F2 DG DN | C" (one price for all mounts); read 2026-12-16', date:'2026-12-16' },
+      { url:'https://www.sigma-photo.com.sg/product-page/24mm-f2-dg-contemporary', tier:'T1', title:'Sigma Marketing (Singapore) product page', note:'SGD 938: Sigma Marketing (Singapore) product page "24mm F2 DG | C" shows S$938 with no sale and offers the L-MOUNT; read 2026-12-22', date:'2026-12-22' },
       { url:'https://www.sigmacanada.ca/products/24mm-f2-dg-contemporary', tier:'T1', title:'Sigma Canada store', note:'CAD 969: Sigma Canada store price for the L-Mount variants (969.95, cents dropped), no sale shown', date:'2026-12-16' },
       { url:'https://www.georges.com.au/products/sigma-24mm-f-2-dg-contemporary-lens', tier:'T3', title:'Georges Cameras (Australia)', note:'AUD 1100: Georges Cameras listing (L Mount variant offered) regular (struck-through) price A$1100, current price lower; equals Sigma Australia list price', date:'2026-12-16' },
       { url:'https://www.calumet.de/product/sigma-24mm-f2-dg-contemporary-fuer-l-mount', tier:'T3', title:'Calumet Germany', note:'EUR 639: Calumet Germany regular price (inkl. MwSt.) for the L-Mount version (price shown, whole euro, no strike-through); read 2026-12-16', date:'2026-12-16' },
@@ -3402,7 +3402,7 @@ const LENSES = {
     asin:'B08SG4T9TC',
     prices:{USD:719,AUD:1100,EUR:639,GBP:579,JPY:92400,CAD:969,SGD:938},
     priceSource: [
-      { url:'https://www.sigma-photo.com.sg/lenses', tier:'T1', title:'Sigma Marketing (Singapore) official site', note:'SGD 938: Sigma Marketing (Singapore) official lens price list, "35mm F2 DG DN | C" (one price for all mounts); read 2026-12-16', date:'2026-12-16' },
+      { url:'https://www.sigma-photo.com.sg/product-page/35mm-f2-dg-contemporary', tier:'T1', title:'Sigma Marketing (Singapore) product page', note:'SGD 938: Sigma Marketing (Singapore) product page "35mm F2 DG | C" shows S$938 with no sale and offers the L-MOUNT; read 2026-12-22', date:'2026-12-22' },
       { url:'https://www.sigmacanada.ca/products/35mm-f2-dg-contemporary', tier:'T1', title:'Sigma Canada store', note:'CAD 969: Sigma Canada store price for the L-Mount variants (969.95, cents dropped), no sale shown', date:'2026-12-16' },
       { url:'https://www.georges.com.au/products/sigma-35mm-f-2-dg-contemporary-lens', tier:'T3', title:'Georges Cameras (Australia)', note:'AUD 1100: Georges Cameras listing (L Mount variant offered) regular (struck-through) price A$1100, current price lower; equals Sigma Australia list price', date:'2026-12-16' },
       { url:'https://www.calumet.de/product/sigma-35mm-f2-dg-contemporary-fuer-l-mount', tier:'T3', title:'Calumet Germany', note:'EUR 639: Calumet Germany regular price (inkl. MwSt.) for the L-Mount version (UVP 639,00 struck through); read 2026-12-16', date:'2026-12-16' },
@@ -3425,7 +3425,7 @@ const LENSES = {
     prices:{USD:619,AUD:1000,EUR:549,GBP:499,JPY:64480,CAD:729,SGD:788},
     priceSource: [
       { url:'https://www.sigmaphoto.com/45mm-f2-8-dg-dn-c', tier:'T1', title:'Sigma America store', note:'USD 619: Sigma America store price for the L-Mount option, no sale shown', date:'2026-11-23' },
-      { url:'https://www.sigma-photo.com.sg/lenses', tier:'T1', title:'Sigma Marketing (Singapore) official site', note:'SGD 788: Sigma Marketing (Singapore) official lens price list, "45mm F2.8 DG DN | C" (one price for all mounts); read 2026-12-16', date:'2026-12-16' },
+      { url:'https://www.sigma-photo.com.sg/product-page/45mm-f2-8-dg-contemporary', tier:'T1', title:'Sigma Marketing (Singapore) product page', note:'SGD 788: Sigma Marketing (Singapore) product page "45mm F2.8 DG | C" shows S$788 with no sale and offers the L-MOUNT; read 2026-12-22', date:'2026-12-22' },
       { url:'https://www.sigmacanada.ca/products/45mm-f2-8-dg-contemporary', tier:'T1', title:'Sigma Canada store', note:'CAD 729: Sigma Canada store price for the L-Mount variants (729.95, cents dropped), no sale shown', date:'2026-12-16' },
       { url:'https://www.georges.com.au/products/sigma-45mm-f-2-8-dg-contemporary-lens', tier:'T3', title:'Georges Cameras (Australia)', note:'AUD 1000: Georges Cameras listing (L Mount variant offered) regular (struck-through) price A$1000, current price lower; equals Sigma Australia list price', date:'2026-12-16' },
       { url:'https://www.calumet.de/product/sigma-45mm-f2-8-dg-contemporary-fuer-l-mount', tier:'T3', title:'Calumet Germany', note:'EUR 549: Calumet Germany regular price (inkl. MwSt.) for the L-Mount version (UVP 549,00 struck through); read 2026-12-16', date:'2026-12-16' },
@@ -3448,7 +3448,7 @@ const LENSES = {
     prices:{USD:719,AUD:1200,EUR:709,GBP:649,JPY:111100,CAD:949,SGD:938},
     priceSource: [
       { url:'https://www.sigmacanada.ca/products/50mm-f2-dg-dn-contemporary', tier:'T1', title:'Sigma Canada store', note:'CAD 949: Sigma Canada store regular price for the L-Mount variant; replaces an earlier uncited figure of 899', date:'2026-11-21' },
-      { url:'https://www.sigma-photo.com.sg/lenses', tier:'T1', title:'Sigma Marketing (Singapore) official site', note:'SGD 938: Sigma Marketing (Singapore) official lens price list, "50mm F2 DG DN | C" (one price for all mounts); read 2026-12-16', date:'2026-12-16' },
+      { url:'https://www.sigma-photo.com.sg/product-page/50mm-f2-dg-contemporary', tier:'T1', title:'Sigma Marketing (Singapore) product page', note:'SGD 938: Sigma Marketing (Singapore) product page "50mm F2 DG | C" shows S$938 with no sale and offers the L-MOUNT; read 2026-12-22', date:'2026-12-22' },
       { url:'https://www.georges.com.au/products/sigma-50mm-f-2-dg-contemporary-lens', tier:'T3', title:'Georges Cameras (Australia)', note:'AUD 1200: Georges Cameras listing (L Mount variant offered) regular (struck-through) price A$1200, current price lower; equals Sigma Australia list price', date:'2026-12-16' },
       { url:'https://www.calumet.de/product/sigma-50mm-f2-dg-contemporary-fuer-l-mount', tier:'T3', title:'Calumet Germany', note:'EUR 709: Calumet Germany regular price (inkl. MwSt.) for the L-Mount version (UVP 709,00 struck through); read 2026-12-16', date:'2026-12-16' },
       { url:'https://www.wexphotovideo.com/sigma-50mm-f2-dg-contemporary-lens-for-l-mount-silver-3240003/', tier:'T3', title:'Wex Photo Video (UK)', note:'GBP 649: Wex Photo Video regular price for Sigma 50mm f2 DG Contemporary for L-Mount (silver edition; Wex shows no black DG listing), no was-price or sale marking; read in Chrome 2026-12-17', date:'2026-12-17' },
@@ -3484,7 +3484,7 @@ const LENSES = {
     asin:'B08SGVWTKF',
     prices:{USD:769,AUD:1200,EUR:729,GBP:659,JPY:90850,CAD:1069,SGD:1088},
     priceSource: [
-      { url:'https://www.sigma-photo.com.sg/lenses', tier:'T1', title:'Sigma Marketing (Singapore) official site', note:'SGD 1088: Sigma Marketing (Singapore) official lens price list, "65mm F2 DG DN | C" (one price for all mounts); read 2026-12-16', date:'2026-12-16' },
+      { url:'https://www.sigma-photo.com.sg/product-page/65mm-f2-dg-contemporary', tier:'T1', title:'Sigma Marketing (Singapore) product page', note:'SGD 1088: Sigma Marketing (Singapore) product page "65mm F2 DG | C" shows S$1088 with no sale and offers the L-MOUNT; read 2026-12-22', date:'2026-12-22' },
       { url:'https://www.sigmacanada.ca/products/65mm-f2-dg-contemporary', tier:'T1', title:'Sigma Canada store', note:'CAD 1069: Sigma Canada store price for the L-Mount variants (1069.95, cents dropped), no sale shown', date:'2026-12-16' },
       { url:'https://www.georges.com.au/products/sigma-65mm-f-2-dg-contemporary-lens', tier:'T3', title:'Georges Cameras (Australia)', note:'AUD 1200: Georges Cameras listing (L Mount variant offered) regular (struck-through) price A$1200, current price lower; equals Sigma Australia list price', date:'2026-12-16' },
       { url:'https://www.wexphotovideo.com/sigma-65mm-f2-dg-contemorary-lens-for-l-mount-silver-3240004/', tier:'T3', title:'Wex Photo Video (UK)', note:'GBP 659: Wex Photo Video regular price for Sigma 65mm f2 DG Contemporary for L-Mount (silver edition; Wex shows no black DG listing), no was-price or sale marking; read in Chrome 2026-12-17', date:'2026-12-17' },
@@ -3508,7 +3508,7 @@ const LENSES = {
     prices:{USD:719,AUD:1100,EUR:639,GBP:579,JPY:76300,CAD:949,SGD:938},
     priceSource: [
       { url:'https://www.sigmaphoto.com/90mm-f2-8-dg-dn-c', tier:'T1', title:'Sigma America store', note:'USD 719: Sigma America store price for the L-Mount option, no sale shown', date:'2026-11-23' },
-      { url:'https://www.sigma-photo.com.sg/lenses', tier:'T1', title:'Sigma Marketing (Singapore) official site', note:'SGD 938: Sigma Marketing (Singapore) official lens price list, "90mm F2.8 DG DN | C" (one price for all mounts); read 2026-12-16', date:'2026-12-16' },
+      { url:'https://www.sigma-photo.com.sg/product-page/90mm-f2-8-dg-contemporary', tier:'T1', title:'Sigma Marketing (Singapore) product page', note:'SGD 938: Sigma Marketing (Singapore) product page "90mm F2.8 DG | C" shows S$938 with no sale and offers the L-MOUNT; read 2026-12-22', date:'2026-12-22' },
       { url:'https://www.sigmacanada.ca/products/90mm-f2-8-dg-contemporary', tier:'T1', title:'Sigma Canada store', note:'CAD 949: Sigma Canada store price for the L-Mount variants (949.95, cents dropped), no sale shown', date:'2026-12-16' },
       { url:'https://www.georges.com.au/products/sigma-90mm-f-2-8-dg-contemporary-lens', tier:'T3', title:'Georges Cameras (Australia)', note:'AUD 1100: Georges Cameras listing (L Mount variant offered) regular (struck-through) price A$1100, current price lower; equals Sigma Australia list price', date:'2026-12-16' },
       { url:'https://www.calumet.de/product/sigma-90mm-f2-8-contemporary-dg-fuer-l-mount', tier:'T3', title:'Calumet Germany', note:'EUR 639: Calumet Germany regular price (inkl. MwSt.) for the L-Mount version (price shown, whole euro, no strike-through); read 2026-12-16', date:'2026-12-16' },
@@ -3530,7 +3530,7 @@ const LENSES = {
     asin:'B0BZWM9N5X',
     prices:{USD:659,AUD:1100,EUR:629,GBP:579,JPY:81720,CAD:879,SGD:838},
     priceSource: [
-      { url:'https://www.sigma-photo.com.sg/lenses', tier:'T1', title:'Sigma Marketing (Singapore) official site', note:'SGD 838: Sigma Marketing (Singapore) official lens price list, "17mm F4 DG | C" (one price for all mounts); read 2026-12-16', date:'2026-12-16' },
+      { url:'https://www.sigma-photo.com.sg/product-page/17mm-f4-dg-contemporary', tier:'T1', title:'Sigma Marketing (Singapore) product page', note:'SGD 838: Sigma Marketing (Singapore) product page "17mm F4 DG | C" shows S$838 with no sale and offers the L-MOUNT; read 2026-12-22', date:'2026-12-22' },
       { url:'https://www.sigmacanada.ca/products/17mm-f4-dg-contemporary', tier:'T1', title:'Sigma Canada store', note:'CAD 879: Sigma Canada store price for the L-Mount variants (879.95, cents dropped), no sale shown', date:'2026-12-16' },
       { url:'https://www.georges.com.au/products/sigma-17mm-f-4-dg-contemporary-lens', tier:'T3', title:'Georges Cameras (Australia)', note:'AUD 1100: Georges Cameras listing (L Mount variant offered) regular (struck-through) price A$1100, current price lower; equals Sigma Australia list price', date:'2026-12-16' },
       { url:'https://www.calumet.de/product/sigma-17mm-f4-dg-contemporary-fuer-l-mount', tier:'T3', title:'Calumet Germany', note:'EUR 629: Calumet Germany regular price (inkl. MwSt.) for the L-Mount version (price shown, whole euro, no strike-through); read 2026-12-16', date:'2026-12-16' },
@@ -3555,7 +3555,7 @@ const LENSES = {
       { url:'https://www.sigmacanada.ca/products/14mm-f1-4-dg-dn-art', tier:'T1', title:'Sigma Canada store', note:'CAD 2399: Sigma Canada store regular price for the L-Mount variant', date:'2026-11-21' },
       { url:'https://www.wexphotovideo.com/sigma-14mm-f1-4-dg-art-lens-for-l-mount-3286721/', tier:'T3', title:'Wex Photo Video (UK)', note:'GBP 1499: Wex Photo Video price, no sale shown (sigma-14mm-f1-4-dg-art-lens-for-l-mount)', date:'2026-11-21' },
       { url:'https://www.digidirect.com.au/products/sigma-14mm-f-1-4-dg-dn-art-lens-for-l-mount', tier:'T3', title:'digiDIRECT (Australia)', note:'AUD 2039: digiDIRECT (Australia) regular price (Sigma 14mm f/1.4 DG DN Art Lens - L-Mount)', date:'2026-11-21' },
-      { url:'https://www.sigma-photo.com.sg/lenses', tier:'T1', title:'Sigma Marketing (Singapore) official site', note:'SGD 1988: Sigma Marketing (Singapore) official lens price list, "14mm F1.4 DG | A" (one price for all mounts); read 2026-12-16', date:'2026-12-16' },
+      { url:'https://www.sigma-photo.com.sg/product-page/14mm-f1-4-dg-art', tier:'T1', title:'Sigma Marketing (Singapore) product page', note:'SGD 1988: Sigma Marketing (Singapore) product page "14mm F1.4 DG | ART" shows S$1988 with no sale and offers the L-MOUNT; read 2026-12-22', date:'2026-12-22' },
       { url:'https://www.calumet.de/product/sigma-14mm-f1-4-dg-art-fuer-l-mount', tier:'T3', title:'Calumet Germany', note:'EUR 1699: Calumet Germany regular price (UVP 1.699,00 struck through, sale price not used) for Sigma 14mm F1.4 DG Art L-Mount; read 2026-12-16', date:'2026-12-16' },
       { url:'https://www.sigma-onlineshop.jp/shop/g/g943035/', tier:'T1', title:'SIGMA Online Shop Japan', note:'JPY 231000 tax-included: SIGMA Online Shop Japan regular price ¥231,000 (税込) for 14mm F1.4 DG | Art / Lマウント用(受注生産品)', date:'2026-12-19' },
     ],

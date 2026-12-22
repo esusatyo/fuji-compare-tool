@@ -119,13 +119,13 @@ Audited all 8 brand `data.js` files (`canon`, `fujifilm`, `leica`, `nikon`, `oly
   `viltrox-35mm-f17-air`, `viltrox-20mm-f28-air`, and 2 stale inline flags on
   already-complete Panasonic Laowa lenses `laowa-90mm-f28-macro-l`,
   `laowa-7-5mm-f2-mft`).
-- **PR #120 citations (`date >= 2026-12-12`, 2,782 entries):** **0** brand landing pages,
-  category pages, `/collections/`, `/shopbrand/`, results pages, or search URLs. Upgraded
-  the 1 non-product URL found during audit (`sony/data.js` `viltrox-28mm-f45` had
-  `stkb.jp/shopbrand/viltrox/` from 2026-12-16) to its live-verified exact product page
-  `https://www.stkb.jp/shopdetail/000000002210/` (¥19,800 JPY). *(Note:
-  `https://www.sigma-photo.com.sg/lenses` is Sigma Marketing Singapore's official
-  single-page SGD price list with no per-lens subpages.)*
+- **PR #120 citations (`date >= 2026-12-12`, 2,782 entries):** this audit reported 0 brand
+  landing or category pages. *Corrected 2026-12-22:* maker listing pages were still cited
+  (see the 22 December ledger in `2026-12-19-lens-citation-cleanup.md`). One URL was upgraded
+  in this audit: `sony/data.js` `viltrox-28mm-f45` had `stkb.jp/shopbrand/viltrox/` from
+  2026-12-16, now `https://www.stkb.jp/shopdetail/000000002210/` (¥19,800 JPY).
+  *(`https://www.sigma-photo.com.sg/lenses` is Sigma Marketing Singapore's official SGD price
+  list. Corrected 2026-12-22: the site also has one page per lens under `/product-page/`.)*
 
 ## Shops and maker stores used (Batch 3)
 
