@@ -85,7 +85,7 @@ module.exports = {
   slug: 'where-cameras-cost-the-most-december-2026',
   title: 'Where Cameras Cost the Most: Sticker vs Tax (2026)',
   headline: 'Where do cameras cost the most? It depends on the tax',
-  dek: 'The UK has the biggest sticker. Take the tax off and it undercuts the US.',
+  dek: 'Of seven markets, the UK has the biggest sticker. Before tax, it undercuts the US.',
   published: DATE,
   flushTables: true,
   query: {
@@ -118,7 +118,7 @@ module.exports = {
 
   description(s) {
     const m = stats(s.cameras);
-    return `We compared ${s.cameras.length} current cameras in seven currencies. The typical UK sticker is ${Math.round(m.GBP.sticker)}% above the US price; before tax it is ${Math.round(-m.GBP.beforeTax)}% below. See every market.`;
+    return `We compared ${s.cameras.length} current cameras in seven currencies. The typical UK sticker is ${Math.round(m.GBP.sticker)}% above the US price; before tax it is ${Math.round(-m.GBP.beforeTax)}% below. All seven markets inside.`;
   },
 
   claims(s) {
@@ -179,11 +179,13 @@ module.exports = {
         starred = starred || star;
         return `${MARKETS[code].name} ${pct(gap(c, code, false))}${star ? '*' : ''}`;
       };
-      return [`${k.a(page, c.name)}<br><small>US${k.usd(c.usd.price)}</small>`, cell(codes[0]), cell(codes[codes.length - 1])];
+      // Every other market below the US: the US itself is the dearest.
+      const dearest = gap(c, codes[0], false) < 0 ? 'US (all six are cheaper)' : cell(codes[0]);
+      return [`${k.a(page, c.name)}<br><small>US${k.usd(c.usd.price)}</small>`, dearest, cell(codes[codes.length - 1])];
     });
 
     return `
-<p class="guide-answer">On the sticker, cameras cost the most in the <strong>UK</strong>: across ${n} current cameras on ${day(DATE)}, the typical UK price was <strong>${abs(m.GBP.sticker)}% above</strong> the US price. Take the sales tax out and it flips: the UK, and all five other markets we checked, come in <strong>below</strong> the US.</p>
+<p class="guide-answer">Of the seven markets we checked, the <strong>UK</strong> has the highest camera sticker prices: across ${n} current cameras on ${day(DATE)}, the typical UK price was <strong>${abs(m.GBP.sticker)}% above</strong> the US price. Take the sales tax out and it flips: the UK and the five other markets outside the US all come in <strong>below</strong> it.</p>
 
 <p>Reviews quote a US price, and US prices leave sales tax off. In most of the markets here, the price tag leaves it on. Comparing the two straight mixes a bill with tax and a bill without.</p>
 
