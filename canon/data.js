@@ -2477,9 +2477,12 @@ const LENSES = {
     specSources: [
       { url:'https://www.lksamyang.com/en/product/product-view.php?seq=657', tier:'T1', note:'official Samyang product page — full spec table for the Canon RF-S (APS-C) autofocus version, Samyang\'s first RF-S lens', date:'2026-08-29' },
     ],
-    priceSource: { url:'https://www.bhphotovideo.com/c/search?q=Rokinon%20AF%2012mm%20F2%20RF-S%20Canon%20RF', tier:'T3', title:'B&H - Samyang AF 12mm F2 RF-S (Canon RF)', note:'USD $499 -> $449: B&H\'s current price for the Canon RF version (lowest new listing, B&H search results for this mount). Owner rule 2026-10-22 for Samyang: use the selling price - Samyang/Rokinon list prices are discounted almost permanently at Samyang\'s US store and at B&H, and B&H\'s two listings of one lens often show different "regular" prices. Previously: regular price $499 = compare-at; on sale at $449 at the time, not used (samyangus.com); non-USD not examined', date:'2026-10-22' },
+    priceSource: [
+      { url:'https://www.wexphotovideo.com/samyang-af-12mm-f2-lens-for-canon-rf-s-3213399/', tier:'T3', title:'Wex Photo Video (UK)', note:'GBP 348: Wex Photo Video product page for the Samyang AF 12mm f2 Lens for Canon RF-S shows £261.00 with "was: £348.00" (save £87); the was-price is stored as the regular price, the now-price is a promotion; read 2026-12-22', date:'2026-12-22' },
+      { url:'https://www.bhphotovideo.com/c/search?q=Rokinon%20AF%2012mm%20F2%20RF-S%20Canon%20RF', tier:'T3', title:'B&H - Samyang AF 12mm F2 RF-S (Canon RF)', note:'USD $499 -> $449: B&H\'s current price for the Canon RF version (lowest new listing, B&H search results for this mount). Owner rule 2026-10-22 for Samyang: use the selling price - Samyang/Rokinon list prices are discounted almost permanently at Samyang\'s US store and at B&H, and B&H\'s two listings of one lens often show different "regular" prices. Previously: regular price $499 = compare-at; on sale at $449 at the time, not used (samyangus.com); non-USD not examined', date:'2026-10-22' },
+    ],
     asin:'B0DYBPBSSF',
-    prices:{USD:449,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    prices:{USD:449,AUD:null,EUR:null,GBP:348,JPY:null,CAD:null,SGD:null},
     priceIncomplete:true,
     productUrl:'https://samyangus.com/products/samyang-af-12mm-f2-0-rf-s-ultra-wide-angle-lens',
   },

@@ -4024,9 +4024,10 @@ const LENSES = {
     imageUrl:'https://cdn.shopify.com/s/files/1/0104/0380/7298/files/AF135mm_F1.8_LAB_FE-_front_view-426409.png',
     imageSource: { url:'https://viltrox.com/products/af-135mm-f1-8-lab-fe', tier:'T1', title:'Viltrox official store', note:'first product image, lens alone; matches this listing\'s E-mount title', date:'2026-10-19' },
     asin:null,
-    prices:{USD:899,AUD:1299,EUR:982,GBP:null,JPY:168300,CAD:1299,SGD:1168},
+    prices:{USD:899,AUD:1299,EUR:982,GBP:825,JPY:168300,CAD:1299,SGD:1168},
     specSources: [{ url:'https://viltrox.com/products/af-135mm-f1-8-lab-fe', tier:'T1', title:'Viltrox AF 135mm f/1.8 LAB FE official store page', note:'E-mount spec table: 14/9, 11 blades, 0.72m, 0.25x, ø82 filter, ø93 x 145.7mm, ≈1235g; page claims a dust/splash-resistant front coating only, so weatherSealed is false. Year from the store listing date (2024-10-31)', date:'2026-10-19' }, { url:'https://viltrox.com/products/af-135mm-f1-8-lab-fe', tier:'T1', title:'Viltrox - AF 135mm F1.8 LAB FE', note:'"Weatherproof and Reliable" section: dust-proof, splash-resistant design with a water- and dust-repellent front coating; the Z page says "High-grade dustproof and splash-resistant design". Corrected: weatherSealed false -> true.', date:'2026-11-07' }],
     priceSource: [
+      { url:'https://www.wexphotovideo.com/viltrox-af-135mm-f1-8-lens-for-sony-fe-3288675/', tier:'T3', title:'Wex Photo Video (UK)', note:'GBP 825: Wex Photo Video product page for the Viltrox AF 135mm f1.8 Lens for Sony FE, £825.00, no sale or was-price shown (special order); read 2026-12-22', date:'2026-12-22' },
       { url:'https://viltrox.com/products/af-135mm-f1-8-lab-fe', tier:'T1', title:'Viltrox official store', note:'regular price $899; read from the store\'s products.json', date:'2026-10-19' },
       { url:'https://www.calumet.de/product/viltrox-135mm-f1-8-af-fe-sony-e-mount', tier:'T3', title:'Calumet Germany', note:'EUR 982.49: manufacturer UVP printed by Calumet for Viltrox 135mm F1.8 AF FE Sony E-Mount; Calumet sells at 801.5, not used', date:'2026-11-21' },
       { url:'https://thecamerastore.com/products/viltrox-af-135mm-f1-8-lab-sony-e', tier:'T3', title:'The Camera Store (Calgary)', note:'CAD 1299: The Camera Store (Calgary) regular price; on sale at 1039, not used (Viltrox AF 135mm f1.8 LAB - Sony E)', date:'2026-11-21' },
@@ -4034,7 +4035,6 @@ const LENSES = {
       { url:'https://www.stkb.jp/shopdetail/000000002208/', tier:'T1', title:'Shoten Kobo online store (Japanese importer)', note:'JPY 168300 tax-included: Shoten Kobo (焦点工房, the Japanese importer) store price for Viltrox AF 135mm F1.8 LAB; no sale shown', date:'2026-11-21' },
       { url:'https://www.cathayphoto.com.sg/cameras/lenses/viltrox-af-135mm-f1-8-lab-full-frame-lens-sony-e-mount', tier:'T3', title:'Cathay Photo (Singapore)', note:'SGD 1168: Cathay Photo price, no sale shown for "Viltrox AF 135mm F1.8 LAB Full Frame Lens (Sony E)"; Alan Photo lists 1169', date:'2026-11-21' },
     ],
-    priceIncomplete:true,
     productUrl:'https://viltrox.com/products/af-135mm-f1-8-lab-fe',
   },
 
@@ -5502,8 +5502,9 @@ const LENSES = {
     imageUrl:'https://www.cosina.co.jp/wp/wp-content/uploads/2021/09/E-40_12-SE_01-scaled.jpg',
     imageSource: { url:'https://www.cosina.co.jp/discontinued/nokton-40mm-f1-2-aspherical-se/', tier:'T1', note:'Cosina (manufacturer) official EN E-mount "SE" page (now filed under /discontinued/, Jan 2023); replaces voigtlaender.de source (TLS-broken, incomplete cert chain); dimensions confirm this is the SE variant, not the current non-SE listing', date:'2026-09-06' },
     asin:'B0767ZVJL3',
-    prices:{USD:1099,AUD:1595,EUR:1149,GBP:null,JPY:148500,CAD:1399,SGD:null},
+    prices:{USD:1099,AUD:1595,EUR:1149,GBP:799,JPY:148500,CAD:1399,SGD:null},
     priceSource: [
+      { url:'https://www.wexphotovideo.com/voigtlander-40mm-f1-2-nokton-aspherical-lens-sony-e-fit-1671147/', tier:'T3', title:'Wex Photo Video (UK)', note:'GBP 799: Wex Photo Video product page for the Voigtlander 40mm f1.2 Nokton Aspherical Lens - Sony E Fit, £799.00, no sale or was-price shown (special order); read 2026-12-22', date:'2026-12-22' },
       { url:'https://www.bhphotovideo.com/c/product/1362557-REG/x.html', tier:'T3', title:'B&H - Voigtländer Nokton 40mm f/1.2 Aspherical (Sony E)', note:'$1,099 regular, on sale at $749 at the time (a 32% cut), not used. Cosina prices the Sony E version highest of the four mounts, and B&H\'s Nikon Z ($899) and Leica M II ($1,149) regular prices put the Sony version near $1,100 on Cosina\'s ratios, so the regular price is kept (checked 2026-10-24)', date:'2026-10-24' },
       { url:'https://www.cosina.co.jp/voigtlander/e-mount/nokton-40mm-f1-2-aspherical/', tier:'T1', title:'Cosina (Voigtländer maker) Japan - NOKTON 40mm F1.2 Aspherical (E-mount)', note:'suggested retail ¥135,000 before tax (RF ¥120,000, VM II ¥125,000, Z ¥105,000); JPY stored with 10% consumption tax: ¥148,500 (read 2026-10-24)', date:'2026-10-24' },
       { url:'https://www.calumet.de/product/voigtlaender-40mm-f1-2-nokton-asph-fuer-sony-e-mount', tier:'T3', title:'Calumet Germany', note:'EUR 1149: manufacturer UVP printed by Calumet for Voigtländer 40mm F1.2 Nokton Asph. für Sony E-Mount; Calumet sells at 1099.01, not used', date:'2026-11-21' },
@@ -5665,9 +5666,10 @@ const LENSES = {
     imageUrl:'https://www.cosina.co.jp/wp/wp-content/uploads/2021/09/E-50_12_01-scaled.jpg',
     imageSource: { url:'https://www.cosina.co.jp/voigtlander/en/e-mount/nokton-50mm-f1-2-aspherical/', tier:'T1', title:'Cosina (Voigtländer manufacturer) official EN E-mount product page', note:'product shot (E-mount version, file E-..-01), lens alone; the page\'s first image (P00) is a sample photo, not the lens', date:'2026-10-21' },
     asin:null,
-    prices:{USD:999,AUD:1895,EUR:1299,GBP:null,JPY:165000,CAD:1659,SGD:null},
+    prices:{USD:999,AUD:1895,EUR:1299,GBP:943,JPY:165000,CAD:1659,SGD:null},
     specSources: [{ url:'https://www.cosina.co.jp/voigtlander/en/e-mount/nokton-50mm-f1-2-aspherical/', tier:'T1', title:'Voigtländer Nokton 50mm f/1.2 Aspherical (E-mount) - Cosina official specifications', note:'Specifications table: 8/6, 12 blades, F22 min, 0.45m MFD, max ratio as published (entered 0.14x), ø70.1 x 58.8mm, ø58 filter, 434g. Year: launched 2018', date:'2026-10-21' }],
     priceSource: [
+      { url:'https://www.wexphotovideo.com/voigtlander-50mm-f1-2-nokton-aspherical-lens-sony-e-fit-1697495/', tier:'T3', title:'Wex Photo Video (UK)', note:'GBP 943: Wex Photo Video product page for the Voigtlander 50mm f1.2 Nokton Aspherical Lens - Sony E Fit, £943.00, no sale or was-price shown (special order); read 2026-12-22', date:'2026-12-22' },
       { url:'https://www.bhphotovideo.com/c/search?q=voigtlander%20sony%20e', tier:'T3', title:'B&H Photo - Voigtländer Sony E search results', note:'B&H regular (strikethrough) price $999; on sale at $799 at the time, not used. B&H is the accepted US source for Voigtländer (no US maker store, owner decision 2026-10-12); non-USD not examined', date:'2026-10-21' },
       { url:'https://www.cosina.co.jp/voigtlander/e-mount/nokton-50mm-f1-2-aspherical/', tier:'T1', title:'Cosina Voigtländer product page (Japan)', note:'JPY 165000: Cosina 希望小売価格 ¥150,000 excluding tax, stored with Japan 10% consumption tax to match the tax-included JPY convention', date:'2026-11-21' },
       { url:'https://www.calumet.de/product/voigtlaender-50mm-f1-2-nokton-asph-fuer-sony-e-mount', tier:'T3', title:'Calumet Germany', note:'EUR 1299: Calumet regular price for Voigtländer 50mm F1.2 Nokton Asph. für Sony E-Mount  (no UVP or sale shown)', date:'2026-11-21' },
