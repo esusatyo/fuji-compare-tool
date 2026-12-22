@@ -110,3 +110,7 @@ Leica-branded L-mount lens: no regional shop page found for the missing currency
 Master D lists the original 12-40mm f/2.8 PRO (not the II) and 14-42mm EZ/II R (not the III, which appears only as a PEN kit); OM has no Singapore store
 
 `panasonic/omsystem-12-40mm-f28-pro` (SGD), `panasonic/omsystem-14-42mm-f35-56-iii` (SGD), `olympus/omsystem-12-40mm-f28-pro` (SGD), `olympus/omsystem-14-42mm-f35-56-iii` (SGD)
+
+## Sigma Singapore list-page citations replaced (round 3)
+
+62 citations in `sigma`, `panasonic`, `olympus` and `nikon` that pointed at `sigma-photo.com.sg/lenses` now cite the lens's own product page (`/product-page/<lens>`), read 2026-12-22 in Chrome. Every product page showed the same regular price as the stored SGD figure (no sale or was-price on any), so no value changed. No cell was blanked. The 16mm, 30mm and 56mm DC DN pages list Nikon Z and Micro Four Thirds options; the full-frame pages list L-Mount and Sony E. `sigma-photo.com.sg/lenses` is no longer cited in any of these four files. The same list-page citation remains in `canon`, `fujifilm`, `leica` and `sony` (not my files).
