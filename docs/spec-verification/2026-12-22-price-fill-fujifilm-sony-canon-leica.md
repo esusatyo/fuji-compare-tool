@@ -285,3 +285,23 @@ laowa-aksen-17-5mm-f17-l, samyang-14-24mm-f28-l, ttartisan-50mm-f18-neo-l, 7arti
 ## Reason for each remaining blank
 
 Reason code, applied per cell: **checked, no exact lens/mount listing** for the maker lenses and cameras named above and for third-party lenses that were searched at the six shops above; **not reached** for every other cell, in particular all JPY and EUR cells, SGD at Cathay Photo, Alan Photo and Cles, CAD at Amplis and Camtec, GBP at Wex and 7Artisans UK page-by-page, and all Meike, Yongnuo, SG-image, Thypoch and Laowa cells beyond the shop searches. The routes that earlier batches already exhausted (ledgers 2026-12-19 to 2026-12-20) were not repeated.
+
+## Second run (2026-12-22)
+
+**Filled (21 cells), each cited to a product page opened that day**
+- GBP, Wex: sony Viltrox 135mm f/1.8 (825), Voigtländer Nokton 40mm f/1.2 (799), Nokton 50mm f/1.2 (943); fujifilm Viltrox 56mm f/1.2 (517); canon Samyang 12mm f/2 RF-S (348, was-price); leica Laowa 14mm f/4 (599, RRP), Zeiss Biogon 21/25/28/35 (1235/1050/950/1025 RRP), Voigtländer Ultron 35 (628), Nokton 50 f/1.5 II (849), Nokton 28 f/1.5 (749), Thypoch Eureka 50 (546, RRP).
+- SGD, Cles Distribution (struck-through regular price): sony Tamron 35-100 (1380), 24mm (337), 20mm (408); canon Tamron 17-70 (1120).
+- EUR, Calumet DE (UVP, rounded to whole euro where .99): fujifilm Viltrox 33mm f/1.4 (269), Samyang 135mm f/2 (550); sony Samyang 35mm f/1.8 (400).
+
+**Corrections:** sony and leica Sigma 14-24mm f/2.8 SGD 1988 → 1999; sony Sigma 12mm f/1.4 DC SGD 788 → 798.
+
+**Sigma Singapore citations:** all 74 `sigma-photo.com.sg/lenses` list-page citations (canon 3, fujifilm 3, leica 26, sony 42) replaced with product-page citations read in Chrome; every figure matched except the two corrections above.
+
+**Remaining blanks: reasons**
+- Checked, no standalone regular-price listing: Leica CAD (leica-camera.com en-CA redirects without prices); Leica JPY/EUR for Summilux-M 90, APO-Telyt-M 135, Summilux-SL 50 (used/restored only); leica-store.sg lacks standalone Summilux-SL 50, Vario-Elmarit-SL 70-200, Vario-Elmar-SL 100-400, APO-Summicron-M 90, APO-Telyt-M 135, Summilux-M 90; Fujifilm XF 16-50, XC 15-45, XC 50-230, XC 13-33 SGD (Fujifilm Academy pages 404); Sony FE 28-60 SGD (kits only); Canon R50/R100/R50 V CAD (kit packages only); Sony a1 AUD (clearance stock only).
+- Wex discontinued: Laowa Argus 45/35/33 f/0.95, Samyang MF 14mm and 85mm RF; Thypoch Simera 35 (Type unknown).
+- Searched, no exact lens+mount match: The Camera Store (CAD), Georges, Digidirect, Camera Electronic (AUD), Harrison (GBP), TK Foto and Cathay Photo (SGD).
+- Not used: Kamerastore, eToren (not clearly authorised retailers). Alan Photo is a script-rendered app and not readable.
+- **Not reached:** maker stores for CAD/AUD/EUR/JPY, Henry's, Teds, Park Cameras, Yodobashi, Kitamura, Foto Erhardt, and most camera blanks. All other blanks in the counts below fall here.
+
+**Blank counts now (current items):** fujifilm lenses SGD 86, JPY 27, CAD 61, EUR 32, GBP 35, AUD 46 (camera JPY 1); sony lenses SGD 122, CAD 94, JPY 50, AUD 69, GBP 55, EUR 30 (cameras AUD 2, EUR 2, JPY 1, CAD 1, SGD 2, GBP 1); canon lenses SGD 58, AUD 16, GBP 19, JPY 7, CAD 20, EUR 2 (cameras CAD 3, AUD 1, JPY 3, GBP 1); leica lenses JPY 9, SGD 104, CAD 50, EUR 11, GBP 30, AUD 27.
