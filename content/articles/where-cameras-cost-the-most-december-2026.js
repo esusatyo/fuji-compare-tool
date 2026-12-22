@@ -4,6 +4,7 @@
 // facts of the day, read from the official pages linked below (22 Dec 2026).
 'use strict';
 const { priceIsCited } = require('../../tests/helpers/price-sources');
+const { isMarketPage } = require('../../tests/helpers/market-pages');
 
 const DATE = '2026-12-22';
 const RATE_DATE = '2026-12-21';
@@ -26,10 +27,60 @@ const US_TAX = {
 };
 
 // Left out after opening the cited pages on DATE.
+const RUN_OUT = 'Sony Australia’s price looks like a run-out price on a superseded model (low stock)';
+const ENDED = 'Canon Japan has ended its sale, so the yen figure is a last price';
 const LEFT_OUT = {
-  'sony:a7-iii': 'Sony Australia’s price looks like a run-out price on a superseded model (low stock)',
-  'sony:a1': 'Sony Australia’s price looks like a run-out price on a superseded model (low stock)',
-  'canon:eos-r5-ii': 'Canon UK’s price has moved since we read it',
+  'canon:eos-rp': ENDED,
+  'canon:eos-r3': ENDED,
+  'nikon:z7-ii': 'we found no US page that shows the US price we have stored',
+  'sony:a7-iii': RUN_OUT,
+  'sony:a1': RUN_OUT,
+};
+
+// Pages opened on DATE that show the stored figure as the regular price, for
+// rows where no citation in the data is a page for that market.
+const nikon = (maker, urls) => Object.fromEntries(Object.entries(urls).map(([code, url]) => [`nikon:${maker}:${code}`, url]));
+const NIKON_UK = 'https://www.nikon.co.uk/en_GB/product/cameras/';
+const NIKON_DE = 'https://www.nikon.de/de_DE/product/cameras/';
+const NIJ = 'https://nij.nikon.com/shop/g/g';
+const SONY_JP = 'https://pur.store.sony.jp/ichigan/products/';
+const FUJI_US = 'https://shopusa.fujifilm-x.com/';
+const PAGES = {
+  ...nikon('z9', {
+    GBP: `${NIKON_UK}mirrorless/z-9`, EUR: `${NIKON_DE}mirrorless/z-9`, JPY: `${NIJ}4960759906168/`,
+    AUD: 'https://www.nikon.com.au/z9-body', SGD: 'https://www.nikon.com.sg/z9-body',
+  }),
+  ...nikon('z8', {
+    GBP: `${NIKON_UK}mirrorless/z-8`, EUR: `${NIKON_DE}mirrorless/z-8`, JPY: `${NIJ}4960759909947/`,
+    AUD: 'https://www.nikon.com.au/z-8-body', SGD: 'https://www.nikon.com.sg/z-8-body',
+  }),
+  ...nikon('z6-iii', {
+    GBP: `${NIKON_UK}mirrorless/z6iii`, EUR: `${NIKON_DE}mirrorless/z6iii`, JPY: `${NIJ}4960759916181/`,
+    AUD: 'https://www.nikon.com.au/z6iii-body', SGD: 'https://www.nikon.com.sg/z6iii-body',
+  }),
+  ...nikon('z5-iic', { SGD: 'https://www.nikon.com.sg/z5iic-body' }),
+  ...nikon('zr', {
+    GBP: `${NIKON_UK}cinema/zr`, EUR: `${NIKON_DE}cinema/zr`, JPY: `${NIJ}4960759919656/`,
+    AUD: 'https://www.nikon.com.au/zr-body', SGD: 'https://www.nikon.com.sg/zr-body',
+  }),
+  'fujifilm:x100vi:USD': `${FUJI_US}x100vi-x100vi/`,
+  'fujifilm:x-t50:USD': 'https://www.bhphotovideo.com/c/product/1899783-REG/fujifilm_16953974_x_t50_body_black_coo_japan.html',
+  'fujifilm:gfx100-ii:USD': 'https://www.bhphotovideo.com/c/product/1784860-REG/fujifilm_600023590_gfx_100_ii_medium.html',
+  'fujifilm:gfx100s-ii:USD': `${FUJI_US}gfx100s-ii-gfx100s-ii/`,
+  'fujifilm:gfx100rf:USD': `${FUJI_US}gfx100rf-gfx100rf/`,
+  'panasonic:s9:USD': 'https://shop.panasonic.com/products/lumix-s9-full-frame-mirrorless-camera',
+  'panasonic:s1iie:USD': 'https://shop.panasonic.com/products/lumix-s1iie-full-frame-camera-dc-s1m2e',
+  'sony:a7-iv:EUR': 'https://www.calumet.de/product/sony-alpha-7-iv',
+  'sony:a7-iv:AUD': 'https://www.georges.com.au/products/sony-a7-iv-mirrorless-digital-camera-body-only',
+  'sony:a7-iv:JPY': `${SONY_JP}ILCE-7M4/ILCE-7M4_purchase/`,
+  'sony:a7c-ii:EUR': 'https://www.hartlauer.at/produkt/sony-alpha-7c-ii-gehaeuse-schwarz/ERP_ARTICLE_100004593.html',
+  'sony:a7c-ii:AUD': 'https://www.teds.com.au/products/sony-a7c-ii-body-black',
+  'sony:a7c-ii:CAD': 'https://thecamerastore.com/products/sony-a7c-ii-body',
+  'sony:a7c-ii:JPY': `${SONY_JP}ILCE-7CM2/ILCE-7CM2_purchase/`,
+  'sony:a7s-iii:GBP': 'https://www.sony.co.uk/interchangeable-lens-cameras/products/ilce-7sm3',
+  'sony:a7s-iii:EUR': 'https://www.sony.de/interchangeable-lens-cameras/products/ilce-7sm3',
+  'sony:a7s-iii:AUD': 'https://www.georges.com.au/products/sony-a7s-iii-mirrorless-digital-camera',
+  'sony:a7s-iii:JPY': `${SONY_JP}ILCE-7SM3/ILCE-7SM3_purchase/`,
 };
 
 // The cameras named in the short table, and the comparison page for each.
@@ -54,18 +105,33 @@ const pct = v => {
   return n > 0 ? `+${n}%` : n < 0 ? `−${-n}%` : '0%';
 };
 
-// The citation behind a stored price: a maker's (tier T1) before a shop's,
-// newest first.
-function citation(item, code, figure) {
-  const all = [].concat(item.priceSource || []);
-  const names = c => (code === 'USD'
-    ? new RegExp(`(?<![\\d.])${figure}(?!\\d)`).test(c.note.replace(/(\d),(\d{3})/g, '$1$2'))
-    : priceIsCited({ priceSource: [c] }, code, figure));
-  const hits = all.filter(names);
-  const pool = hits.length ? hits : all;
-  const best = [...pool].sort((a, b) => (a.tier === 'T1' ? 0 : 1) - (b.tier === 'T1' ? 0 : 1) || b.date.localeCompare(a.date))[0];
-  if (!best) throw new Error(`no citation for ${item.name} ${code}`);
-  return { price: figure, maker: best.tier === 'T1', url: best.url, read: best.date };
+// Is the page the maker's own (any of its stores) rather than a shop's? Leica's
+// Australian store is its own boutique; its Singapore one is a dealer.
+const MAKER_HOSTS = /(\.|^)(canon|nikon|nikonusa|sony|fujifilm|fujifilm-x|fujifilm-houseofphotography|fujifilmacademy-ap|panasonic|omsystem|leica-camera|leicacamerausa|sigma-global|sigmaphoto|sigmacanada|sigma-onlineshop)(\.|$)/;
+const byMaker = url => {
+  const u = new URL(url);
+  const host = u.hostname === 'web.archive.org' ? new URL(u.pathname.replace(/^\/web\/[^/]+\//, '')).hostname : u.hostname;
+  return MAKER_HOSTS.test(host) || host === 'www.leica-store.com.au';
+};
+
+const names = (note, code, figure) => (code === 'USD'
+  ? new RegExp(`(?<![\\d.])${figure}(?!\\d)`).test(note.replace(/(\d),(\d{3})/g, '$1$2'))
+  : priceIsCited({ priceSource: [{ note }] }, code, figure));
+
+// The page behind a stored price: it must be a page for that market. Either one
+// opened for this article (PAGES), or one the data cites, naming the figure, as
+// the citation's own URL or inside its note. A maker's before a shop's, newest first.
+function citation(key, item, code, figure) {
+  const opened = PAGES[`${key}:${code}`];
+  if (opened) return { price: figure, maker: byMaker(opened), url: opened, read: DATE };
+  const found = [].concat(item.priceSource || [], item.specSources || [])
+    .filter(c => names(c.note || '', code, figure))
+    .flatMap(c => [c.url, ...((c.note || '').match(/https?:\/\/[^\s)",;`]+/g) || [])]
+      .map(url => ({ url: url.replace(/\.$/, ''), read: c.date })))
+    .filter(c => isMarketPage(code, c.url))
+    .sort((a, b) => byMaker(b.url) - byMaker(a.url) || b.read.localeCompare(a.read));
+  if (!found.length) throw new Error(`no ${code} page for ${item.name} (${figure})`);
+  return { price: figure, maker: byMaker(found[0].url), url: found[0].url, read: found[0].read };
 }
 
 const stats = cams => Object.fromEntries(CODES.map(code => [code, {
@@ -107,8 +173,8 @@ module.exports = {
         if (LEFT_OUT[key]) { leftOut.push({ key, name, why: LEFT_OUT[key] }); continue; }
         cameras.push({
           key, name,
-          usd: citation(c, 'USD', c.prices.USD),
-          prices: Object.fromEntries(CODES.map(code => [code, citation(c, code, c.prices[code])])),
+          usd: citation(key, c, 'USD', c.prices.USD),
+          prices: Object.fromEntries(CODES.map(code => [code, citation(key, c, code, c.prices[code])])),
         });
       }
     }
@@ -136,15 +202,16 @@ module.exports = {
       ['Canada’s two figures are the same', m.CAD.sticker === m.CAD.beforeTax],
       ['With maker prices only, the UK is still highest and all six are still below the US before tax',
         byGap(mk, 'sticker')[0] === 'GBP' && CODES.every(c => mk[c].beforeTax < 0)],
-      ['With maker prices only, Japan is still lowest before tax and Canada is lowest on the sticker',
-        byGap(mk, 'beforeTax').pop() === 'JPY' && byGap(mk, 'sticker').pop() === 'CAD' && sticker[sticker.length - 1] === 'JPY'],
+      ['Japan has the lowest sticker; with maker prices only it is still lowest before tax, and level with Canada on the sticker',
+        byGap(mk, 'beforeTax').pop() === 'JPY' && byGap(mk, 'sticker').slice(-2).sort().join() === 'CAD,JPY'
+          && Math.round(mk.CAD.sticker) === Math.round(mk.JPY.sticker) && sticker[sticker.length - 1] === 'JPY'],
       ['With California’s statewide rate added to the US price, the UK sticker is only about 1% higher',
         Math.round(((1 + m.GBP.sticker / 100) / (1 + US_TAX.californiaPct / 100) - 1) * 100) === 1],
       ['Most prices were read in November or December',
         s.cameras.flatMap(c => [c.usd, ...CODES.map(code => c.prices[code])]).filter(p => p.read >= '2026-11-01').length > n2(s) / 2],
       ['The X-T5 lists above its launch price', s.xt5.now > s.xt5.launch],
       ['Every named camera is in the set, with its US price from the maker or a shop', named.every(Boolean)],
-      ['Three cameras with all seven prices were left out', s.leftOut.length === 3],
+      ['Five cameras with all seven prices were left out', s.leftOut.length === 5],
     ];
   },
 
@@ -211,11 +278,11 @@ ${starred ? '<p><small>* A shop’s regular price: we found no maker-published o
 
 <h2>Do shop prices change the answer?</h2>
 <p>Where we have no maker-published price, we use a shop's regular price. Across these ${n} cameras that is ${shop('JPY')} of the Japanese prices, ${shop('SGD')} of the Singapore ones and ${shop('AUD')} of the Australian ones.</p>
-<p>Using maker-published prices only, the UK still has the highest sticker (${pct(mk.GBP.sticker)}, on ${mk.GBP.n} cameras) and all six markets are still cheaper than the US before tax. Japan stays lowest before tax. On the sticker alone, Canada (${pct(mk.CAD.sticker)}) edges past Japan (${pct(mk.JPY.sticker)}) as the cheapest, so treat those two as close.</p>
+<p>Using maker-published prices only, the UK still has the highest sticker (${pct(mk.GBP.sticker)}, on ${mk.GBP.n} cameras) and all six markets are still cheaper than the US before tax. Japan stays lowest before tax. On the sticker alone, Canada and Japan are level as the cheapest, both at ${pct(mk.JPY.sticker)}.</p>
 
 <h2>How we worked this out</h2>
 <p><strong>Which cameras.</strong> Every current camera in our database with a price in all seven currencies: ${n} of the ${s.usPriced} with a US price. Discontinued and not-yet-released cameras are out. There are no brand rankings, because some brands have only a handful of cameras here.</p>
-<p><strong>Left out after checking.</strong> ${s.leftOut.map(c => `${c.name} (${c.why})`).join('; ')}.</p>
+<p><strong>Left out after checking.</strong> ${[...new Set(s.leftOut.map(c => c.why))].map(why => `${s.leftOut.filter(c => c.why === why).map(c => c.name).join(' and ')} (${why})`).join('; ')}.</p>
 <p><strong>Which prices.</strong> Body only, regular price, not sale or cashback prices, read between ${day(reads[0])} and ${day(reads[reads.length - 1])}, most of them in November and December. The US figure is today's list price, which is not always the launch price: the X-T5 launched at ${k.usd(s.xt5.launch)} and is listed at ${k.usd(s.xt5.now)}. We don't say why prices moved.</p>
 <p><strong>Tax taken off.</strong> ${CODES.filter(c => MARKETS[c].tax).map(c => k.src(MARKETS[c].source, `${MARKETS[c].says} ${Math.round(MARKETS[c].tax * 100)}%`)).join(', ')}. Canadian prices are shown before ${k.src(MARKETS.CAD.source, MARKETS.CAD.says)}.</p>
 <p><strong>Limits.</strong> Exchange rates move daily, and a different day gives different percentages. Euro prices mostly come from German stores; a few come from stores in countries with higher VAT, so their before-tax figure reads slightly high. Some prices may have changed since we read them. This compares list prices; it isn't buying, tax or import advice.</p>
