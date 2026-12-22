@@ -5243,8 +5243,7 @@ const LENSES = {
     imageSource: { url:'https://explore.omsystem.com/us/en/m-zuiko-ed-40-150mm-f4-0-5-6-r', tier:'T1', note:'official OM System explore.omsystem.com product page image', date:'2026-09-26' },
     specSources: [{ url:'https://jp.omsystem.com/product/lens/zoom/mzuiko/40-150_40-56_r/spec.html', tier:'T1', title:'OM SYSTEM Japan lens spec page (Japanese)', note:'verify-specs 2026-11-17: weight, size, filter, close focus, magnification (native), elements/groups, blades re-read', date:'2026-11-17' }, { url:'https://explore.omsystem.com/us/en/m-zuiko-ed-40-150mm-f4-0-5-6-r', tier:'T1', note:'official spec table: 13 elements/10 groups, 7 blades, F22, MFD 0.9m, 0.16x (MFT), φ58mm filter, φ63.5×83mm, 190g, MSC', date:'2026-09-26', title:'OM System M.Zuiko ED 40-150mm F4.0-5.6 R official page' }],
     asin:'B0066J6EOU',
-    prices:{USD:239,AUD:379,EUR:279,GBP:249,JPY:42900,CAD:269,SGD:null},
-    priceIncomplete:true,
+    prices:{USD:239,AUD:379,EUR:279,GBP:249,JPY:42900,CAD:269,SGD:558},
     priceSource: [
       { url:'https://explore.omsystem.com/us/en/m-zuiko-ed-40-150mm-f4-0-5-6-r', tier:'T1', note:'$239.99, no sale running on 2026-09-26', date:'2026-09-26', title:'OM System US store' },
       { url:'https://explore.omsystem.com/de/de/m-zuiko-ed-40-150mm-f4-0-5-6-r', tier:'T1', title:'OM System Germany store', note:'EUR 279: OM System Germany store regular price; reduced price 249 not used', date:'2026-11-21' },
@@ -5252,6 +5251,7 @@ const LENSES = {
       { url:'https://explore.omsystem.com/au/en/m-zuiko-ed-40-150mm-f4-0-5-6-r', tier:'T1', title:'OM System Australia store', note:'AUD 379: OM System Australia store regular price; reduced price 349 not used', date:'2026-11-21' },
       { url:'https://jp.omsystem.com/product/lens/zoom/mzuiko/40-150_40-56_r/index.html', tier:'T1', title:'OM System Japan online store', note:'JPY 42900: OM System Japan official online store price, tax included; the lens is open price in Japan', date:'2026-11-21' },
       { url:'https://explore.omsystem.com/ca/en/m-zuiko-ed-40-150mm-f4-0-5-6-r-black', tier:'T1', title:'OM System Canada store', note:'CAD 269: OM System Canada store regular price (M.Zuiko Digital ED 40-150mm F4.0-5.6 R Black, m-zuiko-ed-40-150mm-f4-0-5-6-r-black)', date:'2026-11-21' },
+      { url:'https://www.master-d.com.sg/om-system-m-zuiko-digital-ed-40-150mm-f-4-5-6-r', tier:'T3', title:'Master D\'Imaging (Singapore)', note:'SGD 558: Master D\'Imaging listed price S$558.24 (incl. GST, no sale shown; same shop and basis as the other OM System SGD figures) for OM System M.Zuiko Digital ED 40-150mm f/4-5.6 R Black (OM-EZM40152_BLK); read 2026-12-22', date:'2026-12-22' },
     ],
     productUrl:'https://explore.omsystem.com/us/en/m-zuiko-ed-40-150mm-f4-0-5-6-r',
   },
