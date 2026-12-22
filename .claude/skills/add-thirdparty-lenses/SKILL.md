@@ -281,7 +281,7 @@ reads "TTArtisan APS"; and 7artisans.com's sitemap serves an error page.
    `Sirui`, …).
 2. `engine.js` is shared — parallel brand branches **will** conflict on
    `MANUFACTURER_COLORS`. Resolve by taking the **union** of colour entries.
-3. Checkpoint: `npm test` green before any lens data lands.
+3. Checkpoint: `npm run test:data` green before any lens data lands.
 
 ## Step 4 — Lens data, in per-maker batches
 
@@ -359,9 +359,9 @@ Owner rules 2026-10-22 and 2026-10-24; full text in
 - **Regional prices: only confirmed local ones.** Add a non-USD price only from
   the local official store or a reputable local retailer (makers' AU/UK/JP
   pages often publish one), with its own citation. Every other currency stays
-  `null` and the lens carries `priceIncomplete: true`; the site shows the price
-  tagged as USD. Don't run `compute-prices.js` fill mode on new lenses — ratio
-  estimates drifted up to 35% from real local prices when checked (Sony AU,
+  `null` and the lens carries `priceIncomplete: true`; the site shows
+  "No A$ price published" with the US price underneath. Never estimate one from the USD price (`compute-prices.js` was
+  removed 2026-12-12) — ratio estimates drifted up to 35% from real local prices when checked (Sony AU,
   2026-10), and the Tamron 16-50mm's estimated JPY was 28% under Tamron Japan's
   own figure. Discontinued lenses keep their historical USD launch RRP and need
   no flag.
@@ -382,7 +382,7 @@ Owner rules 2026-10-22 and 2026-10-24; full text in
 
 ## Step 8 — Verify
 
-- `npm test` fully green (schema, referential, completeness, colour coverage,
+- `npm run test:data` green (schema, referential, completeness, colour coverage,
   and the logic tier all auto-cover the new lenses).
 - `node scripts/verify-images.js <brand>` — every `imageUrl` returns an image.
 - `RUN_LINK_TESTS=1 npm run test:links` to spot-check the new `productUrl`s.
@@ -423,7 +423,7 @@ Owner rules 2026-10-22 and 2026-10-24; full text in
 - [ ] images: Commons + `imageCredit`, or maker image, or allowlisted with a reason
 - [ ] USD from the price the cited stores agree on, every store in `priceSource`;
       local prices only where confirmed, else `null` + `priceIncomplete: true`
-- [ ] `npm test` green; `verify-images.js` clean; preview eyeballed in lenses mode
+- [ ] `npm run test:data` green; `verify-images.js` clean; preview eyeballed in lenses mode
 - [ ] `generate-seo.js` re-run, `sitemap-lastmod.json` + `sitemap.xml` committed with the data (and `dataVerified` deliberately left alone)
 - [ ] OpenSpec change archived after the PR merges
 
