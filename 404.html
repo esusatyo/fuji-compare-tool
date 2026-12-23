@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found — Compare Camera Specs</title>
+  <meta name="robots" content="noindex">
+  <script>
+  (function(){
+    try {
+      var p = localStorage.getItem('theme-pref');
+      if (p !== 'light' && p !== 'dark' && p !== 'system') p = 'system';
+      var eff = p === 'system'
+        ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+        : p;
+      document.documentElement.setAttribute('data-theme', eff);
+    } catch (e) { /* storage/matchMedia unavailable — dark default stands */ }
+  })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#131722">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-deep: #131722; --bg-surface: #1B2030; --text-primary: #ECEDF1;
+      --text-secondary: #9CA3B5; --accent-primary: #B48CE0;
+      --accent-secondary: #4FC7B0; --border: #3C4150;
+      --overlay-weak: rgba(255,255,255,0.06);
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg-deep: #F8F5F7; --bg-surface: #FFFFFF; --text-primary: #18151A;
+      --text-secondary: #5A525C; --accent-primary: #A67FC9;
+      --accent-secondary: #C9A870; --border: #EDEAEE;
+      --overlay-weak: rgba(0,0,0,0.04);
+    }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+           background: var(--bg-deep); color: var(--text-primary);
+           max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; line-height: 1.6; }
+    .brand-home { display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+                  margin-bottom: 32px; }
+    .brand-home svg { width: 24px; height: 24px; display: block; }
+    .brand-wordmark { font-size: 15px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.01em; }
+    .code { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+            color: var(--accent-primary); margin: 0 0 6px; }
+    h1 { font-size: 1.75rem; margin: 0 0 10px; letter-spacing: -0.02em; }
+    p { color: var(--text-secondary); margin: 0 0 20px; }
+    a { color: var(--accent-primary); }
+    .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+               gap: 12px; margin: 24px 0 28px; }
+    @media (max-width: 520px) { .actions { grid-template-columns: 1fr; } }
+    .action-card { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px;
+                   background: var(--bg-surface); border: 1px solid var(--border);
+                   border-radius: 12px; text-decoration: none; color: var(--text-primary);
+                   transition: border-color .12s ease, transform .12s ease; }
+    .action-card:hover { border-color: var(--accent-primary); transform: translateY(-2px); }
+    .action-title { font-size: 15px; font-weight: 700; }
+    .action-desc { font-size: 13px; color: var(--text-secondary); }
+    h2 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+         color: var(--text-secondary); margin: 28px 0 12px; }
+    .brands { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+    .brands a { display: inline-block; padding: 6px 12px; border-radius: 999px;
+                background: var(--bg-surface); border: 1px solid var(--border);
+                color: var(--text-primary); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .brands a:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+    footer { margin-top: 36px; font-size: .85rem; color: var(--text-secondary); }
+    .theme-toggle { display: flex; width: max-content; background: var(--overlay-weak); border-radius: 9px;
+                    overflow: hidden; border: 1px solid var(--border); margin-top: 16px; }
+    .theme-btn { padding: 5px 14px; font-size: 12px; font-weight: 600; color: var(--text-secondary);
+                 background: transparent; border: none; cursor: pointer; font-family: inherit; }
+    .theme-btn.active { background: var(--accent-primary); color: var(--bg-deep); }
+  </style>
+  <script data-goatcounter="https://esusatyo.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
+  <script defer src="/analytics.js"></script>
+</head>
+<body>
+  <a class="brand-home" href="/?brands" aria-label="Compare Camera Specs — choose a brand"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 16 V4 H16 M48 4 H60 V16 M60 48 V60 H48 M16 60 H4 V48" fill="none" stroke="#BFC6D4" stroke-width="3" stroke-linecap="round"></path><circle cx="24" cy="32" r="10" fill="#B48CE0"></circle><circle cx="40" cy="32" r="10" fill="#4FC7B0"></circle></svg><span class="brand-wordmark">Compare Camera Specs</span></a>
+  <p class="code">404</p>
+  <h1>Page not found</h1>
+  <p>That page doesn't exist or has moved. You can jump straight into any camera comparison below.</p>
+  <div class="actions">
+    <a class="action-card" href="/">
+      <span class="action-title">Search cameras &rarr;</span>
+      <span class="action-desc">Start a side-by-side comparison from the home page.</span>
+    </a>
+    <a class="action-card" href="/compare/">
+      <span class="action-title">Compare across brands &rarr;</span>
+      <span class="action-desc">Put 2–4 cameras from any brand in one spec table.</span>
+    </a>
+    <a class="action-card" href="/size/">
+      <span class="action-title">Camera size comparison &rarr;</span>
+      <span class="action-desc">See cameras drawn to scale next to a credit card.</span>
+    </a>
+    <a class="action-card" href="/kit/">
+      <span class="action-title">Kit builder &rarr;</span>
+      <span class="action-desc">Add up the weight and price of a body and lenses.</span>
+    </a>
+  </div>
+  <h2>Browse by brand</h2>
+  <ul class="brands">
+    <li><a href="/canon/">Canon</a></li>
+    <li><a href="/fujifilm/">Fujifilm</a></li>
+    <li><a href="/leica/">Leica</a></li>
+    <li><a href="/nikon/">Nikon</a></li>
+    <li><a href="/olympus/">Olympus</a></li>
+    <li><a href="/panasonic/">Panasonic</a></li>
+    <li><a href="/ricoh/">Ricoh</a></li>
+    <li><a href="/sigma/">Sigma</a></li>
+    <li><a href="/sony/">Sony</a></li>
+  </ul>
+  <footer>
+    <a href="/">Home</a> &middot;
+    <a href="/mount/">Lens mounts</a> &middot;
+    <a href="/guides/">Guides</a> &middot;
+    <a href="/articles/">Articles</a> &middot;
+    <a href="/about">About</a> &middot;
+    <a href="/privacy">Privacy</a>
+    <div class="theme-toggle" role="group" aria-label="Color theme">
+      <button class="theme-btn" data-theme-pref="light">Light</button>
+      <button class="theme-btn" data-theme-pref="dark">Dark</button>
+      <button class="theme-btn active" data-theme-pref="system">System</button>
+    </div>
+  </footer>
+  <script src="/theme.js"></script>
+</body>
+</html>

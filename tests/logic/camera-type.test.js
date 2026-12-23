@@ -42,19 +42,31 @@ test('two built-in-lens cameras still compare weight', () => {
   assert.equal(doc.getElementById('mode-toggle'), null, 'no Lenses tab without lenses');
 });
 
-test('the picker says which kind each camera is', () => {
-  const { window } = loadBrand('canon', { engine: true });
-  dom.openPicker(window, 0);
-  const type = id => window.document.querySelector(`.picker-option[data-value="${id}"] .picker-option-type`).textContent;
-  assert.equal(type('powershot-v1'), 'Compact, built-in lens');
-  assert.equal(type('eos-r5-ii'), 'Interchangeable lens');
+const rowText = o => [...o.children].map(text).join('|');
+
+test('picker rows carry the name and year only, no lens type', async () => {
+  const pickers = [
+    loadBrand('canon', { engine: true }).window,
+    loadBrand('fujifilm', { engine: true }).window,
+    loadCompare({}).window,
+    loadHome().window,
+  ];
+  for (const window of pickers) {
+    dom.openPicker(window, 0);
+    const rows = [...window.document.querySelectorAll('.picker-option')];
+    assert.ok(rows.length > 4);
+    for (const r of rows) {
+      assert.equal(r.children.length, 2, rowText(r));
+      assert.doesNotMatch(r.textContent, /built-in lens|interchangeable/i, rowText(r));
+    }
+  }
 });
 
-test('the homepage picker knows before any brand file is loaded', () => {
+test('the homepage labels a chosen camera before any brand file is loaded', () => {
   const { window } = loadHome();
   dom.openPicker(window, 0);
-  const type = window.document.querySelector('.picker-option[data-value="ricoh:gr-iv"] .picker-option-type');
-  assert.equal(type.textContent, 'Compact, built-in lens');
+  window.document.querySelector('.picker-option[data-value="ricoh:gr-iv"]').click();
+  assert.equal(text(window.document.querySelector('.slot-type')), 'Compact, built-in lens');
 });
 
 function kit() {

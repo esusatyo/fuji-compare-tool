@@ -158,3 +158,49 @@ test('homepage: the size card sits after the brand cards and before the intro', 
   });
   assert.deepEqual(pos, [...pos].sort((a, b) => a - b));
 });
+
+test('/size/ SEO metadata: crisp title, concise description, canonical and WebApplication JSON-LD', () => {
+  const d = doc('size/index.html');
+  assert.equal(d.title, SIZE_HUB_TITLE);
+  assert.ok(SIZE_HUB_TITLE.length <= 60, `SIZE_HUB_TITLE is ${SIZE_HUB_TITLE.length} chars (keep <= 60)`);
+  assert.match(d.title, /Camera Size Comparison/i);
+  assert.match(d.title, /Compare Camera Sizes/i);
+  assert.equal(d.querySelector('meta[property="og:title"]').content, SIZE_HUB_TITLE);
+  assert.equal(d.querySelector('link[rel="canonical"]').href, `${site.baseUrl}/size/`);
+
+  const desc = d.querySelector('meta[name="description"]').content;
+  assert.ok(desc.length <= 160, `/size/ meta description is ${desc.length} chars (keep <= 160 to avoid SERP truncation)`);
+  assert.match(desc, /free, ad-free/i);
+  assert.match(desc, /camera size comparison/i);
+  assert.match(desc, /credit card/i);
+  assert.match(desc, /overlay or side-by-side/i);
+  assert.match(desc, /PNG/i);
+  assert.equal(d.querySelector('meta[property="og:description"]').content, desc);
+
+  const ldBlocks = [...d.querySelectorAll('script[type="application/ld+json"]')].map(s => JSON.parse(s.textContent));
+  const app = ldBlocks.find(b => b['@type'] === 'WebApplication');
+  assert.ok(app, '/size/ should declare WebApplication JSON-LD');
+  assert.equal(app.url, `${site.baseUrl}/size/`);
+  assert.equal(app.isAccessibleForFree, true);
+  assert.equal(app.publisher.name, site.siteName);
+});
+
+test('homepage size card: inline to-scale SVG preview, descriptive anchor text, and GoatCounter click event', () => {
+  const d = doc('index.html');
+  const card = d.querySelector('a.size-hub-card[href="./size/"]');
+  assert.ok(card, 'missing homepage /size/ card');
+  assert.equal(card.getAttribute('data-goatcounter-click'), 'home-size-preview');
+  assert.match(card.querySelector('.brand-go').textContent, /Camera size comparison tool — front, top & side to scale/);
+
+  const svg = card.querySelector('svg.size-mini-svg');
+  assert.ok(svg, 'expected inline SVG mini preview inside homepage size card');
+  assert.equal(card.querySelector('img'), null, 'mini preview must be pure inline SVG with zero external assets');
+  const rects = [...svg.querySelectorAll('rect')];
+  assert.equal(rects.length, 3, 'expected 2 cameras + 1 credit card outline');
+  const sonyA7iv = loadBrand('sony').data.CAMERAS['a7-iv'];
+  const fujiX100vi = loadBrand('fujifilm').data.CAMERAS['x100vi'];
+  assert.deepEqual(
+    rects.map(r => [Number(r.getAttribute('width')), Number(r.getAttribute('height'))]),
+    [[sonyA7iv.width, sonyA7iv.height], [fujiX100vi.width, fujiX100vi.height], [85.6, 53.98]]
+  );
+});

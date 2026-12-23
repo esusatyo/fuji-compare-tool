@@ -1177,7 +1177,6 @@ function pickerEntries() {
         : currentMode === 'lenses' ? (it.manufacturer || BRAND_CONFIG.name) : BRAND_CONFIG.name;
       out.push({
         id, group, brand, name: it.name, year: it.year, discontinued: !!it.discontinued,
-        type: currentMode === 'lenses' && !IS_KIT ? null : CT.label(it),
         label: IS_COMPARE ? withBrand(brand, it.name) : it.name,
       });
     }
@@ -1386,8 +1385,7 @@ function renderPickerList() {
     html += `<li class="picker-option" role="option" id="picker-opt-${i}" data-index="${i}" data-value="${escHTML(e.id)}"`
       + ` aria-selected="${e.id === current}"${off ? ' aria-disabled="true"' : ''}>`
       + `<span class="picker-option-name">${escHTML(e.label)}</span>`
-      + `<span class="picker-option-meta">${off ? 'Added' : escHTML(e.year)}</span>`
-      + (e.type ? `<span class="picker-option-type">${e.type}</span>` : '') + `</li>`;
+      + `<span class="picker-option-meta">${off ? 'Added' : escHTML(e.year)}</span></li>`;
   });
   if (!pickerShown.length) {
     html = `<li class="picker-none" role="presentation">No ${modeNoun(true)} match “${escHTML(query.trim())}”.</li>`;

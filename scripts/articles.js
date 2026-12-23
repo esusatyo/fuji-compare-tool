@@ -20,6 +20,9 @@
 // and each of those vs-pages, plus its size page when it has one, shows
 // linkText near the top as a link to the article. See content/articles/README.md.
 //
+// An article corrected after publication also exports updated ('YYYY-MM-DD'):
+// the byline shows both dates and dateModified moves.
+//
 // A page may also export flushTables: true to keep its tables on the text's own
 // left/right edges and paragraph spacing (engine.css, .guide--flush); without it
 // tables spread wider than the text on big screens.
@@ -87,6 +90,10 @@ function loadContent(root = ROOT) {
       if (mod.slug !== path.basename(f, '.js')) throw new Error(`${path.relative(root, file)}: slug "${mod.slug}" must match the file name`);
       if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(mod.slug)) throw new Error(`${path.relative(root, file)}: slug must be lowercase words joined by hyphens`);
       longDate(mod.published);
+      if (mod.updated !== undefined) {
+        longDate(mod.updated);
+        if (kind !== 'article' || mod.updated <= mod.published) throw new Error(`${path.relative(root, file)}: "updated" is for an article, dated after "published"`);
+      }
       checkCovers(mod.covers, kind, path.relative(root, file));
       pages.push({ kind, ...KINDS[kind], mod, slug: mod.slug, url: `${k.dir}/${mod.slug}`, file });
     }

@@ -12,9 +12,12 @@ tests/
 scripts/
 openspec/
 docs/
+outreach/
+assets/design/
 # Guide/article sources: generate-seo.js renders them into guides/ and articles/.
 content/
 
+audit-baseline.js
 package.json
 package-lock.json
 wrangler.jsonc

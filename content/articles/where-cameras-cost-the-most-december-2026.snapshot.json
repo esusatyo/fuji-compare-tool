@@ -666,10 +666,10 @@
           "read": "2026-12-16"
         },
         "JPY": {
-          "price": 352200,
-          "maker": false,
-          "url": "https://www.yodobashi.com/product/100000001008972300/",
-          "read": "2026-12-16"
+          "price": 383900,
+          "maker": true,
+          "url": "https://www.fujifilm-x.com/ja-jp/generation5/",
+          "read": "2026-12-23"
         }
       }
     },
@@ -714,10 +714,10 @@
           "read": "2026-12-16"
         },
         "JPY": {
-          "price": 286800,
-          "maker": false,
-          "url": "https://www.yodobashi.com/product/100000001008972298/",
-          "read": "2026-12-16"
+          "price": 306900,
+          "maker": true,
+          "url": "https://www.fujifilm-x.com/ja-jp/generation5/",
+          "read": "2026-12-23"
         }
       }
     },
@@ -763,9 +763,9 @@
         },
         "JPY": {
           "price": 298100,
-          "maker": false,
-          "url": "https://www.yodobashi.com/product/100000001008972291/",
-          "read": "2026-12-16"
+          "maker": true,
+          "url": "https://www.fujifilm-x.com/ja-jp/generation5/",
+          "read": "2026-12-23"
         }
       }
     },
@@ -2094,10 +2094,10 @@
           "read": "2026-12-13"
         },
         "AUD": {
-          "price": 3499,
+          "price": 3799,
           "maker": true,
-          "url": "https://explore.omsystem.com/au/en/om-1-mark-ii",
-          "read": "2026-12-13"
+          "url": "https://explore.omsystem.com/au/en/om-1-mark-ii-body",
+          "read": "2026-12-22"
         },
         "CAD": {
           "price": 3199,
@@ -2395,9 +2395,9 @@
         },
         "JPY": {
           "price": 217800,
-          "maker": false,
-          "url": "https://www.yodobashi.com/product/100000001007559489/",
-          "read": "2026-12-16"
+          "maker": true,
+          "url": "https://panasonic.jp/dc/products/DC-S5M2/shopping.html",
+          "read": "2026-12-23"
         }
       }
     },
@@ -2539,9 +2539,9 @@
         },
         "JPY": {
           "price": 264330,
-          "maker": false,
-          "url": "https://www.yodobashi.com/product/100000001007559492/",
-          "read": "2026-12-16"
+          "maker": true,
+          "url": "https://panasonic.jp/dc/products/DC-S5M2/shopping.html",
+          "read": "2026-12-23"
         }
       }
     },
@@ -2683,9 +2683,9 @@
         },
         "JPY": {
           "price": 210870,
-          "maker": false,
-          "url": "https://www.yodobashi.com/product/100000001008087240/",
-          "read": "2026-12-16"
+          "maker": true,
+          "url": "https://panasonic.jp/dc/products/DC-G9M2/shopping.html",
+          "read": "2026-12-23"
         }
       }
     },
@@ -2970,10 +2970,10 @@
           "read": "2026-12-16"
         },
         "JPY": {
-          "price": 717520,
-          "maker": false,
-          "url": "https://www.yodobashi.com/product/100000001009906040/",
-          "read": "2026-12-16"
+          "price": 740300,
+          "maker": true,
+          "url": "https://pur.store.sony.jp/ichigan/products/ILCE-7RM6/ILCE-7RM6_purchase/",
+          "read": "2026-12-23"
         }
       }
     },
@@ -3018,10 +3018,10 @@
           "read": "2026-12-13"
         },
         "JPY": {
-          "price": 489380,
-          "maker": false,
-          "url": "https://www.yodobashi.com/product/100000001007466482/",
-          "read": "2026-12-16"
+          "price": 533500,
+          "maker": true,
+          "url": "https://www.sony.jp/ichigan/products/ILCE-7RM5/",
+          "read": "2026-12-23"
         }
       }
     },
@@ -3066,10 +3066,10 @@
           "read": "2026-12-13"
         },
         "JPY": {
-          "price": 965220,
-          "maker": false,
-          "url": "https://www.yodobashi.com/product/100000001008819175/",
-          "read": "2026-12-16"
+          "price": 990000,
+          "maker": true,
+          "url": "https://pur.store.sony.jp/ichigan/products/ILCE-1M2/ILCE-1M2_purchase/",
+          "read": "2026-12-23"
         }
       }
     },
@@ -3114,10 +3114,10 @@
           "read": "2026-12-13"
         },
         "JPY": {
-          "price": 849890,
-          "maker": false,
-          "url": "https://www.yodobashi.com/product/100000001008159448/",
-          "read": "2026-12-16"
+          "price": 935000,
+          "maker": true,
+          "url": "https://pur.store.sony.jp/ichigan/products/ILCE-9M3/ILCE-9M3_purchase/",
+          "read": "2026-12-23"
         }
       }
     },
@@ -3162,10 +3162,10 @@
           "read": "2026-12-13"
         },
         "JPY": {
-          "price": 413110,
-          "maker": false,
-          "url": "https://www.yodobashi.com/product/100000001009573091/",
-          "read": "2026-12-16"
+          "price": 416900,
+          "maker": true,
+          "url": "https://pur.store.sony.jp/ichigan/products/ILCE-7M5/ILCE-7M5_purchase/",
+          "read": "2026-12-23"
         }
       }
     },
@@ -3210,10 +3210,10 @@
           "read": "2026-12-13"
         },
         "JPY": {
-          "price": 412730,
-          "maker": false,
-          "url": "https://www.yodobashi.com/product/100000001008051539/",
-          "read": "2026-12-16"
+          "price": 449900,
+          "maker": true,
+          "url": "https://pur.store.sony.jp/ichigan/products/ILCE-7CR/ILCE-7CR_purchase/",
+          "read": "2026-12-23"
         }
       }
     },
@@ -3306,10 +3306,10 @@
           "read": "2026-12-16"
         },
         "JPY": {
-          "price": 227680,
-          "maker": false,
-          "url": "https://www.yodobashi.com/product/100000001007937471/",
-          "read": "2026-12-16"
+          "price": 229900,
+          "maker": true,
+          "url": "https://pur.store.sony.jp/ichigan/products/ILCE-6700/ILCE-6700_purchase/",
+          "read": "2026-12-23"
         }
       }
     },
@@ -3354,10 +3354,10 @@
           "read": "2026-12-13"
         },
         "JPY": {
-          "price": 118900,
-          "maker": false,
-          "url": "https://www.yodobashi.com/product/100000001004228191/",
-          "read": "2026-12-16"
+          "price": 130900,
+          "maker": true,
+          "url": "https://pur.store.sony.jp/ichigan/products/ILCE-6400/ILCE-6400_purchase/",
+          "read": "2026-12-23"
         }
       }
     },
@@ -3594,10 +3594,10 @@
           "read": "2026-12-13"
         },
         "JPY": {
-          "price": 299390,
-          "maker": false,
-          "url": "https://www.yodobashi.com/product/100000001007747998/",
-          "read": "2026-12-16"
+          "price": 328900,
+          "maker": true,
+          "url": "https://pur.store.sony.jp/ichigan/products/ZV-E1/ZV-E1_purchase/",
+          "read": "2026-12-23"
         }
       }
     },
@@ -3642,10 +3642,10 @@
           "read": "2026-12-16"
         },
         "JPY": {
-          "price": 134250,
-          "maker": false,
-          "url": "https://www.yodobashi.com/product/100000001008604932/",
-          "read": "2026-12-16"
+          "price": 152900,
+          "maker": true,
+          "url": "https://pur.store.sony.jp/ichigan/products/ZV-E10M2/ZV-E10M2_purchase/",
+          "read": "2026-12-23"
         }
       }
     }
@@ -3664,17 +3664,17 @@
     {
       "key": "nikon:z7-ii",
       "name": "Nikon Z7 II",
-      "why": "we found no US page that shows the US price we have stored"
+      "why": "we were still confirming their regular US or Australian price when we took these figures on 22 December"
     },
     {
       "key": "sony:a1",
       "name": "Sony A1",
-      "why": "Sony Australia’s price looks like a run-out price on a superseded model (low stock)"
+      "why": "we were still confirming their regular US or Australian price when we took these figures on 22 December"
     },
     {
       "key": "sony:a7-iii",
       "name": "Sony A7 III",
-      "why": "Sony Australia’s price looks like a run-out price on a superseded model (low stock)"
+      "why": "we were still confirming their regular US or Australian price when we took these figures on 22 December"
     }
   ],
   "xt5": {
