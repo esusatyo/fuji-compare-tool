@@ -51,7 +51,7 @@ exact model, read as an ordinary visit in Chrome, at the regular price.
 | Panasonic Canada (cameras) | 8 | 8 | |
 | Panasonic UK and Germany (cameras) | 14 | 14 | |
 | Fujifilm Canada (cameras) | 5 | 0 | 5 (X half, X-E5, X-T50, X-S20, GFX100 II): no price on the product pages; the campaign pages state each body's regular price |
-| **Total** | **287** | **265** | **22** |
+| **Total** | **287** | **276** | **11** |
 
 No cell was blanked. Also checked: the Canon Germany EUR prices for three bodies that
 earlier returned 403 (R7 1269 confirmed).
