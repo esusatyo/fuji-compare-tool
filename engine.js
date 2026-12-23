@@ -880,6 +880,18 @@ function compareGridHTML() {
 // price or share — then the same slot row and spec table every tool page
 // has. The table is a <div> here: the homepage already has its <main>.
 // ─────────────────────────────────────────────
+function buildTryPairsHTML() {
+  const pairs = (IS_EMBED && COMPARE_CONFIG.tryPairs) || [];
+  if (!pairs.length) return '';
+  const chips = pairs.map(p =>
+    `<button type="button" class="try-chip" data-pair="${escHTML(p.ids.join(','))}" data-slug="${escHTML(p.slug)}" aria-pressed="false">${escHTML(p.label)}</button>`
+  ).join('');
+  return `<div class="embed-try" id="embed-try">
+  <span class="embed-try-label">Try a comparison:</span>
+  <div class="embed-try-chips" role="group" aria-label="Popular comparisons">${chips}</div>
+</div>`;
+}
+
 function injectEmbed(mount) {
   mount.innerHTML = `
 <div class="embed-bar">
@@ -896,6 +908,7 @@ function injectEmbed(mount) {
 <div id="compare-header" class="is-idle">
   ${compareGridHTML()}
 </div>
+${buildTryPairsHTML()}
 <div id="compare-table"></div>
 <div class="embed-reset" id="embed-reset" hidden>
   <button type="button" class="reset-btn" id="reset-btn">Reset</button>
@@ -2150,6 +2163,17 @@ function renderAll() {
   const countChips = document.getElementById('slot-count-chips');
   if (countChips) countChips.innerHTML = buildCountChips();
 
+  const tryWrap = document.getElementById('embed-try');
+  if (tryWrap) {
+    const picked = cfg().selectedIds().slice(0, numSlots).filter(Boolean);
+    tryWrap.querySelectorAll('.try-chip').forEach(btn => {
+      const pair = btn.dataset.pair.split(',');
+      const on = picked.length === pair.length && pair.every((id, i) => picked[i] === id);
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+  }
+
   for (let i = 0; i < MAX_SLOTS; i++) {
     const el = document.getElementById(`slot-${i}`);
     if (el) el.style.display = i < numSlots ? '' : 'none';
@@ -2350,6 +2374,25 @@ function attachEventListeners() {
     renderAll();
     const first = slotButton(0);
     if (first) first.focus();
+  });
+  // Homepage: one-click popular comparison chips below the search slots.
+  document.getElementById('embed-try')?.addEventListener('click', e => {
+    const btn = e.target.closest('.try-chip');
+    if (!btn) return;
+    const ids = btn.dataset.pair.split(',').filter(Boolean);
+    if (ids.length < 2) return;
+    const current = cfg().selectedIds().slice(0, numSlots).filter(Boolean);
+    const same = current.length === ids.length && ids.every((id, i) => current[i] === id);
+    if (same && dataState !== 'error') return;
+    closePicker(false);
+    selectedCameraIds = withFillers(ids, 'cameras');
+    if (dataState === 'error') dataState = 'idle';
+    track(`home-try-pair:${btn.dataset.slug}`, `Try comparison: ${btn.textContent}`);
+    if (quickCompareSeen < 1) { quickCompareSeen = 1; track('quick-compare:first', 'Quick compare: first camera'); }
+    if (quickCompareSeen < 2) { quickCompareSeen = 2; track('quick-compare:pair', 'Quick compare: two cameras'); }
+    ensureData();
+    updateHash();
+    renderAll();
   });
   // Homepage: the same choice as visible buttons.
   document.getElementById('slot-count-chips')?.addEventListener('click', e => {
