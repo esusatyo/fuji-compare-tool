@@ -159,3 +159,11 @@ test('privacy: /api/currency never echoes or reads IP headers, and _worker.js do
   assert.doesNotMatch(workerSrc, /cf-connecting-ip|x-forwarded-for|x-real-ip/i, '_worker.js must never read IP headers');
   assert.doesNotMatch(workerSrc, /console\.(log|info|debug|warn|error)/, '_worker.js must not log requests');
 });
+
+test('wrangler.jsonc routes /api/* and /img-cache/* to the Worker ahead of 404-page handling', () => {
+  const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8'));
+  assert.equal(cfg.assets.not_found_handling, '404-page');
+  assert.ok(Array.isArray(cfg.assets.run_worker_first), 'run_worker_first should be an array of Worker route patterns');
+  assert.ok(cfg.assets.run_worker_first.includes('/api/*'), 'run_worker_first must include /api/* so navigate requests do not hit 404.html');
+  assert.ok(cfg.assets.run_worker_first.includes('/img-cache/*'), 'run_worker_first must include /img-cache/*');
+});
