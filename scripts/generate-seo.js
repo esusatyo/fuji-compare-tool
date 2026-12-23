@@ -25,6 +25,9 @@
 const fs = require('fs');
 const path = require('path');
 const { loadBrand, brandDirs, ROOT } = require('../tests/helpers/load-brand');
+const { priceIsCited } = require('../tests/helpers/price-sources');
+// Shared vs-page currency metadata and helpers (single source of truth with browser script).
+const VsCurrency = require('../vs-currency.js');
 // The size drawing is one module shared with the browser (engine.js calls the
 // same functions at render time), so static pages and the tool cannot drift.
 const SizeDiagram = require('../size.js');
@@ -429,19 +432,174 @@ function vsSummaryFacts(cam) {
   return facts;
 }
 
-function vsSummary(nameA, camA, nameB, camB) {
+function vsSummaryPicks(camA, camB) {
   const [factsA, factsB] = [vsSummaryFacts(camA), vsSummaryFacts(camB)];
   const picked = ['mp', 'ibis', 'burst', 'weight']
     .filter(k => factsA[k] && factsB[k] && factsA[k] !== factsB[k])
     .slice(0, 2);
-  const clause = (facts, picks) => picks.map(k => facts[k]).join(' and ');
+  return [picked.map(k => factsA[k]), picked.map(k => factsB[k])];
+}
+
+function vsSummary(nameA, camA, nameB, camB) {
+  const [picksA, picksB] = vsSummaryPicks(camA, camB);
   const price = c => c.prices && c.prices.USD != null ? `$${c.prices.USD.toLocaleString('en-US')}` : null;
-  const part = (name, cam, facts) => {
+  const part = (name, cam, picks) => {
     const p = price(cam);
-    const c = clause(facts, picked);
+    const c = picks.join(' and ');
     return `${name}${p ? ` is ${p}` : ''}${c ? `${p ? ' with' : ' has'} ${c}` : ''}`;
   };
-  return `${part(nameA, camA, factsA)}; ${part(nameB, camB, factsB)}.`;
+  return `${part(nameA, camA, picksA)}; ${part(nameB, camB, picksB)}.`;
+}
+
+// ─── Per-currency verified price-source extraction ───
+// Finds the best cited source URL & label for a camera's price in `cur`.
+// Never attaches a non-matching regional citation to USD or another currency:
+// every non-USD price is backed by a citation naming that currency & figure
+// (enforced by tests/data/prices-sourced.test.js), and USD is matched against
+// USD/$ notes or US store citations.
+const REGION_HOST_RE = {
+  USD: /(shopusa|usa\.|nikonusa|bhphotovideo|adorama|cpricewatch|electronics\.sony\.com|\/us\/|en-us|sigmaphoto\.com|leicacamerausa|shop\.panasonic\.com)/i,
+  AUD: /(\.au\b|\/au\/|en-au)/i,
+  EUR: /(\.de\b|\.fr\b|\.at\b|\.nl\b|\.it\b|\.es\b|\.eu\b|\/de\/|\/de-de\/|\/eu\/)/i,
+  GBP: /(\.co\.uk\b|\.uk\b|\/uk\/|en-gb)/i,
+  JPY: /(\.jp\b|\/jp\/|ja-jp|yodobashi|biccamera|mapcamera|kakaku)/i,
+  CAD: /(\.ca\b|\/ca\/|en-ca|vistek|henrys)/i,
+  SGD: /(\.sg\b|\/sg\/|en-sg|fujifilmacademy-ap)/i,
+};
+const USD_OLD_BEFORE = /(earlier|old|prior|previous|was|from|replaces|replaced|uncited)[^|;\d]{0,24}$/i;
+
+function normPriceNote(text) {
+  return String(text || '')
+    .replace(/(\d)[\u00a0\u202f ](\d{3})(?!\d)/g, '$1$2')
+    .replace(/(\d)[.,](\d{3})(?!\d)/g, '$1$2')
+    .replace(/(\d)[.,](\d{3})(?!\d)/g, '$1$2')
+    .replace(/(\d),-/g, '$1')
+    .replace(/(\d)[.,]00(?!\d)/g, '$1');
+}
+
+function usdPriceIsCited(citation, figure) {
+  const f = String(figure);
+  const txt = normPriceNote(`${citation.note || ''} ${citation.title || ''}`);
+  const patterns = [
+    new RegExp(`\\bUSD\\b[^|;]{0,60}?(?<![\\d.])${f}(?!\\d)`, 'g'),
+    new RegExp(`(?<![A-Z])(?:US)?\\$\\s?${f}(?!\\d)`, 'g'),
+  ];
+  for (const re of patterns) {
+    let m;
+    while ((m = re.exec(txt))) {
+      const end = m.index + m[0].length;
+      if (/^\s*(->|→|–>)/.test(txt.slice(end, end + 12))) continue;
+      const before = txt.slice(Math.max(0, end - f.length - 34), end - f.length);
+      if (!USD_OLD_BEFORE.test(before)) return true;
+    }
+  }
+  return false;
+}
+
+function priceSourceForCurrency(cam, cur) {
+  const fig = cam && cam.prices && cam.prices[cur];
+  if (fig == null) return null;
+  const list = [
+    ...[].concat(cam.priceSource || []).map(c => ({ c, fromPrice: 1 })),
+    ...[].concat(cam.specSources || []).map(c => ({ c, fromPrice: 0 })),
+  ].filter(x => x.c && typeof x.c.url === 'string' && /^https:\/\//.test(x.c.url));
+  const matches = list.filter(({ c }) =>
+    cur === 'USD' ? usdPriceIsCited(c, fig) : priceIsCited({ priceSource: [c] }, cur, fig)
+  );
+  const pool = matches.length
+    ? matches
+    : (cur === 'USD' ? list.filter(x => x.fromPrice && REGION_HOST_RE.USD.test(`${x.c.url} ${x.c.title || ''}`)) : []);
+  if (!pool.length) return null;
+  const tierRank = t => (t === 'T1' ? 3 : t === 'T2' ? 2 : t === 'T3' ? 1 : 0);
+  const dedicated = c => new RegExp(`^${cur}\\b`).test((c.note || '').trim()) ? 1 : 0;
+  const hostMatch = c => REGION_HOST_RE[cur].test(c.url) ? 1 : 0;
+  pool.sort((a, b) =>
+    (b.fromPrice - a.fromPrice) ||
+    (hostMatch(b.c) - hostMatch(a.c)) ||
+    (dedicated(b.c) - dedicated(a.c)) ||
+    (tierRank(b.c.tier) - tierRank(a.c.tier)) ||
+    String(b.c.date || '').localeCompare(String(a.c.date || ''))
+  );
+  const chosen = pool[0].c;
+  return { url: chosen.url, label: chosen.title || refHostname(chosen.url) };
+}
+
+function cameraPriceSources(cam) {
+  const out = {};
+  for (const cur of VsCurrency.CURRENCIES) {
+    const src = priceSourceForCurrency(cam, cur);
+    if (src) out[cur] = src;
+  }
+  return out;
+}
+
+function vsPriceSourceLinkHTML(cam, cur, prefix, cls) {
+  const prices = cam.prices || {};
+  const local = prices[cur];
+  const usd = prices.USD;
+  const src = priceSourceForCurrency(cam, cur);
+  const methodHref = `${prefix}methodology#prices`;
+  if (local != null && src) {
+    return `<a class="${cls}" href="${esc(src.url)}" target="_blank" rel="noopener nofollow" title="${esc(`Verified source: ${src.label}`)}" data-vs-price-source="cited">Verified source &#8599;</a>`;
+  }
+  if (local != null) {
+    return `<a class="${cls} ${cls}--method" href="${esc(methodHref)}" title="How we source prices" data-vs-price-source="methodology">Source info &#8594;</a>`;
+  }
+  if (usd != null) {
+    return `<a class="${cls} ${cls}--method" href="${esc(methodHref)}" title="Why some regional prices are blank" data-vs-price-source="methodology">Why blank? &#8594;</a>`;
+  }
+  return '';
+}
+
+function vsCurrencyBarHTML() {
+  const btns = VsCurrency.CURRENCIES.map(cur => {
+    const meta = VsCurrency.CURRENCY_META[cur];
+    const active = cur === 'USD';
+    return `<button type="button" class="vs-cur-btn${active ? ' active' : ''}" data-currency="${cur}" aria-pressed="${active ? 'true' : 'false'}">${esc(meta.label)}</button>`;
+  }).join('');
+  return `    <div class="vs-currency-bar">
+      <span class="vs-currency-label">Prices in</span>
+      <div class="vs-currency-pills" role="group" aria-label="Currency">${btns}</div>
+    </div>`;
+}
+
+function vsPriceDataScript(prefix, pairKey, camEntries) {
+  const [a, b] = camEntries;
+  const payload = {
+    prefix,
+    pair: pairKey,
+    summaryPicks: vsSummaryPicks(a.cam, b.cam),
+    cameras: camEntries.map(e => ({
+      name: e.displayName,
+      summaryName: e.summaryName,
+      brandName: e.brandName,
+      modelName: e.cam.name,
+      discontinued: !!e.cam.discontinued,
+      preRelease: !!e.cam.preRelease,
+      asin: e.cam.asin || null,
+      prices: Object.fromEntries(VsCurrency.CURRENCIES.map(c => [c, e.cam.prices && e.cam.prices[c] != null ? e.cam.prices[c] : null])),
+      sources: cameraPriceSources(e.cam),
+    })),
+  };
+  return `  <script id="vs-price-data" type="application/json">${JSON.stringify(payload).replace(/</g, '\\u003c')}</script>
+  <script defer src="${prefix}vs-currency.js"></script>`;
+}
+
+function vsTableRowsHTML(camA, brandConfigA, camB, brandConfigB, prefix) {
+  return VS_ROWS.map(([label, fn]) => {
+    if (label === 'Price (USD RRP)') {
+      const cell = c => {
+        const val = fn(c, null);
+        if (val == null) return c.preRelease ? '<span class="price-blank">Price not announced</span>' : '—';
+        const tag = c.discontinued ? 'Launch ' : '';
+        const src = vsPriceSourceLinkHTML(c, 'USD', prefix, 'vs-table-source');
+        return `<div class="vs-table-price"><span>${esc(tag + val)}</span>${src}</div>`;
+      };
+      return `      <tr data-vs-row="price"><th scope="row">${esc(label)}</th><td>${cell(camA)}</td><td>${cell(camB)}</td></tr>`;
+    }
+    const [va, vb] = [fn(camA, brandConfigA), fn(camB, brandConfigB)];
+    return `      <tr><th scope="row">${esc(label)}</th><td>${va == null ? '—' : esc(va)}</td><td>${vb == null ? '—' : esc(vb)}</td></tr>`;
+  }).join('\n');
 }
 
 // Complements engine.css (loaded alongside): header/hero/footer/tokens come
@@ -666,11 +824,15 @@ function amazonBuyUrlUSD(brandName, cam) {
   return `https://www.amazon.com/s?k=${encodeURIComponent(`${brandName} ${cam.name}`)}`;
 }
 
-// Product card: photo (with placeholder fallback), USD price, View + Buy.
+// Product card: photo (with placeholder fallback), USD price, verified source link, View + Buy.
 // `displayName` optionally overrides the shown name (cross-brand pages
 // prefix the brand so two same-named models can't be confused).
-function productCardHTML(data, brandName, slug, c, displayName) {
-  const usdPrice = (c.prices && c.prices.USD != null) ? `$${c.prices.USD.toLocaleString('en-US')}` : '—';
+function productCardHTML(data, brandName, slug, c, displayName, idx = 0, prefix = '../../') {
+  const usdVal = (c.prices && c.prices.USD != null) ? `$${c.prices.USD.toLocaleString('en-US')}` : null;
+  const usdPrice = usdVal == null
+    ? (c.preRelease ? '<span class="price-blank">Price not announced</span>' : '—')
+    : (c.discontinued ? `<span class="vs-price-tag">Launch</span><span>${usdVal}</span>` : usdVal);
+  const srcLink = vsPriceSourceLinkHTML(c, 'USD', prefix, 'vs-psource');
   const shown = displayName || c.name;
   const sc = (data.SERIES_COLORS && data.SERIES_COLORS[c.series]) || { bg: '#222', text: '#ccc' };
   const phStyle = `background:${esc(sc.bg)};color:${esc(sc.text)}`;
@@ -686,10 +848,11 @@ function productCardHTML(data, brandName, slug, c, displayName) {
   // the event grammar). The title keeps the dashboard readable — without one
   // GoatCounter falls back to the link's innerHTML.
   const buyBtn = `<a class="vs-buy" href="${esc(amazonBuyUrlUSD(brandName, c))}" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:${esc(data.BRAND_CONFIG.slug)}:${esc(slug)}" data-goatcounter-title="Buy: ${esc(brandName)} ${esc(c.name)}">Buy &#8599;</a>`;
-  return `        <div class="vs-product">
+  return `        <div class="vs-product" data-vs-cam="${idx}">
           <div class="vs-photo">${photo}</div>
           <div class="vs-pname">${esc(shown)}</div>
           <div class="vs-pprice">${usdPrice}</div>
+          <div class="vs-psource-wrap">${srcLink}</div>
           <div class="vs-plinks">${viewBtn}${buyBtn}</div>
         </div>`;
 }
@@ -1497,16 +1660,17 @@ function vsPageHTML(brand, data, site, aId, bId, allPairs, indexable = true, car
     name: title,
     itemListElement: [a, b].map((c, i) => ({ '@type': 'ListItem', position: i + 1, item: productLd(brandName, c) })),
   };
-  const rows = VS_ROWS.map(([label, fn]) => {
-    const [va, vb] = [fn(a, data.BRAND_CONFIG), fn(b, data.BRAND_CONFIG)];
-    return `      <tr><th scope="row">${esc(label)}</th><td>${va == null ? '—' : esc(va)}</td><td>${vb == null ? '—' : esc(vb)}</td></tr>`;
-  }).join('\n');
+  const rows = vsTableRowsHTML(a, data.BRAND_CONFIG, b, data.BRAND_CONFIG, '../../');
 
   const productsHTML = `      <div class="vs-products">
-${productCardHTML(data, brandName, aId, a)}
-${productCardHTML(data, brandName, bId, b)}
+${productCardHTML(data, brandName, aId, a, null, 0, '../../')}
+${productCardHTML(data, brandName, bId, b, null, 1, '../../')}
       </div>`;
   const summary = vsSummary(`${brandName} ${a.name}`, a, b.name, b);
+  const priceDataScript = vsPriceDataScript('../../', `${brand}:${aId}-vs-${bId}`, [
+    { cam: a, brandName, displayName: a.name, summaryName: `${brandName} ${a.name}` },
+    { cam: b, brandName, displayName: b.name, summaryName: b.name },
+  ]);
 
   const related = relatedPairs(allPairs || [], cams, aId, bId);
   const relatedHTML = related.length ? `
@@ -1558,6 +1722,7 @@ ${related.map(([x, y]) =>
     <p class="hero-subtitle">${esc(brandName)} ${esc(a.name)} (${a.year}) and ${esc(b.name)} (${b.year}) compared side by side.</p>
   </div>
   <main class="vs-main">${articleLinkHTML(articles, '../../', 'vs')}
+${vsCurrencyBarHTML()}
 ${productsHTML}
     <p class="vs-summary">${esc(summary)}</p>
     <a class="vs-cta" href="../#cameras=${aId},${bId}" data-goatcounter-click="vs-to-interactive:${brand}:${aId}-vs-${bId}" data-goatcounter-title="Compare interactively: ${esc(title)}"><span class="play">&#9654;</span> Compare these interactively</a>${keySpecsHTML(site, a.name, a, b.name, b)}
@@ -1593,6 +1758,7 @@ ${referenceRowsHTML(a, b)}
     </p>
     <p>Created by <a href="https://esusatyo.net" target="_blank" rel="noopener">Enrico Susatyo</a> &middot; Assisted by <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></p>
   </footer>
+${priceDataScript}
 </body>
 </html>
 `;
@@ -1795,12 +1961,13 @@ function crossVsPageHTML(site, m, all, indexable = true, card = null, sizeHref =
     name: title,
     itemListElement: [a, b].map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: productLd(s.brandName, s.cam) })),
   };
-  const rows = VS_ROWS.map(([label, fn]) => {
-    const [va, vb] = [fn(a.cam, a.data.BRAND_CONFIG), fn(b.cam, b.data.BRAND_CONFIG)];
-    return `      <tr><th scope="row">${esc(label)}</th><td>${va == null ? '—' : esc(va)}</td><td>${vb == null ? '—' : esc(vb)}</td></tr>`;
-  }).join('\n');
+  const rows = vsTableRowsHTML(a.cam, a.data.BRAND_CONFIG, b.cam, b.data.BRAND_CONFIG, '../');
   const fullName = s => `${s.brandName} ${s.cam.name}`;
   const summary = vsSummary(fullName(a), a.cam, fullName(b), b.cam);
+  const priceDataScript = vsPriceDataScript('../', `cross:${a.brand}-${a.slug}-vs-${b.brand}-${b.slug}`, [
+    { cam: a.cam, brandName: a.brandName, displayName: fullName(a), summaryName: fullName(a) },
+    { cam: b.cam, brandName: b.brandName, displayName: fullName(b), summaryName: fullName(b) },
+  ]);
   const compareHash = `#cameras=${a.brand}:${a.slug},${b.brand}:${b.slug}`;
   const related = crossRelated(all, m);
   const relatedHTML = related.length ? `
@@ -1851,9 +2018,10 @@ ${related.map(x => `        <li><a href="${cleanHref(path.basename(x.file))}" da
     <p class="hero-subtitle">${esc(fullName(a))} (${a.cam.year}) and ${esc(fullName(b))} (${b.cam.year}) compared side by side.</p>
   </div>
   <main class="vs-main">${articleLinkHTML(articles, '../', 'vs')}
+${vsCurrencyBarHTML()}
       <div class="vs-products">
-${productCardHTML(a.data, a.brandName, a.slug, a.cam, fullName(a))}
-${productCardHTML(b.data, b.brandName, b.slug, b.cam, fullName(b))}
+${productCardHTML(a.data, a.brandName, a.slug, a.cam, fullName(a), 0, '../')}
+${productCardHTML(b.data, b.brandName, b.slug, b.cam, fullName(b), 1, '../')}
       </div>
     <p class="vs-summary">${esc(summary)}</p>
     <a class="vs-cta" href="../compare/${compareHash}" data-goatcounter-click="vs-to-interactive:cross:${a.brand}-${a.slug}-vs-${b.brand}-${b.slug}" data-goatcounter-title="Compare interactively: ${esc(title)}"><span class="play">&#9654;</span> Compare these interactively</a>${keySpecsHTML(site, fullName(a), a.cam, fullName(b), b.cam)}
@@ -1893,6 +2061,7 @@ ${referenceRowsHTML(a.cam, b.cam)}
     </p>
     <p>Created by <a href="https://esusatyo.net" target="_blank" rel="noopener">Enrico Susatyo</a> &middot; Assisted by <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></p>
   </footer>
+${priceDataScript}
 </body>
 </html>
 `;
@@ -3240,4 +3409,4 @@ if (require.main === module) {
   console.log(`generate-seo: ${files.size} artifacts (${written} written, ${removed} stale removed)`);
 }
 
-module.exports = { lastmodContent, homeFaq, faqText, FAQ_THIRD_PARTY, CURRENCY_CODES, llmsTxt, breadcrumbLd, ldScript, siteLd, heroText, staticH1HTML, inlineHeroTitle, lensMountText, VS_ROWS, guidePageHTML, guideIndexHTML, guideShareCard, ROOT_TITLE, mountSlug, mountModel, mountPageHTML, mountIndexHTML, MOUNT_INDEX_TITLE, keySpecsHTML, sizeEntries, vsSizeSectionHTML, sizePageHTML, crossSizePageHTML, sizeHubHeadBlock, sizeHubBodyBlock, SIZE_HUB_TITLE, kitHeadBlock, kitBodyBlock, KIT_TITLE, cameraIndex, homeConfigScript, buildSite, GLANCE_COLS, sizeText, brandGlanceHTML, uniqueItemCount, cardHash, lastmodManifest, sitemapHashes, LASTMOD_MANIFEST, vsCardHTML, infoCardHTML, shareTags, CARD_W, CARD_H, LANDING_CARD_ORDER, ALL_BRANDS_MOSAIC, orderLandingBrands, allBrandsPhotoHTML, siteConfig, curatedPairs, successorPairKeys, resolvePins, withPins, PINNED_VS_PAIRS, SUCCESSOR_INDEX_SINCE, relatedPairs, vsPageHTML, vsSummary, vsSummaryFacts, resolveMatchups, crossVsPageHTML, crossTitle, CROSS_BRAND_MATCHUPS, compareHeadBlock, compareBodyBlock, brandHeadBlock, rootHeadBlock, brandBodyBlock, rootBodyBlock, homePromoHTML, withHeadBlock, withBodyBlock, sitemapXML, robotsTxt, buildAll, SEO_BEGIN, SEO_END, SEO_BODY_BEGIN, SEO_BODY_END, ID_HEAD_BEGIN, ID_HEAD_END, ID_HEADER_BEGIN, ID_HEADER_END, ID_FOOTER_BEGIN, ID_FOOTER_END, identityToken, logoMark, cleanUrl, cleanHref, themeToggleHTML, collectReferences, citationText, refHostname, REFERENCE_ROWS, referenceRowsHTML };
+module.exports = { lastmodContent, homeFaq, faqText, FAQ_THIRD_PARTY, CURRENCY_CODES, llmsTxt, breadcrumbLd, ldScript, siteLd, heroText, staticH1HTML, inlineHeroTitle, lensMountText, VS_ROWS, guidePageHTML, guideIndexHTML, guideShareCard, ROOT_TITLE, mountSlug, mountModel, mountPageHTML, mountIndexHTML, MOUNT_INDEX_TITLE, keySpecsHTML, sizeEntries, vsSizeSectionHTML, sizePageHTML, crossSizePageHTML, sizeHubHeadBlock, sizeHubBodyBlock, SIZE_HUB_TITLE, kitHeadBlock, kitBodyBlock, KIT_TITLE, cameraIndex, homeConfigScript, buildSite, GLANCE_COLS, sizeText, brandGlanceHTML, uniqueItemCount, cardHash, lastmodManifest, sitemapHashes, LASTMOD_MANIFEST, vsCardHTML, infoCardHTML, shareTags, CARD_W, CARD_H, LANDING_CARD_ORDER, ALL_BRANDS_MOSAIC, orderLandingBrands, allBrandsPhotoHTML, siteConfig, curatedPairs, successorPairKeys, resolvePins, withPins, PINNED_VS_PAIRS, SUCCESSOR_INDEX_SINCE, relatedPairs, vsPageHTML, vsSummary, vsSummaryFacts, vsSummaryPicks, priceSourceForCurrency, cameraPriceSources, resolveMatchups, crossVsPageHTML, crossTitle, CROSS_BRAND_MATCHUPS, compareHeadBlock, compareBodyBlock, brandHeadBlock, rootHeadBlock, brandBodyBlock, rootBodyBlock, homePromoHTML, withHeadBlock, withBodyBlock, sitemapXML, robotsTxt, buildAll, SEO_BEGIN, SEO_END, SEO_BODY_BEGIN, SEO_BODY_END, ID_HEAD_BEGIN, ID_HEAD_END, ID_HEADER_BEGIN, ID_HEADER_END, ID_FOOTER_BEGIN, ID_FOOTER_END, identityToken, logoMark, cleanUrl, cleanHref, themeToggleHTML, collectReferences, citationText, refHostname, REFERENCE_ROWS, referenceRowsHTML };

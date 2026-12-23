@@ -154,19 +154,25 @@
     <p class="hero-subtitle">Fujifilm X-T30 II (2021) and Sony A6400 (2019) compared side by side.</p>
   </div>
   <main class="vs-main">
+    <div class="vs-currency-bar">
+      <span class="vs-currency-label">Prices in</span>
+      <div class="vs-currency-pills" role="group" aria-label="Currency"><button type="button" class="vs-cur-btn active" data-currency="USD" aria-pressed="true">USD ($)</button><button type="button" class="vs-cur-btn" data-currency="AUD" aria-pressed="false">AUD (A$)</button><button type="button" class="vs-cur-btn" data-currency="EUR" aria-pressed="false">EUR (€)</button><button type="button" class="vs-cur-btn" data-currency="GBP" aria-pressed="false">GBP (£)</button><button type="button" class="vs-cur-btn" data-currency="JPY" aria-pressed="false">JPY (¥)</button><button type="button" class="vs-cur-btn" data-currency="CAD" aria-pressed="false">CAD (C$)</button><button type="button" class="vs-cur-btn" data-currency="SGD" aria-pressed="false">SGD (S$)</button></div>
+    </div>
       <div class="vs-products">
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="0">
           <div class="vs-photo"><img src="https://fujifilm-x.b-cdn.net/wp-content/uploads/2021/09/x-t30-ii_thum_bxyg.jpg?width=400" alt="Fujifilm X-T30 II" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#1e1e2e;color:#a0a8e0">X-T30 II</div></div>
           <div class="vs-pname">Fujifilm X-T30 II</div>
-          <div class="vs-pprice">$999</div>
+          <div class="vs-pprice"><span class="vs-price-tag">Launch</span><span>$999</span></div>
+          <div class="vs-psource-wrap"><a class="vs-psource vs-psource--method" href="../methodology#prices" title="How we source prices" data-vs-price-source="methodology">Source info &#8594;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://www.fujifilm-x.com/global/products/cameras/x-t30-ii/" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:fujifilm:x-t30ii" data-goatcounter-title="View: Fujifilm X-T30 II">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B09DTHG54V" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:fujifilm:x-t30ii" data-goatcounter-title="Buy: Fujifilm X-T30 II">Buy &#8599;</a></div>
         </div>
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="1">
           <div class="vs-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/2022-02-17_Sony_alpha_6400_IMG20220217210008.jpg/500px-2022-02-17_Sony_alpha_6400_IMG20220217210008.jpg" alt="Sony A6400" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#1f1000;color:#e09a5a">A6400</div></div>
           <div class="vs-pname">Sony A6400</div>
           <div class="vs-pprice">$1,099</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://electronics.sony.com/imaging/interchangeable-lens-cameras/aps-c/p/ilce6400-b" target="_blank" rel="noopener nofollow" title="Verified source: Sony Electronics store listing" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://electronics.sony.com/imaging/interchangeable-lens-cameras/aps-c/p/ilce6400-b" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:sony:a6400" data-goatcounter-title="View: Sony A6400">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B07MTWVN3M" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:sony:a6400" data-goatcounter-title="Buy: Sony A6400">Buy &#8599;</a></div>
         </div>
       </div>
@@ -248,7 +254,7 @@
           <tr><th scope="col">Spec</th><th scope="col">Fujifilm X-T30 II</th><th scope="col">Sony A6400</th></tr>
         </thead>
         <tbody>
-      <tr><th scope="row">Price (USD RRP)</th><td>$999</td><td>$1,099</td></tr>
+      <tr data-vs-row="price"><th scope="row">Price (USD RRP)</th><td><div class="vs-table-price"><span>Launch $999</span><a class="vs-table-source vs-table-source--method" href="../methodology#prices" title="How we source prices" data-vs-price-source="methodology">Source info &#8594;</a></div></td><td><div class="vs-table-price"><span>$1,099</span><a class="vs-table-source" href="https://electronics.sony.com/imaging/interchangeable-lens-cameras/aps-c/p/ilce6400-b" target="_blank" rel="noopener nofollow" title="Verified source: Sony Electronics store listing" data-vs-price-source="cited">Verified source &#8599;</a></div></td></tr>
       <tr><th scope="row">Announced</th><td>2021</td><td>2019</td></tr>
       <tr><th scope="row">Sensor</th><td>26.1 MP X-Trans CMOS 4</td><td>24.2 MP APS-C Exmor CMOS</td></tr>
       <tr><th scope="row">Processor</th><td>X-Processor 4</td><td>BIONZ X</td></tr>
@@ -303,5 +309,7 @@
     </p>
     <p>Created by <a href="https://esusatyo.net" target="_blank" rel="noopener">Enrico Susatyo</a> &middot; Assisted by <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></p>
   </footer>
+  <script id="vs-price-data" type="application/json">{"prefix":"../","pair":"cross:fujifilm-x-t30ii-vs-sony-a6400","summaryPicks":[["a 26.1MP sensor","8fps burst"],["a 24.2MP sensor","11fps burst"]],"cameras":[{"name":"Fujifilm X-T30 II","summaryName":"Fujifilm X-T30 II","brandName":"Fujifilm","modelName":"X-T30 II","discontinued":true,"preRelease":false,"asin":"B09DTHG54V","prices":{"USD":999,"AUD":null,"EUR":899,"GBP":null,"JPY":null,"CAD":null,"SGD":null},"sources":{"EUR":{"url":"https://web.archive.org/web/20251228184440/https://www.fujifilm-x.com/de-de/news/fujifilm-x-t30-ii-leichte-und-kompakte-systemkamera-mit-schnellem-autofokus-touchscreen-und-4k-video/","label":"Fujifilm Germany launch press release (archived)"}}},{"name":"Sony A6400","summaryName":"Sony A6400","brandName":"Sony","modelName":"A6400","discontinued":false,"preRelease":false,"asin":"B07MTWVN3M","prices":{"USD":1099,"AUD":1349,"EUR":1049,"GBP":749,"JPY":118900,"CAD":1249,"SGD":1329},"sources":{"USD":{"url":"https://electronics.sony.com/imaging/interchangeable-lens-cameras/aps-c/p/ilce6400-b","label":"Sony Electronics store listing"},"AUD":{"url":"https://www.georges.com.au/products/sony-a6400-24-2mp-aps-c-body-black","label":"Georges Cameras (Australia)"},"EUR":{"url":"https://www.fotokoch.de/Sony-Alpha-6400a-ILCE-6400A-Gehaeuse-Schwarz_22896.html","label":"Foto Koch (Germany)"},"GBP":{"url":"https://www.parkcameras.com/shop/sony-a6400a-mirrorless-camera-body-black_7016500k","label":"Park Cameras (UK)"},"JPY":{"url":"https://www.yodobashi.com/product/100000001004228191/","label":"Yodobashi Camera (Japan)"},"CAD":{"url":"https://www.sony.ca/en/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce6400-b","label":"Sony Canada store listing"},"SGD":{"url":"https://www.sony.com.sg/interchangeable-lens-cameras/products/ilce-6400","label":"Sony Singapore store listing"}}}]}</script>
+  <script defer src="../vs-currency.js"></script>
 </body>
 </html>
