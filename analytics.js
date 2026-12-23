@@ -29,7 +29,7 @@
 //   article-compare:<article-slug>:<path>  (the comparison box in an article)
 //   rss-follow:<home|articles>        (the "Follow new articles and cameras (RSS)" link)
 //   home-promo:<article-slug>         (the one-line article promo above the homepage picker)
-//   size-hub  size-to-interactive:<pair>  size-to-vs:<pair>  size-related:<pair>   (static links)
+//   home-size-preview  size-to-interactive:<pair>  size-to-vs:<pair>  size-related:<pair>   (static links)
 //   kit-body:<brand>:<slug>  kit-lens:<brand>:<slug>   (kit builder: a body picked, a lens added)
 //   kit-remove:<lens|kit>    kit-pair   kit-hub         (a lens removed or a kit cleared; both kits first filled; the homepage card)
 //   size-hub:header                   (the homepage header's "Camera size comparison" link)

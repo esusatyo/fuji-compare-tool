@@ -42,7 +42,7 @@ test('every article, guide and ledger camera has an entry with its recorded date
     const e = byUrl[`${site.baseUrl}/${page.url}`];
     assert.ok(e, `${page.url} missing`);
     assert.equal(e.published, `${page.mod.published}T00:00:00Z`);
-    assert.equal(e.updated, `${page.kind === 'guide' ? lastmods[page.url].lastmod : page.mod.published}T00:00:00Z`);
+    assert.equal(e.updated, `${page.kind === 'guide' ? lastmods[page.url].lastmod : page.mod.updated || page.mod.published}T00:00:00Z`);
   }
   for (const [key, date] of Object.entries(ledger.listed)) {
     const [b, slug] = key.split(':');

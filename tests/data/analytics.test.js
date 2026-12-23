@@ -29,7 +29,7 @@ const pages = htmlFiles(ROOT)
   .map(abs => ({ rel: path.relative(ROOT, abs), html: fs.readFileSync(abs, 'utf8') }))
   .filter(p => p.html.includes('gc.zgo.at/count.js'));
 
-const TAG = /gc\.zgo\.at\/count\.js"><\/script>\s*<script defer src="((?:\.\.\/)+|\.\/)analytics\.js"><\/script>/;
+const TAG = /gc\.zgo\.at\/count\.js"><\/script>\s*<script defer src="((?:\.\.\/)+|\.\/|\/)analytics\.js"><\/script>/;
 
 test('analytics.js exists and defines window.trackEvent', () => {
   const src = fs.readFileSync(path.join(ROOT, 'analytics.js'), 'utf8');
@@ -50,7 +50,9 @@ test('every page with count.js loads analytics.js, deferred, right after it, at 
   for (const { rel, html } of pages) {
     const m = html.match(TAG);
     if (!m) { bad.push(`${rel}: no deferred analytics.js directly after count.js`); continue; }
-    const resolved = path.normalize(path.join(path.dirname(rel), m[1], 'analytics.js'));
+    const resolved = m[1] === '/'
+      ? 'analytics.js'
+      : path.normalize(path.join(path.dirname(rel), m[1], 'analytics.js'));
     if (resolved !== 'analytics.js') bad.push(`${rel}: src "${m[1]}analytics.js" resolves to ${resolved}`);
   }
   assert.deepEqual(bad, []);
