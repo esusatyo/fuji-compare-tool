@@ -1112,7 +1112,7 @@ ${rendered.body.trim()}
 
 const GUIDE_INDEX = {
   guide: { title: 'Camera Guides: Lightest, Smallest and Best, Ranked by the Data', h1: 'Camera guides',
-    sub: 'Short rankings built from the specs of every mirrorless camera and lens we track.' },
+    sub: 'Short rankings and buying questions, answered from the specs and prices we track.' },
   article: { title: 'Camera Articles: What Changed, Month by Month', h1: 'Articles',
     sub: 'Dated pieces about new releases and price changes. Each one is true as of its date.',
     // Fixed text: listing every headline outgrows a search snippet.
