@@ -37,6 +37,8 @@ module.exports = {
   snapshot(brandData) {
     const all = [];
     for (const [b, data] of Object.entries(brandData)) {
+      // Held out pending the owner's decision on the Ricoh GR compacts.
+      if (b === 'ricoh') continue;
       for (const [id, c] of Object.entries(data.CAMERAS)) {
         if (isApsc(c)) all.push({ ...pick(b, data.BRAND_CONFIG.name, id, c), current: !c.discontinued && !c.preRelease });
       }

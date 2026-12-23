@@ -67,16 +67,16 @@ test('[panasonic] a chip restricts every slot dropdown to that mount', () => {
   closePicker(doc.defaultView);
 });
 
-test('[fujifilm] fixed-lens bodies stay with their lineup', () => {
+test('[fujifilm] a mount chip never lists a built-in-lens body', () => {
   const doc = page('fujifilm').document;
   chip(doc, 'x').click();
   const x = options(doc);
-  assert.ok(x.includes('x100vi'), 'X100VI belongs to the X lineup');
-  assert.ok(x.includes('x-half'), 'X Half belongs to the X lineup');
+  assert.ok(!x.includes('x100vi'), 'X100VI is not an X-Mount camera');
+  assert.ok(!x.includes('x-half'), 'X Half is not an X-Mount camera');
   assert.ok(!x.some(id => id.startsWith('gfx')), 'no GFX body under X-Mount');
 
   chip(doc, 'g').click();
-  assert.ok(options(doc).includes('gfx100rf'), 'the fixed-lens GFX100RF belongs to the G lineup');
+  assert.ok(!options(doc).includes('gfx100rf'), 'the GFX100RF is not a G-Mount camera');
 });
 
 // ── 3. the swap ─────────────────────────────────────────────────────
@@ -274,12 +274,14 @@ test('[canon] a single-mount brand still shows the row', () => {
   assert.deepEqual(mountRow(page('canon').document), ['RF-Mount', 'RF-Mount', 'RF-Mount']);
 });
 
-// The 9 fixed-lens bodies carry a mount id so they stay visible under that
-// filter chip, but they have no mount — the row must not claim they do.
-test('[fujifilm] fixed-lens bodies name their system, not a mount', () => {
+// Built-in-lens bodies carry a mount id in the data but have no mount: the
+// lens rows say so, and only the interchangeable body names one.
+test('[fujifilm] fixed-lens bodies never show a mount', () => {
   const doc = page('fujifilm', { hash: '#cameras=x100vi,gfx100rf,x-t5' }).document;
-  assert.deepEqual(mountRow(doc),
-    ['Fixed lens (X system)', 'Fixed lens (GFX system)', 'X-Mount']);
+  assert.equal(mountRow(doc), undefined);
+  const row = [...doc.querySelectorAll('.spec-row')].find(r => r.querySelector('.spec-label').textContent === 'Lens');
+  assert.deepEqual([...row.querySelectorAll('.spec-value')].map(v => v.textContent),
+    ['35mm (35mm equivalent)', '28mm (35mm equivalent)', 'X-Mount (lenses sold separately)']);
 });
 
 // The case that motivated the row: with the filter on "All", a GF lens can sit

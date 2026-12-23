@@ -1,7 +1,7 @@
 // Tier 2 — Winner highlighting logic (computeWinners), driven through the engine.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { loadBrand, brandDirs } = require('../helpers/load-brand');
+const { loadBrand, brandDirs, fullBrandDirs } = require('../helpers/load-brand');
 const { setSlot } = require('../helpers/dom');
 
 function findSpec(sections, key) {
@@ -12,7 +12,7 @@ function findSpec(sections, key) {
   throw new Error(`spec "${key}" not found`);
 }
 
-for (const brand of brandDirs()) {
+for (const brand of fullBrandDirs()) {
   test(`[${brand}] higherBetter picks the max (sensorMP)`, () => {
     const { window, engine, data } = loadBrand(brand, { engine: true });
     const ids = Object.keys(data.CAMERAS).slice(0, 3);
@@ -29,7 +29,8 @@ for (const brand of brandDirs()) {
 
   test(`[${brand}] lowerBetter picks the min (weight)`, () => {
     const { window, engine, data } = loadBrand(brand, { engine: true });
-    const ids = Object.keys(data.CAMERAS).slice(0, 3);
+    // Weight has no winner once the two lens types meet, so compare like with like.
+    const ids = Object.keys(data.CAMERAS).filter(id => data.CAMERAS[id].lensType !== 'Fixed').slice(0, 3);
     ids.forEach((id, i) => setSlot(window, i, id));
 
     const spec = findSpec(engine.SPEC_SECTIONS, 'weight');

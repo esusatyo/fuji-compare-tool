@@ -72,8 +72,13 @@ for (const brand of brandDirs()) {
   test(`[brand-specs] ${brand}: lens line total and per-maker counts add up`, () => {
     const line = [...pageOf(brand).querySelectorAll('.seo-glance > p')]
       .find(p => p.textContent.startsWith('Lenses: '));
-    assert.ok(line, 'lens line is present');
     const total = Object.keys(data.LENSES).length;
+    if (!total) {
+      assert.ok(!line);
+      assert.match(pageOf(brand).querySelector('.seo-glance').textContent, /has a built-in lens/);
+      return;
+    }
+    assert.ok(line, 'lens line is present');
     assert.match(line.textContent, new RegExp(`^Lenses: ${total} for `));
     const counts = [...line.textContent.replace(/^[^:]*:[^:]*:\s*/, '').replace(/\.$/, '').matchAll(/(.+?) (\d+)(?:, |$)/g)];
     assert.equal(counts.reduce((sum, m) => sum + Number(m[2]), 0), total);

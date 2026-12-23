@@ -28,6 +28,8 @@ const IS_EMBED = IS_COMPARE && !!COMPARE_CONFIG.embed;
 // in place of the slot row and spec table. See the KIT BUILDER section below.
 const IS_KIT = IS_COMPARE && !!COMPARE_CONFIG.kit;
 const ACTIVE_BRAND = IS_COMPARE ? null : REGISTRY[Object.keys(REGISTRY)[0]];
+// Built-in lens or interchangeable (camera-type.js, loaded before this file).
+const CT = window.CameraType;
 const MIN_SLOTS = 2;
 const MAX_SLOTS = 4;
 
@@ -107,6 +109,7 @@ const CAMERAS = IS_COMPARE ? mergedCameras() : ACTIVE_BRAND.CAMERAS;
 const DROPDOWN_GROUPS = IS_COMPARE ? compareDropdownGroups() : ACTIVE_BRAND.DROPDOWN_GROUPS;
 const LENSES = IS_COMPARE ? {} : ACTIVE_BRAND.LENSES;
 const LENS_DROPDOWN_GROUPS = IS_COMPARE ? [] : ACTIVE_BRAND.LENS_DROPDOWN_GROUPS;
+const HAS_LENSES = Object.keys(LENSES).length > 0;
 const REGISTERED_BRANDS = (Object.values(REGISTRY)[0] || {}).REGISTERED_BRANDS;
 
 // Homepage only: every camera's name, year and status, keyed like a compare
@@ -117,9 +120,12 @@ const NAME_INDEX = {};
 const NAME_INDEX_GROUPS = [];
 for (const b of (IS_EMBED && COMPARE_CONFIG.index) || []) {
   const ids = [];
-  for (const [slug, name, year, discontinued] of b.cameras) {
+  // `lens`: 1 a compact with a built-in lens, 2 built-in but not compact,
+  // absent for an interchangeable-lens body (see cameraIndex()).
+  for (const [slug, name, year, discontinued, lens] of b.cameras) {
     const id = `${b.slug}:${slug}`;
-    NAME_INDEX[id] = { name, year, discontinued: !!discontinued, brand: b.name };
+    NAME_INDEX[id] = { name, year, discontinued: !!discontinued, brand: b.name,
+      lensType: lens ? 'Fixed' : 'Interchangeable', compact: lens !== 2 };
     ids.push(id);
   }
   NAME_INDEX_GROUPS.push({ label: b.name, ids });
@@ -243,6 +249,7 @@ const MANUFACTURER_COLORS = {
   'Yongnuo':      { bg: '#101c26', text: '#7ab0d8' },
   'OM System':    { bg: '#0a1f26', text: '#5fd0c8' },
   'Leica':        { bg: '#2a0d0d', text: '#e06666' },
+  'Ricoh':        { bg: '#181c14', text: '#c4d4a8' },
   'Laowa':        { bg: '#241014', text: '#d88a92' },
   'Sirui':        { bg: '#1c1426', text: '#a98ad8' },
   'Meike':        { bg: '#14220f', text: '#9cc878' },
@@ -286,7 +293,7 @@ const SPEC_SECTIONS = [
     id: 'body', label: 'Body & Build',
     specs: [
       { key: 'dimensions',   label: 'Dimensions (W×H×D)', type: 'text', fn: c => `${c.width} × ${c.height} × ${c.depth} mm` },
-      { key: 'weight',       label: 'Weight',           type: 'number',  lowerBetter: true,   fn: c => c.weight,       fmt: v => v + ' g' },
+      { key: 'weight',       label: 'Weight',           type: 'number',  lowerBetter: true, neutralWhenMixed: true, fn: c => c.weight,       fmt: v => v + ' g' },
       { key: 'weatherSealed',label: 'Weather Sealed',   type: 'boolean', fn: c => c.weatherSealed },
     ]
   },
@@ -326,7 +333,7 @@ const SPEC_SECTIONS = [
     id: 'stabilization', label: 'Image Stabilization',
     specs: [
       { key: 'ibis',         label: 'In-Body IS (IBIS)', type: 'boolean', fn: c => c.ibis },
-      { key: 'ibisStops',    label: 'Compensation',      type: 'number', higherBetter: true,  fn: c => c.ibisStops,    fmt: v => v ? v + ' stops' : '—' },
+      { key: 'ibisStops',    label: 'Compensation',      type: 'number', higherBetter: true, neutralWithLensStab: true, fn: c => c.ibisStops,    fmt: v => v ? v + ' stops' : '—' },
     ]
   },
   {
@@ -582,7 +589,10 @@ function withFillers(ids, mode) {
   if (IS_EMBED) return Array.from({ length: MAX_SLOTS }, (_, i) => ids[i] || null);
   const out = Array.from({ length: MAX_SLOTS }, (_, i) => ids[i]);
   const first = MODE_CONFIG[mode].items[out.find(Boolean)];
-  const sameMount = first ? itemsInMount(mode, first.mount) : [];
+  // A built-in-lens first slot grows by another built-in-lens camera.
+  const sameMount = !first ? [] : CT.isBuiltIn(first)
+    ? itemsInMount(mode, null).filter(id => CT.isBuiltIn(MODE_CONFIG[mode].items[id]))
+    : itemsInMount(mode, first.mount);
   const pool = [...new Set([...sameMount, ...itemsInMount(mode, null)])]
     .filter(id => !out.includes(id));
   for (let i = 0; i < MAX_SLOTS; i++) {
@@ -627,9 +637,15 @@ function mountsForMode(mode) {
   const declared = BRAND_CONFIG.mounts || [];
   if (declared.length < 2) return [];
   const items = MODE_CONFIG[mode].items;
-  const present = new Set(Object.values(items).map(it => it.mount));
+  const present = new Set(Object.values(items).filter(it => !CT.isBuiltIn(it)).map(it => it.mount));
   const qualifying = declared.filter(m => present.has(m.id));
   return qualifying.length >= 2 ? qualifying : [];
+}
+
+// A built-in-lens camera is on no mount: its `mount` value only records which
+// lineup it belongs to, so a mount chip never lists it.
+function onMount(item, mountId) {
+  return item.mount === mountId && !CT.isBuiltIn(item);
 }
 
 // The mode's item ids in dropdown order — the order the user sees — optionally
@@ -641,7 +657,7 @@ function itemsInMount(mode, mountId) {
     for (const id of grp.ids) {
       const it = c.items[id];
       if (!it) continue;
-      if (mountId && it.mount !== mountId) continue;
+      if (mountId && !onMount(it, mountId)) continue;
       ids.push(id);
     }
   }
@@ -672,6 +688,8 @@ function parseHash(hash) {
   const m = /^#(cameras|lenses)(?:=(.*))?$/.exec(hash || '');
   if (!m) return { mode: 'cameras', ids: null };
   const mode = m[1];
+  // A brand with no lenses (every camera's is built in) has no lens view.
+  if (mode === 'lenses' && !HAS_LENSES && !IS_COMPARE) return { mode: 'cameras', ids: null };
   if (m[2] === undefined) return { mode, ids: null };
   const items = MODE_CONFIG[mode].items;
   const given = m[2].split(',');
@@ -969,7 +987,7 @@ function injectBody() {
     <span class="header-sep">|</span>
     <span class="header-title" id="header-title">${BRAND_CONFIG.cameras.headerTitle}</span>
   </div>
-  ${IS_COMPARE ? '' : `<div class="mode-toggle" id="mode-toggle">
+  ${IS_COMPARE || !HAS_LENSES ? '' : `<div class="mode-toggle" id="mode-toggle">
     <button class="mode-btn active" data-mode="cameras">Cameras</button>
     <button class="mode-btn" data-mode="lenses">Lenses</button>
   </div>`}
@@ -994,7 +1012,7 @@ ${IS_KIT ? `<main id="kit-app" class="kit-app"></main>` : `<div id="compare-head
 <main id="compare-table"></main>`}
 
 <footer>
-  <p>${BRAND_CONFIG.name} Camera ${IS_COMPARE ? '' : '&amp; Lens '}Comparison &mdash; For informational purposes only.</p>
+  <p>${BRAND_CONFIG.name} Camera ${IS_COMPARE || !HAS_LENSES ? '' : '&amp; Lens '}Comparison &mdash; For informational purposes only.</p>
   <p>Prices shown are approximate manufacturer list prices (RRP) and may differ from live retail prices. Use the Buy link for current pricing.</p>
   <p>Specs sourced from ${buildFooterLinks()}.</p>
   ${buildVerifiedLine()}
@@ -1153,11 +1171,12 @@ function pickerEntries() {
     const group = grp.label.replace(/^[─\s]+|[─\s]+$/g, '');
     for (const id of grp.ids) {
       const it = items[id];
-      if (!it || (activeMount && it.mount !== activeMount)) continue;
+      if (!it || (activeMount && !onMount(it, activeMount))) continue;
       const brand = IS_COMPARE ? brandNameOf(id)
         : currentMode === 'lenses' ? (it.manufacturer || BRAND_CONFIG.name) : BRAND_CONFIG.name;
       out.push({
         id, group, brand, name: it.name, year: it.year, discontinued: !!it.discontinued,
+        type: currentMode === 'lenses' && !IS_KIT ? null : CT.label(it),
         label: IS_COMPARE ? withBrand(brand, it.name) : it.name,
       });
     }
@@ -1366,7 +1385,8 @@ function renderPickerList() {
     html += `<li class="picker-option" role="option" id="picker-opt-${i}" data-index="${i}" data-value="${escHTML(e.id)}"`
       + ` aria-selected="${e.id === current}"${off ? ' aria-disabled="true"' : ''}>`
       + `<span class="picker-option-name">${escHTML(e.label)}</span>`
-      + `<span class="picker-option-meta">${off ? 'Added' : escHTML(e.year)}</span></li>`;
+      + `<span class="picker-option-meta">${off ? 'Added' : escHTML(e.year)}</span>`
+      + (e.type ? `<span class="picker-option-type">${e.type}</span>` : '') + `</li>`;
   });
   if (!pickerShown.length) {
     html = `<li class="picker-none" role="presentation">No ${modeNoun(true)} match “${escHTML(query.trim())}”.</li>`;
@@ -1541,6 +1561,7 @@ function renderSlot(slotIndex) {
     el.innerHTML = `
     <div class="cam-image-wrap cam-image-wrap--empty" aria-hidden="true"></div>
     ${buildPickerHTML(id, slotIndex)}
+    <div class="slot-type">${CT.label(NAME_INDEX[id])}</div>
     <div class="slot-price discontinued" role="status">${dataState === 'error'
       ? 'Couldn’t load the specs. <button type="button" class="slot-retry">Try again</button>'
       : 'Loading specs…'}</div>`;
@@ -1569,6 +1590,7 @@ function renderSlot(slotIndex) {
   el.innerHTML = `
     <div class="cam-image-wrap">${buildPlaceholder(item, id)}</div>
     ${buildPickerHTML(id, slotIndex)}
+    ${currentMode === 'lenses' ? '' : `<div class="slot-type">${CT.label(item)}</div>`}
     ${priceHTML}
     ${linkHTML}
   `;
@@ -1588,6 +1610,12 @@ function computeWinners(spec) {
   // and on the homepage after the first pick.
   if (filled.length < 2) return none;
   if (!spec.higherBetter && !spec.lowerBetter) return none;
+  // One side's figure includes a lens and the other's does not (weight), or
+  // one stabilises in the lens (body stops): neither is "better".
+  if (currentMode === 'cameras') {
+    if (spec.neutralWhenMixed && CT.mixed(filled)) return none;
+    if (spec.neutralWithLensStab && filled.some(it => it.lensStab === true)) return none;
+  }
   const nums = items.map(it => {
     const v = it ? spec.fn(it) : null;
     return typeof v === 'number' ? v : null;
@@ -1777,6 +1805,31 @@ function renderSizeSection() {
       <div class="section-body" id="body-size">${block}</div></div>`;
 }
 
+// The camera sections for what is on screen. With a built-in-lens camera among
+// them the lens rows move to the top, the extras a compact is bought for get
+// their own section and lens stabilisation joins the stabilisation rows.
+// Without one the table is the ordinary SPEC_SECTIONS.
+function sectionsFor(items) {
+  const sections = cfg().specSections;
+  if (currentMode !== 'cameras' || !CT.hasBuiltIn(items)) return sections;
+  const spec = row => ({ key: row.key, label: row.label, type: 'text', fn: c => row.value(c, mountName(c.mount)) });
+  const out = [{ id: 'lens-type', label: 'Lens', specs: CT.LENS_ROWS.map(spec) }];
+  const extras = CT.FEATURE_ROWS.filter(r => CT.hasData(r, items)).map(spec);
+  const stab = CT.hasData(CT.LENS_STAB_ROW, items) ? [spec(CT.LENS_STAB_ROW)] : [];
+  for (const section of sections) {
+    if (section.id === 'lens') continue;
+    if (section.id === 'display') {
+      out.push({ ...section, specs: section.specs.filter(s => s.key !== 'evfType') });
+      out.push({ id: 'extras', label: 'Viewfinder, flash and extras', specs: extras });
+    } else if (section.id === 'stabilization') {
+      out.push({ ...section, specs: [...section.specs, ...stab] });
+    } else {
+      out.push(section);
+    }
+  }
+  return out;
+}
+
 // "Show differences only": hides every spec row whose cells all read the same,
 // and any section left with no rows. Page state only — not in the URL, not
 // remembered across visits — so a shared link always opens the full table.
@@ -1810,7 +1863,8 @@ function renderTable() {
   let differCount = 0;
   let sections = '';
 
-  for (const section of cfg().specSections) {
+  const shownItems = filled.map(i => cfg().items[shownIds[i]]);
+  for (const section of sectionsFor(shownItems)) {
     if (!sectionVisible(section)) continue;
 
     let rowsHtml = '';
@@ -1848,6 +1902,9 @@ function renderTable() {
       <div class="section-body" id="body-${section.id}">${rowsHtml}</div></div>`;
   }
 
+  const note = currentMode === 'cameras'
+    ? CT.lensSentence(shownItems.map(item => ({ name: item.name, item }))) : null;
+  if (note) html += `<p class="lens-note">${escHTML(note)}</p>`;
   if (comparable) {
     html += `<div class="diff-bar">
       <label class="diff-toggle"><input type="checkbox" id="diff-only"${diffOnly ? ' checked' : ''}><span>Show differences only</span></label>
@@ -2086,6 +2143,7 @@ function kitColumnHTML(k, view, sum, win) {
     <div class="kit-body">
       <div class="cam-image-wrap">${buildPlaceholder(cam, kit.body)}</div>
       ${kitPickerButton(`${k}:body`, kit.body, `${bodyName} (${cam.year})`, '')}
+      <div class="slot-type">${CT.label(cam)}</div>
       ${kitMetaHTML(cam, kit.body, view, brandNameOf(kit.body), bodyName)}
     </div>
     ${lensRows ? `<ul class="kit-lenses" aria-label="Lenses in kit ${n}">
@@ -2105,7 +2163,13 @@ function renderKit() {
   const view = KitBuilder.priceView(all, currentCurrency);
   const sums = itemsByKit.map(items => KitBuilder.totals(items, view.currency));
   const both = kits.every(kit => kit.body);
-  const verdict = both ? KitBuilder.verdict(sums[0], sums[1], amount => kitMoney(amount, view)) : null;
+  // A body with no lens yet beside a built-in-lens camera: only one total
+  // includes a lens, so neither kit is called lighter or cheaper.
+  const bare = both && CT.mixed(itemsByKit.map(items => items[0]))
+    ? kits.findIndex((kit, k) => !CT.isBuiltIn(itemsByKit[k][0]) && !kit.lenses.length) : -1;
+  const verdict = !both ? null : bare >= 0
+    ? { text: `Kit ${bare + 1} has no lens yet and the other camera’s is built in, so weight and price can’t be compared. Add a lens to Kit ${bare + 1}.`, weightWinner: null, priceWinner: null }
+    : KitBuilder.verdict(sums[0], sums[1], amount => kitMoney(amount, view));
   const win = k => ({
     weight: !!verdict && verdict.weightWinner === k,
     price: !!verdict && verdict.priceWinner === k,
@@ -2418,7 +2482,7 @@ function attachEventListeners() {
   // Set page title / persist brand preference (brand pages only — the
   // compare page keeps its static title and is not a brand).
   if (!IS_COMPARE) {
-    document.title = BRAND_CONFIG.name + ' Camera & Lens Comparison';
+    document.title = BRAND_CONFIG.name + (HAS_LENSES ? ' Camera & Lens Comparison' : ' Camera Comparison');
     localStorage.setItem('brand', BRAND_CONFIG.slug);
   }
 

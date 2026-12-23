@@ -58,6 +58,7 @@ const REGISTERED_BRANDS = [
   { slug: 'sigma',     name: 'Sigma' },
   { slug: 'olympus',   name: 'Olympus' },
   { slug: 'leica',     name: 'Leica' },
+  { slug: 'ricoh',     name: 'Ricoh' },
 ];
 
 // ─────────────────────────────────────────────
@@ -400,6 +401,7 @@ const CAMERAS = {
     bluetooth:'5.0', wifi:true,
     cardSlots:'1x SD/SDHC/SDXC (UHS-II recommended)', batteryLife:302, usbCharging:true,
     lensType:'Fixed', lensSpec:'28mm f/1.7 Summilux ASPH.',
+    lensEquiv:'28mm', lensAperture:'f/1.7', opticalZoom:1,
   },
   'q3-43': {
     name:'Q3 43', series:'Q', mount:'l', year:2024, discontinued:false,
@@ -431,6 +433,7 @@ const CAMERAS = {
     bluetooth:'5.0', wifi:true,
     cardSlots:'1x SD/SDHC/SDXC (UHS-II recommended)', batteryLife:350, usbCharging:true,
     lensType:'Fixed', lensSpec:'43mm f/2 APO-Summicron ASPH.',
+    lensEquiv:'43mm', lensAperture:'f/2', opticalZoom:1,
   },
   'q3': {
     name:'Q3', series:'Q', mount:'l', year:2023, discontinued:false,
@@ -462,6 +465,7 @@ const CAMERAS = {
     bluetooth:'5.0', wifi:true,
     cardSlots:'1x SD/SDHC/SDXC (UHS-II recommended, UHS-I compatible)', batteryLife:350, usbCharging:true,
     lensType:'Fixed', lensSpec:'28mm f/1.7 Summilux ASPH.',
+    lensEquiv:'28mm', lensAperture:'f/1.7', opticalZoom:1,
   },
   'q2-monochrom': {
     name:'Q2 Monochrom', series:'Q', mount:'l', year:2020, discontinued:true,
@@ -489,6 +493,7 @@ const CAMERAS = {
     bluetooth:'4.2', wifi:true,
     cardSlots:'1x SD/SDHC/SDXC (UHS-II recommended)', batteryLife:350, usbCharging:false,
     lensType:'Fixed', lensSpec:'28mm f/1.7 Summilux ASPH.',
+    lensEquiv:'28mm', lensAperture:'f/1.7', opticalZoom:1,
   },
   'q2': {
     name:'Q2', series:'Q', mount:'l', year:2019, discontinued:true,
@@ -516,6 +521,7 @@ const CAMERAS = {
     bluetooth:'4.2', wifi:true,
     cardSlots:'1x SD/SDHC/SDXC (UHS-II recommended)', batteryLife:350, usbCharging:false,
     lensType:'Fixed', lensSpec:'28mm f/1.7 Summilux ASPH.',
+    lensEquiv:'28mm', lensAperture:'f/1.7', opticalZoom:1,
   },
   'q-p': {
     name:'Q-P', series:'Q', mount:'l', year:2018, discontinued:true,
@@ -541,6 +547,7 @@ const CAMERAS = {
     bluetooth:false, wifi:true,
     cardSlots:'1x SD/SDHC/SDXC (UHS-I)', batteryLife:300, usbCharging:false,
     lensType:'Fixed', lensSpec:'28mm f/1.7 Summilux ASPH.',
+    lensEquiv:'28mm', lensAperture:'f/1.7', opticalZoom:1,
   },
   'q-typ-116': {
     name:'Q (Typ 116)', series:'Q', mount:'l', year:2015, discontinued:true,
@@ -567,6 +574,7 @@ const CAMERAS = {
     bluetooth:false, wifi:true,
     cardSlots:'1x SD/SDHC/SDXC (UHS-I)', batteryLife:300, usbCharging:false,
     lensType:'Fixed', lensSpec:'28mm f/1.7 Summilux ASPH.',
+    lensEquiv:'28mm', lensAperture:'f/1.7', opticalZoom:1,
   },
   'x-u-typ-113': {
     name:'X-U (Typ 113)', series:'X', mount:'l', year:2016, discontinued:true,
@@ -595,6 +603,7 @@ const CAMERAS = {
     bluetooth:false, wifi:false,
     cardSlots:'1x SD/SDHC/SDXC', batteryLife:450, usbCharging:false,
     lensType:'Fixed', lensSpec:'Summilux 23mm f/1.7 ASPH. (35mm equiv.), same optical design as X (Typ 113), waterproof to 15m',
+    lensEquiv:'35mm', lensAperture:'f/1.7', opticalZoom:1,
   },
   'x-typ-113': {
     name:'X (Typ 113)', series:'X', mount:'l', year:2014, discontinued:true,
@@ -618,6 +627,7 @@ const CAMERAS = {
     bluetooth:false, wifi:false,
     cardSlots:'1x SD/SDHC/SDXC', batteryLife:350, usbCharging:false,
     lensType:'Fixed', lensSpec:'Summilux 23mm f/1.7 ASPH. (35mm equiv.), 10 elements in 8 groups, 2 aspherical elements',
+    lensEquiv:'35mm', lensAperture:'f/1.7', opticalZoom:1,
   },
   'x-e-typ-102': {
     name:'X-E (Typ 102)', series:'X', mount:'l', year:2014, discontinued:true,
@@ -640,6 +650,7 @@ const CAMERAS = {
     bluetooth:false, wifi:false,
     cardSlots:'1x SD/SDHC', batteryLife:450, usbCharging:false,
     lensType:'Fixed', lensSpec:'Elmarit 24mm f/2.8 ASPH. (36mm equiv.), 8 elements in 6 groups, 1 aspherical element — same optical formula as the X2',
+    lensEquiv:'36mm', lensAperture:'f/2.8', opticalZoom:1,
   },
   'x-vario': {
     name:'X Vario (Typ 107)', series:'X', mount:'l', year:2013, discontinued:true,
@@ -662,6 +673,7 @@ const CAMERAS = {
     bluetooth:false, wifi:false,
     cardSlots:'1x SD/SDHC/SDXC', batteryLife:350, usbCharging:false,
     lensType:'Fixed', lensSpec:'Vario-Elmar 18-46mm f/3.5-6.4 ASPH. (28-70mm equiv.), 9 elements in 8 groups, 2 aspherical elements',
+    lensEquiv:'28–70mm', lensAperture:'f/3.5–6.4', opticalZoom:2.6,
   },
   'x2': {
     name:'X2', series:'X', mount:'l', year:2012, discontinued:true,
@@ -687,6 +699,7 @@ const CAMERAS = {
     bluetooth:false, wifi:false,
     cardSlots:'1x SD/SDHC/SDXC', batteryLife:450, usbCharging:false,
     lensType:'Fixed', lensSpec:'Elmarit 24mm f/2.8 ASPH. (36mm equiv.), 8 elements in 6 groups, 1 aspherical element',
+    lensEquiv:'36mm', lensAperture:'f/2.8', opticalZoom:1,
   },
   'x1': {
     name:'X1', series:'X', mount:'l', year:2009, discontinued:true,
@@ -710,6 +723,7 @@ const CAMERAS = {
     bluetooth:false, wifi:false,
     cardSlots:'1x SD/SDHC', batteryLife:260, usbCharging:false,
     lensType:'Fixed', lensSpec:'Elmarit 24mm f/2.8 ASPH. (36mm equiv.), 8 elements in 6 groups, 1 aspherical element',
+    lensEquiv:'36mm', lensAperture:'f/2.8', opticalZoom:1,
   },
   'd-lux-8': {
     name:'D-Lux 8', series:'D-Lux', mount:'l', year:2024, discontinued:false,
@@ -741,6 +755,7 @@ const CAMERAS = {
     bluetooth:'5.0', wifi:true,
     cardSlots:'1x SD/SDHC/SDXC (UHS-II)', batteryLife:null, usbCharging:true,
     lensType:'Fixed', lensSpec:'DC Vario-Summilux 10.9-34mm f/1.7-2.8 ASPH. (24-75mm equiv.)',
+    lensEquiv:'24–75mm', lensAperture:'f/1.7–2.8', opticalZoom:3.1,
   },
   'd-lux-7': {
     name:'D-Lux 7', series:'D-Lux', mount:'l', year:2018, discontinued:true,
@@ -767,6 +782,7 @@ const CAMERAS = {
     bluetooth:'4.2', wifi:true,
     cardSlots:'1x SD/SDHC/SDXC (UHS-I)', batteryLife:340, usbCharging:true,
     lensType:'Fixed', lensSpec:'DC Vario-Summilux 10.9-34mm f/1.7-2.8 ASPH. (24-75mm equiv.)',
+    lensEquiv:'24–75mm', lensAperture:'f/1.7–2.8', opticalZoom:3.1,
   },
   'd-lux-typ-109': {
     // evfMag is 35mm-equivalent site-wide (2026-09-27): 1.39x (DPReview spec table) is native; / 2.0 Four Thirds crop = 0.70x 35mm-equivalent.
@@ -797,6 +813,7 @@ const CAMERAS = {
     bluetooth:false, wifi:true,
     cardSlots:'1x SD/SDHC/SDXC (UHS-I)', batteryLife:300, usbCharging:false,
     lensType:'Fixed', lensSpec:'DC Vario-Summilux 10.9-34mm f/1.7-2.8 ASPH. (24-75mm equiv.)',
+    lensEquiv:'24–75mm', lensAperture:'f/1.7–2.8', opticalZoom:3.1,
   },
   'v-lux-5': {
     name:'V-Lux 5', series:'V-Lux', mount:'l', year:2019, discontinued:true,
@@ -823,6 +840,7 @@ const CAMERAS = {
     bluetooth:'4.2', wifi:true,
     cardSlots:'1x SD/SDHC/SDXC (UHS-I)', batteryLife:440, usbCharging:true,
     lensType:'Fixed', lensSpec:'DC Vario-Elmarit 9.1-146mm f/2.8-4.0 ASPH. (25-400mm equiv.)',
+    lensEquiv:'25–400mm', lensAperture:'f/2.8–4', opticalZoom:16, compact:false,
   },
   'v-lux-typ-114': {
     name:'V-Lux (Typ 114)', series:'V-Lux', mount:'l', year:2014, discontinued:true,
@@ -845,6 +863,7 @@ const CAMERAS = {
     bluetooth:false, wifi:true,
     cardSlots:'1x SD/SDHC/SDXC (UHS-I)', batteryLife:360, usbCharging:false,
     lensType:'Fixed', lensSpec:'DC Vario-Elmarit 9.1-146mm f/2.8-4.0 ASPH. (25-400mm equiv.)',
+    lensEquiv:'25–400mm', lensAperture:'f/2.8–4', opticalZoom:16, compact:false,
   },
   'c-lux': {
     name:'C-Lux', series:'C-Lux', mount:'l', year:2018, discontinued:true,
@@ -871,6 +890,7 @@ const CAMERAS = {
     bluetooth:'4.2', wifi:true,
     cardSlots:'1x SD/SDHC/SDXC (UHS-I)', batteryLife:370, usbCharging:true,
     lensType:'Fixed', lensSpec:'DC Vario-Elmar 8.8-132mm f/3.3-6.4 ASPH. (24-360mm equiv.)',
+    lensEquiv:'24–360mm', lensAperture:'f/3.3–6.4', opticalZoom:15,
   },
   'm-monochrom': {
     name:'M Monochrom', series:'M Monochrom', mount:'m', year:2012, discontinued:true,

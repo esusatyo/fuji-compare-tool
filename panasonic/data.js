@@ -45,6 +45,7 @@ const REGISTERED_BRANDS = [
   { slug: 'sigma',     name: 'Sigma' },
   { slug: 'olympus',   name: 'Olympus' },
   { slug: 'leica',     name: 'Leica' },
+  { slug: 'ricoh',     name: 'Ricoh' },
 ];
 
 // ─────────────────────────────────────────────
@@ -711,6 +712,7 @@ const CAMERAS = {
     bluetooth:'5.0', wifi:true,
     cardSlots:'1× SD UHS-II', batteryLife:420, batteryLifeLcd:420, batteryLifeEvf:410, usbCharging:true,
     lensType:'Fixed', lensSpec:'24-75mm equiv. f/1.7-2.8',
+    lensEquiv:'24–75mm', lensAperture:'f/1.7–2.8', opticalZoom:3.1,
   },
 
   /* ── Lumix Box (cinema / live-event bodies) ──

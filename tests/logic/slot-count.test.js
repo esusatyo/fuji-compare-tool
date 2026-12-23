@@ -44,6 +44,7 @@ test('every shipped brand declares enough defaults for its slot count', () => {
     const { data } = loadBrand(brand);
     for (const mode of ['cameras', 'lenses']) {
       const n = data.BRAND_CONFIG[mode].defaultSelected.length;
+      if (mode === 'lenses' && !Object.keys(data.LENSES).length) continue; // no lens view
       assert.ok(n >= 2,
         `[${brand}] ${mode}.defaultSelected has ${n} id(s); the engine renders at least 2 slots`);
     }

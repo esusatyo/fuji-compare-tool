@@ -52,6 +52,7 @@ const REGISTERED_BRANDS = [
   { slug: 'sigma',     name: 'Sigma' },
   { slug: 'olympus',   name: 'Olympus' },
   { slug: 'leica',     name: 'Leica' },
+  { slug: 'ricoh',     name: 'Ricoh' },
 ];
 
 // ─────────────────────────────────────────────
@@ -1044,6 +1045,7 @@ const CAMERAS = {
     bluetooth:false, wifi:false,
     cardSlots:'1× SD', batteryLife:350, usbCharging:false,
     lensType:'Fixed', lensSpec:'25-100mm f/2.0-4.9 (4x zoom)',
+    lensEquiv:'25–100mm', lensAperture:'f/2–4.9', opticalZoom:4,
   },
   'tg-2': {
     name:'Tough TG-2 iHS', series:'Tough', mount:'mft', year:2013, discontinued:true,
@@ -1065,6 +1067,7 @@ const CAMERAS = {
     bluetooth:false, wifi:false,
     cardSlots:'1× SD', batteryLife:350, usbCharging:false,
     lensType:'Fixed', lensSpec:'25-100mm f/2.0-4.9 (4x zoom)',
+    lensEquiv:'25–100mm', lensAperture:'f/2–4.9', opticalZoom:4,
   },
   'tg-3': {
     name:'Tough TG-3', series:'Tough', mount:'mft', year:2014, discontinued:true,
@@ -1086,6 +1089,7 @@ const CAMERAS = {
     bluetooth:false, wifi:true,
     cardSlots:'1× SD', batteryLife:380, usbCharging:false,
     lensType:'Fixed', lensSpec:'25-100mm f/2.0-4.9 (4x zoom)',
+    lensEquiv:'25–100mm', lensAperture:'f/2–4.9', opticalZoom:4,
   },
   'tg-4': {
     name:'Tough TG-4', series:'Tough', mount:'mft', year:2015, discontinued:true,
@@ -1107,6 +1111,7 @@ const CAMERAS = {
     bluetooth:false, wifi:true,
     cardSlots:'1× SD', batteryLife:380, usbCharging:false,
     lensType:'Fixed', lensSpec:'25-100mm f/2.0-4.9 (4x zoom)',
+    lensEquiv:'25–100mm', lensAperture:'f/2–4.9', opticalZoom:4,
   },
   'tg-5': {
     name:'Tough TG-5', series:'Tough', mount:'mft', year:2017, discontinued:true,
@@ -1129,6 +1134,7 @@ const CAMERAS = {
     bluetooth:false, wifi:true,
     cardSlots:'1× SD', batteryLife:340, usbCharging:false,
     lensType:'Fixed', lensSpec:'25-100mm f/2.0-4.9 (4x zoom)',
+    lensEquiv:'25–100mm', lensAperture:'f/2–4.9', opticalZoom:4,
   },
   'tg-6': {
     name:'Tough TG-6', series:'Tough', mount:'mft', year:2019, discontinued:true,
@@ -1154,6 +1160,7 @@ const CAMERAS = {
     bluetooth:false, wifi:true,
     cardSlots:'1× SD', batteryLife:340, usbCharging:false,
     lensType:'Fixed', lensSpec:'25-100mm f/2.0-4.9 (4x zoom)',
+    lensEquiv:'25–100mm', lensAperture:'f/2–4.9', opticalZoom:4,
   },
   'tg-7': {
     name:'Tough TG-7', series:'Tough', mount:'mft', year:2023, discontinued:false,
@@ -1185,6 +1192,7 @@ const CAMERAS = {
     bluetooth:'4.2', wifi:true,
     cardSlots:'1× SD', batteryLife:330, usbCharging:true,
     lensType:'Fixed', lensSpec:'25-100mm f/2.0-4.9 (4x zoom)',
+    lensEquiv:'25–100mm', lensAperture:'f/2–4.9', opticalZoom:4,
   },
 };
 

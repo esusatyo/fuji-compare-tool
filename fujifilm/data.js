@@ -45,6 +45,7 @@ const REGISTERED_BRANDS = [
   { slug: 'sigma',     name: 'Sigma' },
   { slug: 'olympus',   name: 'Olympus' },
   { slug: 'leica',     name: 'Leica' },
+  { slug: 'ricoh',     name: 'Ricoh' },
 ];
 
 // ─────────────────────────────────────────────
@@ -95,6 +96,7 @@ const CAMERAS = {
     xApp:false, bluetooth:'5.2 LE', wifi:true,
     cardSlots:'1× SD UHS-I', batteryLife:880, usbCharging:true,
     lensType:'Fixed', lensSpec:'32mm f/2.8 equiv.', filmSims:13,
+    lensEquiv:'32mm', lensAperture:'f/2.8', opticalZoom:1,
   },
 
   /* ── X-E Series ── */
@@ -266,6 +268,7 @@ const CAMERAS = {
     xApp:true, bluetooth:'4.2 LE', wifi:true,
     cardSlots:'1× SD UHS-I', batteryLife:310, batteryLifeLcd:null, batteryLifeEvf:310, batteryLifeOvf:450, usbCharging:true,
     lensType:'Fixed', lensSpec:'23mm f/2 (35mm equiv.)', filmSims:20,
+    lensEquiv:'35mm', lensAperture:'f/2', opticalZoom:1,
   },
 
   'x100v': {
@@ -290,6 +293,7 @@ const CAMERAS = {
     xApp:'firmware', bluetooth:'4.2 LE', wifi:true,
     cardSlots:'1× SD UHS-I', batteryLife:350, batteryLifeLcd:null, batteryLifeEvf:350, batteryLifeOvf:420, usbCharging:true,
     lensType:'Fixed', lensSpec:'23mm f/2 (35mm equiv.)', filmSims:18,
+    lensEquiv:'35mm', lensAperture:'f/2', opticalZoom:1,
   },
 
   'x100f': {
@@ -312,6 +316,7 @@ const CAMERAS = {
     xApp:'firmware', bluetooth:'4.0 LE', wifi:true,
     cardSlots:'1× SD', batteryLife:270, batteryLifeLcd:null, batteryLifeEvf:270, batteryLifeOvf:390, usbCharging:false,
     lensType:'Fixed', lensSpec:'23mm f/2 (35mm equiv.)', filmSims:15,
+    lensEquiv:'35mm', lensAperture:'f/2', opticalZoom:1,
   },
 
   'x100t': {
@@ -335,6 +340,7 @@ const CAMERAS = {
     xApp:false, bluetooth:false, wifi:true,
     cardSlots:'1× SD', batteryLife:330, usbCharging:false,
     lensType:'Fixed', lensSpec:'23mm f/2 (35mm equiv.)', filmSims:14,
+    lensEquiv:'35mm', lensAperture:'f/2', opticalZoom:1,
   },
 
   'x100s': {
@@ -356,6 +362,7 @@ const CAMERAS = {
     xApp:false, bluetooth:false, wifi:false,
     cardSlots:'1× SD', batteryLife:300, usbCharging:false,
     lensType:'Fixed', lensSpec:'23mm f/2 (35mm equiv.)', filmSims:11,
+    lensEquiv:'35mm', lensAperture:'f/2', opticalZoom:1,
   },
 
   'x100': {
@@ -377,6 +384,7 @@ const CAMERAS = {
     xApp:false, bluetooth:false, wifi:false,
     cardSlots:'1× SD', batteryLife:300, usbCharging:false,
     lensType:'Fixed', lensSpec:'23mm f/2 (35mm equiv.)', filmSims:7,
+    lensEquiv:'35mm', lensAperture:'f/2', opticalZoom:1,
   },
 
   /* ── X-Pro Series ── */
@@ -1089,6 +1097,7 @@ const CAMERAS = {
     xApp:true, bluetooth:'4.2', wifi:true,
     cardSlots:'1× SD UHS-II', batteryLife:820, usbCharging:true,
     lensType:'Fixed', lensSpec:'35mm f/4 (28mm equiv.)', filmSims:20,
+    lensEquiv:'28mm', lensAperture:'f/4', opticalZoom:1, compact:false,
   },
 
   'gfx50s-ii': {

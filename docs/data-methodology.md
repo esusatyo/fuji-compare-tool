@@ -174,6 +174,10 @@ included); "another currency only" means a maker note names some other stored cu
 of every discontinued camera and what each currency cites is
 `docs/spec-verification/2026-12-12-discontinued-launch-prices.md`.
 
+The compact cameras added on 2026-12-23 include two discontinued ones: the Ricoh GR III
+cites Ricoh's US launch price and the Canon PowerShot G7 X Mark II cites a news reprint,
+so the count is 38 of 136.
+
 ### Weather sealing (cameras and lenses)
 
 `weatherSealed: true` **only** when the maker claims dust/splash/moisture
@@ -376,3 +380,4 @@ Rows before 2026-11-14 were reconstructed on 2026-11-21 and 22 from git history 
 | 2026-12-13 | The footer's "last verified" date moves only after a full pass over every brand's specs and prices, is the last day of that pass, and is logged with what it covered and what it left out. Moved from 2026-10-11 to 2026-11-23 | owner (asked for the rule to be written down) | Home page FAQ PR #117 |
 | 2026-12-14 | An archived copy (for example web.archive.org) of the maker's own page counts as the maker source for a dead link, if the capture is the maker's page itself, is dated and shows the value; the citation note states the capture date. Third-party mirrors, retailer and review copies still do not count. Supersedes the 2026-12-12 wording "never swap in another site" for archives | owner | Leica X Vario and M-E manuals, Thypoch and Fujifilm UK X-T5 prices already cited this way (#121) |
 | 2026-12-16 | Where the maker publishes no usable price, authorised regional camera shops' regular, body-only prices are used (cited, dated; no sale, bundle, grey-import or marketplace prices; no estimates); on disagreement maker, then the brand's cited shop, then two shops agreeing, else blank | owner | #120 current-camera price fill |
+| 2026-12-23 | Built-in-lens cameras: labeled; lens fields (35mm-equivalent range, aperture, optical zoom, lens stabilisation and the maker's stops, flash, mic socket, hot shoe, flip screen, ND filter, closest focus) stored beside the body figures; `ibis` stays body-only; a missing value is "not listed", never "No"; no "better" on price or weight when built-in meets interchangeable; Ricoh's own sites and `alphauniverse.com` (Sony Electronics' own story site) count as maker hosts | owner | compact-camera request |

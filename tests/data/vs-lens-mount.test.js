@@ -27,10 +27,13 @@ function vsPages() {
 
 function lensMountCells(html) {
   const d = new JSDOM(html).window.document;
-  const row = [...d.querySelectorAll('.vs-card tr')].find(tr => {
+  // A page with a built-in-lens camera names the mount in its lens rows
+  // ("Lens") instead of a "Lens mount" row.
+  const find = label => [...d.querySelectorAll('.vs-card tr')].find(tr => {
     const th = tr.querySelector('th[scope="row"]');
-    return th && th.textContent === 'Lens mount';
+    return th && th.textContent === label;
   });
+  const row = find('Lens mount') || find('Lens');
   return row ? [...row.querySelectorAll('td')].map(td => td.textContent) : null;
 }
 
@@ -55,7 +58,7 @@ test('the cell names the mount label the brand declares, or the fixed lens', () 
     const cells = lensMountCells(files.get(rel));
     sides.forEach((s, i) => {
       if (s.cam.lensType === 'Fixed') {
-        assert.ok(cells[i].startsWith('Fixed lens'), `${rel}: ${s.cam.name} is fixed-lens, cell "${cells[i]}"`);
+        assert.ok(cells[i].endsWith('(35mm equivalent)'), `${rel}: ${s.cam.name} is fixed-lens, cell "${cells[i]}"`);
         return;
       }
       const m = brandData[s.brand].BRAND_CONFIG.mounts.find(x => x.id === s.cam.mount);

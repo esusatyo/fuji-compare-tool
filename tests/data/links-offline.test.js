@@ -27,6 +27,8 @@ const ALLOWED_HOSTS = [
   'meikeglobal.com', 'yongnuo.eu', 'hkyongnuo.com', 'omsystem.com', 'zeiss.com',
   'laowa.com.au', 'laowalenses.ca', 'pergear.com', 'voigtlaender.de', 'leica-camera.com',
   'sg-image.com',
+  // Canon's regional sites on its own .canon domain, and Ricoh's own sites.
+  'sg.canon', 'asia.canon', 'ricoh-imaging.com', 'ricoh-imaging.co.jp',
   // Thypoch's official Shopify store (productUrl) and site (spec tables).
   'thypoch.com',
   // DPReview: used as productUrl for a handful of discontinued Leica Q
@@ -221,7 +223,8 @@ const KNOWN_SHARED_LINKS = new Map([
 // +2 Viltrox 35mm F1.4 Pro E / Z, +5 Laowa 24mm f/2 Tilt-Shift (E / Z / RF /
 // L in panasonic and leica). Pre-release items (Tamron 16-50mm Z / X, Sigma
 // 50mm F1.4 CL) are not counted until they ship.
-const ASIN_GAP_BASELINE = 630;
+// Compact cameras (2026-12-23): +6 current cameras entered with asin null.
+const ASIN_GAP_BASELINE = 636;
 
 const allItems = () => brandDirs().flatMap(brand => {
   const { data } = loadBrand(brand);

@@ -209,15 +209,15 @@ test('two kits: the lighter and cheaper totals are highlighted and stated', () =
   pick(window, '0:body', 'fujifilm:x-t5');
   assert.equal(doc.getElementById('kit-verdict'), null);
   assert.equal(doc.querySelectorAll('.kit-win').length, 0);
-  pick(window, '1:body', 'fujifilm:x100vi');
+  pick(window, '1:body', 'fujifilm:x-e5');
   const a = cat.cameras['fujifilm:x-t5'];
-  const b = cat.cameras['fujifilm:x100vi'];
+  const b = cat.cameras['fujifilm:x-e5'];
   const lighter = a.weight < b.weight ? 0 : 1;
   const text = doc.getElementById('kit-verdict').textContent;
   assert.ok(text.startsWith(`Kit ${lighter + 1} is ${Math.abs(a.weight - b.weight)} g lighter`), text);
   assert.ok(col(doc, lighter).querySelector('.kit-total.kit-win'), 'lighter kit not highlighted');
   assert.equal(calls.filter(c => c === 'kit-pair').length, 1);
-  assert.equal(window.location.hash, '#kit=fujifilm:x-t5;fujifilm:x100vi');
+  assert.equal(window.location.hash, '#kit=fujifilm:x-t5;fujifilm:x-e5');
 });
 
 test('the same body can be in both kits', () => {

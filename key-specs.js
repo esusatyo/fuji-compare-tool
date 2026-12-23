@@ -44,9 +44,12 @@
       // rated one, so the verdict needs every value.
       stabilization: {
         label: 'Stabilization',
-        value: c => (!c.ibis ? 'None' : (c.ibisStops ? `${c.ibisStops} stops` : 'In-body')),
-        note: c => (c.ibis && c.ibisStops ? 'in-body' : null),
-        rank: c => (!c.ibis ? 0 : (c.ibisStops || null)),
+        // A lens-stabilised built-in-lens camera is not "None"; its lens stops
+        // and another body's IBIS stops don't compare, so no verdict.
+        value: c => (c.lensStab === true && !c.ibis ? (c.lensStabStops ? `${c.lensStabStops} stops` : 'In lens')
+          : !c.ibis ? 'None' : (c.ibisStops ? `${c.ibisStops} stops` : 'In-body')),
+        note: c => (c.lensStab === true && !c.ibis ? (c.lensStabStops ? 'in the lens' : null) : c.ibis && c.ibisStops ? 'in-body' : null),
+        rank: c => (c.lensStab === true ? null : !c.ibis ? 0 : (c.ibisStops || null)),
         better: 'higher',
         needsAll: true,
       },
@@ -73,6 +76,8 @@
         rank: priceOf,
         better: 'lower',
         needsAll: true,
+        // One price includes a lens and the other doesn't: neither is better.
+        neutralWhenMixed: true,
       },
     },
   };
@@ -92,6 +97,8 @@
   function winners(def, items, opts) {
     const none = items.map(() => false);
     if (items.length < 2 || !def.better || !def.rank) return none;
+    const builtIn = items.filter(it => it.lensType === 'Fixed').length;
+    if (def.neutralWhenMixed && builtIn && builtIn < items.length) return none;
     const ranks = items.map(it => {
       const r = def.rank(it, opts);
       return typeof r === 'number' ? r : null;

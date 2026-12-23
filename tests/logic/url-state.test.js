@@ -3,7 +3,7 @@
 // brand-switch hash normalization.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { loadBrand, brandDirs } = require('../helpers/load-brand');
+const { loadBrand, brandDirs, fullBrandDirs } = require('../helpers/load-brand');
 const { setSlot, clickMode, slotValue } = require('../helpers/dom');
 
 function slotValues(window) {
@@ -35,7 +35,7 @@ function nonDefaultIds(data, mode) {
   return picked.slice(0, 3);
 }
 
-for (const brand of brandDirs()) {
+for (const brand of fullBrandDirs()) {
   test(`[${brand}] loading a full camera hash restores that selection`, () => {
     const { window, data } = loadBrand(brand, { engine: true });
     const ids = nonDefaultIds(data, 'cameras');
