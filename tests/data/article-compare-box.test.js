@@ -78,6 +78,18 @@ test('Z70 box: the pair, a second link to Z70 vs Z8, and the snapshot\'s figures
   });
 });
 
+test('R8 Mark II box: the pair, its size page, and the snapshot\'s figures', () => {
+  const slug = 'canon-eos-r8-mark-ii-vs-r8-reviews-2026';
+  const { snap } = articles.find(c => c.page.slug === slug);
+  const box = boxOf(slug);
+  assert.deepEqual(links(box), ['../canon/vs/eos-r8-ii-vs-eos-r8', '../canon/size/eos-r8-ii-vs-eos-r8']);
+  assert.deepEqual(rows(box), {
+    Weight: [`${snap.mk2.weight} g`, `${snap.r8.weight} g`],
+    'Stabilization (rated)': [`Up to ${snap.mk2.ibisStops} stops`, 'None'],
+    'US launch price': ['eos-r8-ii', 'eos-r8'].map(id => `US$${snap.launch[id].USD.price.toLocaleString('en-US')}`),
+  });
+});
+
 test('a row with a missing value is left out', () => {
   const html = Articles.compareBoxHTML({ slug: 's' }, { pair: 'vs/a-vs-b', names: ['A', 'B'], rows: [['Weight', ['1 g', null]], ['Year', ['2025', '2026']]] });
   assert.ok(!html.includes('Weight') && !html.includes('null') && html.includes('Year'));
