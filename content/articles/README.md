@@ -11,7 +11,9 @@ published at `/articles/<slug>` with the period in the slug. Unlike a guide
 3. Run `node scripts/generate-seo.js`. The `/articles/` index and its sitemap entry appear with
    the first article.
 
-The only later edit is a link to the newer edition.
+The only later edits are a link to the newer edition and a correction the owner asks for. A
+correction changes only the wrong rows of the snapshot (never re-take it), says in the text what
+changed, and exports `updated: 'YYYY-MM-DD'`, shown beside the publish date.
 
 ## Offering the figures as a download
 
