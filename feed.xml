@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://comparecameraspecs.com/</id>
+  <title>Compare Camera Specs: new articles, guides and cameras</title>
+  <updated>2026-12-23T00:00:00Z</updated>
+  <author><name>Compare Camera Specs</name></author>
+  <link rel="self" type="application/atom+xml" href="https://comparecameraspecs.com/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://comparecameraspecs.com/"/>
+  <entry>
+    <id>https://comparecameraspecs.com/articles/where-cameras-cost-the-most-december-2026</id>
+    <title>Where do cameras cost the most? It depends on the tax</title>
+    <link rel="alternate" type="text/html" href="https://comparecameraspecs.com/articles/where-cameras-cost-the-most-december-2026"/>
+    <published>2026-12-22T00:00:00Z</published>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>We compared 76 current cameras in seven currencies. The typical UK sticker is 8% above the US price; before tax it is 10% below. All seven markets inside.</summary>
+  </entry>
+  <entry>
+    <id>https://comparecameraspecs.com/articles/canon-eos-r8-mark-ii-vs-r8-reviews-2026</id>
+    <title>Canon EOS R8 Mark II vs R8: what 8 reviews agree on, and who should upgrade</title>
+    <link rel="alternate" type="text/html" href="https://comparecameraspecs.com/articles/canon-eos-r8-mark-ii-vs-r8-reviews-2026"/>
+    <published>2026-12-22T00:00:00Z</published>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>Eight Canon EOS R8 Mark II reviews, boiled down: stabilization and a joystick fix a lot, battery life stays weak. See who should upgrade and who can skip.</summary>
+  </entry>
+  <entry>
+    <id>https://comparecameraspecs.com/articles/nikon-z70-where-it-fits-2026</id>
+    <title>Nikon Z70: where it fits between the Z50 II and Z8, and against Canon and Fujifilm</title>
+    <link rel="alternate" type="text/html" href="https://comparecameraspecs.com/articles/nikon-z70-where-it-fits-2026"/>
+    <published>2026-12-12T00:00:00Z</published>
+    <updated>2026-12-12T00:00:00Z</updated>
+    <summary>Where the Nikon Z70 fits: what it takes from the Z8, what it adds over the Z50 II, how it stacks up against Canon and Fujifilm, and what reviewers say.</summary>
+  </entry>
+  <entry>
+    <id>https://comparecameraspecs.com/articles/camera-specs-we-got-wrong-2026</id>
+    <title>The camera specs we got wrong (and why it happens)</title>
+    <link rel="alternate" type="text/html" href="https://comparecameraspecs.com/articles/camera-specs-we-got-wrong-2026"/>
+    <published>2026-12-09T00:00:00Z</published>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>A Canon EOS R1 listed 455 g too heavy, cameras missing their viewfinders, a body wearing its sibling's size: what checking specs against manufacturers found.</summary>
+  </entry>
+  <entry>
+    <id>https://comparecameraspecs.com/articles/fujifilm-x-t6-vs-x-t5-reviews-2026</id>
+    <title>Fujifilm X-T6 vs X-T5: what 7 reviews agree on, and who should upgrade</title>
+    <link rel="alternate" type="text/html" href="https://comparecameraspecs.com/articles/fujifilm-x-t6-vs-x-t5-reviews-2026"/>
+    <published>2026-12-09T00:00:00Z</published>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Seven early Fujifilm X-T6 reviews, boiled down: autofocus is the upgrade, image quality is not. See who should buy it and who should keep an X-T5.</summary>
+  </entry>
+  <entry>
+    <id>https://comparecameraspecs.com/articles/small-site-vs-spec-databases-2026</id>
+    <title>Why a small site can get camera specs more right than a big database</title>
+    <link rel="alternate" type="text/html" href="https://comparecameraspecs.com/articles/small-site-vs-spec-databases-2026"/>
+    <published>2026-12-09T00:00:00Z</published>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>93% of our 1,477 cameras and lenses cite a manufacturer document. Why a small site can out-check big spec databases, and where it still can't.</summary>
+  </entry>
+  <entry>
+    <id>tag:comparecameraspecs.com,2026:camera/fujifilm/x-t6</id>
+    <title>New camera: Fujifilm X-T6</title>
+    <link rel="alternate" type="text/html" href="https://comparecameraspecs.com/fujifilm/#cameras=x-t6"/>
+    <published>2026-12-04T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>Fujifilm X-T6 is now listed. Compare it side by side with any other camera.</summary>
+  </entry>
+  <entry>
+    <id>https://comparecameraspecs.com/guides/lightest-aps-c-cameras</id>
+    <title>The lightest APS-C cameras, ranked</title>
+    <link rel="alternate" type="text/html" href="https://comparecameraspecs.com/guides/lightest-aps-c-cameras"/>
+    <published>2026-11-17T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>The lightest APS-C cameras you can buy, weighed with battery and card. The Fujifilm X-M5 leads at 355 g, plus 10 years of the lightest launches.</summary>
+  </entry>
+  <entry>
+    <id>tag:comparecameraspecs.com,2026:camera/nikon/z70</id>
+    <title>New camera: Nikon Z70</title>
+    <link rel="alternate" type="text/html" href="https://comparecameraspecs.com/nikon/#cameras=z70"/>
+    <published>2026-12-04T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>Nikon Z70 is now listed. Compare it side by side with any other camera.</summary>
+  </entry>
+  <entry>
+    <id>tag:comparecameraspecs.com,2026:camera/panasonic/shx1</id>
+    <title>New camera: Panasonic Lumix SHX1</title>
+    <link rel="alternate" type="text/html" href="https://comparecameraspecs.com/panasonic/#cameras=shx1"/>
+    <published>2026-12-04T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>Panasonic Lumix SHX1 is now listed. Compare it side by side with any other camera.</summary>
+  </entry>
+  <entry>
+    <id>https://comparecameraspecs.com/guides/lightest-aps-c-zoom-lenses</id>
+    <title>The lightest APS-C zoom lenses, ranked</title>
+    <link rel="alternate" type="text/html" href="https://comparecameraspecs.com/guides/lightest-aps-c-zoom-lenses"/>
+    <published>2026-11-17T00:00:00Z</published>
+    <updated>2026-11-26T00:00:00Z</updated>
+    <summary>The lightest APS-C zoom lens you can buy is Sony's E 16-50mm PZ II, at just 107 g. Here's the lightest zoom for Sony, Fujifilm, Canon and Nikon.</summary>
+  </entry>
+</feed>

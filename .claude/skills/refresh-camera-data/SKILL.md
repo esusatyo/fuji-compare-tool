@@ -469,3 +469,8 @@ the test result, and any items left under "Needs confirmation" for the user to d
   mount selector or a major retailer's SKU list — independent of whether the price or
   specs still look right — especially for entries a recent refresh hasn't touched.
 - This skill is run manually; do not schedule it or commit/push unless the user asks.
+
+## The feed ledger
+
+Any camera added here needs its `/feed.xml` date: run `node scripts/record-new-cameras.js`,
+then `node scripts/generate-seo.js`, and commit `content/camera-ledger.json` with the data.

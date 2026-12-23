@@ -104,6 +104,20 @@ module.exports = {
     evidence: 'Owner brief 2026-12-10: R8 owners and first-time full-frame buyers can\'t tell from mixed reviews whether the Mark II fixes enough. Three months after launch. No search-console data yet; review at 4–8 weeks.',
   },
 
+  compareBox(s) {
+    const cams = [['mk2', NEWEST], ['r8', 'eos-r8']];
+    return {
+      pair: 'canon/vs/eos-r8-ii-vs-eos-r8',
+      names: cams.map(([key]) => `Canon ${s[key].name}`),
+      rows: [
+        ['Weight', cams.map(([key]) => s[key].weight && `${s[key].weight} g`)],
+        // Canon measures its figure with a stabilized lens, hence "Up to".
+        ['Stabilization (rated)', cams.map(([key]) => (s[key].ibis ? s[key].ibisStops && `Up to ${s[key].ibisStops} stops` : 'None'))],
+        ['US launch price', cams.map(([, id]) => s.launch[id].USD && `US$${s.launch[id].USD.price.toLocaleString('en-US')}`)],
+      ],
+    };
+  },
+
   snapshot(brandData) {
     const mk2 = brandData.canon.CAMERAS[NEWEST];
     const r8 = brandData.canon.CAMERAS['eos-r8'];

@@ -1671,6 +1671,25 @@ footer a:hover { text-decoration: underline; }
   .guide--flush > .guide-table-wrap > .guide-table { width: 100%; min-width: 0; }
 }
 
+/* ─── COMPARISON BOX (articles) ─── */
+.acompare { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 14px 16px; margin: 14px 0 18px; text-align: center; }
+.acompare table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px; line-height: 1.35; margin-bottom: 12px; }
+.acompare th, .acompare td { padding: 6px 4px; border-bottom: 1px solid var(--border); overflow-wrap: break-word; }
+.acompare thead th { font-weight: 700; font-size: 15px; vertical-align: bottom; }
+.acompare thead td { width: 36%; }
+.acompare-model { white-space: nowrap; }
+.acompare tbody th { text-align: left; font-weight: 500; font-size: 13px; color: var(--text-secondary); padding-left: 0; }
+.guide a.acompare-cta { display: inline-block; background: var(--accent-primary); color: var(--bg-deep); text-decoration: none;
+                        font-weight: 600; font-size: 15px; line-height: 1.35; padding: 11px 22px; text-wrap: balance; border-radius: 999px; }
+.guide a.acompare-cta:hover { filter: brightness(1.08); }
+.guide p.acompare-more { font-size: 13px; margin: 10px 0 0; }
+
+/* ─── RSS FOLLOW LINK (home footer, /articles/) ─── */
+.feed-follow { font-size: 13px; text-align: center; margin-top: 8px; }
+.guide-main .feed-follow { margin-top: 24px; }
+.guide-main .feed-follow a { color: var(--accent-primary); }
+
 /* ─── ARTICLE LINK (vs-pages and size pages) ─── */
 /* One line above the comparison, pointing at the article that covers the pair. */
 .vs-article { margin-top: 12px; text-align: center; text-wrap: balance; font-size: 14px; line-height: 1.5;
