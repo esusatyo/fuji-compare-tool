@@ -227,7 +227,7 @@ resistance for this product. Then:
     datasheets rather than deleting them: a 502 on `…/files/pm-5xxxx-….pdf` is
     usually the same document now at `pm-1xxxx`/`pm-2xxxx`, linked as "Technical
     Data" from the product's `technical-specification` page or listed in
-    leica-camera.com/en-US/downloads (2026-12-12: 23 of 32 dead Leica PDFs recovered that way; 9 older compact and Leica T sheets did not). A third-party mirror is never swapped in for a dead maker link: the citation keeps the maker's address and goes on the Researcher list.
+    leica-camera.com/en-US/downloads (2026-12-12: 23 of 32 dead Leica PDFs recovered that way; 9 older compact and Leica T sheets did not). A dead maker link may be replaced by an archived copy (for example web.archive.org) of the maker's own page, if the capture is that page itself, is dated and shows the value; the citation note states the capture date, and the archive address counts as the maker source. A third-party mirror, retailer or review copy is never swapped in: the citation keeps the maker's address and goes on the Researcher list.
 
 ### The footer's "last verified" date
 
@@ -374,4 +374,5 @@ Rows before 2026-11-14 were reconstructed on 2026-11-21 and 22 from git history 
 | 2026-12-12 | Estimated regional prices removed: every non-USD price needs a citation naming its currency and figure, else it is blank (`null` + `priceIncomplete`); no conversion from USD, for cameras or lenses. Supersedes 2026-06-20, 2026-06-22 and the camera exception in 2026-10-24 | owner | home page FAQ review (#117) |
 | 2026-12-11 | Nikon C30 stays excluded even where it records full resolution (Z70 stays 20 fps); Z50 II burst split into 11 mechanical / 15 silent mode | owner | Z70 vs Z50 II article |
 | 2026-12-13 | The footer's "last verified" date moves only after a full pass over every brand's specs and prices, is the last day of that pass, and is logged with what it covered and what it left out. Moved from 2026-10-11 to 2026-11-23 | owner (asked for the rule to be written down) | Home page FAQ PR #117 |
+| 2026-12-14 | An archived copy (for example web.archive.org) of the maker's own page counts as the maker source for a dead link, if the capture is the maker's page itself, is dated and shows the value; the citation note states the capture date. Third-party mirrors, retailer and review copies still do not count. Supersedes the 2026-12-12 wording "never swap in another site" for archives | owner | Leica X Vario and M-E manuals, Thypoch and Fujifilm UK X-T5 prices already cited this way (#121) |
 | 2026-12-16 | Where the maker publishes no usable price, authorised regional camera shops' regular, body-only prices are used (cited, dated; no sale, bundle, grey-import or marketplace prices; no estimates); on disagreement maker, then the brand's cited shop, then two shops agreeing, else blank | owner | #120 current-camera price fill |
