@@ -1629,15 +1629,8 @@ const LENSES = {
     weatherSealed:true, ois:true, oisStops:5.0, year:2018, discontinued:false,
     imageUrl:'https://fujifilm-x.b-cdn.net/wp-content/uploads/2018/07/15_thum_xf200mmf2-r-lm-ois-wr_.jpg?width=400',
     asin:'B07FQB2T4F',
-    prices:{USD:6000,AUD:7299,EUR:4999,GBP:4399,JPY:1048850,CAD:6749,SGD:9169},
-    priceSource: [
-      { url:'https://fujifilmacademy-ap.fujifilm.com/xf200mm-f2-r-lm-ois-wr.html', tier:'T1', title:'Fujifilm Asia Pacific store (Singapore)', note:'SGD 9169: Fujifilm Asia Pacific Pte. Ltd. online store listed price (shown out of stock)', date:'2026-11-21' },
-      { url:'https://www.fujifilm-x.com/ja-jp/products/lenses/xf200mmf2-r-lm-ois-wr/', tier:'T1', title:'Fujifilm Japan product page', note:'JPY 1048850: 希望小売価格 (suggested retail price), tax included', date:'2026-11-21' },
-      { url:'https://thecamerastore.com/products/fujifilm-xf-200mm-f2-r-lm-ois-wr-w-xf-tc-1-4x-f2-wr-kit', tier:'T3', title:'The Camera Store (Calgary)', note:'CAD 6749: regular price at The Camera Store and Camera Canada for XF200mm F2 R LM OIS WR with XF1.4x TC F2 WR (sold only as this kit, as in the US); on sale at 6024 at both, not used', date:'2026-11-21' },
-      { url:'https://fujifilm-houseofphotography.com.au/products/fujinon-x-lens-xf200mmf2-r-lm-ois-wr-inc-xf1-4x-tc-weather-resistant', tier:'T1', title:'FUJIFILM House of Photography Australia', note:'AUD 7299: FUJIFILM House of Photography Australia price A$7,299.00 (sold only with matched XF 1.4x TC F2 WR; no compare-at or sale price)', date:'2026-12-20' },
-      { url:'https://eshop.fujifilm-x.com/de/fujinon-xf200mmf2-r-lm-ois-wr-xf1-4x-tc-f2-wr-kit.html', tier:'T1', title:'FUJIFILM eShop Germany', note:'EUR 4999: Official FUJIFILM eShop Germany regular price €4,999.00 for FUJINON XF200mmF2 R LM OIS WR/XF1.4X TC F2 WR Kit (sold only as kit; no sale marking)', date:'2026-12-20' },
-      { url:'https://eshop.fujifilm-x.com/uk/fujifilm-xf200mmf2-r-lm-ois-wr-lens-with-1-4x-xf-tc-f2-wr-teleconverter.html', tier:'T1', title:'FUJIFILM eShop UK', note:'GBP 4399: Official FUJIFILM eShop UK regular price £4,399.00 for XF200mmF2 R LM OIS WR with 1.4x XF TC F2 WR (sold only as kit; no sale marking)', date:'2026-12-20' },
-    ],
+    prices:{USD:6000,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    priceIncomplete:true,
     productUrl:'https://www.fujifilm-x.com/global/products/lenses/xf200mmf2-r-lm-ois-wr/',
   },
   'xf-400mm-f45': {
