@@ -137,3 +137,17 @@ Checked and left blank, with the reason:
   - Nikon Singapore: the Z 6II body-only page now returns 404 (a promo flyer only shows S$3,099 against a U.P. of S$3,599, not usable); Z50II is sold only as kits, no body-only price.
   - Singapore Voigtlander stockists seen (eToren, Kamerastore) were an out-of-stock page and a used/grey reseller, so not cited.
   - Remaining SGD cells stay null with priceIncomplete.
+
+## Correction, 2026-12-22: Viltrox 35mm f/1.8 EVO
+
+The "original vs II EVO ambiguity" above is resolved: our entry is the II EVO (the store's "EVO"), and the earlier non-EVO lens is a different product. JPY 89000 filled from the distributor's press release (suggested retail price). Details in the Fujifilm/Sony/Canon/Leica ledger.
+## Corrections, 2026-12-22 (owner approved)
+
+- **Nikon Z7 II, USD 2499 to 2099.** Nikon USA's page data gives a base (regular) price of 2,099.95, with 1,699.95 on
+  offer ("You Save $400"). Archived copies show the base at 2,499.95 up to 24 October (2,099.95 was then a sale price,
+  on 5 September) and 2,099.95 from 2 November.
+- **OM-1 Mark II, AUD 3499 to 3799.** OM System Australia's body-only page gives a regular price of 3,799.00, with a
+  3,499 special.
+- **Panasonic GH6 AUD 3299 and S1H AUD 5499: blank, owner decision 2026-12-22.** The only source was Videoguys, and no
+  confirmed Panasonic dealer has been found showing these prices. Citations removed. This replaces the Videoguys fills
+  recorded above.
