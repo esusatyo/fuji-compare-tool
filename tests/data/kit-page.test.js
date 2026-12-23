@@ -63,3 +63,58 @@ test('every page\'s footer links the kit builder', () => {
   const engine = fs.readFileSync(path.join(ROOT, 'engine.js'), 'utf8');
   assert.match(/<footer>[\s\S]*?<\/footer>/.exec(engine)[0], /href="\.\.\/kit\/"/);
 });
+
+test('/vs/ pages link to /kit/ with both bodies iff both cameras take lenses', () => {
+  const { loadBrand } = require('../helpers/load-brand');
+  const Kit = require('../../kit.js');
+  const brandData = Object.fromEntries(brandDirs().map(b => [b, loadBrand(b).data]));
+  let withKit = 0;
+  let withoutKit = 0;
+
+  for (const [rel, html] of files) {
+    const mBrand = rel.match(/^([a-z]+)\/vs\/(.+)-vs-(.+)\.html$/);
+    const mCross = !mBrand && rel.match(/^vs\/(.+)\.html$/);
+    if (!mBrand && !mCross) continue;
+
+    let idA, idB, camA, camB, prefix, eventKey;
+    if (mBrand) {
+      const [, brand, aId, bId] = mBrand;
+      idA = `${brand}:${aId}`;
+      idB = `${brand}:${bId}`;
+      camA = brandData[brand].CAMERAS[aId];
+      camB = brandData[brand].CAMERAS[bId];
+      prefix = '../../';
+      eventKey = `${brand}:${aId}-vs-${bId}`;
+    } else {
+      const ctaMatch = html.match(/href="\.\.\/compare\/#cameras=([^,"]+),([^,"]+)"/);
+      assert.ok(ctaMatch, `${rel}: missing cross-brand interactive CTA`);
+      [idA, idB] = [ctaMatch[1], ctaMatch[2]];
+      const [bA, sA] = idA.split(':');
+      const [bB, sB] = idB.split(':');
+      camA = brandData[bA].CAMERAS[sA];
+      camB = brandData[bB].CAMERAS[sB];
+      prefix = '../';
+      eventKey = `cross:${mCross[1]}`;
+    }
+
+    const compatible = Kit.takesLenses(camA) && Kit.takesLenses(camB);
+    const kitLinks = html.match(/<a class="vs-kit-cta"[^>]*>/g) || [];
+    if (compatible) {
+      withKit++;
+      assert.equal(kitLinks.length, 1, `${rel}: expected 1 kit CTA`);
+      assert.ok(
+        kitLinks[0].includes(`href="${prefix}kit/#kit=${idA};${idB}&amp;from=vs"`),
+        `${rel}: unexpected kit CTA href: ${kitLinks[0]}`
+      );
+      assert.ok(
+        kitLinks[0].includes(`data-goatcounter-click="vs-to-kit:${eventKey}"`),
+        `${rel}: unexpected kit CTA event: ${kitLinks[0]}`
+      );
+    } else {
+      withoutKit++;
+      assert.equal(kitLinks.length, 0, `${rel}: fixed-lens pair must not show kit CTA`);
+    }
+  }
+  assert.ok(withKit > 100, `expected many vs-pages with kit CTA, got ${withKit}`);
+  assert.ok(withoutKit >= 5, `expected fixed-lens vs-pages without kit CTA, got ${withoutKit}`);
+});

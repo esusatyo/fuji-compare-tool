@@ -304,3 +304,49 @@ test('a discontinued camera shows its launch price beside a current camera’s R
   assert.match(text(1), /RRP/);
   assert.ok(text(1).includes(`£${cams['x-t5'].prices.GBP.toLocaleString()}`), text(1));
 });
+
+// ── Build a kit with these ───────────────────
+
+test('Build a kit link tracks the first two interchangeable-lens bodies and fires compare-to-kit', () => {
+  const { window } = loadCompare();
+  const calls = [];
+  window.trackEvent = p => calls.push(p);
+  const link = window.document.getElementById('build-kit-link');
+  assert.ok(link && !link.hidden);
+  assert.equal(link.getAttribute('href'), `../kit/#kit=${DEFAULTS[0]};${DEFAULTS[1]}&from=compare`);
+
+  // Put a fixed-lens body in slot 0: the link skips it and takes slots 1 and 2.
+  setSlot(window, 0, 'fujifilm:x100vi');
+  assert.equal(link.hidden, false);
+  assert.equal(link.getAttribute('href'), `../kit/#kit=${DEFAULTS[1]};${DEFAULTS[2]}&from=compare`);
+
+  // Only one interchangeable-lens body visible → hidden.
+  clickSlotCount(window, 2);
+  assert.equal(link.hidden, true);
+
+  // Restore two interchangeable-lens bodies and click → reports compare-to-kit:compare.
+  setSlot(window, 0, 'nikon:z6-iii');
+  assert.equal(link.hidden, false);
+  assert.equal(link.getAttribute('href'), `../kit/#kit=nikon:z6-iii;${DEFAULTS[1]}&from=compare`);
+  calls.length = 0;
+  link.addEventListener('click', e => e.preventDefault());
+  link.click();
+  assert.deepEqual(calls, ['compare-to-kit:compare']);
+});
+
+test('brand page Build a kit link qualifies slugs, hides in Lenses mode, and fires compare-to-kit:<brand>', () => {
+  const { loadBrand } = require('../helpers/load-brand');
+  const { window } = loadBrand('fujifilm', { engine: true, hash: '#cameras=x-t5,x-s20' });
+  const calls = [];
+  window.trackEvent = p => calls.push(p);
+  const link = window.document.getElementById('build-kit-link');
+  assert.ok(link && !link.hidden);
+  assert.equal(link.getAttribute('href'), '../kit/#kit=fujifilm:x-t5;fujifilm:x-s20&from=compare');
+  link.addEventListener('click', e => e.preventDefault());
+  link.click();
+  assert.ok(calls.includes('compare-to-kit:fujifilm'));
+
+  // Switching to Lenses mode hides the link.
+  window.document.querySelector('.mode-btn[data-mode="lenses"]').click();
+  assert.equal(link.hidden, true);
+});

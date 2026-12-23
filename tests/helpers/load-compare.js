@@ -16,14 +16,16 @@ const NAV_NOT_IMPLEMENTED = /Not implemented: navigation/;
 
 /**
  * @param {object} [opts]
+ * @param {string} [opts.search=''] initial location query string (e.g. '?a=…&b=…')
  * @param {string} [opts.hash='']   initial location hash
  * @param {number} [opts.width]     viewport width (default jsdom's 1024)
  * @param {object} [opts.config]    override window.COMPARE_CONFIG fields
- * @param {string} [opts.page='compare']  the page directory to boot: 'compare', or 'size' (the same tool, size first)
+ * @param {Function} [opts.onTrack] optional window.trackEvent recorder attached before engine.js runs
+ * @param {string} [opts.page='compare']  the page directory to boot: 'compare', 'size', or 'kit'
  * @returns {{ window, engine, errors, dom }}
  */
 function loadCompare(opts = {}) {
-  const { hash = '', width, config, page = 'compare' } = opts;
+  const { search = '', hash = '', width, config, onTrack, page = 'compare' } = opts;
   const html = fs.readFileSync(path.join(ROOT, page, 'index.html'), 'utf8');
 
   const errors = [];
@@ -32,7 +34,7 @@ function loadCompare(opts = {}) {
 
   const dom = new JSDOM(html, {
     runScripts: 'dangerously',
-    url: `https://example.test/${page}/${hash}`,
+    url: `https://example.test/${page}/${search}${hash}`,
     virtualConsole: vc,
     pretendToBeVisual: true,
   });
@@ -49,6 +51,9 @@ function loadCompare(opts = {}) {
     const abs = path.join(ROOT, page, src);
     const code = fs.readFileSync(abs, 'utf8');
     const isEngine = src.endsWith('engine.js') && !src.includes('data');
+    // Attach after analytics.js has run (it overwrites window.trackEvent) and
+    // right before engine.js so init-time events are captured too.
+    if (isEngine && onTrack) window.trackEvent = onTrack;
     const shim = isEngine
       ? `\n;window.__ENGINE__ = { CURRENCY, MANUFACTURER_COLORS, SPEC_SECTIONS, LENS_SPEC_SECTIONS, MODE_CONFIG,
            effectiveSlots, parseHash, amazonBuyUrl, brandNameOf, brandOf, seriesColor, sectionVisible };`

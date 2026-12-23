@@ -45,6 +45,14 @@ function track(path, title) {
   if (typeof window.trackEvent === 'function') window.trackEvent(path, title);
 }
 
+// Deferred analytics.js executes after this classic script during initial page
+// parse, so init-time signals wait for DOMContentLoaded when trackEvent is not
+// yet present.
+function trackWhenReady(path, title) {
+  if (typeof window.trackEvent === 'function') { track(path, title); return; }
+  window.addEventListener('DOMContentLoaded', () => track(path, title), { once: true });
+}
+
 // Event paths always name the brand: a brand page's bare slug is qualified,
 // a compare-page id already is.
 function trackKey(id) {
@@ -689,12 +697,22 @@ function parseHash(hash) {
   return { mode, ids, count, given: given.length };
 }
 
+function cleanKitSearch() {
+  const params = new URLSearchParams(location.search);
+  params.delete('a');
+  params.delete('b');
+  params.delete('from');
+  const qs = params.toString();
+  return qs ? `?${qs}` : '';
+}
+
 // Only the slots on screen: a link shared from a phone opens as the two items
 // its sender saw, not with others they never did. The hidden choices stay in
 // memory, so widening the window brings them (and their slugs) back.
 function updateHash() {
   if (IS_KIT) {
-    history.replaceState(null, '', KitBuilder.formatHash(kits) || location.pathname + location.search);
+    const hash = KitBuilder.formatHash(kits);
+    history.replaceState(null, '', location.pathname + cleanKitSearch() + hash);
     return;
   }
   // Empty slots (homepage only) are not items, so they are not in the link;
@@ -855,10 +873,41 @@ const CURRENCY_SELECT_HTML = `<select id="currency-select" class="header-select"
     </select>`;
 
 const SHARE_LABEL = IS_KIT ? 'Share these kits' : 'Share this comparison';
+const BUILD_KIT_HTML = IS_KIT ? ''
+  : `<a class="share-btn kit-compare-btn" id="build-kit-link" href="${IS_EMBED ? './kit/' : '../kit/'}" hidden>Build a kit with these &rarr;</a>`;
 const SHARE_HTML = `<div class="share">
-    <button type="button" class="share-btn" id="share-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span id="share-btn-label">${SHARE_LABEL}</span></button>
+    <div class="share-actions">
+      <button type="button" class="share-btn" id="share-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span id="share-btn-label">${SHARE_LABEL}</span></button>
+      ${BUILD_KIT_HTML}
+    </div>
     <input class="share-url" id="share-url" type="text" readonly hidden aria-label="Link to this comparison">
   </div>`;
+
+// Dynamic link from an interactive camera comparison into /kit/ with the first
+// two visible interchangeable-lens bodies pre-loaded. Hidden in lens mode or
+// when fewer than two compatible bodies are shown.
+function buildKitHref() {
+  if (IS_KIT || currentMode !== 'cameras') return null;
+  if (IS_EMBED && dataState !== 'ready') return null;
+  const bodies = selectedCameraIds.slice(0, numSlots)
+    .filter(id => {
+      const cam = CAMERAS[id];
+      return cam && cam.lensType !== 'Fixed';
+    })
+    .slice(0, 2);
+  if (bodies.length < 2) return null;
+  const qualified = bodies.map(id => (IS_COMPARE ? id : `${BRAND_CONFIG.slug}:${id}`));
+  const base = IS_EMBED ? './kit/' : '../kit/';
+  return `${base}#kit=${qualified.join(';')}&from=compare`;
+}
+
+function syncBuildKitLink() {
+  const link = document.getElementById('build-kit-link');
+  if (!link) return;
+  const href = buildKitHref();
+  link.hidden = !href;
+  if (href) link.setAttribute('href', href);
+}
 
 function compareGridHTML() {
   return `<div class="compare-grid" id="compare-grid-header">
@@ -1990,6 +2039,37 @@ function kitClear(k) {
   slotButton(`${k}:body`)?.focus();
 }
 
+function applyKitPreset(presetId) {
+  const preset = (KitBuilder.PRESETS || []).find(p => p.id === presetId);
+  if (!preset) return;
+  const cat = kitCatalogue();
+  kits = preset.kits.map(kit => KitBuilder.sanitize(kit, cat));
+  kitPairSeen = kits.every(kit => kit.body);
+  closePicker(false);
+  track(`kit-preset:${preset.id}`, `Kit preset: ${preset.label}`);
+  updateHash();
+  renderAll();
+}
+
+function kitPresetsHTML() {
+  const presets = KitBuilder.PRESETS || [];
+  if (!presets.length) return '';
+  const activeId = KitBuilder.matchingPreset(kits);
+  const buttons = presets.map(p => {
+    const active = p.id === activeId;
+    return `<button type="button" class="kit-preset-btn" data-preset="${escHTML(p.id)}" aria-pressed="${active}">
+      <span class="kit-preset-name">${escHTML(p.label)}</span>
+      <span class="kit-preset-sub">${escHTML(p.summary)}</span>
+    </button>`;
+  }).join('\n    ');
+  return `<section class="kit-presets" aria-label="Preset kit comparisons">
+  <span class="kit-presets-label">Try a preset kit comparison</span>
+  <div class="kit-preset-list">
+    ${buttons}
+  </div>
+</section>`;
+}
+
 // "A", "A and B", "A, B and C" — each name once.
 function kitNameList(names) {
   const list = [...new Set(names)].map(escHTML);
@@ -2128,6 +2208,7 @@ function renderKit() {
   }
 
   app.innerHTML = `
+${kitPresetsHTML()}
 <div class="kit-grid">
   ${kits.map((_, k) => kitColumnHTML(k, view, sums[k], win(k))).join('\n  ')}
 </div>
@@ -2156,6 +2237,7 @@ function renderAll() {
   }
 
   for (let i = 0; i < MAX_SLOTS; i++) renderSlot(i);
+  syncBuildKitLink();
   renderTable();
   // A change that hides the slot the picker is open for takes the picker with it.
   if (pickerSlot !== null && pickerSlot >= numSlots) closePicker(false);
@@ -2260,6 +2342,8 @@ function attachEventListeners() {
   const kitApp = document.getElementById('kit-app');
   if (kitApp) {
     kitApp.addEventListener('click', e => {
+      const preset = e.target.closest('.kit-preset-btn');
+      if (preset) { applyKitPreset(preset.dataset.preset); return; }
       const opener = e.target.closest('.slot-picker, .cam-image-wrap--empty');
       if (opener) {
         const key = opener.dataset.slot;
@@ -2318,6 +2402,16 @@ function attachEventListeners() {
   });
 
   document.getElementById('share-btn').addEventListener('click', shareComparison);
+
+  const buildKitLink = document.getElementById('build-kit-link');
+  if (buildKitLink) {
+    const onBuildKit = e => {
+      if (e.type === 'auxclick' && e.button !== 1) return;
+      track(`compare-to-kit:${trackPage()}`, 'Compare to kit builder');
+    };
+    buildKitLink.addEventListener('click', onBuildKit);
+    buildKitLink.addEventListener('auxclick', onBuildKit);
+  }
 
   document.getElementById('currency-select').addEventListener('change', e => {
     currentCurrency = e.target.value;
@@ -2448,13 +2542,21 @@ function attachEventListeners() {
     slotChoice = initial.count;
   }
 
-  // Kit builder: restore both kits from the link, keeping only what the data
-  // holds and what fits (see KitBuilder.sanitize). A link that named anything
-  // else is rewritten to what is on screen.
+  // Kit builder: restore both kits from the link (#kit=… or ?a=…&b=…), keeping
+  // only what the data holds and what fits (see KitBuilder.sanitize). Any link
+  // that carried query/referral params or named invalid items is normalized to
+  // the canonical #kit=… hash.
   if (IS_KIT) {
-    kits = KitBuilder.parseHash(location.hash).map(kit => KitBuilder.sanitize(kit, kitCatalogue()));
+    const loc = KitBuilder.parseLocation(location.search, location.hash);
+    kits = loc.kits.map(kit => KitBuilder.sanitize(kit, kitCatalogue()));
     kitPairSeen = kits.every(kit => kit.body);
-    if (location.hash.includes('=') && KitBuilder.formatHash(kits) !== location.hash) updateHash();
+    if ((loc.from || loc.fromQuery) && kits.some(kit => kit.body)) {
+      trackWhenReady('kit-from-compare', 'Kit builder: opened from comparison');
+    }
+    const canonicalHash = KitBuilder.formatHash(kits);
+    if (loc.fromQuery || loc.from || (location.hash.includes('=') && canonicalHash !== location.hash)) {
+      updateHash();
+    }
   }
 
   numSlots = getNumSlots();

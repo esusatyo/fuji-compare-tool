@@ -30,6 +30,8 @@
 //   size-hub  size-to-interactive:<pair>  size-to-vs:<pair>  size-related:<pair>   (static links)
 //   kit-body:<brand>:<slug>  kit-lens:<brand>:<slug>   (kit builder: a body picked, a lens added)
 //   kit-remove:<lens|kit>    kit-pair   kit-hub         (a lens removed or a kit cleared; both kits first filled; the homepage card)
+//   kit-preset:<preset-id>   kit-from-compare           (a one-click preset loaded; /kit/ opened pre-loaded from a comparison)
+//   vs-to-kit:<brand|cross>:<pair>   compare-to-kit:<page>  (links into /kit/ from vs-pages and the interactive comparison tool)
 //   size-hub:header                   (the homepage header's "Camera size comparison" link)
 //   faq:<question-id>  faq-link:<id>  (homepage FAQ: a question clicked; a link inside an answer)
 //   quick-compare:<first|pair|reset>  (homepage: first camera picked, first two side by side, Reset pressed)

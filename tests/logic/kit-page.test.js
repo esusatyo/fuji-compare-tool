@@ -9,10 +9,9 @@ const { loadCompare } = require('../helpers/load-compare');
 const dom = require('../helpers/dom');
 
 function load(opts = {}) {
-  const page = loadCompare({ page: 'kit', ...opts });
-  const { window } = page;
   const calls = [];
-  window.trackEvent = p => calls.push(p);
+  const page = loadCompare({ page: 'kit', onTrack: p => calls.push(p), ...opts });
+  const { window } = page;
   const cat = window.KitBuilder.catalogue(window.BRAND_DATA);
   return { window, doc: window.document, calls, cat };
 }
@@ -301,4 +300,61 @@ test('a discontinued body shows its launch price, which is still counted, and th
   // A current body in the same kit page is a plain price.
   pick(window, '1:body', 'fujifilm:x-t5');
   assert.doesNotMatch(col(doc, 1).querySelector('.kit-meta .kit-price').textContent, /Launch/);
+});
+
+test('one-click presets populate both kits, update totals/hash, highlight active, and track kit-preset', () => {
+  const { doc, window, calls } = load();
+  const presets = window.KitBuilder.PRESETS;
+  const btns = [...doc.querySelectorAll('.kit-preset-btn')];
+  assert.equal(btns.length, presets.length);
+  assert.ok(btns.every(b => b.getAttribute('aria-pressed') === 'false'));
+
+  const target = presets[0];
+  dom.click(window, btns[0]);
+  assert.equal(dom.slotValue(window, '0:body'), target.kits[0].body);
+  assert.equal(dom.slotValue(window, '1:body'), target.kits[1].body);
+  assert.equal(lensNames(doc, 0).length, target.kits[0].lenses.length);
+  assert.equal(lensNames(doc, 1).length, target.kits[1].lenses.length);
+  assert.ok(doc.getElementById('kit-verdict'), 'verdict appears immediately');
+  assert.equal(window.location.hash, window.KitBuilder.formatHash(target.kits));
+  assert.equal(doc.querySelector(`.kit-preset-btn[data-preset="${target.id}"]`).getAttribute('aria-pressed'), 'true');
+  assert.ok(calls.includes(`kit-preset:${target.id}`));
+  // Modifying the kit clears the active preset highlight.
+  dom.click(window, col(doc, 0).querySelector('.kit-remove[data-index="0"]'));
+  assert.equal(doc.querySelector(`.kit-preset-btn[data-preset="${target.id}"]`).getAttribute('aria-pressed'), 'false');
+});
+
+test('URL pre-load from ?a=&b= and #kit=…&from=vs restores bodies, normalizes URL, and fires kit-from-compare', () => {
+  const q = load({ search: '?a=sony:a7-v&b=nikon:z6-iii' });
+  assert.equal(dom.slotValue(q.window, '0:body'), 'sony:a7-v');
+  assert.equal(dom.slotValue(q.window, '1:body'), 'nikon:z6-iii');
+  assert.equal(q.window.location.search, '', 'query params normalized away');
+  assert.equal(q.window.location.hash, '#kit=sony:a7-v;nikon:z6-iii');
+  assert.ok(q.calls.includes('kit-from-compare'));
+
+  const fromVs = load({ hash: '#kit=fujifilm:x-t5;sony:a7-iv&from=vs' });
+  assert.equal(dom.slotValue(fromVs.window, '0:body'), 'fujifilm:x-t5');
+  assert.equal(dom.slotValue(fromVs.window, '1:body'), 'sony:a7-iv');
+  assert.equal(fromVs.window.location.hash, '#kit=fujifilm:x-t5;sony:a7-iv');
+  assert.ok(fromVs.calls.includes('kit-from-compare'));
+
+  // Plain shared #kit= link does NOT fire kit-from-compare.
+  const shared = load({ hash: '#kit=fujifilm:x-t5;sony:a7-iv' });
+  assert.ok(!shared.calls.includes('kit-from-compare'));
+});
+
+test('URL pre-load gracefully handles invalid, wrong-mount, and fixed-lens IDs', () => {
+  const mixed = load({ search: '?a=fujifilm:x100vi,fujifilm:xf-23mm-f2&b=bogus:camera' });
+  assert.equal(dom.slotValue(mixed.window, '0:body'), 'fujifilm:x100vi');
+  assert.equal(lensNames(mixed.doc, 0).length, 0, 'lenses stripped from fixed-lens body');
+  assert.equal(mixed.doc.querySelectorAll('.kit-col--empty').length, 1, 'invalid Kit 2 stays empty');
+  assert.equal(mixed.window.location.hash, '#kit=fujifilm:x100vi');
+  assert.equal(mixed.window.location.search, '');
+  assert.ok(mixed.calls.includes('kit-from-compare'));
+
+  const allBad = load({ search: '?a=nope:one&b=nope:two&from=compare' });
+  assert.equal(allBad.doc.querySelectorAll('.kit-col--empty').length, 2);
+  assert.equal(allBad.window.location.hash, '');
+  assert.equal(allBad.window.location.search, '');
+  assert.ok(!allBad.calls.includes('kit-from-compare'), 'no valid body loaded → no event');
 });
