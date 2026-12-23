@@ -72,6 +72,14 @@ const RULES = {
     ['mainEntityOfPage is the canonical URL', (n, ctx) => n.mainEntityOfPage === ctx.canonical],
     ['absolute image URL', n => n.image === undefined || isOurs(n.image)],
   ],
+  WebApplication: [
+    ['name', n => isStr(n.name)],
+    ['url on this site', n => isOurs(n.url)],
+    ['description', n => isStr(n.description)],
+    ['applicationCategory', n => isStr(n.applicationCategory)],
+    ['isAccessibleForFree boolean', n => typeof n.isAccessibleForFree === 'boolean'],
+    ['publisher', n => named(n.publisher)],
+  ],
 };
 
 const FORBIDDEN = ['review', 'reviews', 'aggregateRating', 'reviewRating'];
@@ -127,7 +135,7 @@ test('every typed node has a rule, and carries the fields its type needs', () =>
     }
   }
   // The types the site emits today, so a template that silently drops its block fails here.
-  for (const type of ['WebSite', 'Organization', 'BreadcrumbList', 'ItemList', 'Product', 'Offer', 'Article', 'FAQPage', 'Question', 'Answer']) {
+  for (const type of ['WebSite', 'Organization', 'BreadcrumbList', 'ItemList', 'Product', 'Offer', 'Article', 'FAQPage', 'Question', 'Answer', 'WebApplication']) {
     assert.ok(counts[type] > 0, `no ${type} found in generated HTML`);
   }
 });
