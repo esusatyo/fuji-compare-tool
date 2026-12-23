@@ -268,6 +268,7 @@ const CAMERAS = {
       { url:'https://www.usa.canon.com/shop/p/eos-r8', tier:'T1', title:'Canon USA store product page', note:'USD 1649: Canon USA store product page lists 1649 (regular price)', date:'2026-11-23' },
       { url:'https://shop.sg.canon/products/eos-r8', tier:'T1', title:'Canon Singapore eShop', note:'SGD 2349: Canon Singapore eShop lists 2349 / 1689 (selling price 1689, compare-at 2349)', date:'2026-11-23' },
       { url:'https://www.canon.co.uk/store/canon-eos-r8-mirrorless-camera-body/5803C017/', tier:'T1', title:'Canon UK Store', note:'GBP 1629: Canon UK Store lists 1629.99 (store price)', date:'2026-11-23' },
+      { url:'https://www.canon.de/store/canon-eos-r8-spiegelloses-kameragehaeuse/5803C003/', tier:'T1', title:'Canon Germany Store product page', note:'EUR 1399: Canon Germany Store product page shows 1.399,00 € for the body only, no was-price (the cashback is a separate rebate and is not deducted); read 2026-12-22', date:'2026-12-22' },
       { url:'https://www.canon.de/store/canon-eos-r8-spiegelloses-kameragehaeuse/5803C003/', tier:'T1', title:'Canon Germany Store', note:'EUR 1399: Canon Germany Store lists 1.399,00 € for the body, with no was-price (was stored 1499, the store price on 2026-12-10). The cashback shown is claimed separately with an RF lens and is not deducted', date:'2026-12-22' },
     ],
     sensorMP:24.2, sensorType:'Full-frame CMOS', processor:'DIGIC X',
