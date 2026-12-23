@@ -1016,7 +1016,8 @@ function mountIndexHTML(site, mounts, card = null) {
 // articles/); scripts/articles.js loads and renders their bodies. The date at
 // the top is a token here, filled in by buildSite() once the sitemap manifest
 // is known: a guide shows its <lastmod> (so the date moves only when its
-// content does), an article its fixed published date.
+// content does), an article its fixed published date, plus the date of a later
+// correction when it declares one.
 function guideFooterHTML(site, prefix) {
   return `<footer>
     <p>${esc(site.siteName)} &mdash; For informational purposes only.</p>
@@ -1041,7 +1042,7 @@ function guidePageHTML(site, page, rendered, card = null) {
   const prefix = '../';
   const m = page.mod;
   const url = `${site.baseUrl}/${page.url}`;
-  const dateISO = page.kind === 'guide' ? Articles.DATE_ISO : m.published;
+  const dateISO = page.kind === 'guide' ? Articles.DATE_ISO : m.updated || m.published;
   const dateText = page.kind === 'guide' ? Articles.DATE_TEXT : Articles.longDate(m.published);
   const ld = {
     '@context': 'https://schema.org',
@@ -1055,7 +1056,8 @@ function guidePageHTML(site, page, rendered, card = null) {
     mainEntityOfPage: url,
     ...(card ? { image: `${site.baseUrl}/${card.path}` } : {}),
   };
-  const dateline = `By ${esc(site.siteName)} &middot; ${page.dateLabel} <time datetime="${dateISO}">${dateText}</time>`;
+  const corrected = m.updated ? ` &middot; Updated <time datetime="${m.updated}">${Articles.longDate(m.updated)}</time>` : '';
+  const dateline = `By ${esc(site.siteName)} &middot; ${page.dateLabel} <time datetime="${page.kind === 'guide' ? dateISO : m.published}">${dateText}</time>${corrected}`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>

@@ -103,8 +103,10 @@ test('the date sits at the top: a guide shows its sitemap <lastmod>, an article 
     const time = byline.querySelector('time').getAttribute('datetime');
     const expected = page.kind === 'guide' ? lastmod[page.url] : page.mod.published;
     assert.equal(time, expected, `${page.url}: date at the top`);
-    assert.equal(ld.dateModified, expected);
-    assert.match(byline.textContent, new RegExp(`${page.dateLabel} ${Articles.longDate(expected)}$`));
+    const { updated } = page.mod;
+    assert.equal(ld.dateModified, updated || expected);
+    const tail = updated ? ` · Updated ${Articles.longDate(updated)}` : '';
+    assert.match(byline.textContent, new RegExp(`${page.dateLabel} ${Articles.longDate(expected)}${tail}$`));
   }
 });
 
