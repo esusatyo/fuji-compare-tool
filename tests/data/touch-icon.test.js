@@ -79,3 +79,18 @@ test('apple-touch-icon.png is 180×180 with --bg-deep corners (rerun scripts/ren
     }
   }
 });
+
+test('favicon.ico exists as a valid 32×32 PNG-in-ICO with --bg-deep corners (rerun scripts/render-touch-icon.js)', () => {
+  const ico = fs.readFileSync(path.join(ROOT, 'favicon.ico'));
+  assert.equal(ico.readUInt16LE(0), 0, 'ICO reserved word must be 0');
+  assert.equal(ico.readUInt16LE(2), 1, 'ICO type must be 1');
+  assert.equal(ico.readUInt16LE(4), 1, 'ICO image count must be 1');
+  assert.equal(ico.readUInt8(6), 32, 'ICO width must be 32');
+  assert.equal(ico.readUInt8(7), 32, 'ICO height must be 32');
+  const offset = ico.readUInt32LE(18);
+  const size = ico.readUInt32LE(14);
+  const pngSlice = ico.subarray(offset, offset + size);
+  assert.equal(pngSlice.readUInt32BE(0), 0x89504e47, 'ICO payload must be a PNG');
+  assert.equal(pngSlice.readUInt32BE(16), 32, 'embedded PNG width must be 32');
+  assert.equal(pngSlice.readUInt32BE(20), 32, 'embedded PNG height must be 32');
+});

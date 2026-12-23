@@ -1,7 +1,45 @@
 # Cloudflare static-assets redirects (Workers assets supports _redirects).
 #
-# Retired vs-page URLs that earned search impressions before a generator
-# change moved them. Exact matches only; keep this list short.
+# Retired vs-page URLs that moved to reversed slug order, plus bare parent
+# directories (/vs/, /<brand>/vs/, /<brand>/size/) that have no index.html.
+# Exact matches only — unknown URLs stay HTTP 404 via 404.html.
 
-# Cross-brand pair the generator now emits in the other order.
+# Reversed-order vs-pages the generator now emits in the other order.
 /vs/canon-eos-r1-vs-sony-a9-iii /vs/sony-a9-iii-vs-canon-eos-r1 301
+/sony/vs/zv-e1-vs-a7c-ii /sony/vs/a7c-ii-vs-zv-e1 301
+
+# Parent directory probes (no index.html exists under these directories).
+/vs /compare/ 301
+/vs/ /compare/ 301
+/canon/vs /canon/ 301
+/canon/vs/ /canon/ 301
+/canon/size /size/ 301
+/canon/size/ /size/ 301
+/fujifilm/vs /fujifilm/ 301
+/fujifilm/vs/ /fujifilm/ 301
+/fujifilm/size /size/ 301
+/fujifilm/size/ /size/ 301
+/leica/vs /leica/ 301
+/leica/vs/ /leica/ 301
+/leica/size /size/ 301
+/leica/size/ /size/ 301
+/nikon/vs /nikon/ 301
+/nikon/vs/ /nikon/ 301
+/nikon/size /size/ 301
+/nikon/size/ /size/ 301
+/olympus/vs /olympus/ 301
+/olympus/vs/ /olympus/ 301
+/olympus/size /size/ 301
+/olympus/size/ /size/ 301
+/panasonic/vs /panasonic/ 301
+/panasonic/vs/ /panasonic/ 301
+/panasonic/size /size/ 301
+/panasonic/size/ /size/ 301
+/sigma/vs /sigma/ 301
+/sigma/vs/ /sigma/ 301
+/sigma/size /size/ 301
+/sigma/size/ /size/ 301
+/sony/vs /sony/ 301
+/sony/vs/ /sony/ 301
+/sony/size /size/ 301
+/sony/size/ /size/ 301
