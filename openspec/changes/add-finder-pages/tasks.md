@@ -16,11 +16,12 @@ Settled by the owner (2026-11-16):
 - Prices in all seven currencies, never converted; an item with no price in the selected currency is hidden, and the page says so.
 - Discontinued items hidden by default, with a switch to show them.
 
-Owner said "execute the plan now" (2026-11-16) without answering these, so the build follows the recommendations below. Each is listed in the PR for the owner to confirm or change:
+Confirmed by the owner (2026-12-23; the build had followed these recommendations since 2026-11-16):
 - "Hidden" for a missing price applies only while a price filter or price sort is active (task 2.2).
 - Lens finder at `/lenses/`; one PR for both (task 3.1).
 - Focal length filter uses the full-frame equivalent (task 3.2).
 - The six camera presets listed in design.md; no lens presets at launch (task 4.1).
+- The `highest-resolution` list is titled "Highest-Resolution Cameras", not "Highest-Resolution Mirrorless Cameras": it includes fixed-lens cameras.
 
 ## 0. Before starting
 

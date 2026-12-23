@@ -51,7 +51,7 @@ const SITE_CONFIG = {
         filters: { sensor: 'full-frame', lens: 'interchangeable' }, sort: 'price', limit: 25 },
       { slug: 'lightest-aps-c', title: 'Lightest APS-C Mirrorless Cameras',
         filters: { sensor: 'aps-c', lens: 'interchangeable' }, sort: 'weight', limit: 25 },
-      { slug: 'highest-resolution', title: 'Highest-Resolution Mirrorless Cameras',
+      { slug: 'highest-resolution', title: 'Highest-Resolution Cameras',
         filters: {}, sort: 'mp', limit: 25 },
       { slug: 'fixed-lens-compacts', title: 'Fixed-Lens Compact Cameras',
         intro: 'Every fixed-lens camera on the site, current and discontinued, newest first.',
