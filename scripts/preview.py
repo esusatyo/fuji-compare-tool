@@ -34,6 +34,20 @@ class CleanURLHandler(SimpleHTTPRequestHandler):
             return local + '.html'
         return local
 
+    def send_error(self, code, message=None, explain=None):
+        if code == 404:
+            not_found = os.path.join(ROOT, '404.html')
+            if os.path.exists(not_found):
+                body = open(not_found, 'rb').read()
+                self.send_response(404)
+                self.send_header('Content-Type', 'text/html; charset=utf-8')
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                if self.command != 'HEAD':
+                    self.wfile.write(body)
+                return
+        super().send_error(code, message, explain)
+
 
 def main():
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 3456

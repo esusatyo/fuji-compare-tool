@@ -1416,23 +1416,43 @@ function crossSizePageHTML(site, m, all, hasSizePage = () => false, card = null,
 }
 
 // ─── /size/ page blocks ──────────────────────
-const SIZE_HUB_TITLE = 'Camera Size Comparison: Compare Camera Dimensions Side by Side';
+const SIZE_HUB_TITLE = 'Camera Size Comparison: Compare Camera Sizes to Scale (Free)';
+
+function sizeHubLd(site, desc) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Camera Size Comparison',
+    url: `${site.baseUrl}/size/`,
+    description: desc,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    publisher: {
+      '@type': 'Organization',
+      name: site.siteName,
+      url: `${site.baseUrl}/`,
+    },
+  };
+}
 
 function sizeHubHeadBlock(site, brandNames, nCams, card = null) {
-  return metaBlock(
+  const desc = `Free, ad-free camera size comparison tool. Compare ${nCams} cameras to scale — front, top & side next to a credit card. Overlay or side-by-side, save as PNG.`;
+  const block = metaBlock(
     site,
     `${site.baseUrl}/size/`,
-    'Camera Size Comparison',
-    `Compare the size of ${nCams} mirrorless cameras from ${brandNames.join(', ')}: two to four bodies drawn to scale — front, top and side — next to a credit card, with dimensions and weight.`,
+    SIZE_HUB_TITLE,
+    desc,
     '../',
     card
   );
+  return block.replace(SEO_END, `${ldScript(sizeHubLd(site, desc))}\n  ${SEO_END}`);
 }
 
 // Crawlable block for size/index.html: what the page is, and a link to every
 // dedicated size page (so none is an orphan). `groups` is
 // [{ heading, links: [{ href, label }] }].
-function sizeHubBodyBlock(groups, brandNames, guides = [], heroTitle = null) {
+function sizeHubBodyBlock(groups, brandNames, guides = [], heroTitle = null, nCams = null) {
   const lists = groups.filter(g => g.links.length).map(g => `    <h3>${esc(g.heading)}</h3>
     <ul>
 ${g.links.map(l => `      <li><a href="${l.href}">${esc(l.label)} size</a></li>`).join('\n')}
@@ -1441,7 +1461,7 @@ ${g.links.map(l => `      <li><a href="${l.href}">${esc(l.label)} size</a></li>`
   ${staticH1HTML(heroTitle)}` : ''}
   <section class="seo-links" aria-label="Camera size comparisons">
     <h2>Camera size comparisons</h2>
-    <p>Pick any two to four cameras from ${esc(prose(brandNames))} above and see them drawn to scale from the front, the top and the side, with a credit card for reference. The outlines are each maker's stated outer dimensions, shown as rounded boxes; width, height, depth and weight are listed underneath. Popular size comparisons:</p>
+    <p>Compare camera sizes free and ad-free across ${nCams ? `${nCams} ` : ''}cameras from ${esc(prose(brandNames))}. Pick any two to four bodies above to see them drawn to scale from the front, top and side next to a credit card — switch between overlay and side-by-side views, inspect exact width, height, depth and weight, or save the comparison as a PNG image. The outlines use each maker's stated outer dimensions, shown as rounded boxes. Popular size comparisons:</p>
 ${lists}${guides.length ? `
     <h3>Guides</h3>
     <ul>
@@ -2654,7 +2674,44 @@ function llmsTxt(site, { brands, nCams, nLenses, content }) {
   ].filter(Boolean).join('\n\n') + '\n';
 }
 
-function rootBodyBlock(site, brands, crossSample = [], favourites = [], index = [], mounts = [], guides = [], articles = [], faq = []) {
+// Pure inline SVG mini preview for the homepage "Compare camera sizes" card:
+// two popular bodies drawn to exact 1:1 millimetre scale next to an ISO
+// credit card (85.6 × 53.98 mm), bottom-aligned on a shared baseline. Uses
+// CSS custom properties only, so dark and light themes both work with zero
+// external assets.
+function homeSizePreviewHTML(preview) {
+  if (!preview || !preview.a || !preview.b) return '';
+  const { a, b } = preview;
+  const card = { w: 85.6, h: 53.98 };
+  const pad = 4, gap = 16;
+  const baseY = +(Math.max(a.height, b.height, card.h) + 6).toFixed(1);
+  const totalW = +(pad + a.width + gap + b.width + gap + card.w + pad).toFixed(1);
+  const totalH = +(baseY + 4).toFixed(1);
+  const rx = (w, h) => +Math.min(Math.min(w, h) * 0.08, 8).toFixed(2);
+  const xA = pad;
+  const yA = +(baseY - a.height).toFixed(2);
+  const xB = +(xA + a.width + gap).toFixed(2);
+  const yB = +(baseY - b.height).toFixed(2);
+  const xC = +(xB + b.width + gap).toFixed(2);
+  const yC = +(baseY - card.h).toFixed(2);
+  const svg = `<svg class="size-mini-svg" viewBox="0 0 ${totalW} ${totalH}" focusable="false">`
+    + `<line x1="0" y1="${baseY}" x2="${totalW}" y2="${baseY}" stroke="var(--border)" stroke-width="1" vector-effect="non-scaling-stroke"/>`
+    + `<rect x="${xA}" y="${yA}" width="${a.width}" height="${a.height}" rx="${rx(a.width, a.height)}" fill="var(--accent-primary)" fill-opacity="0.14" stroke="var(--accent-primary)" stroke-width="2" vector-effect="non-scaling-stroke"/>`
+    + `<rect x="${xB}" y="${yB}" width="${b.width}" height="${b.height}" rx="${rx(b.width, b.height)}" fill="var(--accent-secondary)" fill-opacity="0.14" stroke="var(--accent-secondary)" stroke-width="2" vector-effect="non-scaling-stroke"/>`
+    + `<rect x="${xC}" y="${yC}" width="${card.w}" height="${card.h}" rx="3.18" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>`
+    + `</svg>`;
+  return `
+        <span class="size-mini" aria-hidden="true">
+          ${svg}
+          <span class="size-mini-legend">
+            <span class="size-mini-key"><span class="size-mini-dot size-mini-dot--a"></span>${esc(a.label)}</span>
+            <span class="size-mini-key"><span class="size-mini-dot size-mini-dot--b"></span>${esc(b.label)}</span>
+            <span class="size-mini-key"><span class="size-mini-dot size-mini-dot--card"></span>Credit card</span>
+          </span>
+        </span>`;
+}
+
+function rootBodyBlock(site, brands, crossSample = [], favourites = [], index = [], mounts = [], guides = [], articles = [], faq = [], sizePreview = null) {
   // No stripe override: the all-brands card takes the shared accent.
   const compareCard = `        <li class="brand-card">
           <a href="./compare/" data-goatcounter-click="brand-pick:compare" data-goatcounter-title="Brand pick: All brands">
@@ -2719,10 +2776,12 @@ ${cards}
     </section>` : ''}
     <section>
       <h2>Compare camera sizes</h2>
-      <a class="size-hub-card" href="./size/" data-goatcounter-click="size-hub" data-goatcounter-title="Size comparison page">
-        <span class="size-hub-title">Camera size comparison</span>
-        <span class="size-hub-text">See any two to four cameras drawn to scale — front, top and side — next to a credit card.</span>
-        <span class="brand-go">Compare sizes &rarr;</span>
+      <a class="size-hub-card" href="./size/" data-goatcounter-click="home-size-preview" data-goatcounter-title="Home size preview">
+        <span class="size-hub-copy">
+          <span class="size-hub-title">Camera size comparison</span>
+          <span class="size-hub-text">Free, ad-free tool comparing ${sizePreview && sizePreview.nCams ? `${sizePreview.nCams} ` : ''}cameras to scale next to a credit card — overlay or side-by-side, save as PNG.</span>
+          <span class="brand-go">Camera size comparison tool &mdash; front, top &amp; side to scale &rarr;</span>
+        </span>${homeSizePreviewHTML(sizePreview)}
       </a>
     </section>
     <section>
@@ -3135,7 +3194,7 @@ function buildSite({ today = new Date().toISOString().slice(0, 10) } = {}) {
   const hub = path.join('size', 'index.html');
   let hubHtml = fs.readFileSync(path.join(ROOT, hub), 'utf8');
   hubHtml = withHeadBlock(hubHtml, sizeHubHeadBlock(site, brandNames, totalCams, compareShareCard(brandNames, totalCams)), hub);
-  hubHtml = withBodyBlock(hubHtml, sizeHubBodyBlock(sizeGroups, brandNames, guides, inlineHeroTitle(hubHtml, hub)), hub);
+  hubHtml = withBodyBlock(hubHtml, sizeHubBodyBlock(sizeGroups, brandNames, guides, inlineHeroTitle(hubHtml, hub), totalCams), hub);
   files.set(hub, hubHtml);
 
   const totalLenses = uniqueItemCount(brandData, 'LENSES');
@@ -3194,8 +3253,15 @@ function buildSite({ today = new Date().toISOString().slice(0, 10) } = {}) {
   }
   let rootHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const faq = homeFaq(site, { brandNames, nCams: totalCams, nLenses: totalLenses });
+  const a7iv = brandData.sony && brandData.sony.CAMERAS['a7-iv'];
+  const x100vi = brandData.fujifilm && brandData.fujifilm.CAMERAS['x100vi'];
+  const sizePreview = {
+    nCams: totalCams,
+    a: a7iv && { label: `Sony ${a7iv.name}`, width: a7iv.width, height: a7iv.height },
+    b: x100vi && { label: `Fujifilm ${x100vi.name}`, width: x100vi.width, height: x100vi.height },
+  };
   rootHtml = withHeadBlock(rootHtml, rootHeadBlock(site, brandNames, homeCard, faq), 'index.html');
-  rootHtml = withBodyBlock(rootHtml, rootBodyBlock(site, brandInfo, matchups.slice(0, 4), resolveFavourites(brandData), cameraIndex(brandData), mounts, guides, articles, faq), 'index.html');
+  rootHtml = withBodyBlock(rootHtml, rootBodyBlock(site, brandInfo, matchups.slice(0, 4), resolveFavourites(brandData), cameraIndex(brandData), mounts, guides, articles, faq, sizePreview), 'index.html');
   files.set('index.html', rootHtml);
   files.set('llms.txt', llmsTxt(site, { brands: brandInfo, nCams: totalCams, nLenses: totalLenses, content }));
   const lastmods = lastmodManifest(readLastmodManifest(), sitemapHashes(sitemapPaths, files), today);
@@ -3242,4 +3308,4 @@ if (require.main === module) {
   console.log(`generate-seo: ${files.size} artifacts (${written} written, ${removed} stale removed)`);
 }
 
-module.exports = { lastmodContent, homeFaq, faqText, FAQ_THIRD_PARTY, CURRENCY_CODES, llmsTxt, breadcrumbLd, ldScript, siteLd, heroText, staticH1HTML, inlineHeroTitle, lensMountText, VS_ROWS, guidePageHTML, guideIndexHTML, guideShareCard, ROOT_TITLE, mountSlug, mountModel, mountPageHTML, mountIndexHTML, MOUNT_INDEX_TITLE, keySpecsHTML, sizeEntries, vsSizeSectionHTML, sizePageHTML, crossSizePageHTML, sizeHubHeadBlock, sizeHubBodyBlock, SIZE_HUB_TITLE, kitHeadBlock, kitBodyBlock, KIT_TITLE, cameraIndex, homeConfigScript, buildSite, GLANCE_COLS, sizeText, brandGlanceHTML, uniqueItemCount, cardHash, lastmodManifest, sitemapHashes, LASTMOD_MANIFEST, vsCardHTML, infoCardHTML, shareTags, CARD_W, CARD_H, LANDING_CARD_ORDER, ALL_BRANDS_MOSAIC, orderLandingBrands, allBrandsPhotoHTML, siteConfig, curatedPairs, successorPairKeys, resolvePins, withPins, PINNED_VS_PAIRS, SUCCESSOR_INDEX_SINCE, relatedPairs, vsPageHTML, vsSummary, vsSummaryFacts, resolveMatchups, crossVsPageHTML, crossTitle, CROSS_BRAND_MATCHUPS, compareHeadBlock, compareBodyBlock, brandHeadBlock, rootHeadBlock, brandBodyBlock, rootBodyBlock, homePromoHTML, withHeadBlock, withBodyBlock, sitemapXML, robotsTxt, buildAll, SEO_BEGIN, SEO_END, SEO_BODY_BEGIN, SEO_BODY_END, ID_HEAD_BEGIN, ID_HEAD_END, ID_HEADER_BEGIN, ID_HEADER_END, ID_FOOTER_BEGIN, ID_FOOTER_END, identityToken, logoMark, cleanUrl, cleanHref, themeToggleHTML, collectReferences, citationText, refHostname, REFERENCE_ROWS, referenceRowsHTML };
+module.exports = { lastmodContent, homeFaq, faqText, FAQ_THIRD_PARTY, CURRENCY_CODES, llmsTxt, breadcrumbLd, ldScript, siteLd, sizeHubLd, homeSizePreviewHTML, heroText, staticH1HTML, inlineHeroTitle, lensMountText, VS_ROWS, guidePageHTML, guideIndexHTML, guideShareCard, ROOT_TITLE, mountSlug, mountModel, mountPageHTML, mountIndexHTML, MOUNT_INDEX_TITLE, keySpecsHTML, sizeEntries, vsSizeSectionHTML, sizePageHTML, crossSizePageHTML, sizeHubHeadBlock, sizeHubBodyBlock, SIZE_HUB_TITLE, kitHeadBlock, kitBodyBlock, KIT_TITLE, cameraIndex, homeConfigScript, buildSite, GLANCE_COLS, sizeText, brandGlanceHTML, uniqueItemCount, cardHash, lastmodManifest, sitemapHashes, LASTMOD_MANIFEST, vsCardHTML, infoCardHTML, shareTags, CARD_W, CARD_H, LANDING_CARD_ORDER, ALL_BRANDS_MOSAIC, orderLandingBrands, allBrandsPhotoHTML, siteConfig, curatedPairs, successorPairKeys, resolvePins, withPins, PINNED_VS_PAIRS, SUCCESSOR_INDEX_SINCE, relatedPairs, vsPageHTML, vsSummary, vsSummaryFacts, resolveMatchups, crossVsPageHTML, crossTitle, CROSS_BRAND_MATCHUPS, compareHeadBlock, compareBodyBlock, brandHeadBlock, rootHeadBlock, brandBodyBlock, rootBodyBlock, homePromoHTML, withHeadBlock, withBodyBlock, sitemapXML, robotsTxt, buildAll, SEO_BEGIN, SEO_END, SEO_BODY_BEGIN, SEO_BODY_END, ID_HEAD_BEGIN, ID_HEAD_END, ID_HEADER_BEGIN, ID_HEADER_END, ID_FOOTER_BEGIN, ID_FOOTER_END, identityToken, logoMark, cleanUrl, cleanHref, themeToggleHTML, collectReferences, citationText, refHostname, REFERENCE_ROWS, referenceRowsHTML };
