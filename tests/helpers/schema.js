@@ -343,6 +343,7 @@ function validateCamera(id, cam, brandSections = [], mountIds = null) {
   add(checkField(cam, 'faceDetection', { type: 'boolean' }));
   add(checkField(cam, 'subjectDetection', { type: 'string', nullable: true }));
   add(checkField(cam, 'maxBurst', { type: 'number', min: 0 }));
+  add(checkField(cam, 'maxBurstNote', { type: 'string', required: false }));
   // Split burst (optional, being rolled out brand by brand via verify-specs):
   // both keys together, each a number or null, an optional crop factor that
   // only makes sense with an electronic rate, and `maxBurst` kept equal to the

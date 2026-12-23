@@ -296,7 +296,7 @@ const VS_ROWS = [
       if (c.maxBurstElec != null) parts.push(`${c.maxBurstElec} fps electronic${c.maxBurstElecCrop ? ` (${c.maxBurstElecCrop}× crop)` : ''}`);
       return parts.length ? parts.join(' · ') : null;
     }
-    return c.maxBurst == null ? null : `${c.maxBurst} fps`;
+    return c.maxBurst == null ? null : `${c.maxBurst} fps${c.maxBurstNote ? ` (${c.maxBurstNote})` : ''}`;
   }],
   ['Max video', c => c.maxVideoRes],
   ['Weather sealed', c => c.weatherSealed ? 'Yes' : 'No'],
@@ -330,7 +330,7 @@ function lensMountText(c, brandConfig) {
 
 // The vs-page table body for two cameras, `sides` [{ cam, cfg }]. With no
 // built-in-lens camera it is VS_ROWS and nothing else. With one, the lens rows
-// lead, lens stabilisation sits under in-body, the mount row goes (the lens
+// lead, lens stabilization sits under in-body, the mount row goes (the lens
 // rows name it) and the extras a compact is bought for follow.
 function vsSpecRowsHTML(sides) {
   const cells = values => values.map(v => `<td>${v == null ? '—' : esc(v)}</td>`).join('');
@@ -372,7 +372,7 @@ const GLANCE_COLS = [
   ['Announced',     vsRow('Announced')],
   ['Sensor',        vsRow('Sensor')],
   ['Stabilization', c => (c.lensStab === true && !c.ibis
-    ? `No (lens stabilisation${c.lensStabStops ? `, ${c.lensStabStops} stops` : ''})`
+    ? `No (lens stabilization${c.lensStabStops ? `, ${c.lensStabStops} stops` : ''})`
     : vsRow('In-body stabilization')(c))],
   ['Max video',     vsRow('Max video')],
   ['Weight',        vsRow('Weight')],
@@ -467,10 +467,10 @@ function referenceRowsHTML(itemA, itemB) {
 function vsSummaryFacts(cam) {
   const facts = {};
   if (cam.sensorMP != null) facts.mp = `a ${cam.sensorMP}MP sensor`;
-  // A built-in-lens camera without IBIS may stabilise in the lens: say that,
+  // A built-in-lens camera without IBIS may stabilize in the lens: say that,
   // or nothing, never a bare "no IBIS".
   if (cam.ibis) facts.ibis = cam.ibisStops ? `${cam.ibisStops}-stop IBIS` : 'IBIS';
-  else if (cam.lensStab === true) facts.ibis = 'lens stabilisation';
+  else if (cam.lensStab === true) facts.ibis = 'lens stabilization';
   else if (!CameraType.isBuiltIn(cam)) facts.ibis = 'no IBIS';
   if (cam.maxBurst != null) facts.burst = `${cam.maxBurst}fps burst`;
   if (cam.weight != null) facts.weight = CameraType.isBuiltIn(cam) ? `a ${cam.weight}g weight with its lens` : `a ${cam.weight}g body`;
@@ -860,7 +860,7 @@ const MOUNT_CAMERA_COLS = [
   ['Announced',     vsRow('Announced')],
   ['Sensor',        vsRow('Sensor')],
   ['Stabilization', c => (c.lensStab === true && !c.ibis
-    ? `No (lens stabilisation${c.lensStabStops ? `, ${c.lensStabStops} stops` : ''})`
+    ? `No (lens stabilization${c.lensStabStops ? `, ${c.lensStabStops} stops` : ''})`
     : vsRow('In-body stabilization')(c))],
   ['Weight',        vsRow('Weight')],
   ['Price (USD)',   vsRow('Price (USD RRP)')],
@@ -2165,10 +2165,27 @@ function crossShareCard(m) {
   };
 }
 
-// "36 cameras · 356 lenses", or the cameras alone for a brand whose lenses are
-// all built in.
-function cameraCounts(nCams, nLenses, joiner = ' · ') {
-  return nLenses ? `${nCams} cameras${joiner}${nLenses} lenses` : `${nCams} cameras`;
+// "36 cameras · 356 lenses". A brand with built-in-lens cameras shows the split,
+// so compacts are not counted under its mount: "18 RF-Mount cameras · 4 compacts
+// · 141 lenses". A brand with several mounts says "interchangeable-lens" instead.
+function cameraCounts(data, joiner = ' · ') {
+  const cameras = Object.values(data.CAMERAS);
+  const nLenses = Object.keys(data.LENSES).length;
+  const builtIn = cameras.filter(CameraType.isBuiltIn).length;
+  const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
+  const lenses = nLenses ? [plural(nLenses, 'lens', 'lenses')] : [];
+  if (!builtIn) return [plural(cameras.length, 'camera', 'cameras'), ...lenses].join(joiner);
+  const compacts = cameras.filter(CameraType.isCompact).length;
+  const others = builtIn - compacts;
+  const { mounts } = data.BRAND_CONFIG;
+  const kind = mounts.length === 1 ? mounts[0].label : 'interchangeable-lens';
+  const body = cameras.length - builtIn;
+  return [
+    ...(body ? [plural(body, `${kind} camera`, `${kind} cameras`)] : []),
+    ...(compacts ? [plural(compacts, 'compact', 'compacts')] : []),
+    ...(others ? [plural(others, 'other built-in-lens camera', 'other built-in-lens cameras')] : []),
+    ...lenses,
+  ].join(joiner);
 }
 
 function brandShareCard(brand, data) {
@@ -2182,7 +2199,7 @@ function brandShareCard(brand, data) {
     html: infoCardHTML({
       kicker: nLenses ? 'Camera & lens comparison' : 'Camera comparison',
       title: name,
-      subtitle: cameraCounts(nCams, nLenses),
+      subtitle: cameraCounts(data),
       chips: data.BRAND_CONFIG.mounts.map(m => m.label),
     }),
   };
@@ -2743,7 +2760,7 @@ function rootBodyBlock(site, brands, crossSample = [], favourites = [], index = 
             <div class="brand-card-body">
               <div class="brand-name">${esc(br.name)}</div>
               <div class="brand-mount">${esc(br.mount)}</div>
-              <div class="brand-count">${cameraCounts(br.nCams, br.nLenses)}</div>
+              <div class="brand-count">${esc(br.counts)}</div>
               <div class="brand-go">Compare &rarr;</div>
             </div>
           </a>
@@ -2819,7 +2836,7 @@ ${faqHTML(faq)}
       <h2>About this site</h2>
       <p>Compare Camera Specs is a free tool for comparing mirrorless and compact cameras, and lenses,
          side by side. Put up to four of them next to each other and see every spec — sensor,
-         autofocus, stabilisation, video, size and weight — with prices in seven currencies.</p>
+         autofocus, stabilization, video, size and weight — with prices in seven currencies.</p>
       <p>Buying a camera or a lens should be fun. I have been taking photographs for 25 years,
          and I still get excited every time I get a new one. But manufacturers' own sites are
          often incomplete, bury the details in enormous PDFs, and leave pricing scattered all
@@ -3164,6 +3181,7 @@ function buildSite({ today = new Date().toISOString().slice(0, 10) } = {}) {
       mount: data.BRAND_CONFIG.mount,
       nCams: Object.keys(cams).length,
       nLenses: Object.keys(data.LENSES).length,
+      counts: cameraCounts(data),
       samplePairs: pairs.slice(0, 3).map(([a, b]) => ({ a, b, aName: cams[a].name, bName: cams[b].name })),
       heroCamera: {
         slug: heroCameraSlug,

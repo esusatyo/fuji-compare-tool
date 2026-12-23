@@ -57,7 +57,7 @@ test('a mixed vs page labels both, leads with the lens rows and says what the pr
     'The X100VI’s size, weight and price include its lens. The X-E5’s do not: you need to add one.');
   assert.equal(d.querySelector('.vs-card tbody tr').textContent, 'Lens');
   assert.deepEqual(rowCells(d, 'Change lenses?'), ['Yes', 'No, lens is built in']);
-  assert.deepEqual(rowCells(d, 'Lens'), ['X-Mount (lenses sold separately)', '35mm (35mm equivalent)']);
+  assert.deepEqual(rowCells(d, 'Lens'), ['X-Mount (lenses sold separately)', '35mm full-frame equivalent (23mm actual)']);
   assert.deepEqual(rowCells(d, 'Maximum aperture'), ['Depends on the lens', 'f/2']);
   assert.deepEqual(rowCells(d, 'Optical zoom'), ['Depends on the lens', 'None (one focal length)']);
   assert.ok(rowCells(d, 'Sensor size')[1].startsWith('APS-C'));
@@ -86,10 +86,10 @@ test('two interchangeable-lens cameras: no label, sentence or lens rows', () => 
   }
 });
 
-test('lens stabilisation is shown, not a bare "No", and unknown figures read "not listed"', () => {
+test('lens stabilization is shown, not a bare "No", and unknown figures read "not listed"', () => {
   const d = doc('canon/vs/powershot-g7-x-mark-iii-vs-powershot-v1.html');
   assert.deepEqual(rowCells(d, 'In-body stabilization'), ['No', 'No']);
-  assert.deepEqual(rowCells(d, 'Lens stabilisation'), ['Yes (4 stops)', 'Yes (5 stops)']);
+  assert.deepEqual(rowCells(d, 'Lens stabilization'), ['Yes (4 stops)', 'Yes (5 stops)']);
   assert.ok(!/no IBIS/.test(d.querySelector('.vs-summary').textContent));
   const sx = doc('canon/vs/powershot-g7-x-mark-iii-vs-powershot-sx740-hs.html');
   assert.deepEqual(rowCells(sx, 'Built-in ND filter'), ['3 stops', 'not listed']);
@@ -118,4 +118,12 @@ test('a brand with only built-in lenses is never described as having lenses', ()
   const html = files.get('ricoh/index.html');
   assert.ok(!/0 lenses|Camera &amp; Lens/.test(html));
   assert.match(html, /has a built-in lens/);
+});
+
+test('brand tiles count compacts apart from a mount’s cameras', () => {
+  const counts = [...doc('index.html').querySelectorAll('.brand-card')]
+    .map(c => text(c.querySelector('.brand-count')));
+  for (const want of [/^18 RF-Mount cameras · 4 compacts · \d+ lenses$/, /^36 E-Mount cameras · 2 compacts · \d+ lenses$/, /^2 compacts$/, /^17 cameras · \d+ lenses$/]) {
+    assert.ok(counts.some(c => want.test(c)), String(want));
+  }
 });

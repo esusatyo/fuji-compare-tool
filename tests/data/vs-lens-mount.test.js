@@ -58,7 +58,7 @@ test('the cell names the mount label the brand declares, or the fixed lens', () 
     const cells = lensMountCells(files.get(rel));
     sides.forEach((s, i) => {
       if (s.cam.lensType === 'Fixed') {
-        assert.ok(cells[i].endsWith('(35mm equivalent)'), `${rel}: ${s.cam.name} is fixed-lens, cell "${cells[i]}"`);
+        assert.match(cells[i], /full-frame equivalent( \(.+mm actual\))?$/, `${rel}: ${s.cam.name} is fixed-lens, cell "${cells[i]}"`);
         return;
       }
       const m = brandData[s.brand].BRAND_CONFIG.mounts.find(x => x.id === s.cam.mount);

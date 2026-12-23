@@ -281,7 +281,7 @@ test('[fujifilm] fixed-lens bodies never show a mount', () => {
   assert.equal(mountRow(doc), undefined);
   const row = [...doc.querySelectorAll('.spec-row')].find(r => r.querySelector('.spec-label').textContent === 'Lens');
   assert.deepEqual([...row.querySelectorAll('.spec-value')].map(v => v.textContent),
-    ['35mm (35mm equivalent)', '28mm (35mm equivalent)', 'X-Mount (lenses sold separately)']);
+    ['35mm full-frame equivalent (23mm actual)', '28mm full-frame equivalent (35mm actual)', 'X-Mount (lenses sold separately)']);
 });
 
 // The case that motivated the row: with the filter on "All", a GF lens can sit

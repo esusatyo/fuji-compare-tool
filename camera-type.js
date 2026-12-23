@@ -47,6 +47,17 @@
     return t || NOT_LISTED;
   }
 
+  // "35mm full-frame equivalent (23mm actual)". The actual focal length is the
+  // first mm figure or range in lensSpec that is not itself the equivalent.
+  function lensText(c) {
+    if (!c.lensEquiv) return NOT_LISTED;
+    const equivalent = `${c.lensEquiv.replace('-', '–')} full-frame equivalent`;
+    const actual = [...String(c.lensSpec || '').matchAll(/(\d+(?:\.\d+)?(?:\s*[-–]\s*\d+(?:\.\d+)?)?)\s*mm(?!\s*(?:\(?35mm )?equiv)/g)]
+      .map(m => m[1].replace(/\s*[-–]\s*/, '–') + 'mm')
+      .find(v => v !== c.lensEquiv.replace('-', '–'));
+    return actual ? `${equivalent} (${actual} actual)` : equivalent;
+  }
+
   const yesNo = v => (v === true ? 'Yes' : v === false ? 'No' : NOT_LISTED);
 
   function lensStabText(c) {
@@ -60,7 +71,7 @@
   const LENS_ROWS = [
     { key: 'changeLenses', label: 'Change lenses?', value: c => (isBuiltIn(c) ? 'No, lens is built in' : 'Yes') },
     { key: 'lensFocal', label: 'Lens', value: (c, mount) => (isBuiltIn(c)
-      ? (c.lensEquiv ? `${c.lensEquiv} (35mm equivalent)` : NOT_LISTED)
+      ? lensText(c)
       : `${mount || 'Interchangeable'} (lenses sold separately)`) },
     { key: 'lensAperture', label: 'Maximum aperture', value: c => (isBuiltIn(c) ? c.lensAperture || NOT_LISTED : BY_LENS) },
     { key: 'opticalZoom', label: 'Optical zoom', value: c => (!isBuiltIn(c) ? BY_LENS
@@ -78,7 +89,7 @@
     { key: 'closestFocus', label: 'Closest focus', value: c => c.closestFocus || (isBuiltIn(c) ? NOT_LISTED : BY_LENS) },
   ];
 
-  const LENS_STAB_ROW = { key: 'lensStab', label: 'Lens stabilisation', value: lensStabText };
+  const LENS_STAB_ROW = { key: 'lensStab', label: 'Lens stabilization', value: lensStabText };
 
   // Whether a row says anything for these cameras: a row where every cell is
   // "not listed" (or only "depends on the lens" beside it) is left out.

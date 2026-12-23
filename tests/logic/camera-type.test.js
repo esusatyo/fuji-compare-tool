@@ -88,3 +88,22 @@ test('kit builder: a body with no lens is not called lighter or cheaper than a c
   pick('0:lens', lens);
   assert.match(text(doc.getElementById('kit-verdict')), /lighter/);
 });
+
+const winners = r => r.querySelectorAll('.winner').length;
+const compare = hash => loadCompare({ hash }).window.document;
+
+test('megapixels: no winner across sensor sizes when a built-in lens is on screen', () => {
+  const canon = loadBrand('canon', { engine: true, hash: '#cameras=powershot-sx740-hs,powershot-g7-x-mark-iii' }).window.document;
+  assert.equal(winners(row(canon, 'Resolution')), 0);
+  // Same sensor size: still compared.
+  assert.equal(winners(row(fuji('#cameras=x100vi,x-e4'), 'Resolution')), 1);
+  // Two interchangeable-lens cameras of different sizes are unchanged.
+  assert.equal(winners(row(compare('#cameras=fujifilm:x-t5,sony:a7-v'), 'Resolution')), 1);
+});
+
+test('burst: a row only one built-in-lens comparison side fills has no winner', () => {
+  const doc = compare('#cameras=sony:rx100-vii,canon:powershot-g7-x-mark-iii');
+  assert.equal(winners(row(doc, 'Max Burst Speed')), 0);
+  assert.equal(winners(row(doc, 'Burst (Electronic)')), 0);
+  assert.match(values(row(doc, 'Max Burst Speed'))[1], /^20 fps \(focus locked; 8\.3 fps with AF tracking/);
+});

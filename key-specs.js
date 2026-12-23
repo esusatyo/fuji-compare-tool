@@ -33,6 +33,7 @@
         note: c => c.sensorType || null,
         rank: c => (c.sensorMP == null ? null : c.sensorMP),
         better: 'higher',
+        neutralAcrossSizes: true,
       },
       // Free text ("6.2K / 30P", "4K / 60P (DX crop)"): shown, never ranked —
       // resolution against frame rate has no honest single winner.
@@ -44,7 +45,7 @@
       // rated one, so the verdict needs every value.
       stabilization: {
         label: 'Stabilization',
-        // A lens-stabilised built-in-lens camera is not "None"; its lens stops
+        // A lens-stabilized built-in-lens camera is not "None"; its lens stops
         // and another body's IBIS stops don't compare, so no verdict.
         value: c => (c.lensStab === true && !c.ibis ? (c.lensStabStops ? `${c.lensStabStops} stops` : 'In lens')
           : !c.ibis ? 'None' : (c.ibisStops ? `${c.ibisStops} stops` : 'In-body')),
@@ -60,6 +61,7 @@
         // maxBurstElec) once a camera has them; say which shutter it is, and
         // the crop, so "20 fps" isn't read as a full-frame mechanical figure.
         note: c => {
+          if (c.maxBurstNote) return c.maxBurstNote.split(';')[0];
           if (!c.maxBurst || !('maxBurstMech' in c || 'maxBurstElec' in c)) return null;
           if (c.maxBurstElec === c.maxBurst) return c.maxBurstElecCrop ? `electronic, ${c.maxBurstElecCrop}× crop` : 'electronic';
           return c.maxBurstMech === c.maxBurst ? 'mechanical' : null;
@@ -94,11 +96,15 @@
   // Which items hold the better value. The engine's winner rule: fewer than
   // two items, no direction, or a dead heat → nobody; a tie for best among
   // some marks each of them.
+  // camera-type.js, loaded first on a page and required under Node.
+  const sensorSize = c => ((typeof window !== 'undefined' && window.CameraType) || require('./camera-type.js')).sensorSize(c);
+
   function winners(def, items, opts) {
     const none = items.map(() => false);
     if (items.length < 2 || !def.better || !def.rank) return none;
     const builtIn = items.filter(it => it.lensType === 'Fixed').length;
     if (def.neutralWhenMixed && builtIn && builtIn < items.length) return none;
+    if (def.neutralAcrossSizes && builtIn && new Set(items.map(sensorSize)).size > 1) return none;
     const ranks = items.map(it => {
       const r = def.rank(it, opts);
       return typeof r === 'number' ? r : null;

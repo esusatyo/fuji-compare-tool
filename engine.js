@@ -284,7 +284,7 @@ const SPEC_SECTIONS = [
   {
     id: 'sensor', label: 'Sensor & Processor',
     specs: [
-      { key: 'sensorMP',     label: 'Resolution',       type: 'number',  higherBetter: true,  fn: c => c.sensorMP,     fmt: v => v + ' MP' },
+      { key: 'sensorMP',     label: 'Resolution',       type: 'number',  higherBetter: true,  neutralAcrossSizes: true, fn: c => c.sensorMP, fmt: v => v + ' MP' },
       { key: 'sensorType',   label: 'Sensor Type',      type: 'text',    fn: c => c.sensorType },
       { key: 'processor',    label: 'Processor',        type: 'text',    fn: c => c.processor },
     ]
@@ -323,7 +323,8 @@ const SPEC_SECTIONS = [
       // new rows; one that doesn't yet keeps the legacy single row. Each row
       // hides itself when no selected camera has a value for it, so a
       // comparison shows only the rows that apply to the cameras in it.
-      { key: 'maxBurst',     label: 'Max Burst Speed',   type: 'number', higherBetter: true,  hideWhenEmpty: true, fn: c => hasBurstSplit(c) ? null : (c.maxBurst || null), fmt: v => v + ' fps' },
+      { key: 'maxBurst',     label: 'Max Burst Speed',   type: 'number', higherBetter: true,  hideWhenEmpty: true, fn: c => hasBurstSplit(c) ? null : (c.maxBurst || null),
+        fmt: (v, c) => v + ' fps' + (c && c.maxBurstNote ? ` (${c.maxBurstNote})` : '') },
       { key: 'burstMech',    label: 'Burst (Mechanical)', type: 'number', higherBetter: true, hideWhenEmpty: true, fn: c => hasBurstSplit(c) ? c.maxBurstMech : null, fmt: v => v + ' fps' },
       { key: 'burstElec',    label: 'Burst (Electronic)', type: 'number', higherBetter: true, hideWhenEmpty: true, fn: c => hasBurstSplit(c) ? c.maxBurstElec : null,
         fmt: (v, c) => v + ' fps' + (c && c.maxBurstElecCrop ? ` (${c.maxBurstElecCrop}× crop)` : '') },
@@ -1611,10 +1612,13 @@ function computeWinners(spec) {
   if (filled.length < 2) return none;
   if (!spec.higherBetter && !spec.lowerBetter) return none;
   // One side's figure includes a lens and the other's does not (weight), or
-  // one stabilises in the lens (body stops): neither is "better".
+  // one stabilizes in the lens (body stops): neither is "better".
   if (currentMode === 'cameras') {
     if (spec.neutralWhenMixed && CT.mixed(filled)) return none;
     if (spec.neutralWithLensStab && filled.some(it => it.lensStab === true)) return none;
+    // More pixels on a different sensor size is not "better" (built-in-lens
+    // comparisons only, so other pages keep their highlighting).
+    if (spec.neutralAcrossSizes && CT.hasBuiltIn(filled) && new Set(filled.map(CT.sensorSize)).size > 1) return none;
   }
   const nums = items.map(it => {
     const v = it ? spec.fn(it) : null;
@@ -1623,6 +1627,9 @@ function computeWinners(spec) {
   if (nums.every(v => v === null)) return none;
   if (spec.needsAll && items.some((it, i) => it && nums[i] === null)) return none;
   const valid = nums.filter(v => v !== null);
+  // Burst and battery are split on some cameras and not on others. With a
+  // built-in-lens camera on screen, a row only one side fills has no winner.
+  if (currentMode === 'cameras' && spec.hideWhenEmpty && CT.hasBuiltIn(filled) && valid.length < filled.length) return none;
   const best = spec.higherBetter ? Math.max(...valid) : Math.min(...valid);
   // A dead heat across every item has no winner: highlighting the whole row
   // would mark a difference where there is none. (A tie for best among some
@@ -1807,7 +1814,7 @@ function renderSizeSection() {
 
 // The camera sections for what is on screen. With a built-in-lens camera among
 // them the lens rows move to the top, the extras a compact is bought for get
-// their own section and lens stabilisation joins the stabilisation rows.
+// their own section and lens stabilization joins the stabilization rows.
 // Without one the table is the ordinary SPEC_SECTIONS.
 function sectionsFor(items) {
   const sections = cfg().specSections;
