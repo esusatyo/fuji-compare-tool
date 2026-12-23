@@ -116,7 +116,7 @@ module.exports = {
       table: { head: ['Year', 'Lightest new APS-C camera', 'Weight'], rows: s.years.map(v => [v.year, k.esc(full(v)), `${v.weight} g`]) },
     });
     return `
-<p class="guide-answer">The lightest APS-C camera with interchangeable lenses you can buy new is the <strong>${k.esc(full(first))}</strong>, at <strong>${first.weight} g</strong> with battery and card. If you are happy with a built-in lens, the ${k.a('vs/ricoh-gr-iv-vs-fujifilm-x100vi', k.esc(full(s.gr4)))} weighs ${s.gr4.weight} g with its lens. The ${k.esc(full(second))} is ${second.weight - first.weight} g behind. That's a paperclip.</p>
+<p class="guide-answer">The lightest APS-C camera with interchangeable lenses you can buy new is the <strong>${k.esc(full(first))}</strong>, at <strong>${first.weight} g</strong> with battery and card. The ${k.esc(full(second))} is ${second.weight - first.weight} g behind. That's a paperclip. If you are happy with a built-in lens, the ${k.a('vs/ricoh-gr-iv-vs-fujifilm-x100vi', k.esc(full(s.gr4)))} weighs ${s.gr4.weight} g with its lens.</p>
 
 <h2>The lightest APS-C cameras on sale now</h2>
 <p>Here are the six lightest you can still buy new. Tap a name to see how it stacks up against its closest rival.</p>
