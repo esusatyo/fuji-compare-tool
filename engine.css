@@ -1196,6 +1196,43 @@ footer a:hover { text-decoration: underline; }
 .size-hub-title { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
 .size-hub-text { color: var(--text-secondary); font-size: 14px; }
 .size-hub-card .brand-go { margin-top: 6px; }
+.size-hub-card:has(.size-mini) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 370px);
+  align-items: center;
+  gap: 20px 28px;
+}
+.size-hub-copy { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.size-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px 12px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+}
+.size-mini-svg { display: block; width: 100%; height: auto; }
+.size-mini-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+@media (max-width: 440px) {
+  .size-mini-legend { justify-content: flex-start; gap: 6px 12px; }
+}
+.size-mini-key { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.size-mini-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+.size-mini-dot--a { background: var(--accent-primary); }
+.size-mini-dot--b { background: var(--accent-secondary); }
+.size-mini-dot--card { border: 1.5px dashed var(--text-secondary); background: transparent; }
+@media (max-width: 720px) {
+  .size-hub-card:has(.size-mini) { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
 
 /* ─── KIT BUILDER (/kit/) ───
    Two kits side by side at every width, as cards: body, lens rows, "Add a
