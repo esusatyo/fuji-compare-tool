@@ -154,19 +154,25 @@
     <p class="hero-subtitle">Nikon Z5 II (2025) and Z7 II (2020) compared side by side.</p>
   </div>
   <main class="vs-main">
+    <div class="vs-currency-bar">
+      <span class="vs-currency-label">Prices in</span>
+      <div class="vs-currency-pills" role="group" aria-label="Currency"><button type="button" class="vs-cur-btn active" data-currency="USD" aria-pressed="true">USD ($)</button><button type="button" class="vs-cur-btn" data-currency="AUD" aria-pressed="false">AUD (A$)</button><button type="button" class="vs-cur-btn" data-currency="EUR" aria-pressed="false">EUR (€)</button><button type="button" class="vs-cur-btn" data-currency="GBP" aria-pressed="false">GBP (£)</button><button type="button" class="vs-cur-btn" data-currency="JPY" aria-pressed="false">JPY (¥)</button><button type="button" class="vs-cur-btn" data-currency="CAD" aria-pressed="false">CAD (C$)</button><button type="button" class="vs-cur-btn" data-currency="SGD" aria-pressed="false">SGD (S$)</button></div>
+    </div>
       <div class="vs-products">
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="0">
           <div class="vs-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Nikon_Z5II_03.jpg/500px-Nikon_Z5II_03.jpg" alt="Nikon Z5 II" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#1a1700;color:#ffd54a">Z5 II</div></div>
           <div class="vs-pname">Z5 II</div>
           <div class="vs-pprice">$1,849</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://www.nikonusa.com/p/z5ii/1680/overview" target="_blank" rel="noopener nofollow" title="Verified source: Nikon USA product page" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://www.nikonusa.com/p/z5ii/1680/overview" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:nikon:z5-ii" data-goatcounter-title="View: Nikon Z5 II">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B0F3HJD64Y" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:nikon:z5-ii" data-goatcounter-title="Buy: Nikon Z5 II">Buy &#8599;</a></div>
         </div>
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="1">
           <div class="vs-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Nikon_Z_7II_with_Nikkor_Z_24-70mm_F4_S_-_by_Henry_S%C3%B6derlund_%2850723434183%29.jpg/500px-Nikon_Z_7II_with_Nikkor_Z_24-70mm_F4_S_-_by_Henry_S%C3%B6derlund_%2850723434183%29.jpg" alt="Nikon Z7 II" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#1a1700;color:#ffd54a">Z7 II</div></div>
           <div class="vs-pname">Z7 II</div>
           <div class="vs-pprice">$2,099</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://www.nikonusa.com/p/z-7ii/1653/overview" target="_blank" rel="noopener nofollow" title="Verified source: Nikon USA product page" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://www.nikonusa.com/p/z-7ii/1653/overview" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:nikon:z7-ii" data-goatcounter-title="View: Nikon Z7 II">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B08L614R6K" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:nikon:z7-ii" data-goatcounter-title="Buy: Nikon Z7 II">Buy &#8599;</a></div>
         </div>
       </div>
@@ -248,7 +254,7 @@
           <tr><th scope="col">Spec</th><th scope="col">Z5 II</th><th scope="col">Z7 II</th></tr>
         </thead>
         <tbody>
-      <tr><th scope="row">Price (USD RRP)</th><td>$1,849</td><td>$2,099</td></tr>
+      <tr data-vs-row="price"><th scope="row">Price (USD RRP)</th><td><div class="vs-table-price"><span>$1,849</span><a class="vs-table-source" href="https://www.nikonusa.com/p/z5ii/1680/overview" target="_blank" rel="noopener nofollow" title="Verified source: Nikon USA product page" data-vs-price-source="cited">Verified source &#8599;</a></div></td><td><div class="vs-table-price"><span>$2,099</span><a class="vs-table-source" href="https://www.nikonusa.com/p/z-7ii/1653/overview" target="_blank" rel="noopener nofollow" title="Verified source: Nikon USA product page" data-vs-price-source="cited">Verified source &#8599;</a></div></td></tr>
       <tr><th scope="row">Announced</th><td>2025</td><td>2020</td></tr>
       <tr><th scope="row">Sensor</th><td>24.5 MP Full-frame BSI CMOS</td><td>45.7 MP Full-frame BSI CMOS</td></tr>
       <tr><th scope="row">Processor</th><td>EXPEED 7</td><td>Dual EXPEED 6</td></tr>
@@ -308,5 +314,7 @@
     </p>
     <p>Created by <a href="https://esusatyo.net" target="_blank" rel="noopener">Enrico Susatyo</a> &middot; Assisted by <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></p>
   </footer>
+  <script id="vs-price-data" type="application/json">{"prefix":"../../","pair":"nikon:z5-ii-vs-z7-ii","summaryPicks":[["a 24.5MP sensor","7.5-stop IBIS"],["a 45.7MP sensor","5-stop IBIS"]],"cameras":[{"name":"Z5 II","summaryName":"Nikon Z5 II","brandName":"Nikon","modelName":"Z5 II","discontinued":false,"preRelease":false,"asin":"B0F3HJD64Y","prices":{"USD":1849,"AUD":2699,"EUR":1779,"GBP":1599,"JPY":258500,"CAD":2399,"SGD":2599},"sources":{"USD":{"url":"https://www.nikonusa.com/p/z5ii/1680/overview","label":"Nikon USA product page"},"AUD":{"url":"https://www.nikon.com.au/z5ii-body","label":"Nikon Australia store"},"EUR":{"url":"https://www.nikon.de/de_DE/product/cameras/mirrorless/z5ii","label":"Nikon Germany store"},"GBP":{"url":"https://www.nikon.co.uk/en_GB/product/cameras/mirrorless/z5ii","label":"Nikon UK store"},"JPY":{"url":"https://nij.nikon.com/shop/g/g4960759917157/","label":"Nikon Direct Japan (ニコンダイレクト)"},"CAD":{"url":"https://store.nikon.ca/p/z5ii/1680","label":"Nikon Online Store Canada"},"SGD":{"url":"https://www.nikon.com.sg/z5ii-body","label":"Nikon Singapore store"}}},{"name":"Z7 II","summaryName":"Z7 II","brandName":"Nikon","modelName":"Z7 II","discontinued":false,"preRelease":false,"asin":"B08L614R6K","prices":{"USD":2099,"AUD":5549,"EUR":2399,"GBP":2299,"JPY":357500,"CAD":3499,"SGD":3799},"sources":{"USD":{"url":"https://www.nikonusa.com/p/z-7ii/1653/overview","label":"Nikon USA product page"},"AUD":{"url":"https://www.nikon.com.au/z7ii-body","label":"Nikon Australia store"},"EUR":{"url":"https://www.nikon.de/de_DE/product/cameras/mirrorless/z-7ii","label":"Nikon Germany store"},"GBP":{"url":"https://www.nikon.co.uk/en_GB/product/cameras/mirrorless/z-7ii","label":"Nikon UK store"},"JPY":{"url":"https://nij.nikon.com/shop/g/g4960759905697/","label":"Nikon Direct Japan (ニコンダイレクト)"},"CAD":{"url":"https://store.nikon.ca/p/z-7ii/1653","label":"Nikon Canada store - Z7 II (body only)"},"SGD":{"url":"https://www.nikon.com.sg/z7ii-body","label":"Nikon Singapore store"}}}]}</script>
+  <script defer src="../../vs-currency.js"></script>
 </body>
 </html>
