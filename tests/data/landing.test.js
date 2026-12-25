@@ -9,18 +9,62 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { buildAll, siteConfig, homePromoHTML, orderLandingBrands, allBrandsPhotoHTML, uniqueItemCount, LANDING_CARD_ORDER, ALL_BRANDS_MOSAIC } =
+const { buildAll, siteConfig, homePromoHTML, orderLandingBrands, allBrandsPhotoHTML, uniqueItemCount, LANDING_CARD_ORDER, ALL_BRANDS_MOSAIC, HOME_TRY_PAIRS, resolveTryPairs } =
   require('../../scripts/generate-seo');
 const { ROOT, brandDirs, loadBrand } = require('../helpers/load-brand');
 
 const root = buildAll().get('index.html');
-test('home page: crawlable links to /size/ (above the tool, with that anchor text) and to the guide and article indexes', () => {
+test('home page: top nav links to Compare, Size, Kit Builder, Guides and Articles with click tracking, and footer links indexes', () => {
   const header = (root.match(/<header id="site-header">[\s\S]*?<\/header>/) || [])[0] || '';
-  assert.match(header, /<a [^>]*href="\.\/size\/"[^>]*>Camera size comparison<\/a>/);
+  const nav = (header.match(/<nav class="site-nav"[^>]*>[\s\S]*?<\/nav>/) || [])[0] || '';
+  assert.ok(nav, 'home header should contain <nav class="site-nav">');
+  for (const [href, label, ev] of [
+    ['./compare/', 'Compare', 'nav-click:compare'],
+    ['./size/', 'Size', 'nav-click:size'],
+    ['./kit/', 'Kit Builder', 'nav-click:kit'],
+    ['./guides/', 'Guides', 'nav-click:guides'],
+    ['./articles/', 'Articles', 'nav-click:articles'],
+  ]) {
+    assert.match(nav, new RegExp(`<a [^>]*href="${href.replace('.', '\\.')}"[^>]*data-goatcounter-click="${ev}"[^>]*>${label}<\\/a>`),
+      `top nav should link ${label} (${href}) with ${ev}`);
+  }
   const footer = (root.match(/<footer>[\s\S]*?<\/footer>/) || [])[0] || '';
   for (const href of ['./guides/', './articles/']) {
     assert.ok(footer.includes(`<a href="${href}">`), `home footer should link ${href}`);
   }
+});
+
+test('home page: trust strip sits directly below the hero subtitle with dynamic unique counts', () => {
+  const brandData = Object.fromEntries(brandDirs().map(b => [b, loadBrand(b).data]));
+  const nCams = uniqueItemCount(brandData, 'CAMERAS').toLocaleString('en-US');
+  const nLenses = uniqueItemCount(brandData, 'LENSES').toLocaleString('en-US');
+  const m = root.match(/<p class="hero-subtitle">[^<]*<\/p>\s*<p class="hero-trust">([^<]*)<\/p>/);
+  assert.ok(m, 'expected .hero-trust immediately after .hero-subtitle');
+  const text = m[1];
+  assert.match(text, /Ad-free/i);
+  assert.ok(text.includes(`${nCams} cameras`), `trust strip should include ${nCams} cameras: ${text}`);
+  assert.ok(text.includes(`${nLenses} lenses`), `trust strip should include ${nLenses} lenses: ${text}`);
+  assert.match(text, /7 currencies/);
+  assert.match(text, /no estimates/i);
+  assert.match(text, /To-scale size view/i);
+});
+
+test('home try-pairs: 4 curated pairs resolve against brand data and fail loudly on bad slugs', () => {
+  const brandData = Object.fromEntries(brandDirs().map(b => [b, loadBrand(b).data]));
+  const resolved = resolveTryPairs(brandData);
+  assert.equal(resolved.length, 4);
+  assert.equal(HOME_TRY_PAIRS.length, 4);
+  for (const p of resolved) {
+    assert.equal(p.ids.length, 2);
+    assert.ok(p.label.includes(' vs '), `label should format as A vs B: ${p.label}`);
+    assert.match(p.slug, /^[a-z0-9-]+-vs-[a-z0-9-]+$/);
+    for (const id of p.ids) {
+      const [brand, slug] = id.split(':');
+      assert.ok(brandData[brand] && brandData[brand].CAMERAS[slug], `try-pair id ${id} must exist`);
+    }
+  }
+  assert.throws(() => resolveTryPairs(brandData, [[['nope', 'x'], ['sony', 'a7-v']]]), /unknown brand/);
+  assert.throws(() => resolveTryPairs(brandData, [[['sony', 'no-such-cam'], ['nikon', 'z6-iii']]]), /unknown camera/);
 });
 
 const cards = (root.match(/<li class="brand-card"[\s\S]*?<\/li>/g) || []);

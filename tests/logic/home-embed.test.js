@@ -326,3 +326,74 @@ test('analytics: a blocked counter (no trackEvent) breaks nothing', () => {
   home.deliverData();
   assert.ok(rows(home.window.document).length > 20);
 });
+
+// ── one-click "Try a comparison" chips ──────────────────────────────
+test('try-a-comparison chips sit directly under the search slots and load a pair in one click', () => {
+  const home = loadHome();
+  const { window } = home;
+  const doc = window.document;
+  const wrap = doc.getElementById('embed-try');
+  assert.ok(wrap, 'expected #embed-try container');
+  assert.equal(doc.getElementById('compare-header').nextElementSibling, wrap, 'chips sit directly below the search slots');
+  const chips = [...wrap.querySelectorAll('.try-chip')];
+  assert.equal(chips.length, 4);
+  for (const c of chips) assert.equal(c.getAttribute('aria-pressed'), 'false');
+
+  const calls = record(window);
+  const first = chips[0];
+  const [a, b] = first.dataset.pair.split(',');
+  press(first);
+
+  assert.equal(slotValue(window, 0), a);
+  assert.equal(slotValue(window, 1), b);
+  assert.equal(window.location.hash, `#cameras=${a},${b}`);
+  assert.equal(first.getAttribute('aria-pressed'), 'true');
+  assert.ok(first.classList.contains('active'));
+  assert.equal(home.pendingData().length, brandDirs().length, 'starts fetching brand data immediately');
+  assert.deepEqual(calls, [
+    `home-try-pair:${first.dataset.slug}`,
+    'quick-compare:first',
+    'quick-compare:pair',
+  ]);
+
+  home.deliverData();
+  assert.ok(rows(doc).length > 20, 'spec table appears once data arrives');
+  assert.ok(doc.querySelector('.size-diagram'), 'to-scale size visual appears');
+  assert.ok(doc.querySelectorAll('.winner').length > 0, 'winners highlight across the loaded pair');
+
+  // Re-clicking the active chip is a no-op (no duplicate event).
+  calls.length = 0;
+  press(first);
+  assert.deepEqual(calls, []);
+
+  // Clicking a second chip switches pairs cleanly without re-firing quick-compare:first/pair.
+  const second = chips[1];
+  const [c, d] = second.dataset.pair.split(',');
+  press(second);
+  assert.equal(slotValue(window, 0), c);
+  assert.equal(slotValue(window, 1), d);
+  assert.equal(window.location.hash, `#cameras=${c},${d}`);
+  assert.equal(first.getAttribute('aria-pressed'), 'false');
+  assert.equal(second.getAttribute('aria-pressed'), 'true');
+  assert.deepEqual(calls, [`home-try-pair:${second.dataset.slug}`]);
+
+  // Reset clears the active chip state.
+  press(doc.getElementById('reset-btn'));
+  assert.equal(second.getAttribute('aria-pressed'), 'false');
+  assert.equal(second.classList.contains('active'), false);
+});
+
+test('try-a-comparison chip retries cleanly after a failed fetch', () => {
+  const home = loadHome();
+  const { window } = home;
+  const doc = window.document;
+  const first = doc.querySelector('.try-chip');
+  press(first);
+  home.failData();
+  assert.match(doc.getElementById('slot-0').textContent, /Couldn’t load the specs/);
+
+  press(first);
+  assert.equal(home.pendingData().length, brandDirs().length, 'retries the fetch');
+  home.deliverData();
+  assert.ok(rows(doc).length > 20);
+});
