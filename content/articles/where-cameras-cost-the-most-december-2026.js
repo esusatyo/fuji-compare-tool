@@ -2,11 +2,14 @@
 // local price with the US price, with and without sales tax, Dec 2026. Prices
 // and their citations come from the snapshot. Exchange rates and tax rates are
 // facts of the day, read from the official pages linked below (22 Dec 2026).
+// Corrected 23 Dec 2026: the snapshot was patched row by row (16 yen prices to
+// the maker's own, one Australian price), not re-taken, so no other row moved.
 'use strict';
 const { priceIsCited } = require('../../tests/helpers/price-sources');
 const { isMarketPage } = require('../../tests/helpers/market-pages');
 
 const DATE = '2026-12-22';
+const UPDATED = '2026-12-23';
 const RATE_DATE = '2026-12-21';
 // Per US dollar, from the ECB's euro reference rates for RATE_DATE.
 const RATES = { GBP: 0.78213, SGD: 1.3014, EUR: 0.93397, AUD: 1.5426, CAD: 1.4412, JPY: 161.62 };
@@ -27,14 +30,14 @@ const US_TAX = {
 };
 
 // Left out after opening the cited pages on DATE.
-const RUN_OUT = 'Sony Australia’s price looks like a run-out price on a superseded model (low stock)';
+const UNCONFIRMED = 'we were still confirming their regular US or Australian price when we took these figures on 22 December';
 const ENDED = 'Canon Japan has ended its sale, so the yen figure is a last price';
 const LEFT_OUT = {
   'canon:eos-rp': ENDED,
   'canon:eos-r3': ENDED,
-  'nikon:z7-ii': 'we found no US page that shows the US price we have stored',
-  'sony:a7-iii': RUN_OUT,
-  'sony:a1': RUN_OUT,
+  'nikon:z7-ii': UNCONFIRMED,
+  'sony:a7-iii': UNCONFIRMED,
+  'sony:a1': UNCONFIRMED,
 };
 
 // Pages opened on DATE that show the stored figure as the regular price, for
@@ -100,6 +103,8 @@ const median = list => {
 // Percent above (+) or below (−) the US price, at DATE's rates.
 const gap = (cam, code, beforeTax) =>
   (cam.prices[code].price / RATES[code] / (beforeTax ? 1 + MARKETS[code].tax : 1) / cam.usd.price - 1) * 100;
+// 'A', 'A and B', 'A, B and C'.
+const listed = names => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
 const pct = v => {
   const n = Math.round(v);
   return n > 0 ? `+${n}%` : n < 0 ? `−${-n}%` : '0%';
@@ -153,6 +158,7 @@ module.exports = {
   headline: 'Where do cameras cost the most? It depends on the tax',
   dek: 'Of seven markets, the UK has the biggest sticker. Before tax, it undercuts the US.',
   published: DATE,
+  updated: UPDATED,
   flushTables: true,
   query: {
     text: 'are cameras cheaper in the US / is my camera price fair',
@@ -202,9 +208,8 @@ module.exports = {
       ['Canada’s two figures are the same', m.CAD.sticker === m.CAD.beforeTax],
       ['With maker prices only, the UK is still highest and all six are still below the US before tax',
         byGap(mk, 'sticker')[0] === 'GBP' && CODES.every(c => mk[c].beforeTax < 0)],
-      ['Japan has the lowest sticker; with maker prices only it is still lowest before tax, and level with Canada on the sticker',
-        byGap(mk, 'beforeTax').pop() === 'JPY' && byGap(mk, 'sticker').slice(-2).sort().join() === 'CAD,JPY'
-          && Math.round(mk.CAD.sticker) === Math.round(mk.JPY.sticker) && sticker[sticker.length - 1] === 'JPY'],
+      ['Japan has the lowest sticker and the lowest price before tax, with every price and with maker prices only',
+        sticker[sticker.length - 1] === 'JPY' && byGap(mk, 'sticker').pop() === 'JPY' && byGap(mk, 'beforeTax').pop() === 'JPY'],
       ['With California’s statewide rate added to the US price, the UK sticker is only about 1% higher',
         Math.round(((1 + m.GBP.sticker / 100) / (1 + US_TAX.californiaPct / 100) - 1) * 100) === 1],
       ['Most prices were read in November or December',
@@ -278,11 +283,12 @@ ${starred ? '<p><small>* A shop’s regular price: we found no maker-published o
 
 <h2>Do shop prices change the answer?</h2>
 <p>Where we have no maker-published price, we use a shop's regular price. Across these ${n} cameras that is ${shop('JPY')} of the Japanese prices, ${shop('SGD')} of the Singapore ones and ${shop('AUD')} of the Australian ones.</p>
-<p>Using maker-published prices only, the UK still has the highest sticker (${pct(mk.GBP.sticker)}, on ${mk.GBP.n} cameras) and all six markets are still cheaper than the US before tax. Japan stays lowest before tax. On the sticker alone, Canada and Japan are level as the cheapest, both at ${pct(mk.JPY.sticker)}.</p>
+<p>Using maker-published prices only, the UK still has the highest sticker (${pct(mk.GBP.sticker)}, on ${mk.GBP.n} cameras) and all six markets are still cheaper than the US before tax. Japan is still the cheapest of the six, both on the sticker (${pct(mk.JPY.sticker)}) and before tax (${pct(mk.JPY.beforeTax)}).</p>
 
 <h2>How we worked this out</h2>
+<p><strong>Updated ${day(UPDATED)}.</strong> Some Japanese prices now use the maker’s own price instead of a shop’s, and one Australian price was corrected.</p>
 <p><strong>Which cameras.</strong> Every current camera in our database with a price in all seven currencies: ${n} of the ${s.usPriced} with a US price. Discontinued and not-yet-released cameras are out. There are no brand rankings, because some brands have only a handful of cameras here.</p>
-<p><strong>Left out after checking.</strong> ${[...new Set(s.leftOut.map(c => c.why))].map(why => `${s.leftOut.filter(c => c.why === why).map(c => c.name).join(' and ')} (${why})`).join('; ')}.</p>
+<p><strong>Left out after checking.</strong> ${[...new Set(s.leftOut.map(c => c.why))].map(why => `${listed(s.leftOut.filter(c => c.why === why).map(c => c.name))} (${why})`).join('; ')}.</p>
 <p><strong>Which prices.</strong> Body only, regular price, not sale or cashback prices, read between ${day(reads[0])} and ${day(reads[reads.length - 1])}, most of them in November and December. The US figure is today's list price, which is not always the launch price: the X-T5 launched at ${k.usd(s.xt5.launch)} and is listed at ${k.usd(s.xt5.now)}. We don't say why prices moved.</p>
 <p><strong>Tax taken off.</strong> ${CODES.filter(c => MARKETS[c].tax).map(c => k.src(MARKETS[c].source, `${MARKETS[c].says} ${Math.round(MARKETS[c].tax * 100)}%`)).join(', ')}. Canadian prices are shown before ${k.src(MARKETS.CAD.source, MARKETS.CAD.says)}.</p>
 <p><strong>Limits.</strong> Exchange rates move daily, and a different day gives different percentages. Euro prices mostly come from German stores; a few come from stores in countries with higher VAT, so their before-tax figure reads slightly high. Some prices may have changed since we read them. This compares list prices; it isn't buying, tax or import advice.</p>
