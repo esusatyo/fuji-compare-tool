@@ -1,6 +1,6 @@
 {
   "": {
-    "hash": "51252f21717ee4de",
+    "hash": "59d33a8bd3974343",
     "lastmod": "2026-12-23"
   },
   "about": {
@@ -32,7 +32,7 @@
     "lastmod": "2026-12-13"
   },
   "articles/where-cameras-cost-the-most-december-2026": {
-    "hash": "37f5d524bf7a4e20",
+    "hash": "a17c1cb114916ca8",
     "lastmod": "2026-12-23"
   },
   "canon/": {
@@ -176,8 +176,12 @@
     "lastmod": "2026-12-25"
   },
   "guides/": {
-    "hash": "e14937c15786d92c",
-    "lastmod": "2026-11-17"
+    "hash": "2a65e983f7b672e4",
+    "lastmod": "2026-12-23"
+  },
+  "guides/buying-a-camera-in-japan": {
+    "hash": "8157a8360eabf4c6",
+    "lastmod": "2026-12-23"
   },
   "guides/lightest-aps-c-cameras": {
     "hash": "28c3f50f7b34efd8",
@@ -408,7 +412,7 @@
     "lastmod": "2026-12-22"
   },
   "size/": {
-    "hash": "807ac2f9d6984671",
+    "hash": "f98aeef5be07ad19",
     "lastmod": "2026-12-23"
   },
   "size/canon-eos-r10-vs-sony-a6400": {
