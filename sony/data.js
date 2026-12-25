@@ -3868,6 +3868,31 @@ const LENSES = {
     priceIncomplete:true,
     productUrl:'https://viltrox.com/products/af-56mm-f1-2-e',
   },
+  'viltrox-40mm-f12-pro': {
+    name:'Viltrox AF 40mm f/1.2 Pro', manufacturer:'Viltrox', line:'Pro', type:'Prime',
+    mount:'e', focalLength:40, focalLengthMin:null, focalLengthMax:null, focalLengthEquiv:'60mm',
+    maxAperture:1.2, minAperture:16, weight:500, length:85.2, diameter:76.3,
+    filterThread:67, minFocusDist:47, maxMagnification:0.11,
+    elements:16, groups:12, blades:11, afType:'STM',
+    weatherSealed:true, ois:false, oisStops:null, year:2026, discontinued:false,
+    imageUrl:'https://cdn.shopify.com/s/files/1/0104/0380/7298/files/AF_40mm_F1.2_Pro_E-front_view.png',
+    imageSource: { url:'https://viltrox.com/products/af-40mm-f1-2-e', tier:'T1', title:'Viltrox official store', note:'front view, lens alone, mount badge "AF 40/1.2 E"', date:'2026-12-25' },
+    asin:null,
+    prices:{USD:499,AUD:null,EUR:549,GBP:439,JPY:null,CAD:699,SGD:699},
+    specSources: [
+      { url:'https://viltrox.com/products/af-40mm-f1-2-e', tier:'T1', title:'Viltrox AF 40mm f/1.2 Pro - official Viltrox store', note:'Sony E spec table: 16 elements in 12 groups, F1.2-F16, 11 blades, 0.47m, 0.11x, 67mm filter, ø76.3 x 85.2mm, STM + lead screw; page claims an "All-Weather-Sealed Build"', date:'2026-12-25' },
+      { url:'https://viltrox.com/blogs/new-in/viltrox-af-40mm-f1-2-pro-a-new-take-on-pro', tier:'T1', title:'Viltrox blog - AF 40mm f/1.2 Pro', note:'about 500g for Sony E; launch December 2026', date:'2026-12-25' },
+    ],
+    priceSource: [
+      { url:'https://viltrox.com/products/af-40mm-f1-2-e?country=US', tier:'T1', title:'Viltrox official store (US market)', note:'USD 499: regular price, no sale', date:'2026-12-25' },
+      { url:'https://viltrox.com/products/af-40mm-f1-2-xf?country=GB', tier:'T1', title:'Viltrox official store (UK market)', note:'GBP 439: Viltrox store price for the UK market, no sale shown; the store gives the same market price for all three mounts', date:'2026-12-25' },
+      { url:'https://viltrox.com/products/af-40mm-f1-2-xf?country=DE', tier:'T1', title:'Viltrox official store (Germany market)', note:'EUR 549: Viltrox store price for the German market, no sale shown; same for all three mounts', date:'2026-12-25' },
+      { url:'https://viltrox.com/products/af-40mm-f1-2-xf?country=CA', tier:'T1', title:'Viltrox official store (Canada market)', note:'CAD 699: Viltrox store price for the Canadian market, no sale shown; same for all three mounts', date:'2026-12-25' },
+      { url:'https://alanphoto.com.sg/viltrox-af-40mm-f1-2-pro', tier:'T3', title:'Alan Photo (Singapore)', note:'SGD 699: "SGD$699.00 (incl. GST)" pre-order price on the exact product page, which lists Sony E and Fujifilm X only', date:'2026-12-25' },
+    ],
+    priceIncomplete:true,
+    productUrl:'https://viltrox.com/products/af-40mm-f1-2-e',
+  },
 
   'viltrox-15mm-f17-air': {
     name:'Viltrox AF 15mm f/1.7 Air', manufacturer:'Viltrox', line:'Air', type:'Prime',
@@ -6341,6 +6366,28 @@ const LENSES = {
     priceIncomplete:true,
     productUrl:'https://ttartisan.store/products/tilt-shift-17mm-f4-asph',
   },
+  'ttartisan-tilt-shift-24mm-f56-asph': {
+    name:'TTArtisan Tilt-Shift 24mm f/5.6 ASPH', manufacturer:'TTArtisan', line:'Tilt-Shift', type:'Prime',
+    mount:'e', focalLength:24, focalLengthMin:null, focalLengthMax:null, focalLengthEquiv:'24mm',
+    maxAperture:5.6, minAperture:22, weight:633, length:109, diameter:73,
+    filterThread:67, minFocusDist:20, maxMagnification:null,
+    elements:14, groups:12, blades:10, afType:'Manual',
+    weatherSealed:false, ois:false, oisStops:null, year:2026, discontinued:false,
+    imageUrl:'https://cdn.shopify.com/s/files/1/0433/2224/5282/files/TK-TS24mmF5.6ASPH.jpg',
+    imageSource: { url:'https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph', tier:'T1', title:'TTArtisan official store', note:'product image, lens alone; same shot for every mount', date:'2026-12-25' },
+    asin:null,
+    prices:{USD:329,AUD:null,EUR:null,GBP:null,JPY:85000,CAD:null,SGD:null},
+    specSources: [
+      { url:'https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph', tier:'T1', title:'TTArtisan 24mm f/5.6 ASPH - official TTArtisan store', note:'official TTArtisan store spec table: 24mm, F5.6-F22, 14 elements in 12 groups, 10 blades, 67mm filter, MFD 0.2m, manual focus, weight without hood about 599-667g for all mounts (midpoint 633), ±8mm shift, ±8° tilt; size diagram, Sony E: 73 x 109mm (diameter x length)', date:'2026-12-25' },
+      { url:'https://petapixel.com/2026/12/08/ttartisans-new-full-frame-24mm-f-5-6-tilt-shift-lens-costs-just-330/', tier:'NEWS', title:'PetaPixel - TTArtisan 24mm f/5.6 tilt-shift lens', note:'announcement, 2026-12-08: year 2026', date:'2026-12-25' },
+    ],
+    priceSource: [
+      { url:'https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph', tier:'T1', title:'TTArtisan official store', note:'USD 329: Sony E variant, compare-at equals price (no sale)', date:'2026-12-25' },
+      { url:'https://stkb.co.jp/info/p60616/', tier:'T1', title:'Shoten Kobo (Japanese importer) release', note:'JPY 85000: メーカー希望小売価格 ¥85,000 tax included, the list price; the importer\'s own shop sells below it, not used', date:'2026-12-25' },
+    ],
+    priceIncomplete:true,
+    productUrl:'https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph',
+  },
 
   'ttartisan-14mm-f28-asph': {
     // 2026-10-22: length/diameter checked against TTArtisan's per-mount size diagram (E column 80mm long x 65mm diameter; B&H lists the two figures transposed); was length 65 / diameter 80.
@@ -6646,6 +6693,27 @@ const LENSES = {
     priceSource: { url:'https://meikeglobal.com/products/5617e', tier:'T1', title:'Meike official store', note:'Sony E listing price $159 (store products.json, 2026-10-21), rounded; non-USD not examined', date:'2026-10-21' },
     priceIncomplete:true,
     productUrl:'https://meikeglobal.com/products/5617e',
+  },
+  'meike-35mm-f12-mix': {
+    name:'Meike AF 35mm f/1.2 MIX', manufacturer:'Meike', line:'MIX', type:'Prime',
+    mount:'e', focalLength:35, focalLengthMin:null, focalLengthMax:null, focalLengthEquiv:'53mm',
+    maxAperture:1.2, minAperture:16, weight:417, length:90, diameter:76,
+    filterThread:62, minFocusDist:39, maxMagnification:null,
+    elements:15, groups:11, blades:11, afType:'Autofocus',
+    weatherSealed:false, ois:false, oisStops:null, year:2026, discontinued:false,
+    imageUrl:'https://cdn.shopify.com/s/files/1/0251/3508/7676/files/3512E-1.jpg',
+    imageSource: { url:'https://meikeglobal.com/products/3512e', tier:'T1', title:'Meike official store', note:'Sony E product image, lens alone', date:'2026-12-25' },
+    asin:null,
+    prices:{USD:449,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    specSources: [
+      { url:'https://meikeglobal.com/products/3512e', tier:'T1', title:'Meike AF 35mm f/1.2 MIX - official Meike store', note:'spec card image (MK3512_11.jpg), Sony E column: 35mm, F1.2-F16, 15 elements in 11 groups, 11 blades, MFD 0.39m, 62mm filter, ø76 x 90mm, about 417g. The maker names no motor type ("Upgraded Quiet Autofocus Motor") and claims no weather sealing; magnification not published', date:'2026-12-25' },
+      { url:'https://petapixel.com/2026/12/08/meike-announces-450-mix-35mm-f-1-2-aps-c-lens/', tier:'NEWS', title:'PetaPixel - Meike announces the MIX 35mm f/1.2 APS-C lens', note:'announcement, 2026-12-08: year 2026', date:'2026-12-25' },
+    ],
+    priceSource: [
+      { url:'https://meikeglobal.com/products/3512e', tier:'T1', title:'Meike official store', note:'USD 449: Sony E listing price, no compare-at or sale; other currencies not published by the maker and no local shop page found', date:'2026-12-25' },
+    ],
+    priceIncomplete:true,
+    productUrl:'https://meikeglobal.com/products/3512e',
   },
 
   'meike-85mm-f14-ii': {
@@ -9121,8 +9189,7 @@ const LENS_DROPDOWN_GROUPS = [
     'viltrox-90mm-f22-evo', 'viltrox-75mm-f18-evo', 'viltrox-55mm-f18-evo', 'viltrox-35mm-f18-evo', 'viltrox-85mm-f2-evo', 'viltrox-50mm-f14-pro', 'viltrox-35mm-f14-pro',
     'viltrox-9mm-f28-air', 'viltrox-14mm-f4-air', 'viltrox-56mm-f12-pro', 'viltrox-15mm-f17-air', 'viltrox-85mm-f14-pro', 'viltrox-35mm-f12-lab',
     'viltrox-50mm-f2-air', 'viltrox-25mm-f17-air', 'viltrox-35mm-f17-air', 'viltrox-135mm-f18-lab', 'viltrox-40mm-f25-air', 'viltrox-56mm-f17-air',
-    'viltrox-28mm-f18', 'viltrox-20mm-f28-air', 'viltrox-75mm-f12-pro',
-  ] },
+    'viltrox-28mm-f18', 'viltrox-20mm-f28-air', 'viltrox-75mm-f12-pro', 'viltrox-40mm-f12-pro'] },
   { label: '── Samyang ──', ids: [
     'samyang-24mm-f18', 'samyang-35mm-f18', 'samyang-45mm-f18', 'samyang-75mm-f18', 'samyang-135mm-f18',
     'samyang-60-180mm-f28', 'samyang-24-60mm-f28', 'samyang-85mm-f18-p', 'samyang-16mm-f28-p', 'samyang-14-24mm-f28',
@@ -9164,8 +9231,7 @@ const LENS_DROPDOWN_GROUPS = [
     'ttartisan-40mm-f2', 'ttartisan-50mm-f18-neo', 'ttartisan-56mm-f18', 'ttartisan-75mm-f2',
     'ttartisan-85mm-f18-neo', 'ttartisan-tilt-shift-17mm-f4-asph', 'ttartisan-14mm-f28-asph', 'ttartisan-tilt-35mm-f14',
     'ttartisan-14mm-f35', 'ttartisan-35mm-f095', 'ttartisan-25mm-f2', 'ttartisan-35mm-f14',
-    'ttartisan-40mm-f28-macro', 'ttartisan-7-5mm-f2-fisheye', 'ttartisan-50mm-f12', 'ttartisan-23mm-f14',
-  ] },
+    'ttartisan-40mm-f28-macro', 'ttartisan-7-5mm-f2-fisheye', 'ttartisan-50mm-f12', 'ttartisan-23mm-f14', 'ttartisan-tilt-shift-24mm-f56-asph'] },
   { label: '── 7Artisans ──', ids: [
     '7artisans-27mm-f28', '7artisans-18mm-f2-lite', '7artisans-10mm-f25-af-fisheye', '7artisans-135mm-f18',
     '7artisans-40mm-f25-lite', '7artisans-25mm-f18-lite', '7artisans-35mm-f18-lite', '7artisans-50mm-f18-lite',
@@ -9188,8 +9254,7 @@ const LENS_DROPDOWN_GROUPS = [
     'meike-85mm-f18', 'meike-23mm-f14', 'meike-35mm-f18-pro', 'meike-56mm-f17-air',
     'meike-85mm-f14-ii', 'meike-35mm-f2', 'meike-24mm-f14', 'meike-85mm-f18-se-ii',
     'meike-35mm-f14', 'meike-50mm-f2', 'meike-35mm-f17', 'meike-25mm-f18',
-    'meike-12mm-f28',
-  ] },
+    'meike-12mm-f28', 'meike-35mm-f12-mix'] },
 ];
 
 return { BRAND_CONFIG, SERIES_COLORS, CAMERAS, CAMERA_ORDER,
