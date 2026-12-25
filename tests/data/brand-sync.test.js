@@ -58,7 +58,7 @@ test('canonical logo has two circles filled with the accent tokens', () => {
 // assets/logo.svg at build time and covered by the regeneration
 // freshness gate. engine.js stays inline because runtime code cannot
 // read files; favicon.svg is a distinct artifact by nature.
-const LOGO_COPIES = ['engine.js', 'favicon.svg'];
+const LOGO_COPIES = ['engine.js', 'favicon.svg', '404.html'];
 
 for (const file of LOGO_COPIES) {
   test(`[${file}] inline logo matches assets/logo.svg`, () => {
