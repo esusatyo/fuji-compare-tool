@@ -2345,6 +2345,7 @@ function attachEventListeners() {
 
   document.getElementById('currency-select').addEventListener('change', e => {
     currentCurrency = e.target.value;
+    try { localStorage.setItem('currency', currentCurrency); } catch (err) { /* storage unavailable */ }
     track(`currency:${currentCurrency}`, `Currency: ${currentCurrency}`);
     renderAll();
   });
@@ -2465,8 +2466,17 @@ function attachEventListeners() {
     localStorage.setItem('brand', BRAND_CONFIG.slug);
   }
 
+  // Restore saved currency preference (shared with /vs/ pages) when set.
+  try {
+    const savedCur = localStorage.getItem('currency');
+    if (savedCur && CURRENCY[savedCur]) currentCurrency = savedCur;
+  } catch (err) { /* storage unavailable */ }
+
   // Generate body HTML
   injectBody();
+
+  const curSel = document.getElementById('currency-select');
+  if (curSel) curSel.value = currentCurrency;
 
   // Restore mode + selection from the hash
   const initial = parseHash(location.hash);

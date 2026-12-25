@@ -154,19 +154,25 @@
     <p class="hero-subtitle">Nikon Z8 (2023) and Z7 (2018) compared side by side.</p>
   </div>
   <main class="vs-main">
+    <div class="vs-currency-bar">
+      <span class="vs-currency-label">Prices in</span>
+      <div class="vs-currency-pills" role="group" aria-label="Currency"><button type="button" class="vs-cur-btn active" data-currency="USD" aria-pressed="true">USD ($)</button><button type="button" class="vs-cur-btn" data-currency="AUD" aria-pressed="false">AUD (A$)</button><button type="button" class="vs-cur-btn" data-currency="EUR" aria-pressed="false">EUR (€)</button><button type="button" class="vs-cur-btn" data-currency="GBP" aria-pressed="false">GBP (£)</button><button type="button" class="vs-cur-btn" data-currency="JPY" aria-pressed="false">JPY (¥)</button><button type="button" class="vs-cur-btn" data-currency="CAD" aria-pressed="false">CAD (C$)</button><button type="button" class="vs-cur-btn" data-currency="SGD" aria-pressed="false">SGD (S$)</button></div>
+    </div>
       <div class="vs-products">
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="0">
           <div class="vs-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Nikon_Z_8_27_may_2023b.jpg/500px-Nikon_Z_8_27_may_2023b.jpg" alt="Nikon Z8" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#1a1700;color:#ffd54a">Z8</div></div>
           <div class="vs-pname">Z8</div>
           <div class="vs-pprice">$4,299</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://www.nikonusa.com/p/z-8/1695/overview" target="_blank" rel="noopener nofollow" title="Verified source: Nikon USA product page (list price)" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://www.nikonusa.com/p/z-8/1695/overview" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:nikon:z8" data-goatcounter-title="View: Nikon Z8">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B0C4Q71JBY" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:nikon:z8" data-goatcounter-title="Buy: Nikon Z8">Buy &#8599;</a></div>
         </div>
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="1">
           <div class="vs-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Nikon_Z7.jpg/500px-Nikon_Z7.jpg" alt="Nikon Z7" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#1a1700;color:#ffd54a">Z7</div></div>
           <div class="vs-pname">Z7</div>
-          <div class="vs-pprice">$3,399</div>
+          <div class="vs-pprice"><span class="vs-price-tag">Launch</span><span>$3,399</span></div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://www.nikonusa.com/press-room/nikon-introduces-the-new-nikon" target="_blank" rel="noopener nofollow" title="Verified source: Nikon USA launch press release (2018-08-23)" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://www.nikonusa.com/p/z-7/1591/overview" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:nikon:z7" data-goatcounter-title="View: Nikon Z7">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/s?k=Nikon%20Z7" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:nikon:z7" data-goatcounter-title="Buy: Nikon Z7">Buy &#8599;</a></div>
         </div>
       </div>
@@ -248,7 +254,7 @@
           <tr><th scope="col">Spec</th><th scope="col">Z8</th><th scope="col">Z7</th></tr>
         </thead>
         <tbody>
-      <tr><th scope="row">Price (USD RRP)</th><td>$4,299</td><td>$3,399</td></tr>
+      <tr data-vs-row="price"><th scope="row">Price (USD RRP)</th><td><div class="vs-table-price"><span>$4,299</span><a class="vs-table-source" href="https://www.nikonusa.com/p/z-8/1695/overview" target="_blank" rel="noopener nofollow" title="Verified source: Nikon USA product page (list price)" data-vs-price-source="cited">Verified source &#8599;</a></div></td><td><div class="vs-table-price"><span>Launch $3,399</span><a class="vs-table-source" href="https://www.nikonusa.com/press-room/nikon-introduces-the-new-nikon" target="_blank" rel="noopener nofollow" title="Verified source: Nikon USA launch press release (2018-08-23)" data-vs-price-source="cited">Verified source &#8599;</a></div></td></tr>
       <tr><th scope="row">Announced</th><td>2023</td><td>2018</td></tr>
       <tr><th scope="row">Sensor</th><td>45.7 MP Full-frame Stacked BSI CMOS</td><td>45.7 MP Full-frame BSI CMOS</td></tr>
       <tr><th scope="row">Processor</th><td>EXPEED 7</td><td>EXPEED 6</td></tr>
@@ -303,5 +309,7 @@
     </p>
     <p>Created by <a href="https://esusatyo.net" target="_blank" rel="noopener">Enrico Susatyo</a> &middot; Assisted by <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></p>
   </footer>
+  <script id="vs-price-data" type="application/json">{"prefix":"../../","pair":"nikon:z8-vs-z7","summaryPicks":[["6-stop IBIS","20fps burst"],["5-stop IBIS","9fps burst"]],"cameras":[{"name":"Z8","summaryName":"Nikon Z8","brandName":"Nikon","modelName":"Z8","discontinued":false,"preRelease":false,"asin":"B0C4Q71JBY","prices":{"USD":4299,"AUD":7449,"EUR":3899,"GBP":3699,"JPY":575300,"CAD":5499,"SGD":5599},"sources":{"USD":{"url":"https://www.nikonusa.com/p/z-8/1695/overview","label":"Nikon USA product page (list price)"},"AUD":{"url":"https://www.nikonusa.com/p/z-8/1695/overview","label":"Nikon USA product page (list price)"},"EUR":{"url":"https://www.nikonusa.com/p/z-8/1695/overview","label":"Nikon USA product page (list price)"},"GBP":{"url":"https://www.nikonusa.com/p/z-8/1695/overview","label":"Nikon USA product page (list price)"},"JPY":{"url":"https://www.nikonusa.com/p/z-8/1695/overview","label":"Nikon USA product page (list price)"},"CAD":{"url":"https://store.nikon.ca/p/z-8/1695","label":"Nikon Online Store Canada"},"SGD":{"url":"https://www.nikonusa.com/p/z-8/1695/overview","label":"Nikon USA product page (list price)"}}},{"name":"Z7","summaryName":"Z7","brandName":"Nikon","modelName":"Z7","discontinued":true,"preRelease":false,"asin":null,"prices":{"USD":3399,"AUD":null,"EUR":null,"GBP":null,"JPY":null,"CAD":4699,"SGD":null},"sources":{"USD":{"url":"https://www.nikonusa.com/press-room/nikon-introduces-the-new-nikon","label":"Nikon USA launch press release (2018-08-23)"},"CAD":{"url":"https://web.archive.org/web/20180928141807/http://en.nikon.ca/nikon-products/product/mirrorless-cameras/z-7.html","label":"Nikon Canada product page, 28 Sep 2018 (archived)"}}}]}</script>
+  <script defer src="../../vs-currency.js"></script>
 </body>
 </html>
