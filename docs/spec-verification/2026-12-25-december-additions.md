@@ -27,9 +27,11 @@ Five products added, one left out. Per-field citations are in each entry's
 
 ## Judgement calls
 
-- **TTArtisan weight**: the maker gives one range (599–667 g) for all mounts, so
-  the midpoint, 633 g, is stored. The Japanese importer gives about 632 g (E) and
-  611 g (G). Maker figures are kept.
+- **TTArtisan weight**: the maker gives one range (599–667 g) for all mounts. The
+  official Japanese importer publishes exact figures for two versions, so those
+  are stored: Sony E 632 g ([release](https://stkb.co.jp/info/p60616/)) and G
+  611 g ([release](https://stkb.co.jp/info/p60630/)). Z, RF and L keep the
+  midpoint of the range, 633 g.
 - **TTArtisan JPY**: the list price (¥85,000) is stored; the importer's own shop
   sells the E/Z/RF/L lens at ¥69,300 with no was-price shown.
 - **TTArtisan G image**: the maker's only G-mount picture read shows the lens on
@@ -39,8 +41,9 @@ Five products added, one left out. Per-field citations are in each entry's
 - **Q3 43 Monochrom `evfType`**: the data sheet does not say OLED, so `EVF`.
 - **Q3 43 Monochrom battery**: the 361-shot CIPA figure, not the 1549-shot
   adapted cycle.
-- **Q3 43 Monochrom CAD**: the shop labels its only price "Sale price" and shows
-  no was-price.
+- **Q3 43 Monochrom CAD**: The Camera Store labels this price "Sale price", as
+  it does on its Q3 43 and Q3 Monochrom pages. The product data of all three has
+  no compare-at price, so this is the shop's standard label and the regular price.
 
 ## Left out
 

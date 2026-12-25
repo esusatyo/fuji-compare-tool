@@ -2508,7 +2508,7 @@ const LENSES = {
   'ttartisan-shift-24mm-f56-asph': {
     name:'TTArtisan Shift 24mm f/5.6 ASPH', manufacturer:'TTArtisan', line:'Shift', type:'Prime',
     mount:'g', focalLength:24, focalLengthMin:null, focalLengthMax:null, focalLengthEquiv:'19mm',
-    maxAperture:5.6, minAperture:22, weight:633, length:101, diameter:86,
+    maxAperture:5.6, minAperture:22, weight:611, length:101, diameter:86,
     filterThread:67, minFocusDist:20, maxMagnification:null,
     elements:14, groups:12, blades:10, afType:'Manual',
     weatherSealed:false, ois:false, oisStops:null, year:2026, discontinued:false,
@@ -2517,8 +2517,9 @@ const LENSES = {
     asin:null,
     prices:{USD:329,AUD:null,EUR:null,GBP:null,JPY:85000,CAD:null,SGD:null},
     specSources: [
-      { url:'https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph', tier:'T1', title:'TTArtisan 24mm f/5.6 ASPH - official TTArtisan store', note:'official TTArtisan store spec table: 24mm, F5.6-F22, 14 elements in 12 groups, 10 blades, 67mm filter, MFD 0.2m, manual focus, weight without hood about 599-667g for all mounts (midpoint 633), ±8mm shift, no tilt on G-mount; size diagram, Fujifilm GFX: 86 x 101mm (diameter x length). The Japanese distributor gives about 611g and ø86 x 95mm excluding mount and protrusions; the maker figures are stored', date:'2026-12-25' },
+      { url:'https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph', tier:'T1', title:'TTArtisan 24mm f/5.6 ASPH - official TTArtisan store', note:'official TTArtisan store spec table: 24mm, F5.6-F22, 14 elements in 12 groups, 10 blades, 67mm filter, MFD 0.2m, manual focus, weight without hood about 599-667g for all mounts (range for all mounts), ±8mm shift, no tilt on G-mount; size diagram, Fujifilm GFX: 86 x 101mm (diameter x length). The Japanese importer gives ø86 x 95mm excluding mount and protrusions; the maker diagram size is stored', date:'2026-12-25' },
       { url:'https://petapixel.com/2026/12/08/ttartisans-new-full-frame-24mm-f-5-6-tilt-shift-lens-costs-just-330/', tier:'NEWS', title:'PetaPixel - TTArtisan 24mm f/5.6 tilt-shift lens', note:'announcement, 2026-12-08: year 2026', date:'2026-12-25' },
+      { url:'https://stkb.co.jp/info/p60630/', tier:'T1', title:'Shoten Kobo (official Japanese importer) release', note:'質量 約611g (富士フイルムGFX): the exact weight for this mount, stored in place of the maker\'s range for all mounts', date:'2026-12-25' },
     ],
     priceSource: [
       { url:'https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph', tier:'T1', title:'TTArtisan official store', note:'USD 329: Fujifilm GFX variant, compare-at equals price (no sale)', date:'2026-12-25' },

@@ -421,7 +421,7 @@ const CAMERAS = {
       { url:'https://leica-camera.com/de-DE/fotografie/kameras/q/q3-43-monochrom', tier:'T1', title:'Leica Camera official site (Germany)', note:'EUR 7490: product page offer price', date:'2026-12-25' },
       { url:'https://store.leica-camera.jp/products/detail/12230', tier:'T1', title:'Leica Online Store Japan', note:'JPY 1320000: ¥1,320,000 tax included', date:'2026-12-25' },
       { url:'https://www.leica-store.com.au/products/19203', tier:'T1', title:'Leica Store Australia', note:'AUD 12900: $12,900.00 including GST', date:'2026-12-25' },
-      { url:'https://thecamerastore.com/products/leica-q3-43-monochrom', tier:'T3', title:'The Camera Store (Calgary)', note:'CAD 11985: the page labels its only price "Sale price" and shows no was-price', date:'2026-12-25' },
+      { url:'https://thecamerastore.com/products/leica-q3-43-monochrom', tier:'T3', title:'The Camera Store (Calgary)', note:'CAD 11985: regular price. "Sale price" is this shop\'s standard label: its Q3 43 and Q3 Monochrom pages use the same wording, and the product data of all three has no compare-at price', date:'2026-12-25' },
       { url:'https://leica-store.sg/products/leica-q3-43-monochrom', tier:'T3', title:'Leica Store Singapore', note:'SGD 11090: single price, no compare-at', date:'2026-12-25' },
     ],
     sensorMP:60.3, sensorType:'Full-frame BSI-CMOS monochrome (no color filter array) with Triple Resolution Technology', processor:'Leica Maestro IV',

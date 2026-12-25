@@ -6369,7 +6369,7 @@ const LENSES = {
   'ttartisan-tilt-shift-24mm-f56-asph': {
     name:'TTArtisan Tilt-Shift 24mm f/5.6 ASPH', manufacturer:'TTArtisan', line:'Tilt-Shift', type:'Prime',
     mount:'e', focalLength:24, focalLengthMin:null, focalLengthMax:null, focalLengthEquiv:'24mm',
-    maxAperture:5.6, minAperture:22, weight:633, length:109, diameter:73,
+    maxAperture:5.6, minAperture:22, weight:632, length:109, diameter:73,
     filterThread:67, minFocusDist:20, maxMagnification:null,
     elements:14, groups:12, blades:10, afType:'Manual',
     weatherSealed:false, ois:false, oisStops:null, year:2026, discontinued:false,
@@ -6378,8 +6378,9 @@ const LENSES = {
     asin:null,
     prices:{USD:329,AUD:null,EUR:null,GBP:null,JPY:85000,CAD:null,SGD:null},
     specSources: [
-      { url:'https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph', tier:'T1', title:'TTArtisan 24mm f/5.6 ASPH - official TTArtisan store', note:'official TTArtisan store spec table: 24mm, F5.6-F22, 14 elements in 12 groups, 10 blades, 67mm filter, MFD 0.2m, manual focus, weight without hood about 599-667g for all mounts (midpoint 633), ±8mm shift, ±8° tilt; size diagram, Sony E: 73 x 109mm (diameter x length)', date:'2026-12-25' },
+      { url:'https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph', tier:'T1', title:'TTArtisan 24mm f/5.6 ASPH - official TTArtisan store', note:'official TTArtisan store spec table: 24mm, F5.6-F22, 14 elements in 12 groups, 10 blades, 67mm filter, MFD 0.2m, manual focus, weight without hood about 599-667g for all mounts (range for all mounts), ±8mm shift, ±8° tilt; size diagram, Sony E: 73 x 109mm (diameter x length)', date:'2026-12-25' },
       { url:'https://petapixel.com/2026/12/08/ttartisans-new-full-frame-24mm-f-5-6-tilt-shift-lens-costs-just-330/', tier:'NEWS', title:'PetaPixel - TTArtisan 24mm f/5.6 tilt-shift lens', note:'announcement, 2026-12-08: year 2026', date:'2026-12-25' },
+      { url:'https://stkb.co.jp/info/p60616/', tier:'T1', title:'Shoten Kobo (official Japanese importer) release', note:'質量 約632g (ソニーE): the exact weight for this mount, stored in place of the maker\'s range for all mounts', date:'2026-12-25' },
     ],
     priceSource: [
       { url:'https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph', tier:'T1', title:'TTArtisan official store', note:'USD 329: Sony E variant, compare-at equals price (no sale)', date:'2026-12-25' },
