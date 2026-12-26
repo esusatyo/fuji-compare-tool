@@ -2910,6 +2910,28 @@ const LENSES = {
     priceIncomplete:true,
     productUrl:'https://ttartisan.store/products/tilt-shift-17mm-f4-asph',
   },
+  'ttartisan-tilt-shift-24mm-f56-asph': {
+    name:'TTArtisan Tilt-Shift 24mm f/5.6 ASPH', manufacturer:'TTArtisan', line:'Tilt-Shift', type:'Prime',
+    mount:'rf', focalLength:24, focalLengthMin:null, focalLengthMax:null, focalLengthEquiv:'24mm',
+    maxAperture:5.6, minAperture:22, weight:633, length:107, diameter:72,
+    filterThread:67, minFocusDist:20, maxMagnification:null,
+    elements:14, groups:12, blades:10, afType:'Manual',
+    weatherSealed:false, ois:false, oisStops:null, year:2026, discontinued:false,
+    imageUrl:'https://cdn.shopify.com/s/files/1/0433/2224/5282/files/TK-TS24mmF5.6ASPH.jpg',
+    imageSource: { url:'https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph', tier:'T1', title:'TTArtisan official store', note:'product image, lens alone; same shot for every mount', date:'2026-12-25' },
+    asin:null,
+    prices:{USD:329,AUD:null,EUR:null,GBP:null,JPY:85000,CAD:null,SGD:null},
+    specSources: [
+      { url:'https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph', tier:'T1', title:'TTArtisan 24mm f/5.6 ASPH - official TTArtisan store', note:'official TTArtisan store spec table: 24mm, F5.6-F22, 14 elements in 12 groups, 10 blades, 67mm filter, MFD 0.2m, manual focus, weight without hood about 599-667g for all mounts (midpoint 633), ±8mm shift, ±8° tilt; size diagram, Canon RF: 72 x 107mm (diameter x length)', date:'2026-12-25' },
+      { url:'https://petapixel.com/2026/12/08/ttartisans-new-full-frame-24mm-f-5-6-tilt-shift-lens-costs-just-330/', tier:'NEWS', title:'PetaPixel - TTArtisan 24mm f/5.6 tilt-shift lens', note:'announcement, 2026-12-08: year 2026', date:'2026-12-25' },
+    ],
+    priceSource: [
+      { url:'https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph', tier:'T1', title:'TTArtisan official store', note:'USD 329: Canon RF variant, compare-at equals price (no sale)', date:'2026-12-25' },
+      { url:'https://stkb.co.jp/info/p60616/', tier:'T1', title:'Shoten Kobo (Japanese importer) release', note:'JPY 85000: メーカー希望小売価格 ¥85,000 tax included, the list price; the importer\'s own shop sells below it, not used', date:'2026-12-25' },
+    ],
+    priceIncomplete:true,
+    productUrl:'https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph',
+  },
 
   'ttartisan-14mm-f28-asph': {
     // 2026-10-22: length/diameter checked against TTArtisan's per-mount size diagram (RF column 75mm long x 65mm diameter); was length 65 / diameter 75.
@@ -4097,7 +4119,7 @@ const LENS_DROPDOWN_GROUPS = [
   { label: '── Tamron ──',             ids: ['tamron-11-20mm-f28','tamron-17-70mm-f28','tamron-18-300mm-f35-63', 'tamron-16-50mm-f28'] },
   { label: '── Samyang ──',            ids: ['samyang-14mm-f28','samyang-12mm-f2-rf-s', 'samyang-85mm-f14-rf'] },
   { label: '── Viltrox ──',            ids: ['viltrox-85mm-f18'] },
-  { label: '── TTArtisan ──',          ids: ['ttartisan-50mm-f14-asph','ttartisan-tilt-50mm-f14','ttartisan-500mm-f63','ttartisan-50mm-f12','ttartisan-50mm-f095','ttartisan-35mm-f14-apsc','ttartisan-23mm-f14-apsc','ttartisan-10mm-f2-asph-apsc','ttartisan-tilt-35mm-f14-apsc','ttartisan-tilt-shift-17mm-f4-asph','ttartisan-14mm-f28-asph','ttartisan-100mm-f28-2x-macro', 'ttartisan-7-5mm-f2-fisheye', 'ttartisan-40mm-f28-macro', 'ttartisan-11mm-f28-fisheye'] },
+  { label: '── TTArtisan ──',          ids: ['ttartisan-50mm-f14-asph','ttartisan-tilt-50mm-f14','ttartisan-500mm-f63','ttartisan-50mm-f12','ttartisan-50mm-f095','ttartisan-35mm-f14-apsc','ttartisan-23mm-f14-apsc','ttartisan-10mm-f2-asph-apsc','ttartisan-tilt-35mm-f14-apsc','ttartisan-tilt-shift-17mm-f4-asph','ttartisan-14mm-f28-asph','ttartisan-100mm-f28-2x-macro', 'ttartisan-7-5mm-f2-fisheye', 'ttartisan-40mm-f28-macro', 'ttartisan-11mm-f28-fisheye', 'ttartisan-tilt-shift-24mm-f56-asph'] },
   { label: '── 7Artisans ──',          ids: ['7artisans-9mm-f56','7artisans-10mm-f28-ii','7artisans-35mm-f14-iii', '7artisans-14mm-f28', '7artisans-75mm-f14', '7artisans-60mm-f28-2x-macro', '7artisans-10mm-f28-fisheye', '7artisans-60mm-f28-ii-macro', '7artisans-6mm-f2'] },
   { label: '── Laowa ──',              ids: ['laowa-15mm-f2','laowa-58mm-f28-macro','laowa-90mm-f28-macro','laowa-100mm-f28-macro','laowa-10mm-f4-cookie', 'laowa-aksen-45mm-f28', 'laowa-aksen-17-5mm-f17', 'laowa-4-5-10mm-f28-fisheye', 'laowa-17mm-f4-tilt-shift', 'laowa-24mm-f2-tilt-shift', 'laowa-35mm-f28-tilt-shift-macro', 'laowa-180mm-f45-macro', 'laowa-12mm-f28-lite-zero-d', 'laowa-8-15mm-f28-fisheye', 'laowa-15mm-f45-macro', 'laowa-55mm-f28-tilt-shift-macro', 'laowa-100mm-f28-tilt-shift-macro', 'laowa-12-24mm-f56-shift', 'laowa-10mm-f28', 'laowa-8-16mm-f35-5', 'laowa-argus-28mm-f12', 'laowa-12-24mm-f56', 'laowa-20mm-f4-shift', 'laowa-argus-45mm-f095', 'laowa-85mm-f56-2x-macro', 'laowa-argus-35mm-f095', 'laowa-argus-33mm-f095', 'laowa-15mm-f45-shift', 'laowa-14mm-f4-rl', 'laowa-11mm-f45-rl', 'laowa-65mm-f28-2x-macro', 'laowa-4mm-f28-fisheye', 'laowa-9mm-f28', 'laowa-25mm-f28-25-5x-macro', 'laowa-argus-25mm-f095'] },
   { label: '── Voigtländer ──', ids: ['voigtlander-nokton-40mm-f12', 'voigtlander-nokton-50mm-f1', 'voigtlander-nokton-75mm-f15', 'voigtlander-nokton-classic-35mm-f14', 'voigtlander-portrait-heliar-75mm-f18'] },

@@ -4243,6 +4243,28 @@ const LENSES = {
     priceIncomplete:true,
     productUrl:'https://ttartisan.store/products/tilt-shift-17mm-f4-asph',
   },
+  'ttartisan-tilt-shift-24mm-f56-asph-l': {
+    name:'TTArtisan Tilt-Shift 24mm f/5.6 ASPH', manufacturer:'TTArtisan', line:'Tilt-Shift', type:'Prime',
+    mount:'l', focalLength:24, focalLengthMin:null, focalLengthMax:null, focalLengthEquiv:'24mm',
+    maxAperture:5.6, minAperture:22, weight:633, length:107, diameter:73,
+    filterThread:67, minFocusDist:20, maxMagnification:null,
+    elements:14, groups:12, blades:10, afType:'Manual',
+    weatherSealed:false, ois:false, oisStops:null, year:2026, discontinued:false,
+    imageUrl:'https://cdn.shopify.com/s/files/1/0433/2224/5282/files/TK-TS24mmF5.6ASPH.jpg',
+    imageSource: { url:'https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph', tier:'T1', title:'TTArtisan official store', note:'product image, lens alone; same shot for every mount', date:'2026-12-25' },
+    asin:null,
+    prices:{USD:329,AUD:null,EUR:null,GBP:null,JPY:85000,CAD:null,SGD:null},
+    specSources: [
+      { url:'https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph', tier:'T1', title:'TTArtisan 24mm f/5.6 ASPH - official TTArtisan store', note:'official TTArtisan store spec table: 24mm, F5.6-F22, 14 elements in 12 groups, 10 blades, 67mm filter, MFD 0.2m, manual focus, weight without hood about 599-667g for all mounts (midpoint 633), ±8mm shift, ±8° tilt; size diagram, L-Mount: 73 x 107mm (diameter x length)', date:'2026-12-25' },
+      { url:'https://petapixel.com/2026/12/08/ttartisans-new-full-frame-24mm-f-5-6-tilt-shift-lens-costs-just-330/', tier:'NEWS', title:'PetaPixel - TTArtisan 24mm f/5.6 tilt-shift lens', note:'announcement, 2026-12-08: year 2026', date:'2026-12-25' },
+    ],
+    priceSource: [
+      { url:'https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph', tier:'T1', title:'TTArtisan official store', note:'USD 329: L-Mount variant, compare-at equals price (no sale)', date:'2026-12-25' },
+      { url:'https://stkb.co.jp/info/p60616/', tier:'T1', title:'Shoten Kobo (Japanese importer) release', note:'JPY 85000: メーカー希望小売価格 ¥85,000 tax included, the list price; the importer\'s own shop sells below it, not used', date:'2026-12-25' },
+    ],
+    priceIncomplete:true,
+    productUrl:'https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph',
+  },
 
   /* ── 7Artisans (L-Mount, full-frame) — Panasonic/Leica missing-lens pass 2026-10-22 ── */
   '7artisans-35mm-f18-l': {
@@ -6559,7 +6581,7 @@ const LENS_DROPDOWN_GROUPS = [
   { label: '── Laowa (L-Mount) ──', ids: ['laowa-15mm-f2-l', 'laowa-17mm-f4-tilt-shift-l', 'laowa-24mm-f2-tilt-shift-l', 'laowa-90mm-f28-macro-l', 'laowa-180mm-f45-macro-l', 'laowa-aksen-45mm-f28-l', 'laowa-aksen-17-5mm-f17-l', 'laowa-35mm-f28-tilt-shift-macro-l', 'laowa-11mm-f45-rl-l', 'laowa-12mm-f28-lite-zero-d-l', 'laowa-8-15mm-f28-fisheye-l', 'laowa-15mm-f45-macro-l', 'laowa-55mm-f28-tilt-shift-macro-l', 'laowa-100mm-f28-tilt-shift-macro-l', 'laowa-10mm-f28-l', 'laowa-argus-28mm-f12-l', 'laowa-58mm-f28-2x-macro-l', 'laowa-20mm-f4-shift-l', 'laowa-15mm-f45-shift-l', 'laowa-14mm-f4-rl-l', 'laowa-9mm-f56-rl-l', 'laowa-100mm-f28-2x-macro-l', 'laowa-10-18mm-f45-56-l', 'laowa-25mm-f28-25-5x-macro-l'] },
   { label: '── Viltrox (L-Mount) ──', ids: ['viltrox-16mm-f18-l', 'viltrox-28mm-f45-l', 'viltrox-14mm-f4-air-l', 'viltrox-20mm-f28-air-l', 'viltrox-40mm-f25-air-l', 'viltrox-50mm-f2-air-l'] },
   { label: '── Samyang (L-Mount) ──', ids: ['samyang-14-24mm-f28-l', 'samyang-35-150mm-f2-28-l'] },
-  { label: '── TTArtisan (L-Mount) ──', ids: ['ttartisan-50mm-f18-neo-l', 'ttartisan-40mm-f2-l', 'ttartisan-14mm-f28-asph-l', 'ttartisan-75mm-f2-l', 'ttartisan-11mm-f28-fisheye-l', 'ttartisan-tilt-shift-17mm-f4-asph-l'] },
+  { label: '── TTArtisan (L-Mount) ──', ids: ['ttartisan-50mm-f18-neo-l', 'ttartisan-40mm-f2-l', 'ttartisan-14mm-f28-asph-l', 'ttartisan-75mm-f2-l', 'ttartisan-11mm-f28-fisheye-l', 'ttartisan-tilt-shift-17mm-f4-asph-l', 'ttartisan-tilt-shift-24mm-f56-asph-l'] },
   { label: '── 7Artisans (L-Mount) ──', ids: ['7artisans-35mm-f18-l', '7artisans-24mm-f18-l', '7artisans-40mm-f25-lite-l', '7artisans-135mm-f18-l', '7artisans-18mm-f56-l', '7artisans-10mm-f25-af-fisheye-l', '7artisans-75mm-f14-l', '7artisans-14mm-f28-l', '7artisans-50mm-f18-l', '7artisans-10mm-f28-ii-l', '7artisans-10mm-f28-fisheye-l'] },
   { label: '── Meike (L-Mount) ──', ids: ['meike-85mm-f14-ii-l', 'meike-85mm-f18-se-ii-l'] },
   { label: '── SG-image (L-Mount) ──', ids: ['sgimage-24mm-f63-l', 'sgimage-50mm-f18-l'] },
