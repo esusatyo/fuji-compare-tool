@@ -91,3 +91,4 @@ None had a Bing click. These are all the noindexed vs-pages that reached 5.
 | `vs/fujifilm-x-s20-vs-canon-eos-r10` | 5 |
 | `vs/fujifilm-x-t50-vs-sony-a6700` | 5 |
 | `vs/nikon-z5-ii-vs-panasonic-s5-ii` | 5 |
+| compacts | **Eight compact cameras, Ricoh as a brand, and six comparisons** chosen from Google suggestions (G7 X III vs RX100 VII / V1 / G7 X II / SX740 HS, GR IV vs X100VI / GR III), each with a vs and size page; built-in-lens label and lens rows on existing comparisons | on merge (fill in) | Google and Bing impressions and clicks on the 12 new URLs and `/ricoh/` | None: the pages are new. | 6 weeks after merge | not yet reviewed |

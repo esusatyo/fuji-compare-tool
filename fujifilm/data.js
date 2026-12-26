@@ -45,6 +45,7 @@ const REGISTERED_BRANDS = [
   { slug: 'sigma',     name: 'Sigma' },
   { slug: 'olympus',   name: 'Olympus' },
   { slug: 'leica',     name: 'Leica' },
+  { slug: 'ricoh',     name: 'Ricoh' },
 ];
 
 // ─────────────────────────────────────────────
@@ -95,6 +96,7 @@ const CAMERAS = {
     xApp:false, bluetooth:'5.2 LE', wifi:true,
     cardSlots:'1× SD UHS-I', batteryLife:880, usbCharging:true,
     lensType:'Fixed', lensSpec:'32mm f/2.8 equiv.', filmSims:13,
+    lensEquiv:'32mm', lensAperture:'f/2.8', opticalZoom:1,
   },
 
   /* ── X-E Series ── */
@@ -114,7 +116,7 @@ const CAMERAS = {
       { url:'https://fujifilmacademy-ap.fujifilm.com/x-e5-body-black-body-silver.html', tier:'T1', title:'Fujifilm Asia Pacific store (Singapore)', note:'SGD 2299: X-E5 body SGD 2,299.00, price including GST (read 2026-12-13)', date:'2026-12-13' },
       { url:'https://www.fujifilm-x.com/en-ca/save-up-to-200-on-fujifilm-x-e5-and-select-x-series-lenses/', tier:'T1', title:'Fujifilm Canada offer page (suggested retail prices)', note:'CAD 2150: X-E5 Mirrorless Camera Body: "WAS: $2,150.00 / Now: $1,950.00" (offer Nov 16, 2026 to Jan 10, 2027); the page states its prices are suggested retail prices, before taxes (read 2026-12-13)', date:'2026-12-13' },
     ],
-    specSources: [{ url:'https://www.fujifilm-x.com/global/products/cameras/x-e5/specifications/', tier:'T1', title:'Fujifilm official specifications', note:'verify-specs 2026-11-14: all spec fields re-read; batteryLife = Normal-mode CIPA figure.', date:'2026-11-14' }],
+    specSources: [{ url:'https://www.fujifilm-x.com/global/products/cameras/x-e5/specifications/', tier:'T1', title:'Fujifilm official specifications', note:'verify-specs 2026-11-14: all spec fields re-read; batteryLife = Normal-mode CIPA figure.', date:'2026-11-14' }, { url:'https://www.fujifilm-x.com/global/products/cameras/x-e5/specifications/', tier:'T1', title:'Fujifilm official specifications', note:'3.5 mm stereo mini connector (microphone and remote release); hot shoe: yes; LCD: 3.0 inch tilt-type touch screen. The page lists the EF-X8 flash but does not say whether the body has a built-in one, so flash is not filled.', date:'2026-12-23' }],
     sensorMP:40.2, sensorType:'X-Trans CMOS 5 HR', processor:'X-Processor 5',
     width:124.9, height:72.9, depth:39.1, weight:445, weatherSealed:false,
     lcdSize:'3.0"', lcdDots:1040, lcdType:'Tilt',
@@ -125,6 +127,7 @@ const CAMERAS = {
     xApp:true, bluetooth:'4.2 LE', wifi:true,
     cardSlots:'1× SD UHS-II', batteryLife:310, usbCharging:true,
     lensType:'Interchangeable', lensSpec:null, filmSims:20,
+    micInput:true, hotShoe:true, flipScreen:'Tilts',
   },
 
   'x-e4': {
@@ -255,7 +258,7 @@ const CAMERAS = {
       { url:'https://fujifilmacademy-ap.fujifilm.com/x100vi-black-silver.html', tier:'T1', title:'Fujifilm Asia Pacific store (Singapore)', note:'SGD 2749: X100VI body SGD 2,749.00, price including GST (read 2026-12-13)', date:'2026-12-13' },
       { url:'https://thecamerastore.com/products/fujifilm-x100-vi', tier:'T3', title:'The Camera Store (Canada)', note:'CAD 2499: The Camera Store body-only listing, C$2499.99 with no sale or struck-through price; .99 dropped as with the other CAD figures; read 2026-12-16', date:'2026-12-16' },
     ],
-    specSources: [{ url:'https://www.fujifilm-x.com/global/products/cameras/x100vi/specifications/', tier:'T1', title:'Fujifilm official specifications', note:'verify-specs 2026-11-14: all spec fields re-read; batteryLife = Normal-mode CIPA figure. weatherSealed false: Fujifilm claims weather resistance only with AR-X100 adapter ring + PRF-49 filter attached (owner rule 2026-11-14). | 2026-11-18: hybrid viewfinder battery split (owner rule 2026-11-18): Normal mode: approx. 310 / 450 frames (EVF / OVF); no screen-only figure, so batteryLifeLcd null and batteryLife = EVF figure', date:'2026-11-14' }],
+    specSources: [{ url:'https://www.fujifilm-x.com/global/products/cameras/x100vi/specifications/', tier:'T1', title:'Fujifilm official specifications', note:'verify-specs 2026-11-14: all spec fields re-read; batteryLife = Normal-mode CIPA figure. weatherSealed false: Fujifilm claims weather resistance only with AR-X100 adapter ring + PRF-49 filter attached (owner rule 2026-11-14). | 2026-11-18: hybrid viewfinder battery split (owner rule 2026-11-18): Normal mode: approx. 310 / 450 frames (EVF / OVF); no screen-only figure, so batteryLifeLcd null and batteryLife = EVF figure', date:'2026-11-14' }, { url:'https://www.fujifilm-x.com/global/products/cameras/x100vi/specifications/', tier:'T1', title:'Fujifilm official specifications', note:'Built-in flash: yes; microphone / shutter release input 2.5 mm; hot shoe: yes; LCD: 3.0 inch tilting touch screen; ND filter: yes (4 stops); focus range approx. 10 cm to infinity.', date:'2026-12-23' }],
     sensorMP:40.2, sensorType:'X-Trans CMOS 5 HR', processor:'X-Processor 5',
     width:128, height:74.8, depth:55.3, weight:521, weatherSealed:false,
     lcdSize:'3.0"', lcdDots:1620, lcdType:'Tilt',
@@ -266,6 +269,9 @@ const CAMERAS = {
     xApp:true, bluetooth:'4.2 LE', wifi:true,
     cardSlots:'1× SD UHS-I', batteryLife:310, batteryLifeLcd:null, batteryLifeEvf:310, batteryLifeOvf:450, usbCharging:true,
     lensType:'Fixed', lensSpec:'23mm f/2 (35mm equiv.)', filmSims:20,
+    lensEquiv:'35mm', lensAperture:'f/2', opticalZoom:1,
+    flash:true, micInput:true, hotShoe:true,
+    flipScreen:'Tilts', ndFilter:'4 stops', closestFocus:'10 cm',
   },
 
   'x100v': {
@@ -290,6 +296,7 @@ const CAMERAS = {
     xApp:'firmware', bluetooth:'4.2 LE', wifi:true,
     cardSlots:'1× SD UHS-I', batteryLife:350, batteryLifeLcd:null, batteryLifeEvf:350, batteryLifeOvf:420, usbCharging:true,
     lensType:'Fixed', lensSpec:'23mm f/2 (35mm equiv.)', filmSims:18,
+    lensEquiv:'35mm', lensAperture:'f/2', opticalZoom:1,
   },
 
   'x100f': {
@@ -312,6 +319,7 @@ const CAMERAS = {
     xApp:'firmware', bluetooth:'4.0 LE', wifi:true,
     cardSlots:'1× SD', batteryLife:270, batteryLifeLcd:null, batteryLifeEvf:270, batteryLifeOvf:390, usbCharging:false,
     lensType:'Fixed', lensSpec:'23mm f/2 (35mm equiv.)', filmSims:15,
+    lensEquiv:'35mm', lensAperture:'f/2', opticalZoom:1,
   },
 
   'x100t': {
@@ -335,6 +343,7 @@ const CAMERAS = {
     xApp:false, bluetooth:false, wifi:true,
     cardSlots:'1× SD', batteryLife:330, usbCharging:false,
     lensType:'Fixed', lensSpec:'23mm f/2 (35mm equiv.)', filmSims:14,
+    lensEquiv:'35mm', lensAperture:'f/2', opticalZoom:1,
   },
 
   'x100s': {
@@ -356,6 +365,7 @@ const CAMERAS = {
     xApp:false, bluetooth:false, wifi:false,
     cardSlots:'1× SD', batteryLife:300, usbCharging:false,
     lensType:'Fixed', lensSpec:'23mm f/2 (35mm equiv.)', filmSims:11,
+    lensEquiv:'35mm', lensAperture:'f/2', opticalZoom:1,
   },
 
   'x100': {
@@ -377,6 +387,7 @@ const CAMERAS = {
     xApp:false, bluetooth:false, wifi:false,
     cardSlots:'1× SD', batteryLife:300, usbCharging:false,
     lensType:'Fixed', lensSpec:'23mm f/2 (35mm equiv.)', filmSims:7,
+    lensEquiv:'35mm', lensAperture:'f/2', opticalZoom:1,
   },
 
   /* ── X-Pro Series ── */
@@ -1090,6 +1101,7 @@ const CAMERAS = {
     xApp:true, bluetooth:'4.2', wifi:true,
     cardSlots:'1× SD UHS-II', batteryLife:820, usbCharging:true,
     lensType:'Fixed', lensSpec:'35mm f/4 (28mm equiv.)', filmSims:20,
+    lensEquiv:'28mm', lensAperture:'f/4', opticalZoom:1, compact:false,
   },
 
   'gfx50s-ii': {

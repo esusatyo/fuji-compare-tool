@@ -64,7 +64,9 @@ for (const brand of allBrands) {
         assert.ok(m[key].trim(), `${mode}.${key} is empty`);
       }
       assert.ok(Array.isArray(m.defaultSelected), `${mode}.defaultSelected must be an array`);
-      assert.ok(m.defaultSelected.length >= 1 && m.defaultSelected.length <= 3,
+      // A brand whose cameras all have built-in lenses has no lenses to default to.
+      const none = mode === 'lenses' && !Object.keys(data.LENSES).length;
+      assert.ok(none ? !m.defaultSelected.length : m.defaultSelected.length >= 1 && m.defaultSelected.length <= 3,
         `${mode}.defaultSelected must hold 1–3 ids`);
       assert.equal(new Set(m.defaultSelected).size, m.defaultSelected.length,
         `${mode}.defaultSelected has duplicates`);

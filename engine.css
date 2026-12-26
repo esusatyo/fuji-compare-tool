@@ -399,6 +399,32 @@ body {
 .slot-picker-label { min-width: 0; overflow-wrap: anywhere; }
 .picker-icon { flex-shrink: 0; opacity: 0.7; }
 
+/* Built-in or interchangeable lens, under each camera's name (camera-type.js). */
+.slot-type, .vs-ptype {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--text-secondary);
+}
+/* Static pages with a built-in-lens camera: group rows and the size page's names. */
+.vs-card tr.vs-group th { text-align: left; font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+                          font-weight: 700; color: var(--text-secondary); padding: 16px 12px 6px;
+                          border-bottom: 1px solid var(--border); }
+.size-types { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 14px; text-align: center; }
+.size-types strong { display: block; font-size: 15px; color: var(--text-primary); }
+/* The sentence shown when the two types are side by side. */
+.lens-note {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-primary);
+  background: var(--bg-surface-2);
+}
+
 /* An empty slot (homepage): the button reads as a search field. */
 .slot-picker--empty {
   justify-content: flex-start;
@@ -1502,7 +1528,7 @@ footer a:hover { text-decoration: underline; }
   .size-diagram[data-layout="auto"] .size-layout-btn[data-layout="side"] { background: var(--accent-primary); color: var(--bg-deep); }
   .size-diagram { padding: 14px 10px 16px; }
   .size-table { font-size: 12px; }
-  .size-table th, .size-table td { padding: 8px 6px; }
+  .size-table th, .size-table td { padding: 8px 4px; }
   .size-fig { width: calc((100cqw - 40px) * var(--mm) / var(--size-total)); }
   .compare-slot:nth-child(2) { border-left: none; }
   .spec-label { grid-column: 1 / -1; border-right: none; padding: 10px 12px 0; }

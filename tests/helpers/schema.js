@@ -259,8 +259,9 @@ function checkMount(obj, mountIds) {
 // ── CAMERA ──────────────────────────────────
 // Domains a launch price may be cited from: the makers' own. An archived copy is
 // judged by the page it holds. A new maker or domain is added here on purpose
-// (sony.mediaroom.com is Sony Electronics' own US newsroom, where its launch releases live).
-const MAKER_HOST = /(^|\.)(fujifilm|fujifilmusa|fujifilm-x|fujifilm-houseofphotography|canon|nikon|nikonusa|nikon-image|sony|panasonic|lumix|leica-camera|sigma-global|sigmaphoto|om-system|olympus|olympus-global|olympus-imaging|olympusamerica|getolympus)(\.(co|com))?\.[a-z]{2,3}$|\.canon$|^sony\.mediaroom\.com$/;
+// (sony.mediaroom.com is Sony Electronics' own US newsroom, where its launch releases live;
+// alphauniverse.com is Sony Electronics' own story site).
+const MAKER_HOST = /(^|\.)(fujifilm|fujifilmusa|fujifilm-x|fujifilm-houseofphotography|canon|nikon|nikonusa|nikon-image|sony|panasonic|lumix|leica-camera|sigma-global|sigmaphoto|om-system|olympus|olympus-global|olympus-imaging|olympusamerica|getolympus|ricoh-imaging)(\.(co|com))?\.[a-z]{2,3}$|\.canon$|^sony\.mediaroom\.com$|^alphauniverse\.com$/;
 
 function isMakerUrl(url) {
   const archived = /^https:\/\/web\.archive\.org\/web\/\d+[a-z_]*\/(https?:\/\/.+)$/.exec(url || '');
@@ -342,6 +343,7 @@ function validateCamera(id, cam, brandSections = [], mountIds = null) {
   add(checkField(cam, 'faceDetection', { type: 'boolean' }));
   add(checkField(cam, 'subjectDetection', { type: 'string', nullable: true }));
   add(checkField(cam, 'maxBurst', { type: 'number', min: 0 }));
+  add(checkField(cam, 'maxBurstNote', { type: 'string', required: false }));
   // Split burst (optional, being rolled out brand by brand via verify-specs):
   // both keys together, each a number or null, an optional crop factor that
   // only makes sense with an electronic rate, and `maxBurst` kept equal to the

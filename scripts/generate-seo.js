@@ -37,6 +37,9 @@ const KeySpecs = require('../key-specs.js');
 // The kit builder's lens catalogue: every lens once, a shared-mount lens kept
 // from its maker's own brand file. Mount pages list lenses through it.
 const KitBuilder = require('../kit.js');
+// Built-in lens or interchangeable: labels, lens rows and the sentence, shared
+// with engine.js.
+const CameraType = require('../camera-type.js');
 // Guides and articles: content loading and body rendering.
 const Articles = require('./articles.js');
 
@@ -228,6 +231,13 @@ const PINNED_VS_PAIRS = [
   'vs/sony-a7r-vi-vs-canon-eos-r5-ii', // Bing + DuckDuckGo clicks
   'vs/sony-a7r-vi-vs-nikon-z8',        // 25 Bing impressions
   'vs/sony-zv-e10-ii-vs-fujifilm-x-m5',
+  // Built-in-lens compacts: Google suggestions, accepted as search evidence by
+  // the owner's plan (2026-12-23). Slug order as the queries put it.
+  'canon/vs/powershot-g7-x-mark-iii-vs-powershot-v1',
+  'canon/vs/powershot-g7-x-mark-iii-vs-powershot-g7-x-mark-ii',
+  'canon/vs/powershot-g7-x-mark-iii-vs-powershot-sx740-hs',
+  'vs/sony-rx100-vii-vs-canon-powershot-g7-x-mark-iii',
+  'vs/ricoh-gr-iv-vs-fujifilm-x100vi',
 ];
 
 function curatedPairs(cams) {
@@ -244,7 +254,10 @@ function curatedPairs(cams) {
 
   // Rule 2: current bodies vs their two nearest USD-price neighbours.
   const current = Object.keys(cams)
-    .filter(id => !cams[id].discontinued && usd(id) > 0)
+    // `priceNeighbours:false` (the Canon and Sony compacts) keeps a camera out
+    // of this rule: a price-neighbour pair across lens types is not a
+    // comparison anyone asks for. Their pages are pinned by name.
+    .filter(id => !cams[id].discontinued && usd(id) > 0 && cams[id].priceNeighbours !== false)
     .sort((a, b) => usd(b) - usd(a) || (a < b ? -1 : 1));
   for (let i = 0; i < current.length; i++) {
     for (let k = 1; k <= 2 && i + k < current.length; k++) add(current[i], current[i + k]);
@@ -286,7 +299,7 @@ const VS_ROWS = [
       if (c.maxBurstElec != null) parts.push(`${c.maxBurstElec} fps electronic${c.maxBurstElecCrop ? ` (${c.maxBurstElecCrop}× crop)` : ''}`);
       return parts.length ? parts.join(' · ') : null;
     }
-    return c.maxBurst == null ? null : `${c.maxBurst} fps`;
+    return c.maxBurst == null ? null : `${c.maxBurst} fps${c.maxBurstNote ? ` (${c.maxBurstNote})` : ''}`;
   }],
   ['Max video', c => c.maxVideoRes],
   ['Weather sealed', c => c.weatherSealed ? 'Yes' : 'No'],
@@ -318,6 +331,49 @@ function lensMountText(c, brandConfig) {
   return m.system ? `${m.label} (${m.system})` : m.label;
 }
 
+// The vs-page table body for two cameras, `sides` [{ cam, cfg }]. With no
+// built-in-lens camera it is VS_ROWS and nothing else. With one, the lens rows
+// lead, lens stabilization sits under in-body, the mount row goes (the lens
+// rows name it) and the extras a compact is bought for follow.
+function vsSpecRowsHTML(sides, prefix) {
+  const cells = values => values.map(v => `<td>${v == null ? '—' : esc(v)}</td>`).join('');
+  // The price row carries each price's source link, and the hook vs-currency.js
+  // rewrites when the visitor switches currency.
+  const priceRow = (label, fn) => {
+    const cell = c => {
+      const val = fn(c, null);
+      if (val == null) return c.preRelease ? '<span class="price-blank">Price not announced</span>' : '—';
+      const tag = c.discontinued ? 'Launch ' : '';
+      const src = vsPriceSourceLinkHTML(c, 'USD', prefix, 'vs-table-source');
+      return `<div class="vs-table-price"><span>${esc(tag + val)}</span>${src}</div>`;
+    };
+    return `      <tr data-vs-row="price"><th scope="row">${esc(label)}</th>${sides.map(s => `<td>${cell(s.cam)}</td>`).join('')}</tr>`;
+  };
+  const row = (label, fn) => (label === 'Price (USD RRP)'
+    ? priceRow(label, fn)
+    : `      <tr><th scope="row">${esc(label)}</th>${cells(sides.map(s => fn(s.cam, s.cfg)))}</tr>`);
+  const cams = sides.map(s => s.cam);
+  if (!CameraType.hasBuiltIn(cams)) return VS_ROWS.map(([label, fn]) => row(label, fn)).join('\n');
+  const heading = text => `      <tr class="vs-group"><th colspan="3" scope="colgroup">${esc(text)}</th></tr>`;
+  const typeRow = r => row(r.label, (c, cfg) => r.value(c, CameraType.isBuiltIn(c) ? '' : lensMountText(c, cfg)));
+  const main = VS_ROWS.filter(([label]) => label !== 'Lens mount').flatMap(([label, fn]) =>
+    (label === 'In-body stabilization' && CameraType.hasData(CameraType.LENS_STAB_ROW, cams)
+      ? [row(label, fn), typeRow(CameraType.LENS_STAB_ROW)] : [row(label, fn)]));
+  const extras = CameraType.FEATURE_ROWS.filter(r => CameraType.hasData(r, cams));
+  return [
+    heading('Lens'), ...CameraType.LENS_ROWS.map(typeRow),
+    heading('Camera'), ...main,
+    heading('Viewfinder, flash and extras'), ...extras.map(typeRow),
+  ].join('\n');
+}
+
+// The sentence shown when a built-in-lens camera meets an interchangeable one;
+// '' otherwise.
+function lensNoteHTML(camA, camB) {
+  const note = CameraType.lensSentence([{ name: camA.name, item: camA }, { name: camB.name, item: camB }]);
+  return note ? `\n    <p class="lens-note">${esc(note)}</p>` : '';
+}
+
 // The VS_ROWS formatter for a row label, so a brand page's at-a-glance table
 // and a vs-page can never word the same value differently.
 const vsRow = label => VS_ROWS.find(r => r[0] === label)[1];
@@ -332,7 +388,9 @@ function sizeText(c) {
 const GLANCE_COLS = [
   ['Announced',     vsRow('Announced')],
   ['Sensor',        vsRow('Sensor')],
-  ['Stabilization', vsRow('In-body stabilization')],
+  ['Stabilization', c => (c.lensStab === true && !c.ibis
+    ? `No (lens stabilization${c.lensStabStops ? `, ${c.lensStabStops} stops` : ''})`
+    : vsRow('In-body stabilization')(c))],
   ['Max video',     vsRow('Max video')],
   ['Weight',        vsRow('Weight')],
   ['Size (W×H×D)',  sizeText],
@@ -426,9 +484,13 @@ function referenceRowsHTML(itemA, itemB) {
 function vsSummaryFacts(cam) {
   const facts = {};
   if (cam.sensorMP != null) facts.mp = `a ${cam.sensorMP}MP sensor`;
-  facts.ibis = cam.ibis ? (cam.ibisStops ? `${cam.ibisStops}-stop IBIS` : 'IBIS') : 'no IBIS';
+  // A built-in-lens camera without IBIS may stabilize in the lens: say that,
+  // or nothing, never a bare "no IBIS".
+  if (cam.ibis) facts.ibis = cam.ibisStops ? `${cam.ibisStops}-stop IBIS` : 'IBIS';
+  else if (cam.lensStab === true) facts.ibis = 'lens stabilization';
+  else if (!CameraType.isBuiltIn(cam)) facts.ibis = 'no IBIS';
   if (cam.maxBurst != null) facts.burst = `${cam.maxBurst}fps burst`;
-  if (cam.weight != null) facts.weight = `a ${cam.weight}g body`;
+  if (cam.weight != null) facts.weight = CameraType.isBuiltIn(cam) ? `a ${cam.weight}g weight with its lens` : `a ${cam.weight}g body`;
   return facts;
 }
 
@@ -568,6 +630,8 @@ function vsPriceDataScript(prefix, pairKey, camEntries) {
   const payload = {
     prefix,
     pair: pairKey,
+    // One price includes a lens and the other doesn't: no price winner.
+    mixedLensTypes: CameraType.mixed([a.cam, b.cam]),
     summaryPicks: vsSummaryPicks(a.cam, b.cam),
     cameras: camEntries.map(e => ({
       name: e.displayName,
@@ -583,23 +647,6 @@ function vsPriceDataScript(prefix, pairKey, camEntries) {
   };
   return `  <script id="vs-price-data" type="application/json">${JSON.stringify(payload).replace(/</g, '\\u003c')}</script>
   <script defer src="${prefix}vs-currency.js"></script>`;
-}
-
-function vsTableRowsHTML(camA, brandConfigA, camB, brandConfigB, prefix) {
-  return VS_ROWS.map(([label, fn]) => {
-    if (label === 'Price (USD RRP)') {
-      const cell = c => {
-        const val = fn(c, null);
-        if (val == null) return c.preRelease ? '<span class="price-blank">Price not announced</span>' : '—';
-        const tag = c.discontinued ? 'Launch ' : '';
-        const src = vsPriceSourceLinkHTML(c, 'USD', prefix, 'vs-table-source');
-        return `<div class="vs-table-price"><span>${esc(tag + val)}</span>${src}</div>`;
-      };
-      return `      <tr data-vs-row="price"><th scope="row">${esc(label)}</th><td>${cell(camA)}</td><td>${cell(camB)}</td></tr>`;
-    }
-    const [va, vb] = [fn(camA, brandConfigA), fn(camB, brandConfigB)];
-    return `      <tr><th scope="row">${esc(label)}</th><td>${va == null ? '—' : esc(va)}</td><td>${vb == null ? '—' : esc(vb)}</td></tr>`;
-  }).join('\n');
 }
 
 // Complements engine.css (loaded alongside): header/hero/footer/tokens come
@@ -827,7 +874,9 @@ function amazonBuyUrlUSD(brandName, cam) {
 // Product card: photo (with placeholder fallback), USD price, verified source link, View + Buy.
 // `displayName` optionally overrides the shown name (cross-brand pages
 // prefix the brand so two same-named models can't be confused).
-function productCardHTML(data, brandName, slug, c, displayName, idx = 0, prefix = '../../') {
+// `typed` adds "Built-in lens" / "Interchangeable lens" under the name, on
+// pages where either camera has a built-in lens.
+function productCardHTML(data, brandName, slug, c, displayName, typed = false, idx = 0, prefix = '../../') {
   const usdVal = (c.prices && c.prices.USD != null) ? `$${c.prices.USD.toLocaleString('en-US')}` : null;
   const usdPrice = usdVal == null
     ? (c.preRelease ? '<span class="price-blank">Price not announced</span>' : '—')
@@ -850,7 +899,8 @@ function productCardHTML(data, brandName, slug, c, displayName, idx = 0, prefix 
   const buyBtn = `<a class="vs-buy" href="${esc(amazonBuyUrlUSD(brandName, c))}" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:${esc(data.BRAND_CONFIG.slug)}:${esc(slug)}" data-goatcounter-title="Buy: ${esc(brandName)} ${esc(c.name)}">Buy &#8599;</a>`;
   return `        <div class="vs-product" data-vs-cam="${idx}">
           <div class="vs-photo">${photo}</div>
-          <div class="vs-pname">${esc(shown)}</div>
+          <div class="vs-pname">${esc(shown)}</div>${typed ? `
+          <div class="vs-ptype">${CameraType.label(c)}</div>` : ''}
           <div class="vs-pprice">${usdPrice}</div>
           <div class="vs-psource-wrap">${srcLink}</div>
           <div class="vs-plinks">${viewBtn}${buyBtn}</div>
@@ -971,7 +1021,9 @@ function mountModel(brandData) {
 const MOUNT_CAMERA_COLS = [
   ['Announced',     vsRow('Announced')],
   ['Sensor',        vsRow('Sensor')],
-  ['Stabilization', vsRow('In-body stabilization')],
+  ['Stabilization', c => (c.lensStab === true && !c.ibis
+    ? `No (lens stabilization${c.lensStabStops ? `, ${c.lensStabStops} stops` : ''})`
+    : vsRow('In-body stabilization')(c))],
   ['Weight',        vsRow('Weight')],
   ['Price (USD)',   vsRow('Price (USD RRP)')],
 ];
@@ -1275,11 +1327,11 @@ ${rendered.body.trim()}
 
 const GUIDE_INDEX = {
   guide: { title: 'Camera Guides: Lightest, Smallest and Best, Ranked by the Data', h1: 'Camera guides',
-    sub: 'Short rankings built from the specs of every mirrorless camera and lens we track.' },
+    sub: 'Short rankings built from the specs of the cameras and lenses we track.' },
   article: { title: 'Camera Articles: What Changed, Month by Month', h1: 'Articles',
     sub: 'Dated pieces about new releases and price changes. Each one is true as of its date.',
     // Fixed text: listing every headline outgrows a search snippet.
-    description: 'Dated articles on mirrorless cameras: new releases, price changes and spec checks, each true as of its date, with links to compare the cameras.' },
+    description: 'Dated articles on cameras: new releases, price changes and spec checks, each true as of its date, with links to compare the cameras.' },
 };
 
 function guideIndexHTML(site, kind, pages, card = null) {
@@ -1475,7 +1527,10 @@ ${p.related.map(r => `        <li><a href="${r.href}" data-goatcounter-click="si
     <h1 class="hero-title">${esc(p.h1)} size comparison</h1>
     <p class="hero-subtitle">${esc(ea.name)} and ${esc(eb.name)} drawn to scale, with dimensions and weight.</p>
   </div>
-  <main class="vs-main size-main">${articleLinkHTML(p.articles, p.prefix, 'size')}
+  <main class="vs-main size-main">${articleLinkHTML(p.articles, p.prefix, 'size')}${CameraType.hasBuiltIn([ea.item, eb.item]) ? `
+    <div class="size-types">
+${p.entries.map(e => `      <div><strong>${esc(e.name)}</strong><span class="vs-ptype">${CameraType.label(e.item)}</span></div>`).join('\n')}
+    </div>${lensNoteHTML(ea.item, eb.item)}` : ''}
     <div class="vs-card">
       ${SizeDiagram.block({ entries: p.entries, variant: 'page', page: 'page', saveKey: p.key.replace(':', '/') })}
     </div>
@@ -1642,7 +1697,7 @@ function kitHeadBlock(site, brandNames, nCams, nLenses, card = null) {
     site,
     `${site.baseUrl}/kit/`,
     'Camera Kit Builder',
-    `Build a camera kit from ${nCams} mirrorless bodies and ${nLenses.toLocaleString('en-US')} lenses from ${brandNames.join(', ')}: pick a body, add the lenses that fit its mount, and see the total weight and list price — or compare two kits side by side.`,
+    `Build a camera kit from ${nCams} cameras and ${nLenses.toLocaleString('en-US')} lenses from ${brandNames.join(', ')}: pick a body, add the lenses that fit its mount, and see the total weight and list price — or compare two kits side by side.`,
     '../',
     card
   );
@@ -1655,11 +1710,11 @@ function kitBodyBlock(brands, heroTitle = null) {
   ${staticH1HTML(heroTitle)}` : ''}
   <section class="seo-links" aria-label="About the kit builder">
     <h2>How the kit builder works</h2>
-    <p>Choose a camera body from ${esc(prose(brands.map(b => b.name)))}, then add up to six lenses. Only lenses for that body's mount are offered, including third-party lenses and, on shared mounts such as L-Mount and Micro Four Thirds, lenses from the other brands that use it. The kit builder adds up the weight and the list price of the body and its lenses, shows the focal range they cover and the filter sizes they take, and can put a second kit beside the first to compare.</p>
+    <p>Choose a camera from ${esc(prose(brands.map(b => b.name)))}, then add up to six lenses. A camera with a built-in lens takes none; otherwise only lenses for that body's mount are offered, including third-party lenses and, on shared mounts such as L-Mount and Micro Four Thirds, lenses from the other brands that use it. The kit builder adds up the weight and the list price of the body and its lenses, shows the focal range they cover and the filter sizes they take, and can put a second kit beside the first to compare.</p>
     <p>Totals are sums of each item's manufacturer list price; when an item has no list price in your currency, every price is shown in US dollars rather than mixing currencies.</p>
     <h3>Cameras and lenses by brand</h3>
     <ul>
-${brands.map(b => `      <li><a href="../${b.slug}/">${esc(b.name)} cameras and lenses</a></li>`).join('\n')}
+${brands.map(b => `      <li><a href="../${b.slug}/">${esc(b.name)} cameras${b.nLenses === 0 ? '' : ' and lenses'}</a></li>`).join('\n')}
     </ul>
   </section>
   ${SEO_BODY_END}`;
@@ -1682,11 +1737,13 @@ function vsPageHTML(brand, data, site, aId, bId, allPairs, indexable = true, car
     name: title,
     itemListElement: [a, b].map((c, i) => ({ '@type': 'ListItem', position: i + 1, item: productLd(brandName, c) })),
   };
-  const rows = vsTableRowsHTML(a, data.BRAND_CONFIG, b, data.BRAND_CONFIG, '../../');
+  const sides = [{ cam: a, cfg: data.BRAND_CONFIG }, { cam: b, cfg: data.BRAND_CONFIG }];
+  const rows = vsSpecRowsHTML(sides, '../../');
+  const typed = CameraType.hasBuiltIn([a, b]);
 
   const productsHTML = `      <div class="vs-products">
-${productCardHTML(data, brandName, aId, a, null, 0, '../../')}
-${productCardHTML(data, brandName, bId, b, null, 1, '../../')}
+${productCardHTML(data, brandName, aId, a, null, typed, 0, '../../')}
+${productCardHTML(data, brandName, bId, b, null, typed, 1, '../../')}
       </div>`;
   const summary = vsSummary(`${brandName} ${a.name}`, a, b.name, b);
   const priceDataScript = vsPriceDataScript('../../', `${brand}:${aId}-vs-${bId}`, [
@@ -1745,7 +1802,7 @@ ${related.map(([x, y]) =>
   </div>
   <main class="vs-main">${articleLinkHTML(articles, '../../', 'vs')}
 ${vsCurrencyBarHTML()}
-${productsHTML}
+${productsHTML}${lensNoteHTML(a, b)}
     <p class="vs-summary">${esc(summary)}</p>
     <a class="vs-cta" href="../#cameras=${aId},${bId}" data-goatcounter-click="vs-to-interactive:${brand}:${aId}-vs-${bId}" data-goatcounter-title="Compare interactively: ${esc(title)}"><span class="play">&#9654;</span> Compare these interactively</a>${keySpecsHTML(site, a.name, a, b.name, b)}
     <div class="vs-card">
@@ -1878,6 +1935,9 @@ const CROSS_BRAND_MATCHUPS = [
   [['olympus', 'om-1-ii'], ['panasonic', 'gh7']],
   [['olympus', 'om-3'], ['panasonic', 'g9-ii']],
   [['olympus', 'om-1-ii'], ['fujifilm', 'x-h2s']],
+  // Built-in-lens compacts (Google suggestions, owner plan 2026-12-23).
+  [['canon', 'powershot-g7-x-mark-iii'], ['sony', 'rx100-vii']],
+  [['ricoh', 'gr-iv'], ['fujifilm', 'x100vi']],
 ];
 
 // Resolve, validate and canonicalize the curated matchups against the
@@ -1983,7 +2043,8 @@ function crossVsPageHTML(site, m, all, indexable = true, card = null, sizeHref =
     name: title,
     itemListElement: [a, b].map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: productLd(s.brandName, s.cam) })),
   };
-  const rows = vsTableRowsHTML(a.cam, a.data.BRAND_CONFIG, b.cam, b.data.BRAND_CONFIG, '../');
+  const rows = vsSpecRowsHTML([{ cam: a.cam, cfg: a.data.BRAND_CONFIG }, { cam: b.cam, cfg: b.data.BRAND_CONFIG }], '../');
+  const typed = CameraType.hasBuiltIn([a.cam, b.cam]);
   const fullName = s => `${s.brandName} ${s.cam.name}`;
   const summary = vsSummary(fullName(a), a.cam, fullName(b), b.cam);
   const priceDataScript = vsPriceDataScript('../', `cross:${a.brand}-${a.slug}-vs-${b.brand}-${b.slug}`, [
@@ -2042,9 +2103,9 @@ ${related.map(x => `        <li><a href="${cleanHref(path.basename(x.file))}" da
   <main class="vs-main">${articleLinkHTML(articles, '../', 'vs')}
 ${vsCurrencyBarHTML()}
       <div class="vs-products">
-${productCardHTML(a.data, a.brandName, a.slug, a.cam, fullName(a), 0, '../')}
-${productCardHTML(b.data, b.brandName, b.slug, b.cam, fullName(b), 1, '../')}
-      </div>
+${productCardHTML(a.data, a.brandName, a.slug, a.cam, fullName(a), typed, 0, '../')}
+${productCardHTML(b.data, b.brandName, b.slug, b.cam, fullName(b), typed, 1, '../')}
+      </div>${lensNoteHTML(a.cam, b.cam)}
     <p class="vs-summary">${esc(summary)}</p>
     <a class="vs-cta" href="../compare/${compareHash}" data-goatcounter-click="vs-to-interactive:cross:${a.brand}-${a.slug}-vs-${b.brand}-${b.slug}" data-goatcounter-title="Compare interactively: ${esc(title)}"><span class="play">&#9654;</span> Compare these interactively</a>${keySpecsHTML(site, fullName(a), a.cam, fullName(b), b.cam)}
     <div class="vs-card">
@@ -2173,7 +2234,7 @@ const SIL_MAX_H = 160;
 
 const CARD_ROWS = [
   ['Sensor', c => c.sensorMP == null ? null : `${c.sensorMP} MP`],
-  ['IBIS', c => c.ibis ? (c.ibisStops ? `${c.ibisStops} stops` : 'Yes') : 'None'],
+  ['IBIS', c => c.lensStab === true && !c.ibis ? (c.lensStabStops ? `Lens, ${c.lensStabStops} stops` : 'In lens') : c.ibis ? (c.ibisStops ? `${c.ibisStops} stops` : 'Yes') : 'None'],
   ['Weight', c => c.weight == null ? null : `${c.weight} g`],
   ['Announced', c => c.year],
 ];
@@ -2301,17 +2362,41 @@ function crossShareCard(m) {
   };
 }
 
+// "36 cameras · 356 lenses". A brand with built-in-lens cameras shows the split,
+// so compacts are not counted under its mount: "18 RF-Mount cameras · 4 compacts
+// · 141 lenses". A brand with several mounts says "interchangeable-lens" instead.
+function cameraCounts(data, joiner = ' · ') {
+  const cameras = Object.values(data.CAMERAS);
+  const nLenses = Object.keys(data.LENSES).length;
+  const builtIn = cameras.filter(CameraType.isBuiltIn).length;
+  const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
+  const lenses = nLenses ? [plural(nLenses, 'lens', 'lenses')] : [];
+  if (!builtIn) return [plural(cameras.length, 'camera', 'cameras'), ...lenses].join(joiner);
+  const compacts = cameras.filter(CameraType.isCompact).length;
+  const others = builtIn - compacts;
+  const { mounts } = data.BRAND_CONFIG;
+  const kind = mounts.length === 1 ? mounts[0].label : 'interchangeable-lens';
+  const body = cameras.length - builtIn;
+  return [
+    ...(body ? [plural(body, `${kind} camera`, `${kind} cameras`)] : []),
+    ...(compacts ? [plural(compacts, 'compact', 'compacts')] : []),
+    ...(others ? [plural(others, 'other built-in-lens camera', 'other built-in-lens cameras')] : []),
+    ...lenses,
+  ].join(joiner);
+}
+
 function brandShareCard(brand, data) {
   const name = data.BRAND_CONFIG.name;
   const nCams = Object.keys(data.CAMERAS).length;
   const nLenses = Object.keys(data.LENSES).length;
   return {
     path: `og/${brand}.png`,
-    alt: `${name}: compare ${nCams} cameras and ${nLenses} lenses side by side`,
+    alt: nLenses ? `${name}: compare ${nCams} cameras and ${nLenses} lenses side by side`
+      : `${name}: compare ${nCams} cameras side by side`,
     html: infoCardHTML({
-      kicker: 'Camera & lens comparison',
+      kicker: nLenses ? 'Camera & lens comparison' : 'Camera comparison',
       title: name,
-      subtitle: `${nCams} cameras · ${nLenses} lenses`,
+      subtitle: cameraCounts(data),
       chips: data.BRAND_CONFIG.mounts.map(m => m.label),
     }),
   };
@@ -2398,8 +2483,8 @@ function brandHeadBlock(brand, data, site, card = null) {
   return metaBlock(
     site,
     `${site.baseUrl}/${brand}/`,
-    `${name} Camera & Lens Comparison`,
-    `Compare ${nCams} ${name} cameras and ${nLenses} lenses side by side — price, sensor, autofocus, stabilization and video, in 7 currencies.`,
+    nLenses ? `${name} Camera & Lens Comparison` : `${name} Camera Comparison`,
+    `Compare ${nCams} ${name} cameras${nLenses ? ` and ${nLenses} lenses` : ''} side by side — price, sensor, autofocus, stabilization and video, in 7 currencies.`,
     '../',
     card
   );
@@ -2534,7 +2619,9 @@ ${rows}
   const makers = Object.entries(byMaker).sort((x, y) =>
     ((y[0] === name) - (x[0] === name)) || (y[1] - x[1]) || x[0].localeCompare(y[0]));
   const nLenses = Object.keys(data.LENSES).length;
-  parts.push(`    <p>Lenses: ${nLenses} for ${esc(name)} cameras: ${makers.map(([m, n]) => `${esc(m)} ${n}`).join(', ')}.</p>`);
+  parts.push(nLenses
+    ? `    <p>Lenses: ${nLenses} for ${esc(name)} cameras: ${makers.map(([m, n]) => `${esc(m)} ${n}`).join(', ')}.</p>`
+    : `    <p>Every ${esc(name)} camera here has a built-in lens, so there are no separate lenses to compare.</p>`);
   // Every lens for the brand's mounts, from every maker and brand file.
   const own = (data.BRAND_CONFIG.mounts || []).map(d => mounts.find(m => m.id === d.id)).filter(Boolean);
   if (own.length) {
@@ -2550,20 +2637,22 @@ ${parts.join('\n')}
 
 // Links every curated vs-page for the brand, so no vs-page is orphaned: each
 // is reachable from its brand page even before cross-linking.
-function brandBodyBlock(brand, data, site, pairs, isIndexable = () => false, mounts = []) {
+// `crossLinks` are cross-brand comparisons between built-in-lens cameras that
+// include one of this brand's: [{ href, label }].
+function brandBodyBlock(brand, data, site, pairs, isIndexable = () => false, mounts = [], crossLinks = []) {
   const name = data.BRAND_CONFIG.name;
   const cams = data.CAMERAS;
   const nCams = Object.keys(cams).length;
   const nLenses = Object.keys(data.LENSES).length;
   const items = pairs.map(([a, b]) =>
     `      <li><a href="vs/${a}-vs-${b}">${esc(name)} ${esc(cams[a].name)} vs ${esc(cams[b].name)}</a></li>`
-  ).join('\n');
+  ).concat(crossLinks.map(l => `      <li><a href="${l.href}">${esc(l.label)}</a></li>`)).join('\n');
   return `${SEO_BODY_BEGIN}
   ${staticH1HTML(data.BRAND_CONFIG.cameras.heroTitle)}
   ${brandGlanceHTML(brand, data, isIndexable, pairs, mounts)}
   <section class="seo-links" aria-label="Popular ${esc(name)} comparisons">
     <h2>Popular ${esc(name)} camera comparisons</h2>
-    <p>Compare all ${nCams} ${esc(name)} cameras and ${nLenses} lenses side by side — price, sensor, autofocus, stabilization and video, in seven currencies. Popular head-to-head comparisons:</p>
+    <p>Compare all ${nCams} ${esc(name)} cameras${nLenses ? ` and ${nLenses} lenses` : ''} side by side — price, sensor, autofocus, stabilization and video, in seven currencies. Popular head-to-head comparisons:</p>
     <ul>
 ${items}
     </ul>
@@ -2589,13 +2678,14 @@ const BRAND_CARD_ACCENTS = {
   // read as one brand on the landing page, so Leica gets a chrome/silver
   // neutral instead (openspec/changes/add-leica-brand/design.md §8).
   leica:     '#b8b2a7',
+  ricoh:     '#7a8f6a',
 };
 
 // Landing card order. Not alphabetical on purpose: Leica sits right after
 // Panasonic (second row of the 4-column desktop grid). A brand missing from
 // this list is appended alphabetically, so onboarding a new brand never drops
 // its card — add its slug here only to place it somewhere specific.
-const LANDING_CARD_ORDER = ['canon', 'fujifilm', 'nikon', 'olympus', 'panasonic', 'leica', 'sigma', 'sony'];
+const LANDING_CARD_ORDER = ['canon', 'fujifilm', 'nikon', 'olympus', 'panasonic', 'leica', 'ricoh', 'sigma', 'sony'];
 
 function orderLandingBrands(brands) {
   const rank = slug => { const i = LANDING_CARD_ORDER.indexOf(slug); return i === -1 ? Infinity : i; };
@@ -2677,7 +2767,8 @@ function resolveFavourites(brandData, favourites = FAVOURITE_LINKS) {
 // brand, in the order the compare page lists them (REGISTERED_BRANDS, then
 // each brand's CAMERA_ORDER). It is what lets the homepage search — and name a
 // picked camera — before any brand file has been fetched; engine.js reads it
-// from COMPARE_CONFIG.index. A row is [slug, name, year, discontinued 0|1].
+// from COMPARE_CONFIG.index. A row is [slug, name, year, discontinued 0|1],
+// plus the lens kind for a built-in-lens camera.
 function cameraIndex(brandData) {
   const first = Object.values(brandData)[0];
   const order = ((first && first.REGISTERED_BRANDS) || []).map(b => b.slug).filter(s => brandData[s]);
@@ -2690,7 +2781,10 @@ function cameraIndex(brandData) {
       name: d.BRAND_CONFIG.name,
       cameras: d.CAMERA_ORDER.filter(id => d.CAMERAS[id]).map(id => {
         const c = d.CAMERAS[id];
-        return [id, c.name, c.year, c.discontinued ? 1 : 0];
+        const row = [id, c.name, c.year, c.discontinued ? 1 : 0];
+        // 1 a compact with a built-in lens, 2 built-in but not compact.
+        if (CameraType.isBuiltIn(c)) row.push(CameraType.isCompact(c) ? 1 : 2);
+        return row;
       }),
     };
   });
@@ -2833,7 +2927,8 @@ function llmsTxt(site, { brands, nCams, nLenses, content }) {
       link('Lens mounts', 'mount/', 'Every camera body and lens for each lens mount, grouped by maker.'),
     ]),
     section('Brands', brands.map(b =>
-      link(`${b.name} cameras and lenses`, `${b.slug}/`, `${n(b.nCams)} cameras and ${n(b.nLenses)} lenses, with specs and prices.`))),
+      link(b.nLenses ? `${b.name} cameras and lenses` : `${b.name} cameras`, `${b.slug}/`,
+        `${n(b.nCams)} cameras${b.nLenses ? ` and ${n(b.nLenses)} lenses` : ''}, with specs and prices.`))),
     contentSection('guide', 'Guides', 'Rankings that update with the data.'),
     contentSection('article', 'Articles', 'Dated pieces, each true as of its publication date.'),
     section('About', [
@@ -2899,7 +2994,7 @@ function rootBodyBlock(site, brands, crossSample = [], favourites = [], index = 
             <div class="brand-card-body">
               <div class="brand-name">${esc(br.name)}</div>
               <div class="brand-mount">${esc(br.mount)}</div>
-              <div class="brand-count">${br.nCams} cameras · ${br.nLenses} lenses</div>
+              <div class="brand-count">${esc(br.counts)}</div>
               <div class="brand-go">Compare &rarr;</div>
             </div>
           </a>
@@ -2925,7 +3020,7 @@ function rootBodyBlock(site, brands, crossSample = [], favourites = [], index = 
   </header>
   <div class="page-hero">
     <h1 class="hero-title">${esc(site.siteName)}</h1>
-    <p class="hero-subtitle">Search for any mirrorless camera and compare up to four, side by side.</p>
+    <p class="hero-subtitle">Search for any mirrorless or compact camera and compare up to four, side by side.</p>
   </div>${homePromoHTML(site.homePromo, articles)}
   <section class="quick-compare" aria-label="Compare cameras">
     <div id="app"></div>
@@ -2975,9 +3070,9 @@ ${faqHTML(faq)}
     </section>` : ''}
     <section class="landing-intro">
       <h2>About this site</h2>
-      <p>Compare Camera Specs is a free tool for comparing mirrorless cameras and lenses
+      <p>Compare Camera Specs is a free tool for comparing mirrorless and compact cameras, and lenses,
          side by side. Put up to four of them next to each other and see every spec — sensor,
-         autofocus, stabilisation, video, size and weight — with prices in seven currencies.</p>
+         autofocus, stabilization, video, size and weight — with prices in seven currencies.</p>
       <p>Buying a camera or a lens should be fun. I have been taking photographs for 25 years,
          and I still get excited every time I get a new one. But manufacturers' own sites are
          often incomplete, bury the details in enormous PDFs, and leave pricing scattered all
@@ -3285,7 +3380,10 @@ function buildSite({ today = new Date().toISOString().slice(0, 10) } = {}) {
     let idxHtml = fs.readFileSync(path.join(ROOT, idx), 'utf8');
     idxHtml = withHeadBlock(idxHtml, brandHeadBlock(brand, data, site, addCard(brandShareCard(brand, data))), idx);
     idxHtml = withBodyBlock(idxHtml, brandBodyBlock(brand, data, site, pairs,
-      (a, b) => indexable(`${brand}/vs/${a}-vs-${b}.html`, a, b), mounts), idx);
+      (a, b) => indexable(`${brand}/vs/${a}-vs-${b}.html`, a, b), mounts,
+      matchups.filter(m => pins.files.has(m.file) && [m.a, m.b].every(s => CameraType.isBuiltIn(s.cam))
+        && [m.a, m.b].some(s => s.brand === brand))
+        .map(m => ({ href: `../${cleanHref(m.file)}`, label: crossTitle(m) }))), idx);
     files.set(idx, idxHtml);
     sitemapPaths.push(`${brand}/`);
 
@@ -3319,6 +3417,7 @@ function buildSite({ today = new Date().toISOString().slice(0, 10) } = {}) {
       mount: data.BRAND_CONFIG.mount,
       nCams: Object.keys(cams).length,
       nLenses: Object.keys(data.LENSES).length,
+      counts: cameraCounts(data),
       samplePairs: pairs.slice(0, 3).map(([a, b]) => ({ a, b, aName: cams[a].name, bName: cams[b].name })),
       heroCamera: {
         slug: heroCameraSlug,
@@ -3400,7 +3499,7 @@ function buildSite({ today = new Date().toISOString().slice(0, 10) } = {}) {
   const kitPage = path.join('kit', 'index.html');
   let kitHtml = fs.readFileSync(path.join(ROOT, kitPage), 'utf8');
   kitHtml = withHeadBlock(kitHtml, kitHeadBlock(site, brandNames, totalCams, totalLenses, compareShareCard(brandNames, totalCams)), kitPage);
-  kitHtml = withBodyBlock(kitHtml, kitBodyBlock(brandInfo.map(b => ({ slug: b.slug, name: b.name })), inlineHeroTitle(kitHtml, kitPage)), kitPage);
+  kitHtml = withBodyBlock(kitHtml, kitBodyBlock(brandInfo.map(b => ({ slug: b.slug, name: b.name, nLenses: b.nLenses })), inlineHeroTitle(kitHtml, kitPage)), kitPage);
   files.set(kitPage, kitHtml);
   const homeCard = addCard(homeShareCard(brandNames, totalCams, totalLenses));
 

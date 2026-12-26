@@ -274,7 +274,8 @@
       if (labelEl) labelEl.textContent = `Price (${cur})`;
       const p0 = cams[0].prices ? cams[0].prices[cur] : null;
       const p1 = cams[1].prices ? cams[1].prices[cur] : null;
-      const bothPriced = typeof p0 === 'number' && typeof p1 === 'number' && p0 !== p1;
+      const bothPriced = !data.mixedLensTypes
+        && typeof p0 === 'number' && typeof p1 === 'number' && p0 !== p1;
       const winners = [bothPriced && p0 < p1, bothPriced && p1 < p0];
       const rows = priceTile.querySelectorAll('.key-row');
       cams.forEach((cam, i) => {

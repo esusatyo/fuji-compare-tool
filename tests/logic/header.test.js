@@ -3,7 +3,7 @@
 // suppression param, and the engine applies no per-brand page colors.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { loadBrand, brandDirs } = require('../helpers/load-brand');
+const { loadBrand, brandDirs, fullBrandDirs } = require('../helpers/load-brand');
 const { loadCompare } = require('../helpers/load-compare');
 
 function assertLockup(document) {
@@ -42,7 +42,7 @@ test('compare page renders the same lockup', () => {
 
 // ─── Header context label: brand name in cameras mode, "Lens Compare"
 // in lenses mode — never "Camera Compare". ───
-for (const brand of brandDirs()) {
+for (const brand of fullBrandDirs()) {
   test(`[${brand}] header context label is the brand name, then "Lens Compare" after toggling`, () => {
     const { window, data } = loadBrand(brand, { engine: true });
     const title = window.document.getElementById('header-title');

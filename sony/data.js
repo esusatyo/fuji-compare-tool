@@ -16,9 +16,9 @@ const BRAND_CONFIG = {
   mounts:      [{ id:'e', label:'E-Mount' }],
   heroCamera:  'a1-ii',
   cameras: {
-    heroEyebrow:  'Alpha E-mount System',
+    heroEyebrow:  'Alpha E-mount & Compacts',
     heroTitle:    '<span>Sony</span> Camera Comparison',
-    heroSubtitle: 'Compare up to 4 Sony Alpha cameras side-by-side across the full lineup',
+    heroSubtitle: 'Compare up to 4 Sony Alpha and compact cameras side-by-side',
     headerTitle:  'Sony',
     defaultSelected: ['a7-iv', 'a6700', 'a7c-ii'],
   },
@@ -46,6 +46,7 @@ const REGISTERED_BRANDS = [
   { slug: 'sigma',     name: 'Sigma' },
   { slug: 'olympus',   name: 'Olympus' },
   { slug: 'leica',     name: 'Leica' },
+  { slug: 'ricoh',     name: 'Ricoh' },
 ];
 
 // ─────────────────────────────────────────────
@@ -56,6 +57,7 @@ const SERIES_COLORS = {
   'Alpha (APS-C)':      { bg: '#1f1000', text: '#e09a5a' },
   'Cinema Line':        { bg: '#1a1a1a', text: '#d0d0d0' },
   'ZV (Vlog)':          { bg: '#241200', text: '#ffc080' },
+  'Cyber-shot':         { bg: '#1c1408', text: '#f0b878' },
 };
 
 // ─────────────────────────────────────────────
@@ -1071,6 +1073,101 @@ const CAMERAS = {
     lensType:'Interchangeable', lensSpec:null,
     logProfile:'S-Log3 / S-Log2', aiAf:false, realtimeTracking:true,
   },
+
+  /* ── Built-in-lens compacts ── */
+  'rx100-vii': {
+    name:'RX100 VII', series:'Cyber-shot', mount:'e', year:2019, discontinued:false,
+    tagline:'24–200mm Pocket Zoom',
+    productUrl:'https://electronics.sony.com/imaging/compact-cameras/all-vlog-compact-cameras/p/dscrx100m7-b',
+    imageUrl:'https://d1ncau8tqf99kp.cloudfront.net/converted/74956_original_local_1200x1050_v3_converted.webp',
+    imageSource:{ url:'https://electronics.sony.com/imaging/compact-cameras/all-vlog-compact-cameras/p/dscrx100m7-b', tier:'T1', title:'Sony RX100 VII product page', note:'product photo shown on this page', date:'2026-12-23' },
+    asin:null,
+    prices:{USD:1499,AUD:1799,EUR:1300,GBP:1049,JPY:209000,CAD:1999,SGD:1679},
+    priceSource: [
+      { url:'https://electronics.sony.com/imaging/compact-cameras/all-vlog-compact-cameras/p/dscrx100m7-b', tier:'T1', title:'Sony US store', note:'USD 1499: “Original Price $1,499.99”, on sale at $1,299.99', date:'2026-12-23' },
+      { url:'https://www.georges.com.au/products/sony-cybershot-rx100-vii', tier:'T3', title:'Georges Cameras', note:'AUD 1799: was-price', date:'2026-12-23' },
+      { url:'https://www.teds.com.au/products/sony-rx100-mark-vii', tier:'T3', title:'Ted’s Cameras', note:'AUD 1799: was-price', date:'2026-12-23' },
+      { url:'https://www.sony.ie/electronics/cyber-shot-compact-cameras/dsc-rx100m7', tier:'T1', title:'Sony Ireland product page', note:'EUR 1300: Sony Ireland recommended price including VAT', date:'2026-12-23' },
+      { url:'https://www.fotokoch.de/Sony-Cybershot-DSC-RX100-VIIa_22888.html', tier:'T3', title:'Foto Koch (Germany)', note:'EUR 1299: list price; sold in Europe as the RX100 VIIA', date:'2026-12-23' },
+      { url:'https://cliftoncameras.co.uk/sony-cyber-shot-rx100-vii-digital-camera', tier:'T3', title:'Clifton Cameras', note:'GBP 1049: sold in the UK as the RX100 VIIA', date:'2026-12-23' },
+      { url:'https://harrisoncameras.co.uk/products/sony-rx100-vii-camera-dsc-rx100m7', tier:'T3', title:'Harrison Cameras', note:'GBP 1049: RX100 VIIA', date:'2026-12-23' },
+      { url:'https://pur.store.sony.jp/cyber-shot/products/DSC-RX100M7/DSC-RX100M7_purchase/', tier:'T1', title:'Sony Store Japan', note:'JPY 209000', date:'2026-12-23' },
+      { url:'https://www.sony.ca/en/compact-cameras/products/dsc-rx100m7', tier:'T1', title:'Sony Canada product page', note:'CAD 1999: “Original Price $1,999.99”', date:'2026-12-23' },
+      { url:'https://www.cathayphoto.com.sg/cameras/compact-cameras/sony-rx100-vii-compact-camera', tier:'T3', title:'Cathay Photo Singapore', note:'SGD 1679: regular price', date:'2026-12-23' },
+    ],
+    launchPrices:{ USD:1200, CAD:1600 },
+    launchPriceSource: [
+      { url:'https://sony.mediaroom.com/2019-07-25-Sony-Brings-New-Level-of-Power-to-Premium-Compact-Camera-Line-up-with-Introduction-of-the-RX100-VII', tier:'T1', title:'Sony Electronics US newsroom launch release (2019-07-25)', note:'USD 1200 and CAD 1600: “approximately” in Sony’s words', date:'2026-12-23' },
+    ],
+    specSources: [
+      { url:'https://www.sony.jp/cyber-shot/products/DSC-RX100M7/spec.html', tier:'T1', title:'Sony Japan specifications', note:'weight with battery and card; 90 fps single-burst mode (7 frames) left out', date:'2026-12-23' },
+      { url:'https://www.sony.co.uk/electronics/cyber-shot-compact-cameras/dsc-rx100m7/specifications', tier:'T1', title:'Sony UK specifications', note:'spec figures read from this page', date:'2026-12-23' },
+    ],
+    sensorMP:20.1, sensorType:'1.0-inch stacked Exmor RS CMOS', processor:'BIONZ X',
+    width:101.6, height:58.1, depth:42.8, weight:302, weatherSealed:false,
+    lcdSize:'3.0"', lcdDots:922, lcdType:'Tilting touchscreen',
+    evfType:'EVF (OLED, pop-up)', evfDots:2.36, evfMag:0.59,
+    faceDetection:true, subjectDetection:'Human / Animal',
+    ibis:false, ibisStops:null, maxBurst:20, maxBurstMech:10, maxBurstElec:20,
+    maxVideoRes:'4K / 30P',
+    logVideo:true,
+    logProfile:'S-Log3 / S-Log2',
+    aiAf:false,
+    realtimeTracking:true,
+    bluetooth:'4.1', wifi:true,
+    cardSlots:'1× SD UHS-I / Memory Stick Duo', batteryLife:260, batteryLifeLcd:260, batteryLifeEvf:240, usbCharging:true,
+    lensType:'Fixed', lensSpec:'ZEISS Vario-Sonnar T* 9.0–72mm f/2.8–4.5 (24–200mm equiv.)',
+    lensEquiv:'24–200mm', lensAperture:'f/2.8–4.5', opticalZoom:8,
+    lensStab:true, lensStabStops:null,
+    flash:true, micInput:true, hotShoe:false,
+    flipScreen:'Flips up to face you', ndFilter:'None', closestFocus:'8 cm wide, 100 cm tele',
+    priceNeighbours:false,
+  },
+
+  'zv-1': {
+    name:'ZV-1', series:'ZV (Vlog)', mount:'e', year:2020, discontinued:false,
+    tagline:'Pocket Vlogging Compact',
+    productUrl:'https://electronics.sony.com/imaging/compact-cameras/all-vlog-compact-cameras/p/dczv1-b',
+    imageUrl:'https://d1ncau8tqf99kp.cloudfront.net/converted/82211_original_local_1200x1050_v3_converted.webp',
+    imageSource:{ url:'https://electronics.sony.com/imaging/compact-cameras/all-vlog-compact-cameras/p/dczv1-b', tier:'T1', title:'Sony ZV-1 product page', note:'product photo shown on this page', date:'2026-12-23' },
+    asin:null,
+    prices:{USD:899,AUD:null,EUR:800,GBP:null,JPY:null,CAD:999,SGD:null},
+    priceIncomplete:true,
+    priceSource: [
+      { url:'https://electronics.sony.com/imaging/compact-cameras/all-vlog-compact-cameras/p/dczv1-b', tier:'T1', title:'Sony US store', note:'USD 899: out of stock, no was-price shown', date:'2026-12-23' },
+      { url:'https://www.sony.ie/electronics/cyber-shot-compact-cameras/zv-1a', tier:'T1', title:'Sony Ireland product page (ZV-1A)', note:'EUR 800: Sony Ireland recommended price including VAT; sold in Europe as the ZV-1A, which does not charge its battery over USB', date:'2026-12-23' },
+      { url:'https://www.sony.ca/en/compact-cameras/products/zv-1', tier:'T1', title:'Sony Canada product page', note:'CAD 999: “Original Price $999.99”, on sale at $899.99', date:'2026-12-23' },
+    ],
+    launchPrices:{ USD:799, CAD:999 },
+    launchPriceSource: [
+      { url:'https://alphauniverse.com/stories/sony-introduces-the-zv-1--a-newly-designed-camera-for-video-content-creators/', tier:'T1', title:'Sony Electronics launch story (26 May 2020)', note:'USD 799 and CAD 999: “approximately” in Sony’s words (USD 749 introductory price until 28 June 2020)', date:'2026-12-23' },
+    ],
+    specSources: [
+      { url:'https://www.sony.jp/vlogcam/products/ZV-1/specification.html', tier:'T1', title:'Sony Japan specifications', note:'weight with battery and card; USB charging is the ZV-1 (the ZV-1A sold in Europe runs on USB power without charging)', date:'2026-12-23' },
+      { url:'https://partners.sony.com.my/blogs/4659690766415_32296690974799/4659690766415_specifications', tier:'T1', title:'Sony Malaysia partner site specifications', note:'spec figures read from this page', date:'2026-12-23' },
+      { url:'https://www.sony.co.uk/electronics/cyber-shot-compact-cameras/zv-1a/specifications', tier:'T1', title:'Sony UK specifications (ZV-1A)', note:'spec figures read from this page', date:'2026-12-23' },
+    ],
+    sensorMP:20.1, sensorType:'1.0-inch stacked Exmor RS CMOS', processor:'BIONZ X',
+    width:105.5, height:60, depth:43.5, weight:294, weatherSealed:false,
+    lcdSize:'3.0"', lcdDots:922, lcdType:'Vari-angle touchscreen',
+    evfType:null, evfDots:null, evfMag:null,
+    faceDetection:true, subjectDetection:'Human / Animal',
+    ibis:false, ibisStops:null, maxBurst:24,
+    maxVideoRes:'4K / 30P',
+    logVideo:true,
+    logProfile:'S-Log3 / S-Log2',
+    aiAf:false,
+    realtimeTracking:true,
+    bluetooth:'4.1', wifi:true,
+    cardSlots:'1× SD UHS-I / Memory Stick', batteryLife:260, usbCharging:true,
+    lensType:'Fixed', lensSpec:'ZEISS 9.4–25.7mm f/1.8–2.8 (24–70mm equiv.)',
+    lensEquiv:'24–70mm', lensAperture:'f/1.8–2.8', opticalZoom:2.7,
+    lensStab:true, lensStabStops:null,
+    flash:false, micInput:true, hotShoe:true,
+    flipScreen:'Flips out to face you', ndFilter:'3 stops', closestFocus:'5 cm wide, 30 cm tele',
+    priceNeighbours:false,
+  },
+
 };
 
 const CAMERA_ORDER = [
@@ -1081,6 +1178,7 @@ const CAMERA_ORDER = [
   'a6700', 'a6400', 'a6600', 'a6500', 'a6300', 'a6100', 'a6000',
   'fx5', 'fx3', 'fx30', 'fx2',
   'zv-e1', 'zv-e10-ii', 'zv-e10',
+  'rx100-vii','zv-1',
 ];
 
 const DROPDOWN_GROUPS = [
@@ -1091,6 +1189,7 @@ const DROPDOWN_GROUPS = [
   { label: '── Alpha APS-C ──',                  ids: ['a6700', 'a6400', 'a6600', 'a6500', 'a6300', 'a6100', 'a6000'] },
   { label: '── Cinema Line ──',                  ids: ['fx5', 'fx3', 'fx30', 'fx2'] },
   { label: '── ZV (Vlog) ──',                    ids: ['zv-e1', 'zv-e10-ii', 'zv-e10'] },
+  { label: '── Compacts (built-in lens) ──', ids: ['rx100-vii','zv-1'] },
 ];
 
 // ─────────────────────────────────────────────

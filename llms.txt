@@ -1,6 +1,6 @@
 # Compare Camera Specs
 
-> Compare Camera Specs is a free website for comparing cameras and lenses side by side: specs, size and weight, and list prices in 7 currencies (USD, AUD, EUR, GBP, JPY, CAD, SGD). It covers 235 cameras and 1,246 lenses (each lens counted once, even when several brands list it; the per-brand counts below include shared lenses) from Canon, Fujifilm, Leica, Nikon, Olympus, Panasonic, Sigma and Sony, including discontinued models but no DSLRs. Specs are checked against manufacturer documentation, with some older entries still to be re-checked; every regional price comes from the camera maker or a cited shop and is left blank where none is published, never worked out from the US price.
+> Compare Camera Specs is a free website for comparing cameras and lenses side by side: specs, size and weight, and list prices in 7 currencies (USD, AUD, EUR, GBP, JPY, CAD, SGD). It covers 243 cameras and 1,246 lenses (each lens counted once, even when several brands list it; the per-brand counts below include shared lenses) from Canon, Fujifilm, Leica, Nikon, Olympus, Panasonic, Ricoh, Sigma and Sony, including discontinued models but no DSLRs. Specs are checked against manufacturer documentation, with some older entries still to be re-checked; every regional price comes from the camera maker or a cited shop and is left blank where none is published, never worked out from the US price.
 
 ## Compare
 
@@ -12,19 +12,20 @@
 
 ## Brands
 
-- [Canon cameras and lenses](https://comparecameraspecs.com/canon/): 18 cameras and 141 lenses, with specs and prices.
+- [Canon cameras and lenses](https://comparecameraspecs.com/canon/): 22 cameras and 141 lenses, with specs and prices.
 - [Fujifilm cameras and lenses](https://comparecameraspecs.com/fujifilm/): 41 cameras and 184 lenses, with specs and prices.
 - [Leica cameras and lenses](https://comparecameraspecs.com/leica/): 49 cameras and 219 lenses, with specs and prices.
 - [Nikon cameras and lenses](https://comparecameraspecs.com/nikon/): 17 cameras and 230 lenses, with specs and prices.
 - [Olympus cameras and lenses](https://comparecameraspecs.com/olympus/): 43 cameras and 116 lenses, with specs and prices.
 - [Panasonic cameras and lenses](https://comparecameraspecs.com/panasonic/): 25 cameras and 248 lenses, with specs and prices.
+- [Ricoh cameras](https://comparecameraspecs.com/ricoh/): 2 cameras, with specs and prices.
 - [Sigma cameras and lenses](https://comparecameraspecs.com/sigma/): 6 cameras and 39 lenses, with specs and prices.
-- [Sony cameras and lenses](https://comparecameraspecs.com/sony/): 36 cameras and 356 lenses, with specs and prices.
+- [Sony cameras and lenses](https://comparecameraspecs.com/sony/): 38 cameras and 356 lenses, with specs and prices.
 
 ## Guides
 
 - [All guides](https://comparecameraspecs.com/guides/): Rankings that update with the data.
-- [The lightest APS-C cameras, ranked](https://comparecameraspecs.com/guides/lightest-aps-c-cameras): The lightest APS-C cameras you can buy, weighed with battery and card. The Fujifilm X-M5 leads at 355 g, plus 10 years of the lightest launches.
+- [The lightest APS-C cameras, ranked](https://comparecameraspecs.com/guides/lightest-aps-c-cameras): The lightest APS-C cameras with interchangeable lenses, weighed with battery and card. The Fujifilm X-M5 leads at 355 g, plus 10 years of the lightest launches.
 - [The lightest APS-C zoom lenses, ranked](https://comparecameraspecs.com/guides/lightest-aps-c-zoom-lenses): The lightest APS-C zoom lens you can buy is Sony's E 16-50mm PZ II, at just 107 g. Here's the lightest zoom for Sony, Fujifilm, Canon and Nikon.
 
 ## Articles

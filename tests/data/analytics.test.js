@@ -106,8 +106,8 @@ test('landing "Popular comparisons" and "My favourite pages" links declare their
   };
   const popular = list('Popular comparisons');
   // Deliberately a short hand-picked set, not every curated pair.
-  assert.ok(popular.length >= 8 && popular.length <= 12,
-    `expected 8-12 popular links, got ${popular.length}`);
+  assert.ok(popular.length >= 8 && popular.length <= 13,
+    `expected 8-13 popular links, got ${popular.length}`);
   for (const a of popular) assert.match(a, /data-goatcounter-click="popular:[a-z]+:[^"]+"/, a);
 
   const favourites = list('My favourite pages');
