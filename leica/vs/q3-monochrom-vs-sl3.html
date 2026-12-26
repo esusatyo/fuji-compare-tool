@@ -160,19 +160,25 @@
     <p class="hero-subtitle">Leica Q3 Monochrom (2025) and SL3 (2024) compared side by side.</p>
   </div>
   <main class="vs-main">
+    <div class="vs-currency-bar">
+      <span class="vs-currency-label">Prices in</span>
+      <div class="vs-currency-pills" role="group" aria-label="Currency"><button type="button" class="vs-cur-btn active" data-currency="USD" aria-pressed="true">USD ($)</button><button type="button" class="vs-cur-btn" data-currency="AUD" aria-pressed="false">AUD (A$)</button><button type="button" class="vs-cur-btn" data-currency="EUR" aria-pressed="false">EUR (€)</button><button type="button" class="vs-cur-btn" data-currency="GBP" aria-pressed="false">GBP (£)</button><button type="button" class="vs-cur-btn" data-currency="JPY" aria-pressed="false">JPY (¥)</button><button type="button" class="vs-cur-btn" data-currency="CAD" aria-pressed="false">CAD (C$)</button><button type="button" class="vs-cur-btn" data-currency="SGD" aria-pressed="false">SGD (S$)</button></div>
+    </div>
       <div class="vs-products">
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="0">
           <div class="vs-photo"><img src="https://leica-camera.com/sites/default/files/2025-11/cameraproduct_Q3_Mono.png" alt="Leica Q3 Monochrom" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#1a1a1a;color:#4fa8d8">Q3 Monochrom</div></div>
           <div class="vs-pname">Q3 Monochrom</div>
           <div class="vs-pprice">$7,950</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://leicacamerausa.com/leica-q3-monochrom.html" target="_blank" rel="noopener nofollow" title="Verified source: Leica Camera USA: Leica Q3 Monochrom" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://leica-camera.com/en-US/photography/cameras/q/q3-monochrom" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:leica:q3-monochrom" data-goatcounter-title="View: Leica Q3 Monochrom">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B0GP34PRLY" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:leica:q3-monochrom" data-goatcounter-title="Buy: Leica Q3 Monochrom">Buy &#8599;</a></div>
         </div>
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="1">
           <div class="vs-photo"><img src="https://leica-camera.com/sites/default/files/styles/meta_tag_product_image/public/pm-14571-10607_Leica_SL3_frontal_cap_1920px.png?itok=Vf16HuVP" alt="Leica SL3" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#1c1c1c;color:#d64541">SL3</div></div>
           <div class="vs-pname">SL3</div>
           <div class="vs-pprice">$7,485</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://leicacamerausa.com/leica-sl3.html" target="_blank" rel="noopener nofollow" title="Verified source: Leica Camera USA: Leica SL3" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://leica-camera.com/en-US/photography/cameras/sl/sl3-black" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:leica:sl3" data-goatcounter-title="View: Leica SL3">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B0DHYGXQ5G" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:leica:sl3" data-goatcounter-title="Buy: Leica SL3">Buy &#8599;</a></div>
         </div>
       </div>
@@ -256,7 +262,7 @@
           <tr><th scope="col">Spec</th><th scope="col">Q3 Monochrom</th><th scope="col">SL3</th></tr>
         </thead>
         <tbody>
-      <tr><th scope="row">Price (USD RRP)</th><td>$7,950</td><td>$7,485</td></tr>
+      <tr data-vs-row="price"><th scope="row">Price (USD RRP)</th><td><div class="vs-table-price"><span>$7,950</span><a class="vs-table-source" href="https://leicacamerausa.com/leica-q3-monochrom.html" target="_blank" rel="noopener nofollow" title="Verified source: Leica Camera USA: Leica Q3 Monochrom" data-vs-price-source="cited">Verified source &#8599;</a></div></td><td><div class="vs-table-price"><span>$7,485</span><a class="vs-table-source" href="https://leicacamerausa.com/leica-sl3.html" target="_blank" rel="noopener nofollow" title="Verified source: Leica Camera USA: Leica SL3" data-vs-price-source="cited">Verified source &#8599;</a></div></td></tr>
       <tr><th scope="row">Announced</th><td>2025</td><td>2024</td></tr>
       <tr><th scope="row">Sensor</th><td>60.3 MP Full-frame BSI-CMOS monochrome (no color filter array) with Triple Resolution Technology</td><td>60.3 MP Full-frame BSI CMOS</td></tr>
       <tr><th scope="row">Processor</th><td>Leica Maestro IV</td><td>Leica Maestro IV</td></tr>
@@ -312,5 +318,7 @@
     </p>
     <p>Created by <a href="https://esusatyo.net" target="_blank" rel="noopener">Enrico Susatyo</a> &middot; Assisted by <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></p>
   </footer>
+  <script id="vs-price-data" type="application/json">{"prefix":"../../","pair":"leica:q3-monochrom-vs-sl3","summaryPicks":[["no IBIS","a 746g body"],["5-stop IBIS","a 854g body"]],"cameras":[{"name":"Q3 Monochrom","summaryName":"Leica Q3 Monochrom","brandName":"Leica","modelName":"Q3 Monochrom","discontinued":false,"preRelease":false,"asin":"B0GP34PRLY","prices":{"USD":7950,"AUD":12600,"EUR":6990,"GBP":5900,"JPY":1287000,"CAD":11210,"SGD":9990},"sources":{"USD":{"url":"https://leicacamerausa.com/leica-q3-monochrom.html","label":"Leica Camera USA: Leica Q3 Monochrom"},"AUD":{"url":"https://www.georges.com.au/products/leica-q3-monochrom-digital-camera","label":"George's Camera (Australia)"},"EUR":{"url":"https://leica-camera.com/de-DE/fotografie/kameras/q/q3-monochrom","label":"Leica Camera official site (Germany)"},"GBP":{"url":"https://leica-camera.com/en-GB/photography/cameras/q/q3-monochrom","label":"Leica Camera official site (UK)"},"JPY":{"url":"https://store.leica-camera.jp/products/detail/11358","label":"Leica Online Store Japan"},"CAD":{"url":"https://thecamerastore.com/products/leica-q3-monochrom","label":"The Camera Store (Canada)"},"SGD":{"url":"https://leica-store.sg/products/leica-q3-monochrom","label":"Leica Store Singapore"}}},{"name":"SL3","summaryName":"SL3","brandName":"Leica","modelName":"SL3","discontinued":false,"preRelease":false,"asin":"B0DHYGXQ5G","prices":{"USD":7485,"AUD":12500,"EUR":6990,"GBP":5920,"JPY":1276000,"CAD":10555,"SGD":10400},"sources":{"USD":{"url":"https://leicacamerausa.com/leica-sl3.html","label":"Leica Camera USA: Leica SL3"},"AUD":{"url":"https://www.georges.com.au/products/leica-sl3-mirrorless-camera","label":"George's Camera (Australia)"},"EUR":{"url":"https://leica-camera.com/de-DE/fotografie/kameras/sl/sl3-schwarz","label":"Leica Camera official site (Germany)"},"GBP":{"url":"https://leica-camera.com/en-GB/photography/cameras/sl/sl3-black","label":"Leica Camera official site (UK)"},"JPY":{"url":"https://store.leica-camera.jp/products/detail/7344","label":"Leica Online Store Japan"},"CAD":{"url":"https://thecamerastore.com/products/leica-sl3-body","label":"The Camera Store (Canada)"},"SGD":{"url":"https://leica-store.sg/products/leica-sl3-black","label":"Leica Store Singapore"}}}]}</script>
+  <script defer src="../../vs-currency.js"></script>
 </body>
 </html>

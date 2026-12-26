@@ -160,19 +160,25 @@
     <p class="hero-subtitle">Panasonic Lumix L10 (2026) and Fujifilm X100VI (2024) compared side by side.</p>
   </div>
   <main class="vs-main">
+    <div class="vs-currency-bar">
+      <span class="vs-currency-label">Prices in</span>
+      <div class="vs-currency-pills" role="group" aria-label="Currency"><button type="button" class="vs-cur-btn active" data-currency="USD" aria-pressed="true">USD ($)</button><button type="button" class="vs-cur-btn" data-currency="AUD" aria-pressed="false">AUD (A$)</button><button type="button" class="vs-cur-btn" data-currency="EUR" aria-pressed="false">EUR (€)</button><button type="button" class="vs-cur-btn" data-currency="GBP" aria-pressed="false">GBP (£)</button><button type="button" class="vs-cur-btn" data-currency="JPY" aria-pressed="false">JPY (¥)</button><button type="button" class="vs-cur-btn" data-currency="CAD" aria-pressed="false">CAD (C$)</button><button type="button" class="vs-cur-btn" data-currency="SGD" aria-pressed="false">SGD (S$)</button></div>
+    </div>
       <div class="vs-products">
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="0">
           <div class="vs-photo"><img src="https://shop.panasonic.com/cdn/shop/files/lumix-2026-l10-galleryimages-2-260417.png" alt="Panasonic Lumix L10" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#0e1832;color:#9ec2ff">Lumix L10</div></div>
           <div class="vs-pname">Panasonic Lumix L10</div>
           <div class="vs-pprice">$1,599</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://shop.panasonic.com/products/lumix-l10-premium-point-shoot-digital-camera-24-75mm-zoom-lens" target="_blank" rel="noopener nofollow" title="Verified source: shop.panasonic.com" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://shop.panasonic.com/products/lumix-l10-premium-point-shoot-digital-camera-24-75mm-zoom-lens" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:panasonic:l10" data-goatcounter-title="View: Panasonic Lumix L10">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B0H1WSLJ8H" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:panasonic:l10" data-goatcounter-title="Buy: Panasonic Lumix L10">Buy &#8599;</a></div>
         </div>
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="1">
           <div class="vs-photo"><img src="https://fujifilm-x.b-cdn.net/wp-content/uploads/2024/02/stjw_x100vi_thum.jpg?width=400" alt="Fujifilm X100VI" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#3d1a1a;color:#f4a0a0">X100VI</div></div>
           <div class="vs-pname">Fujifilm X100VI</div>
           <div class="vs-pprice">$1,799</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://www.fuji-store.de/en/p/fujifilm-x100vi" target="_blank" rel="noopener nofollow" title="Verified source: fuji-store.de" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://www.fujifilm-x.com/global/products/cameras/x100vi/" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:fujifilm:x100vi" data-goatcounter-title="View: Fujifilm X100VI">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B0CW1KVSVF" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:fujifilm:x100vi" data-goatcounter-title="Buy: Fujifilm X100VI">Buy &#8599;</a></div>
         </div>
       </div>
@@ -256,7 +262,7 @@
           <tr><th scope="col">Spec</th><th scope="col">Panasonic Lumix L10</th><th scope="col">Fujifilm X100VI</th></tr>
         </thead>
         <tbody>
-      <tr><th scope="row">Price (USD RRP)</th><td>$1,599</td><td>$1,799</td></tr>
+      <tr data-vs-row="price"><th scope="row">Price (USD RRP)</th><td><div class="vs-table-price"><span>$1,599</span><a class="vs-table-source" href="https://shop.panasonic.com/products/lumix-l10-premium-point-shoot-digital-camera-24-75mm-zoom-lens" target="_blank" rel="noopener nofollow" title="Verified source: shop.panasonic.com" data-vs-price-source="cited">Verified source &#8599;</a></div></td><td><div class="vs-table-price"><span>$1,799</span><a class="vs-table-source" href="https://www.fuji-store.de/en/p/fujifilm-x100vi" target="_blank" rel="noopener nofollow" title="Verified source: fuji-store.de" data-vs-price-source="cited">Verified source &#8599;</a></div></td></tr>
       <tr><th scope="row">Announced</th><td>2026</td><td>2024</td></tr>
       <tr><th scope="row">Sensor</th><td>20.4 MP Micro Four Thirds BSI CMOS</td><td>40.2 MP X-Trans CMOS 5 HR</td></tr>
       <tr><th scope="row">Processor</th><td>Venus Engine</td><td>X-Processor 5</td></tr>
@@ -312,5 +318,7 @@
     </p>
     <p>Created by <a href="https://esusatyo.net" target="_blank" rel="noopener">Enrico Susatyo</a> &middot; Assisted by <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></p>
   </footer>
+  <script id="vs-price-data" type="application/json">{"prefix":"../","pair":"cross:panasonic-l10-vs-fujifilm-x100vi","summaryPicks":[["a 20.4MP sensor","no IBIS"],["a 40.2MP sensor","6-stop IBIS"]],"cameras":[{"name":"Panasonic Lumix L10","summaryName":"Panasonic Lumix L10","brandName":"Panasonic","modelName":"Lumix L10","discontinued":false,"preRelease":false,"asin":"B0H1WSLJ8H","prices":{"USD":1599,"AUD":2599,"EUR":1499,"GBP":1299,"JPY":209880,"CAD":2099,"SGD":1999},"sources":{"USD":{"url":"https://shop.panasonic.com/products/lumix-l10-premium-point-shoot-digital-camera-24-75mm-zoom-lens","label":"shop.panasonic.com"},"AUD":{"url":"https://www.panasonic.com/au/consumer/lumix-cameras-video-cameras/lumix-cameras/lumix-digital-cameras/dc-l10.html","label":"Panasonic Australia product page"},"EUR":{"url":"https://store.eu.panasonic.com/de-de/lumix-l10-kamera-dc-l10e-s","label":"Panasonic Germany store product page"},"GBP":{"url":"https://www.parkcameras.com/shop/panasonic-lumix-l10-compact-camera-silver_p012510s","label":"Park Cameras (UK)"},"JPY":{"url":"https://www.fujiya-camera.co.jp/shop/g/gC4550719162743/","label":"Fujiya Camera (Japan)"},"CAD":{"url":"https://www.thecamerastore.com/products/panasonic-lumix-l10","label":"The Camera Store (Calgary)"},"SGD":{"url":"https://alanphoto.com.sg/panasonic-lumix-l10","label":"Alan Photo (Singapore)"}}},{"name":"Fujifilm X100VI","summaryName":"Fujifilm X100VI","brandName":"Fujifilm","modelName":"X100VI","discontinued":false,"preRelease":false,"asin":"B0CW1KVSVF","prices":{"USD":1799,"AUD":3199,"EUR":1999,"GBP":1749,"JPY":315700,"CAD":2499,"SGD":2749},"sources":{"USD":{"url":"https://www.fuji-store.de/en/p/fujifilm-x100vi","label":"fuji-store.de"},"AUD":{"url":"https://fujifilm-houseofphotography.com.au/products/fujifilm-x100vi-black","label":"Fujifilm House of Photography (Fujifilm Australia store)"},"EUR":{"url":"https://eshop.fujifilm-x.com/de/fujifilm-x100vi.html","label":"Official FUJIFILM eShop Germany"},"GBP":{"url":"https://eshop.fujifilm-x.com/uk/fujifilm-x100vi.html","label":"Official FUJIFILM eShop UK"},"JPY":{"url":"https://www.fuji-store.de/en/p/fujifilm-x100vi","label":"fuji-store.de"},"CAD":{"url":"https://thecamerastore.com/products/fujifilm-x100-vi","label":"The Camera Store (Canada)"},"SGD":{"url":"https://fujifilmacademy-ap.fujifilm.com/x100vi-black-silver.html","label":"Fujifilm Asia Pacific store (Singapore)"}}}]}</script>
+  <script defer src="../vs-currency.js"></script>
 </body>
 </html>

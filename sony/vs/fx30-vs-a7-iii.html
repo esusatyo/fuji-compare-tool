@@ -160,19 +160,25 @@
     <p class="hero-subtitle">Sony FX30 (2022) and A7 III (2018) compared side by side.</p>
   </div>
   <main class="vs-main">
+    <div class="vs-currency-bar">
+      <span class="vs-currency-label">Prices in</span>
+      <div class="vs-currency-pills" role="group" aria-label="Currency"><button type="button" class="vs-cur-btn active" data-currency="USD" aria-pressed="true">USD ($)</button><button type="button" class="vs-cur-btn" data-currency="AUD" aria-pressed="false">AUD (A$)</button><button type="button" class="vs-cur-btn" data-currency="EUR" aria-pressed="false">EUR (€)</button><button type="button" class="vs-cur-btn" data-currency="GBP" aria-pressed="false">GBP (£)</button><button type="button" class="vs-cur-btn" data-currency="JPY" aria-pressed="false">JPY (¥)</button><button type="button" class="vs-cur-btn" data-currency="CAD" aria-pressed="false">CAD (C$)</button><button type="button" class="vs-cur-btn" data-currency="SGD" aria-pressed="false">SGD (S$)</button></div>
+    </div>
       <div class="vs-products">
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="0">
           <div class="vs-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Sony_FX30_with_Sony_E_10-20mm_F4_PZ_G_-_by_Henry_S%C3%B6derlund_%2852445895581%29.jpg/500px-Sony_FX30_with_Sony_E_10-20mm_F4_PZ_G_-_by_Henry_S%C3%B6derlund_%2852445895581%29.jpg" alt="Sony FX30" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#1a1a1a;color:#d0d0d0">FX30</div></div>
           <div class="vs-pname">FX30</div>
           <div class="vs-pprice">$2,099</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://electronics.sony.com/imaging/cinema-line-cameras/p/ilmefx30b" target="_blank" rel="noopener nofollow" title="Verified source: Sony Electronics store listing" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://electronics.sony.com/imaging/cinema-line-cameras/p/ilmefx30b" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:sony:fx30" data-goatcounter-title="View: Sony FX30">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B0BR8BKFPK" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:sony:fx30" data-goatcounter-title="Buy: Sony FX30">Buy &#8599;</a></div>
         </div>
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="1">
           <div class="vs-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2c/Sony_Alpha7_III_20_apr_2018f.jpg" alt="Sony A7 III" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#2a1500;color:#ffae66">A7 III</div></div>
           <div class="vs-pname">A7 III</div>
           <div class="vs-pprice">$1,999</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7m3-b" target="_blank" rel="noopener nofollow" title="Verified source: Sony Electronics store listing" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7m3-b" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:sony:a7-iii" data-goatcounter-title="View: Sony A7 III">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B07B43WPVK" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:sony:a7-iii" data-goatcounter-title="Buy: Sony A7 III">Buy &#8599;</a></div>
         </div>
       </div>
@@ -257,7 +263,7 @@
           <tr><th scope="col">Spec</th><th scope="col">FX30</th><th scope="col">A7 III</th></tr>
         </thead>
         <tbody>
-      <tr><th scope="row">Price (USD RRP)</th><td>$2,099</td><td>$1,999</td></tr>
+      <tr data-vs-row="price"><th scope="row">Price (USD RRP)</th><td><div class="vs-table-price"><span>$2,099</span><a class="vs-table-source" href="https://electronics.sony.com/imaging/cinema-line-cameras/p/ilmefx30b" target="_blank" rel="noopener nofollow" title="Verified source: Sony Electronics store listing" data-vs-price-source="cited">Verified source &#8599;</a></div></td><td><div class="vs-table-price"><span>$1,999</span><a class="vs-table-source" href="https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7m3-b" target="_blank" rel="noopener nofollow" title="Verified source: Sony Electronics store listing" data-vs-price-source="cited">Verified source &#8599;</a></div></td></tr>
       <tr><th scope="row">Announced</th><td>2022</td><td>2018</td></tr>
       <tr><th scope="row">Sensor</th><td>26 MP APS-C BSI CMOS</td><td>24.2 MP Full-frame BSI CMOS</td></tr>
       <tr><th scope="row">Processor</th><td>BIONZ XR</td><td>BIONZ X</td></tr>
@@ -313,5 +319,7 @@
     </p>
     <p>Created by <a href="https://esusatyo.net" target="_blank" rel="noopener">Enrico Susatyo</a> &middot; Assisted by <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></p>
   </footer>
+  <script id="vs-price-data" type="application/json">{"prefix":"../../","pair":"sony:fx30-vs-a7-iii","summaryPicks":[["a 26MP sensor","5.5-stop IBIS"],["a 24.2MP sensor","5-stop IBIS"]],"cameras":[{"name":"FX30","summaryName":"Sony FX30","brandName":"Sony","modelName":"FX30","discontinued":false,"preRelease":false,"asin":"B0BR8BKFPK","prices":{"USD":2099,"AUD":2499,"EUR":2299,"GBP":1899,"JPY":292660,"CAD":2399,"SGD":2859},"sources":{"USD":{"url":"https://electronics.sony.com/imaging/cinema-line-cameras/p/ilmefx30b","label":"Sony Electronics store listing"},"AUD":{"url":"https://www.georges.com.au/products/sony-cinema-line-fx30-aps-c-mirrorless-camera-body-only-e-mount","label":"Georges Cameras (Australia)"},"EUR":{"url":"https://www.calumet.de/product/sony-fx30","label":"Calumet (Germany)"},"GBP":{"url":"https://www.sony.co.uk/interchangeable-lens-cameras/products/ilme-fx30","label":"Sony UK store listing"},"JPY":{"url":"https://www.yodobashi.com/product/100000001007421117/","label":"Yodobashi Camera (Japan)"},"CAD":{"url":"https://thecamerastore.com/products/sony-fx30-body-only","label":"The Camera Store (Canada)"},"SGD":{"url":"https://www.sony.com.sg/interchangeable-lens-cameras/products/ilme-fx30","label":"Sony Singapore store listing"}}},{"name":"A7 III","summaryName":"A7 III","brandName":"Sony","modelName":"A7 III","discontinued":false,"preRelease":false,"asin":"B07B43WPVK","prices":{"USD":1999,"AUD":null,"EUR":2299,"GBP":1499,"JPY":284900,"CAD":2399,"SGD":2959},"sources":{"USD":{"url":"https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7m3-b","label":"Sony Electronics store listing"},"EUR":{"url":"https://www.fotokoch.de/Sony-Alpha-7-III-ILCE-7M3-Gehaeuse-schwarz_12537.html","label":"Foto Koch (Germany)"},"GBP":{"url":"https://www.parkcameras.com/shop/sony-a7-iii-full-frame-mirrorless-camera-body_7014826k","label":"Park Cameras (UK)"},"JPY":{"url":"https://pur.store.sony.jp/ichigan/products/ILCE-7M3/ILCE-7M3_purchase/","label":"Sony Store Japan"},"CAD":{"url":"https://www.sony.ca/en/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce7m3-b","label":"Sony Canada store listing"},"SGD":{"url":"https://www.cathayphoto.com.sg/cameras/interchangeable-lens-cameras/sony-a7-iii-body","label":"Cathay Photo Singapore"}}}]}</script>
+  <script defer src="../../vs-currency.js"></script>
 </body>
 </html>

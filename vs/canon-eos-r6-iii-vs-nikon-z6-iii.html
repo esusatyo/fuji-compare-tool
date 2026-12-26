@@ -160,19 +160,25 @@
     <p class="hero-subtitle">Canon EOS R6 Mark III (2025) and Nikon Z6 III (2024) compared side by side.</p>
   </div>
   <main class="vs-main">
+    <div class="vs-currency-bar">
+      <span class="vs-currency-label">Prices in</span>
+      <div class="vs-currency-pills" role="group" aria-label="Currency"><button type="button" class="vs-cur-btn active" data-currency="USD" aria-pressed="true">USD ($)</button><button type="button" class="vs-cur-btn" data-currency="AUD" aria-pressed="false">AUD (A$)</button><button type="button" class="vs-cur-btn" data-currency="EUR" aria-pressed="false">EUR (€)</button><button type="button" class="vs-cur-btn" data-currency="GBP" aria-pressed="false">GBP (£)</button><button type="button" class="vs-cur-btn" data-currency="JPY" aria-pressed="false">JPY (¥)</button><button type="button" class="vs-cur-btn" data-currency="CAD" aria-pressed="false">CAD (C$)</button><button type="button" class="vs-cur-btn" data-currency="SGD" aria-pressed="false">SGD (S$)</button></div>
+    </div>
       <div class="vs-products">
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="0">
           <div class="vs-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Canon_EOS_R6_Mark_III_26_nov_2025g.jpg/500px-Canon_EOS_R6_Mark_III_26_nov_2025g.jpg" alt="Canon EOS R6 Mark III" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#2d0a0a;color:#e08080">EOS R6 Mark III</div></div>
           <div class="vs-pname">Canon EOS R6 Mark III</div>
           <div class="vs-pprice">$2,799</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://www.usa.canon.com/shop/p/eos-r6-mark-iii" target="_blank" rel="noopener nofollow" title="Verified source: Canon USA store product page" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://www.usa.canon.com/cameras/eos-r6-mark-iii" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:canon:eos-r6-iii" data-goatcounter-title="View: Canon EOS R6 Mark III">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B0FZVVLR9D" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:canon:eos-r6-iii" data-goatcounter-title="Buy: Canon EOS R6 Mark III">Buy &#8599;</a></div>
         </div>
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="1">
           <div class="vs-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Nikon_Z6III_%28by_Henry_S%C3%B6derlund%29.jpg/500px-Nikon_Z6III_%28by_Henry_S%C3%B6derlund%29.jpg" alt="Nikon Z6 III" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#1a1700;color:#ffd54a">Z6 III</div></div>
           <div class="vs-pname">Nikon Z6 III</div>
           <div class="vs-pprice">$2,699</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://www.nikonusa.com/p/z6iii/1890/overview" target="_blank" rel="noopener nofollow" title="Verified source: Nikon USA product page (list price)" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://www.nikonusa.com/p/z6iii/1890/overview" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:nikon:z6-iii" data-goatcounter-title="View: Nikon Z6 III">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B0D77SL8CY" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:nikon:z6-iii" data-goatcounter-title="Buy: Nikon Z6 III">Buy &#8599;</a></div>
         </div>
       </div>
@@ -257,7 +263,7 @@
           <tr><th scope="col">Spec</th><th scope="col">Canon EOS R6 Mark III</th><th scope="col">Nikon Z6 III</th></tr>
         </thead>
         <tbody>
-      <tr><th scope="row">Price (USD RRP)</th><td>$2,799</td><td>$2,699</td></tr>
+      <tr data-vs-row="price"><th scope="row">Price (USD RRP)</th><td><div class="vs-table-price"><span>$2,799</span><a class="vs-table-source" href="https://www.usa.canon.com/shop/p/eos-r6-mark-iii" target="_blank" rel="noopener nofollow" title="Verified source: Canon USA store product page" data-vs-price-source="cited">Verified source &#8599;</a></div></td><td><div class="vs-table-price"><span>$2,699</span><a class="vs-table-source" href="https://www.nikonusa.com/p/z6iii/1890/overview" target="_blank" rel="noopener nofollow" title="Verified source: Nikon USA product page (list price)" data-vs-price-source="cited">Verified source &#8599;</a></div></td></tr>
       <tr><th scope="row">Announced</th><td>2025</td><td>2024</td></tr>
       <tr><th scope="row">Sensor</th><td>32.5 MP Full-frame CMOS</td><td>24.5 MP Full-frame Partially-Stacked CMOS</td></tr>
       <tr><th scope="row">Processor</th><td>DIGIC X</td><td>EXPEED 7</td></tr>
@@ -316,5 +322,7 @@
     </p>
     <p>Created by <a href="https://esusatyo.net" target="_blank" rel="noopener">Enrico Susatyo</a> &middot; Assisted by <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></p>
   </footer>
+  <script id="vs-price-data" type="application/json">{"prefix":"../","pair":"cross:canon-eos-r6-iii-vs-nikon-z6-iii","summaryPicks":[["a 32.5MP sensor","8.5-stop IBIS"],["a 24.5MP sensor","8-stop IBIS"]],"cameras":[{"name":"Canon EOS R6 Mark III","summaryName":"Canon EOS R6 Mark III","brandName":"Canon","modelName":"EOS R6 Mark III","discontinued":false,"preRelease":false,"asin":"B0FZVVLR9D","prices":{"USD":2799,"AUD":4299,"EUR":2899,"GBP":2799,"JPY":429000,"CAD":3499,"SGD":3759},"sources":{"USD":{"url":"https://www.usa.canon.com/shop/p/eos-r6-mark-iii","label":"Canon USA store product page"},"AUD":{"url":"https://www.canon.com.au/cameras/eos-r6-mark-iii","label":"Canon Australia product page"},"EUR":{"url":"https://www.canon.de/store/canon-eos-r6-mark-iii-spiegelloses-kameragehaeuse/7084C004/","label":"Canon Germany Store"},"GBP":{"url":"https://www.canon.co.uk/store/canon-eos-r6-mark-iii-mirrorless-camera-body/7084C033/","label":"Canon UK Store product page"},"JPY":{"url":"https://store.canon.jp/online/g/g7084C001/","label":"Canon Online Shop (Japan) product page"},"CAD":{"url":"https://www.canon.ca/en/product?name=EOS_R6_Mark_III","label":"Canon Canada product page"},"SGD":{"url":"https://shop.sg.canon/products/eos-r6-mark-iii","label":"Canon Singapore eShop product page"}}},{"name":"Nikon Z6 III","summaryName":"Nikon Z6 III","brandName":"Nikon","modelName":"Z6 III","discontinued":false,"preRelease":false,"asin":"B0D77SL8CY","prices":{"USD":2699,"AUD":4499,"EUR":2499,"GBP":2199,"JPY":396000,"CAD":3499,"SGD":3599},"sources":{"USD":{"url":"https://www.nikonusa.com/p/z6iii/1890/overview","label":"Nikon USA product page (list price)"},"AUD":{"url":"https://www.georges.com.au/products/nikon-z6-iii-mirrorless-camera-body-only","label":"George's Camera (Australia)"},"EUR":{"url":"https://www.nikonusa.com/p/z6iii/1890/overview","label":"Nikon USA product page (list price)"},"GBP":{"url":"https://www.nikonusa.com/p/z6iii/1890/overview","label":"Nikon USA product page (list price)"},"JPY":{"url":"https://www.nikonusa.com/p/z6iii/1890/overview","label":"Nikon USA product page (list price)"},"CAD":{"url":"https://store.nikon.ca/p/z6iii/1890","label":"Nikon Online Store Canada"},"SGD":{"url":"https://www.nikonusa.com/p/z6iii/1890/overview","label":"Nikon USA product page (list price)"}}}]}</script>
+  <script defer src="../vs-currency.js"></script>
 </body>
 </html>

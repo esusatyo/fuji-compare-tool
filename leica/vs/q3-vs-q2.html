@@ -160,19 +160,25 @@
     <p class="hero-subtitle">Leica Q3 (2023) and Q2 (2019) compared side by side.</p>
   </div>
   <main class="vs-main">
+    <div class="vs-currency-bar">
+      <span class="vs-currency-label">Prices in</span>
+      <div class="vs-currency-pills" role="group" aria-label="Currency"><button type="button" class="vs-cur-btn active" data-currency="USD" aria-pressed="true">USD ($)</button><button type="button" class="vs-cur-btn" data-currency="AUD" aria-pressed="false">AUD (A$)</button><button type="button" class="vs-cur-btn" data-currency="EUR" aria-pressed="false">EUR (€)</button><button type="button" class="vs-cur-btn" data-currency="GBP" aria-pressed="false">GBP (£)</button><button type="button" class="vs-cur-btn" data-currency="JPY" aria-pressed="false">JPY (¥)</button><button type="button" class="vs-cur-btn" data-currency="CAD" aria-pressed="false">CAD (C$)</button><button type="button" class="vs-cur-btn" data-currency="SGD" aria-pressed="false">SGD (S$)</button></div>
+    </div>
       <div class="vs-products">
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="0">
           <div class="vs-photo"><img src="https://leica-camera.com/sites/default/files/2024-07/cameraproduct_q3.png" alt="Leica Q3" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#1a1a1a;color:#4fa8d8">Q3</div></div>
           <div class="vs-pname">Q3</div>
           <div class="vs-pprice">$7,350</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://leicacamerausa.com/leica-q3-black.html" target="_blank" rel="noopener nofollow" title="Verified source: Leica Camera USA: Leica Q3" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://leica-camera.com/en-US/photography/cameras/q/q3-black" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:leica:q3" data-goatcounter-title="View: Leica Q3">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B0CGZ38M6B" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:leica:q3" data-goatcounter-title="Buy: Leica Q3">Buy &#8599;</a></div>
         </div>
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="1">
           <div class="vs-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/a/aa/Leica_Q2_%28L1000042%29.jpg" alt="Leica Q2" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#1a1a1a;color:#4fa8d8">Q2</div></div>
           <div class="vs-pname">Q2</div>
-          <div class="vs-pprice">$4,995</div>
+          <div class="vs-pprice"><span class="vs-price-tag">Launch</span><span>$4,995</span></div>
+          <div class="vs-psource-wrap"><a class="vs-psource vs-psource--method" href="../../methodology#prices" title="How we source prices" data-vs-price-source="methodology">Source info &#8594;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://www.dpreview.com/products/leica/compacts/leica_q2" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:leica:q2" data-goatcounter-title="View: Leica Q2">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/s?k=Leica%20Q2" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:leica:q2" data-goatcounter-title="Buy: Leica Q2">Buy &#8599;</a></div>
         </div>
       </div>
@@ -256,7 +262,7 @@
           <tr><th scope="col">Spec</th><th scope="col">Q3</th><th scope="col">Q2</th></tr>
         </thead>
         <tbody>
-      <tr><th scope="row">Price (USD RRP)</th><td>$7,350</td><td>$4,995</td></tr>
+      <tr data-vs-row="price"><th scope="row">Price (USD RRP)</th><td><div class="vs-table-price"><span>$7,350</span><a class="vs-table-source" href="https://leicacamerausa.com/leica-q3-black.html" target="_blank" rel="noopener nofollow" title="Verified source: Leica Camera USA: Leica Q3" data-vs-price-source="cited">Verified source &#8599;</a></div></td><td><div class="vs-table-price"><span>Launch $4,995</span><a class="vs-table-source vs-table-source--method" href="../../methodology#prices" title="How we source prices" data-vs-price-source="methodology">Source info &#8594;</a></div></td></tr>
       <tr><th scope="row">Announced</th><td>2023</td><td>2019</td></tr>
       <tr><th scope="row">Sensor</th><td>60.3 MP Full-frame BSI-CMOS with Triple Resolution Technology</td><td>47.3 MP Full-frame CMOS</td></tr>
       <tr><th scope="row">Processor</th><td>Leica Maestro IV</td><td>Leica Maestro II</td></tr>
@@ -310,5 +316,7 @@
     </p>
     <p>Created by <a href="https://esusatyo.net" target="_blank" rel="noopener">Enrico Susatyo</a> &middot; Assisted by <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></p>
   </footer>
+  <script id="vs-price-data" type="application/json">{"prefix":"../../","pair":"leica:q3-vs-q2","summaryPicks":[["a 60.3MP sensor","15fps burst"],["a 47.3MP sensor","10fps burst"]],"cameras":[{"name":"Q3","summaryName":"Leica Q3","brandName":"Leica","modelName":"Q3","discontinued":false,"preRelease":false,"asin":"B0CGZ38M6B","prices":{"USD":7350,"AUD":11700,"EUR":6490,"GBP":5650,"JPY":1188000,"CAD":10365,"SGD":9600},"sources":{"USD":{"url":"https://leicacamerausa.com/leica-q3-black.html","label":"Leica Camera USA: Leica Q3"},"AUD":{"url":"https://www.georges.com.au/products/leica-q3-digital-camera","label":"George's Camera (Australia)"},"EUR":{"url":"https://leica-camera.com/de-DE/fotografie/kameras/q/q3","label":"Leica Camera official site (Germany)"},"GBP":{"url":"https://leica-camera.com/en-GB/photography/cameras/q/q3-black","label":"Leica Camera official site (UK)"},"JPY":{"url":"https://store.leica-camera.jp/products/detail/3072","label":"Leica Online Store Japan"},"CAD":{"url":"https://thecamerastore.com/products/leica-q3","label":"The Camera Store (Canada)"},"SGD":{"url":"https://leica-store.sg/products/leica-q3-black","label":"Leica Store Singapore"}}},{"name":"Q2","summaryName":"Q2","brandName":"Leica","modelName":"Q2","discontinued":true,"preRelease":false,"asin":null,"prices":{"USD":4995,"AUD":null,"EUR":4790,"GBP":null,"JPY":null,"CAD":null,"SGD":null},"sources":{"EUR":{"url":"https://leica-camera.com/sites/default/files/downloads/156095/Presseinformation_Leica%20Q2.pdf","label":"Leica Camera AG press information, Leica Q2 (German)"}}}]}</script>
+  <script defer src="../../vs-currency.js"></script>
 </body>
 </html>

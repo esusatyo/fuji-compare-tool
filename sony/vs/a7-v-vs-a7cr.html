@@ -160,19 +160,25 @@
     <p class="hero-subtitle">Sony A7 V (2025) and A7C R (2023) compared side by side.</p>
   </div>
   <main class="vs-main">
+    <div class="vs-currency-bar">
+      <span class="vs-currency-label">Prices in</span>
+      <div class="vs-currency-pills" role="group" aria-label="Currency"><button type="button" class="vs-cur-btn active" data-currency="USD" aria-pressed="true">USD ($)</button><button type="button" class="vs-cur-btn" data-currency="AUD" aria-pressed="false">AUD (A$)</button><button type="button" class="vs-cur-btn" data-currency="EUR" aria-pressed="false">EUR (€)</button><button type="button" class="vs-cur-btn" data-currency="GBP" aria-pressed="false">GBP (£)</button><button type="button" class="vs-cur-btn" data-currency="JPY" aria-pressed="false">JPY (¥)</button><button type="button" class="vs-cur-btn" data-currency="CAD" aria-pressed="false">CAD (C$)</button><button type="button" class="vs-cur-btn" data-currency="SGD" aria-pressed="false">SGD (S$)</button></div>
+    </div>
       <div class="vs-products">
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="0">
           <div class="vs-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Sony_%CE%B17_V.jpg/500px-Sony_%CE%B17_V.jpg" alt="Sony A7 V" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#2a1500;color:#ffae66">A7 V</div></div>
           <div class="vs-pname">A7 V</div>
           <div class="vs-pprice">$2,898</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7m5-b" target="_blank" rel="noopener nofollow" title="Verified source: Sony Electronics store listing" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7m5-b" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:sony:a7-v" data-goatcounter-title="View: Sony A7 V">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B0G4SC4R2P" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:sony:a7-v" data-goatcounter-title="Buy: Sony A7 V">Buy &#8599;</a></div>
         </div>
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="1">
           <div class="vs-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Sony_ILCE-7CR_8_nov_2023a.jpg/500px-Sony_ILCE-7CR_8_nov_2023a.jpg" alt="Sony A7C R" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#2a1500;color:#ffae66">A7C R</div></div>
           <div class="vs-pname">A7C R</div>
           <div class="vs-pprice">$3,399</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce7crb" target="_blank" rel="noopener nofollow" title="Verified source: Sony Electronics store listing" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce7crb" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:sony:a7cr" data-goatcounter-title="View: Sony A7C R">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B0CGTVF6HS" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:sony:a7cr" data-goatcounter-title="Buy: Sony A7C R">Buy &#8599;</a></div>
         </div>
       </div>
@@ -257,7 +263,7 @@
           <tr><th scope="col">Spec</th><th scope="col">A7 V</th><th scope="col">A7C R</th></tr>
         </thead>
         <tbody>
-      <tr><th scope="row">Price (USD RRP)</th><td>$2,898</td><td>$3,399</td></tr>
+      <tr data-vs-row="price"><th scope="row">Price (USD RRP)</th><td><div class="vs-table-price"><span>$2,898</span><a class="vs-table-source" href="https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7m5-b" target="_blank" rel="noopener nofollow" title="Verified source: Sony Electronics store listing" data-vs-price-source="cited">Verified source &#8599;</a></div></td><td><div class="vs-table-price"><span>$3,399</span><a class="vs-table-source" href="https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce7crb" target="_blank" rel="noopener nofollow" title="Verified source: Sony Electronics store listing" data-vs-price-source="cited">Verified source &#8599;</a></div></td></tr>
       <tr><th scope="row">Announced</th><td>2025</td><td>2023</td></tr>
       <tr><th scope="row">Sensor</th><td>33 MP Full-frame Partially-stacked Exmor RS BSI CMOS</td><td>61 MP Full-frame BSI CMOS</td></tr>
       <tr><th scope="row">Processor</th><td>BIONZ XR2</td><td>BIONZ XR</td></tr>
@@ -313,5 +319,7 @@
     </p>
     <p>Created by <a href="https://esusatyo.net" target="_blank" rel="noopener">Enrico Susatyo</a> &middot; Assisted by <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></p>
   </footer>
+  <script id="vs-price-data" type="application/json">{"prefix":"../../","pair":"sony:a7-v-vs-a7cr","summaryPicks":[["a 33MP sensor","7.5-stop IBIS"],["a 61MP sensor","7-stop IBIS"]],"cameras":[{"name":"A7 V","summaryName":"Sony A7 V","brandName":"Sony","modelName":"A7 V","discontinued":false,"preRelease":false,"asin":"B0G4SC4R2P","prices":{"USD":2898,"AUD":4399,"EUR":2999,"GBP":2799,"JPY":416900,"CAD":3699,"SGD":3699},"sources":{"USD":{"url":"https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce7m5-b","label":"Sony Electronics store listing"},"AUD":{"url":"https://www.georges.com.au/products/sony-a7-v-mirrorless-digital-camera-body-only","label":"Georges Cameras (Australia)"},"EUR":{"url":"https://www.calumet.de/product/sony-alpha-7-v","label":"Calumet (Germany)"},"GBP":{"url":"https://www.parkcameras.com/shop/sony-a7-v-camera-body_7014824a","label":"Park Cameras (UK)"},"JPY":{"url":"https://pur.store.sony.jp/ichigan/products/ILCE-7M5/ILCE-7M5_purchase/","label":"Sony Store Japan"},"CAD":{"url":"https://www.sony.ca/en/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce7m5-b","label":"Sony Canada store listing"},"SGD":{"url":"https://www.cathayphoto.com.sg/cameras/interchangeable-lens-cameras/sony-alpha-7v","label":"Cathay Photo Singapore"}}},{"name":"A7C R","summaryName":"A7C R","brandName":"Sony","modelName":"A7C R","discontinued":false,"preRelease":false,"asin":"B0CGTVF6HS","prices":{"USD":3399,"AUD":3999,"EUR":3699,"GBP":2599,"JPY":449900,"CAD":4099,"SGD":4139},"sources":{"USD":{"url":"https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce7crb","label":"Sony Electronics store listing"},"AUD":{"url":"https://www.teds.com.au/products/sony-a7cr-body","label":"Ted's Cameras (Australia)"},"EUR":{"url":"https://www.sony.de/interchangeable-lens-cameras/products/ilce-7cr","label":"Sony Germany store listing"},"GBP":{"url":"https://www.sony.co.uk/interchangeable-lens-cameras/products/ilce-7cr","label":"Sony UK store listing"},"JPY":{"url":"https://pur.store.sony.jp/ichigan/products/ILCE-7CR/ILCE-7CR_purchase/","label":"Sony Store Japan"},"CAD":{"url":"https://www.sony.ca/en/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce7crb","label":"Sony Canada store listing"},"SGD":{"url":"https://www.sony.com.sg/interchangeable-lens-cameras/products/ilce-7cr","label":"Sony Singapore store listing"}}}]}</script>
+  <script defer src="../../vs-currency.js"></script>
 </body>
 </html>

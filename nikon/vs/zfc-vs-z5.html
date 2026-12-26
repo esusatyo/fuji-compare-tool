@@ -160,19 +160,25 @@
     <p class="hero-subtitle">Nikon Zfc (2021) and Z5 (2020) compared side by side.</p>
   </div>
   <main class="vs-main">
+    <div class="vs-currency-bar">
+      <span class="vs-currency-label">Prices in</span>
+      <div class="vs-currency-pills" role="group" aria-label="Currency"><button type="button" class="vs-cur-btn active" data-currency="USD" aria-pressed="true">USD ($)</button><button type="button" class="vs-cur-btn" data-currency="AUD" aria-pressed="false">AUD (A$)</button><button type="button" class="vs-cur-btn" data-currency="EUR" aria-pressed="false">EUR (€)</button><button type="button" class="vs-cur-btn" data-currency="GBP" aria-pressed="false">GBP (£)</button><button type="button" class="vs-cur-btn" data-currency="JPY" aria-pressed="false">JPY (¥)</button><button type="button" class="vs-cur-btn" data-currency="CAD" aria-pressed="false">CAD (C$)</button><button type="button" class="vs-cur-btn" data-currency="SGD" aria-pressed="false">SGD (S$)</button></div>
+    </div>
       <div class="vs-products">
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="0">
           <div class="vs-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Nikon_Z_fc_3_aug_2021a.jpg/500px-Nikon_Z_fc_3_aug_2021a.jpg" alt="Nikon Zfc" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#1f1a08;color:#f0d27a">Zfc</div></div>
           <div class="vs-pname">Zfc</div>
           <div class="vs-pprice">$1,059</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://www.nikonusa.com/p/z-fc/1671/overview" target="_blank" rel="noopener nofollow" title="Verified source: Nikon USA product page" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://www.nikonusa.com/p/z-fc/1671/overview" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:nikon:zfc" data-goatcounter-title="View: Nikon Zfc">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B09883MWLL" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:nikon:zfc" data-goatcounter-title="Buy: Nikon Zfc">Buy &#8599;</a></div>
         </div>
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="1">
           <div class="vs-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Nikon_Z_5_21_Oct_2020a.jpg/500px-Nikon_Z_5_21_Oct_2020a.jpg" alt="Nikon Z5" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#1a1700;color:#ffd54a">Z5</div></div>
           <div class="vs-pname">Z5</div>
           <div class="vs-pprice">$1,449</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://www.nikonusa.com/p/z-5/1649/overview" target="_blank" rel="noopener nofollow" title="Verified source: Nikon USA product page" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://www.nikonusa.com/p/z-5/1649/overview" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:nikon:z5" data-goatcounter-title="View: Nikon Z5">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B08DCJNTBX" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:nikon:z5" data-goatcounter-title="Buy: Nikon Z5">Buy &#8599;</a></div>
         </div>
       </div>
@@ -257,7 +263,7 @@
           <tr><th scope="col">Spec</th><th scope="col">Zfc</th><th scope="col">Z5</th></tr>
         </thead>
         <tbody>
-      <tr><th scope="row">Price (USD RRP)</th><td>$1,059</td><td>$1,449</td></tr>
+      <tr data-vs-row="price"><th scope="row">Price (USD RRP)</th><td><div class="vs-table-price"><span>$1,059</span><a class="vs-table-source" href="https://www.nikonusa.com/p/z-fc/1671/overview" target="_blank" rel="noopener nofollow" title="Verified source: Nikon USA product page" data-vs-price-source="cited">Verified source &#8599;</a></div></td><td><div class="vs-table-price"><span>$1,449</span><a class="vs-table-source" href="https://www.nikonusa.com/p/z-5/1649/overview" target="_blank" rel="noopener nofollow" title="Verified source: Nikon USA product page" data-vs-price-source="cited">Verified source &#8599;</a></div></td></tr>
       <tr><th scope="row">Announced</th><td>2021</td><td>2020</td></tr>
       <tr><th scope="row">Sensor</th><td>20.9 MP APS-C (DX) CMOS</td><td>24.3 MP Full-frame CMOS</td></tr>
       <tr><th scope="row">Processor</th><td>EXPEED 6</td><td>EXPEED 6</td></tr>
@@ -313,5 +319,7 @@
     </p>
     <p>Created by <a href="https://esusatyo.net" target="_blank" rel="noopener">Enrico Susatyo</a> &middot; Assisted by <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></p>
   </footer>
+  <script id="vs-price-data" type="application/json">{"prefix":"../../","pair":"nikon:zfc-vs-z5","summaryPicks":[["a 20.9MP sensor","no IBIS"],["a 24.3MP sensor","5-stop IBIS"]],"cameras":[{"name":"Zfc","summaryName":"Nikon Zfc","brandName":"Nikon","modelName":"Zfc","discontinued":false,"preRelease":false,"asin":"B09883MWLL","prices":{"USD":1059,"AUD":1499,"EUR":899,"GBP":849,"JPY":129800,"CAD":1399,"SGD":1549},"sources":{"USD":{"url":"https://www.nikonusa.com/p/z-fc/1671/overview","label":"Nikon USA product page"},"AUD":{"url":"https://www.teds.com.au/products/nikon-z-fc-body-silver-black","label":"Ted's Cameras (Australia)"},"EUR":{"url":"https://www.nikon.de/de_DE/product/cameras/mirrorless/z-fc","label":"Nikon Germany store"},"GBP":{"url":"https://www.nikon.co.uk/en_GB/product/cameras/mirrorless/z-fc","label":"Nikon UK store"},"JPY":{"url":"https://nij.nikon.com/shop/g/g4960759906311/","label":"Nikon Direct Japan (ニコンダイレクト)"},"CAD":{"url":"https://store.nikon.ca/p/z-fc/1671","label":"Nikon Online Store Canada"},"SGD":{"url":"https://www.nikon.com.sg/z-fc-body-only","label":"Nikon Singapore store"}}},{"name":"Z5","summaryName":"Z5","brandName":"Nikon","modelName":"Z5","discontinued":false,"preRelease":false,"asin":"B08DCJNTBX","prices":{"USD":1449,"AUD":1999,"EUR":1299,"GBP":949,"JPY":null,"CAD":1799,"SGD":1999},"sources":{"USD":{"url":"https://www.nikonusa.com/p/z-5/1649/overview","label":"Nikon USA product page"},"AUD":{"url":"https://www.nikon.com.au/z-5-body-only","label":"Nikon Australia store"},"EUR":{"url":"https://www.nikon.de/de_DE/product/cameras/mirrorless/z-5","label":"Nikon Germany store"},"GBP":{"url":"https://www.nikon.co.uk/en_GB/product/cameras/mirrorless/z-5","label":"Nikon UK store"},"CAD":{"url":"https://store.nikon.ca/p/z-5/1649","label":"Nikon Canada store - Z5 (body only)"},"SGD":{"url":"https://www.nikon.com.sg/z-5-body-only","label":"Nikon Singapore store"}}}]}</script>
+  <script defer src="../../vs-currency.js"></script>
 </body>
 </html>
