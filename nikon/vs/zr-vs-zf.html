@@ -154,19 +154,25 @@
     <p class="hero-subtitle">Nikon ZR (2025) and Zf (2023) compared side by side.</p>
   </div>
   <main class="vs-main">
+    <div class="vs-currency-bar">
+      <span class="vs-currency-label">Prices in</span>
+      <div class="vs-currency-pills" role="group" aria-label="Currency"><button type="button" class="vs-cur-btn active" data-currency="USD" aria-pressed="true">USD ($)</button><button type="button" class="vs-cur-btn" data-currency="AUD" aria-pressed="false">AUD (A$)</button><button type="button" class="vs-cur-btn" data-currency="EUR" aria-pressed="false">EUR (€)</button><button type="button" class="vs-cur-btn" data-currency="GBP" aria-pressed="false">GBP (£)</button><button type="button" class="vs-cur-btn" data-currency="JPY" aria-pressed="false">JPY (¥)</button><button type="button" class="vs-cur-btn" data-currency="CAD" aria-pressed="false">CAD (C$)</button><button type="button" class="vs-cur-btn" data-currency="SGD" aria-pressed="false">SGD (S$)</button></div>
+    </div>
       <div class="vs-products">
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="0">
           <div class="vs-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Nikon_ZR_27_nov_2025a.jpg/500px-Nikon_ZR_27_nov_2025a.jpg" alt="Nikon ZR" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#160f00;color:#ffcf4a">ZR</div></div>
           <div class="vs-pname">ZR</div>
           <div class="vs-pprice">$2,499</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://www.nikonusa.com/p/zr/2043/overview" target="_blank" rel="noopener nofollow" title="Verified source: Nikon USA product page (list price)" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://imaging.nikon.com/imaging/lineup/z_cinema/z_r/" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:nikon:zr" data-goatcounter-title="View: Nikon ZR">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B0FPXLG8X7" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:nikon:zr" data-goatcounter-title="Buy: Nikon ZR">Buy &#8599;</a></div>
         </div>
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="1">
           <div class="vs-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Nikon_Z_f_8_nov_2023a.jpg/500px-Nikon_Z_f_8_nov_2023a.jpg" alt="Nikon Zf" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#1f1a08;color:#f0d27a">Zf</div></div>
           <div class="vs-pname">Zf</div>
           <div class="vs-pprice">$2,199</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://www.nikonusa.com/p/z-f/1761/overview" target="_blank" rel="noopener nofollow" title="Verified source: Nikon USA product page" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://www.nikonusa.com/p/z-f/1761/overview" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:nikon:zf" data-goatcounter-title="View: Nikon Zf">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B0CJDHSFTN" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:nikon:zf" data-goatcounter-title="Buy: Nikon Zf">Buy &#8599;</a></div>
         </div>
       </div>
@@ -248,7 +254,7 @@
           <tr><th scope="col">Spec</th><th scope="col">ZR</th><th scope="col">Zf</th></tr>
         </thead>
         <tbody>
-      <tr><th scope="row">Price (USD RRP)</th><td>$2,499</td><td>$2,199</td></tr>
+      <tr data-vs-row="price"><th scope="row">Price (USD RRP)</th><td><div class="vs-table-price"><span>$2,499</span><a class="vs-table-source" href="https://www.nikonusa.com/p/zr/2043/overview" target="_blank" rel="noopener nofollow" title="Verified source: Nikon USA product page (list price)" data-vs-price-source="cited">Verified source &#8599;</a></div></td><td><div class="vs-table-price"><span>$2,199</span><a class="vs-table-source" href="https://www.nikonusa.com/p/z-f/1761/overview" target="_blank" rel="noopener nofollow" title="Verified source: Nikon USA product page" data-vs-price-source="cited">Verified source &#8599;</a></div></td></tr>
       <tr><th scope="row">Announced</th><td>2025</td><td>2023</td></tr>
       <tr><th scope="row">Sensor</th><td>24.5 MP Full-frame Partially-Stacked CMOS</td><td>24.5 MP Full-frame BSI CMOS</td></tr>
       <tr><th scope="row">Processor</th><td>EXPEED 7</td><td>EXPEED 7</td></tr>
@@ -304,5 +310,7 @@
     </p>
     <p>Created by <a href="https://esusatyo.net" target="_blank" rel="noopener">Enrico Susatyo</a> &middot; Assisted by <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></p>
   </footer>
+  <script id="vs-price-data" type="application/json">{"prefix":"../../","pair":"nikon:zr-vs-zf","mixedLensTypes":false,"summaryPicks":[["7.5-stop IBIS","15fps burst"],["8-stop IBIS","14fps burst"]],"cameras":[{"name":"ZR","summaryName":"Nikon ZR","brandName":"Nikon","modelName":"ZR","discontinued":false,"preRelease":false,"asin":"B0FPXLG8X7","prices":{"USD":2499,"AUD":3499,"EUR":2349,"GBP":1999,"JPY":299200,"CAD":2999,"SGD":3199},"sources":{"USD":{"url":"https://www.nikonusa.com/p/zr/2043/overview","label":"Nikon USA product page (list price)"},"AUD":{"url":"https://www.georges.com.au/products/nikon-zr-full-frame-cinema-camera","label":"George's Camera (Australia)"},"EUR":{"url":"https://www.nikonusa.com/p/zr/2043/overview","label":"Nikon USA product page (list price)"},"GBP":{"url":"https://www.nikonusa.com/p/zr/2043/overview","label":"Nikon USA product page (list price)"},"JPY":{"url":"https://www.nikonusa.com/p/zr/2043/overview","label":"Nikon USA product page (list price)"},"CAD":{"url":"https://store.nikon.ca/p/zr/2006","label":"Nikon Online Store Canada"},"SGD":{"url":"https://www.nikonusa.com/p/zr/2043/overview","label":"Nikon USA product page (list price)"}}},{"name":"Zf","summaryName":"Zf","brandName":"Nikon","modelName":"Zf","discontinued":false,"preRelease":false,"asin":"B0CJDHSFTN","prices":{"USD":2199,"AUD":3449,"EUR":2349,"GBP":2099,"JPY":299200,"CAD":2899,"SGD":3299},"sources":{"USD":{"url":"https://www.nikonusa.com/p/z-f/1761/overview","label":"Nikon USA product page"},"AUD":{"url":"https://www.nikon.com.au/z-f-black-body","label":"Nikon Australia store"},"EUR":{"url":"https://www.nikon.de/de_DE/product/cameras/mirrorless/z-f","label":"Nikon Germany store"},"GBP":{"url":"https://www.nikon.co.uk/en_GB/product/cameras/mirrorless/z-f","label":"Nikon UK store"},"JPY":{"url":"https://nij.nikon.com/shop/g/g4960759913784/","label":"Nikon Direct Japan (ニコンダイレクト)"},"CAD":{"url":"https://store.nikon.ca/p/z-f/1761","label":"Nikon Online Store Canada"},"SGD":{"url":"https://www.nikon.com.sg/z-f-black-body","label":"Nikon Singapore store"}}}]}</script>
+  <script defer src="../../vs-currency.js"></script>
 </body>
 </html>

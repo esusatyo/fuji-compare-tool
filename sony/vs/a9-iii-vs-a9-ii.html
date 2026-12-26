@@ -154,19 +154,25 @@
     <p class="hero-subtitle">Sony A9 III (2024) and A9 II (2019) compared side by side.</p>
   </div>
   <main class="vs-main">
+    <div class="vs-currency-bar">
+      <span class="vs-currency-label">Prices in</span>
+      <div class="vs-currency-pills" role="group" aria-label="Currency"><button type="button" class="vs-cur-btn active" data-currency="USD" aria-pressed="true">USD ($)</button><button type="button" class="vs-cur-btn" data-currency="AUD" aria-pressed="false">AUD (A$)</button><button type="button" class="vs-cur-btn" data-currency="EUR" aria-pressed="false">EUR (€)</button><button type="button" class="vs-cur-btn" data-currency="GBP" aria-pressed="false">GBP (£)</button><button type="button" class="vs-cur-btn" data-currency="JPY" aria-pressed="false">JPY (¥)</button><button type="button" class="vs-cur-btn" data-currency="CAD" aria-pressed="false">CAD (C$)</button><button type="button" class="vs-cur-btn" data-currency="SGD" aria-pressed="false">SGD (S$)</button></div>
+    </div>
       <div class="vs-products">
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="0">
           <div class="vs-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Sony_ILCE-9M3_9_mar_2024a.jpg/500px-Sony_ILCE-9M3_9_mar_2024a.jpg" alt="Sony A9 III" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#2a1500;color:#ffae66">A9 III</div></div>
           <div class="vs-pname">A9 III</div>
           <div class="vs-pprice">$6,799</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce9m3b" target="_blank" rel="noopener nofollow" title="Verified source: electronics.sony.com" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce9m3b" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:sony:a9-iii" data-goatcounter-title="View: Sony A9 III">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B0CMV98DP2" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:sony:a9-iii" data-goatcounter-title="Buy: Sony A9 III">Buy &#8599;</a></div>
         </div>
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="1">
           <div class="vs-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Sony_Alpha_9_II_--_2024_--_8081.jpg/500px-Sony_Alpha_9_II_--_2024_--_8081.jpg" alt="Sony A9 II" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#2a1500;color:#ffae66">A9 II</div></div>
           <div class="vs-pname">A9 II</div>
           <div class="vs-pprice">$4,499</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce9m2-b" target="_blank" rel="noopener nofollow" title="Verified source: Sony Electronics store listing" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce9m2-b" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:sony:a9-ii" data-goatcounter-title="View: Sony A9 II">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B07YP4MTJD" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:sony:a9-ii" data-goatcounter-title="Buy: Sony A9 II">Buy &#8599;</a></div>
         </div>
       </div>
@@ -248,7 +254,7 @@
           <tr><th scope="col">Spec</th><th scope="col">A9 III</th><th scope="col">A9 II</th></tr>
         </thead>
         <tbody>
-      <tr><th scope="row">Price (USD RRP)</th><td>$6,799</td><td>$4,499</td></tr>
+      <tr data-vs-row="price"><th scope="row">Price (USD RRP)</th><td><div class="vs-table-price"><span>$6,799</span><a class="vs-table-source" href="https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce9m3b" target="_blank" rel="noopener nofollow" title="Verified source: electronics.sony.com" data-vs-price-source="cited">Verified source &#8599;</a></div></td><td><div class="vs-table-price"><span>$4,499</span><a class="vs-table-source" href="https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce9m2-b" target="_blank" rel="noopener nofollow" title="Verified source: Sony Electronics store listing" data-vs-price-source="cited">Verified source &#8599;</a></div></td></tr>
       <tr><th scope="row">Announced</th><td>2024</td><td>2019</td></tr>
       <tr><th scope="row">Sensor</th><td>24.6 MP Full-frame Global Shutter Exmor RS CMOS</td><td>24.2 MP Full-frame Stacked Exmor RS CMOS</td></tr>
       <tr><th scope="row">Processor</th><td>BIONZ XR</td><td>BIONZ X</td></tr>
@@ -304,5 +310,7 @@
     </p>
     <p>Created by <a href="https://esusatyo.net" target="_blank" rel="noopener">Enrico Susatyo</a> &middot; Assisted by <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></p>
   </footer>
+  <script id="vs-price-data" type="application/json">{"prefix":"../../","pair":"sony:a9-iii-vs-a9-ii","mixedLensTypes":false,"summaryPicks":[["a 24.6MP sensor","8-stop IBIS"],["a 24.2MP sensor","5.5-stop IBIS"]],"cameras":[{"name":"A9 III","summaryName":"Sony A9 III","brandName":"Sony","modelName":"A9 III","discontinued":false,"preRelease":false,"asin":"B0CMV98DP2","prices":{"USD":6799,"AUD":8999,"EUR":6999,"GBP":5699,"JPY":935000,"CAD":8299,"SGD":8299},"sources":{"USD":{"url":"https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce9m3b","label":"electronics.sony.com"},"AUD":{"url":"https://www.georges.com.au/products/sony-alpha-9-mark-iii-body-only","label":"Georges Cameras (Australia)"},"EUR":{"url":"https://www.calumet.de/product/sony-alpha-9-iii","label":"Calumet (Germany)"},"GBP":{"url":"https://www.sony.co.uk/interchangeable-lens-cameras/products/ilce-9m3","label":"Sony UK store listing"},"JPY":{"url":"https://pur.store.sony.jp/ichigan/products/ILCE-9M3/ILCE-9M3_purchase/","label":"Sony Store Japan"},"CAD":{"url":"https://www.sony.ca/en/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce9m3b","label":"Sony Canada store listing"},"SGD":{"url":"https://www.cathayphoto.com.sg/cameras/interchangeable-lens-cameras/sony-a9-iii-body","label":"Cathay Photo Singapore"}}},{"name":"A9 II","summaryName":"A9 II","brandName":"Sony","modelName":"A9 II","discontinued":false,"preRelease":false,"asin":"B07YP4MTJD","prices":{"USD":4499,"AUD":6499,"EUR":null,"GBP":3999,"JPY":null,"CAD":null,"SGD":null},"sources":{"USD":{"url":"https://electronics.sony.com/imaging/interchangeable-lens-cameras/full-frame/p/ilce9m2-b","label":"Sony Electronics store listing"},"AUD":{"url":"https://www.teds.com.au/products/sony-alpha-a9-mark-ii-body","label":"Ted's Cameras (Australia)"},"GBP":{"url":"https://www.cameraworld.co.uk/sony-a9-ii-mirrorless-camera-body.html","label":"CameraWorld (UK)"}}}]}</script>
+  <script defer src="../../vs-currency.js"></script>
 </body>
 </html>

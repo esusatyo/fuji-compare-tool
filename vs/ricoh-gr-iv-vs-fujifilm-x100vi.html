@@ -153,21 +153,27 @@
     <p class="hero-subtitle">Ricoh GR IV (2025) and Fujifilm X100VI (2024) compared side by side.</p>
   </div>
   <main class="vs-main">
+    <div class="vs-currency-bar">
+      <span class="vs-currency-label">Prices in</span>
+      <div class="vs-currency-pills" role="group" aria-label="Currency"><button type="button" class="vs-cur-btn active" data-currency="USD" aria-pressed="true">USD ($)</button><button type="button" class="vs-cur-btn" data-currency="AUD" aria-pressed="false">AUD (A$)</button><button type="button" class="vs-cur-btn" data-currency="EUR" aria-pressed="false">EUR (€)</button><button type="button" class="vs-cur-btn" data-currency="GBP" aria-pressed="false">GBP (£)</button><button type="button" class="vs-cur-btn" data-currency="JPY" aria-pressed="false">JPY (¥)</button><button type="button" class="vs-cur-btn" data-currency="CAD" aria-pressed="false">CAD (C$)</button><button type="button" class="vs-cur-btn" data-currency="SGD" aria-pressed="false">SGD (S$)</button></div>
+    </div>
       <div class="vs-products">
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="0">
           <div class="vs-photo"><img src="https://us.ricoh-imaging.com/cdn/shop/files/GR_IV_front_on.jpg" alt="Ricoh GR IV" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#181c14;color:#c4d4a8">GR IV</div></div>
           <div class="vs-pname">Ricoh GR IV</div>
           <div class="vs-ptype">Compact, built-in lens</div>
           <div class="vs-pprice">$1,599</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://us.ricoh-imaging.com/products/gr-iv" target="_blank" rel="noopener nofollow" title="Verified source: Ricoh US store" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://us.ricoh-imaging.com/products/gr-iv" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:ricoh:gr-iv" data-goatcounter-title="View: Ricoh GR IV">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/s?k=Ricoh%20GR%20IV" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:ricoh:gr-iv" data-goatcounter-title="Buy: Ricoh GR IV">Buy &#8599;</a></div>
         </div>
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="1">
           <div class="vs-photo"><img src="https://fujifilm-x.b-cdn.net/wp-content/uploads/2024/02/stjw_x100vi_thum.jpg?width=400" alt="Fujifilm X100VI" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#3d1a1a;color:#f4a0a0">X100VI</div></div>
           <div class="vs-pname">Fujifilm X100VI</div>
           <div class="vs-ptype">Compact, built-in lens</div>
           <div class="vs-pprice">$1,799</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://www.fuji-store.de/en/p/fujifilm-x100vi" target="_blank" rel="noopener nofollow" title="Verified source: fuji-store.de" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://www.fujifilm-x.com/global/products/cameras/x100vi/" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:fujifilm:x100vi" data-goatcounter-title="View: Fujifilm X100VI">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B0CW1KVSVF" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:fujifilm:x100vi" data-goatcounter-title="Buy: Fujifilm X100VI">Buy &#8599;</a></div>
         </div>
       </div>
@@ -256,7 +262,7 @@
       <tr><th scope="row">Optical zoom</th><td>None (one focal length)</td><td>None (one focal length)</td></tr>
       <tr><th scope="row">Sensor size</th><td>APS-C (about 24 × 16 mm)</td><td>APS-C (about 24 × 16 mm)</td></tr>
       <tr class="vs-group"><th colspan="3" scope="colgroup">Camera</th></tr>
-      <tr><th scope="row">Price (USD RRP)</th><td>$1,599</td><td>$1,799</td></tr>
+      <tr data-vs-row="price"><th scope="row">Price (USD RRP)</th><td><div class="vs-table-price"><span>$1,599</span><a class="vs-table-source" href="https://us.ricoh-imaging.com/products/gr-iv" target="_blank" rel="noopener nofollow" title="Verified source: Ricoh US store" data-vs-price-source="cited">Verified source &#8599;</a></div></td><td><div class="vs-table-price"><span>$1,799</span><a class="vs-table-source" href="https://www.fuji-store.de/en/p/fujifilm-x100vi" target="_blank" rel="noopener nofollow" title="Verified source: fuji-store.de" data-vs-price-source="cited">Verified source &#8599;</a></div></td></tr>
       <tr><th scope="row">Announced</th><td>2025</td><td>2024</td></tr>
       <tr><th scope="row">Sensor</th><td>25.7 MP APS-C BSI CMOS</td><td>40.2 MP X-Trans CMOS 5 HR</td></tr>
       <tr><th scope="row">Processor</th><td>GR ENGINE 7</td><td>X-Processor 5</td></tr>
@@ -320,5 +326,7 @@
     </p>
     <p>Created by <a href="https://esusatyo.net" target="_blank" rel="noopener">Enrico Susatyo</a> &middot; Assisted by <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></p>
   </footer>
+  <script id="vs-price-data" type="application/json">{"prefix":"../","pair":"cross:ricoh-gr-iv-vs-fujifilm-x100vi","mixedLensTypes":false,"summaryPicks":[["a 25.7MP sensor","4fps burst"],["a 40.2MP sensor","20fps burst"]],"cameras":[{"name":"Ricoh GR IV","summaryName":"Ricoh GR IV","brandName":"Ricoh","modelName":"GR IV","discontinued":false,"preRelease":false,"asin":null,"prices":{"USD":1599,"AUD":2199,"EUR":1449,"GBP":1299,"JPY":211800,"CAD":1999,"SGD":null},"sources":{"USD":{"url":"https://us.ricoh-imaging.com/products/gr-iv","label":"Ricoh US store"},"AUD":{"url":"https://www.teds.com.au/products/ricoh-gr-iv-compact-digital-camera","label":"Ted’s Cameras"},"EUR":{"url":"https://ricohgr.eu/blogs/news/adjustment-to-the-retail-prices-of-the-gr-series","label":"Ricoh Europe price notice (from 1 July 2026)"},"GBP":{"url":"https://ricohgr.eu/blogs/news/adjustment-to-the-retail-prices-of-the-gr-series","label":"Ricoh Europe price notice (from 1 July 2026)"},"JPY":{"url":"https://news.ricoh-imaging.co.jp/rim_info/2026/20261215_042870.html","label":"Ricoh Imaging Japan price notice (15 Dec 2026)"},"CAD":{"url":"https://thecamerastore.com/products/ricoh-gr-iv","label":"The Camera Store (Canada)"}}},{"name":"Fujifilm X100VI","summaryName":"Fujifilm X100VI","brandName":"Fujifilm","modelName":"X100VI","discontinued":false,"preRelease":false,"asin":"B0CW1KVSVF","prices":{"USD":1799,"AUD":3199,"EUR":1999,"GBP":1749,"JPY":315700,"CAD":2499,"SGD":2749},"sources":{"USD":{"url":"https://www.fuji-store.de/en/p/fujifilm-x100vi","label":"fuji-store.de"},"AUD":{"url":"https://fujifilm-houseofphotography.com.au/products/fujifilm-x100vi-black","label":"Fujifilm House of Photography (Fujifilm Australia store)"},"EUR":{"url":"https://eshop.fujifilm-x.com/de/fujifilm-x100vi.html","label":"Official FUJIFILM eShop Germany"},"GBP":{"url":"https://eshop.fujifilm-x.com/uk/fujifilm-x100vi.html","label":"Official FUJIFILM eShop UK"},"JPY":{"url":"https://www.fuji-store.de/en/p/fujifilm-x100vi","label":"fuji-store.de"},"CAD":{"url":"https://thecamerastore.com/products/fujifilm-x100-vi","label":"The Camera Store (Canada)"},"SGD":{"url":"https://fujifilmacademy-ap.fujifilm.com/x100vi-black-silver.html","label":"Fujifilm Asia Pacific store (Singapore)"}}}]}</script>
+  <script defer src="../vs-currency.js"></script>
 </body>
 </html>
