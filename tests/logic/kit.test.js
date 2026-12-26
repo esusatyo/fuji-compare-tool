@@ -232,3 +232,78 @@ test('hash: one kit, an empty first kit, and nothing at all', () => {
   assert.deepEqual(Kit.parseHash('#cameras=fujifilm:x-t5'), [empty, empty]);
   assert.equal(Kit.parseHash('#kit=a:b;c:d;e:f').length, 2);
 });
+
+test('presets: every preset has valid, current, mount-compatible cameras & lenses across all 7 currencies', () => {
+  assert.ok(Array.isArray(Kit.PRESETS) && Kit.PRESETS.length >= 3 && Kit.PRESETS.length <= 4);
+  const seenIds = new Set();
+  const currencies = ['USD', 'AUD', 'EUR', 'GBP', 'JPY', 'CAD', 'SGD'];
+  for (const preset of Kit.PRESETS) {
+    assert.match(preset.id, /^[a-z0-9-]+$/, `invalid preset id: ${preset.id}`);
+    assert.ok(!seenIds.has(preset.id), `duplicate preset id: ${preset.id}`);
+    seenIds.add(preset.id);
+    assert.ok(preset.label && preset.summary, `${preset.id}: missing label/summary`);
+    assert.equal(preset.kits.length, Kit.KIT_COUNT, `${preset.id}: expected ${Kit.KIT_COUNT} kits`);
+    for (const [kIdx, kit] of preset.kits.entries()) {
+      const cam = CAT.cameras[kit.body];
+      assert.ok(cam, `${preset.id} kit ${kIdx + 1}: unknown body ${kit.body}`);
+      assert.ok(!cam.discontinued && !cam.preRelease, `${preset.id}: ${kit.body} must be a current model`);
+      assert.ok(Kit.takesLenses(cam), `${preset.id}: ${kit.body} must be an interchangeable-lens body`);
+      assert.ok(kit.lenses.length >= 1 && kit.lenses.length <= Kit.MAX_LENSES,
+        `${preset.id} kit ${kIdx + 1}: expected 1..${Kit.MAX_LENSES} lenses`);
+      assert.equal(new Set(kit.lenses).size, kit.lenses.length, `${preset.id}: duplicate lenses`);
+      for (const cur of currencies) {
+        assert.equal(typeof cam.prices[cur], 'number', `${preset.id}: ${kit.body} missing ${cur} price`);
+      }
+      for (const lensId of kit.lenses) {
+        assert.equal(CAT.canonical[lensId], lensId, `${preset.id}: ${lensId} is not canonical`);
+        const lens = CAT.lenses[lensId];
+        assert.ok(lens, `${preset.id} kit ${kIdx + 1}: unknown lens ${lensId}`);
+        assert.ok(!lens.discontinued && !lens.preRelease, `${preset.id}: ${lensId} must be a current lens`);
+        assert.equal(lens.mount, cam.mount,
+          `${preset.id}: lens ${lensId} (${lens.mount}) does not fit ${kit.body} (${cam.mount})`);
+        for (const cur of currencies) {
+          assert.equal(typeof lens.prices[cur], 'number', `${preset.id}: ${lensId} missing ${cur} price`);
+        }
+      }
+      // Round-trip through sanitize must keep every item untouched.
+      assert.deepEqual(Kit.sanitize(kit, CAT), kit, `${preset.id} kit ${kIdx + 1} changed under sanitize`);
+    }
+    assert.equal(Kit.matchingPreset(preset.kits), preset.id);
+  }
+});
+
+test('parseHash / parseQuery / parseLocation: supports #kit= with &from= and ?a=&b= query pre-loads', () => {
+  const empty = { body: null, lenses: [] };
+  assert.deepEqual(
+    Kit.parseHash('#kit=sony:a7-v;nikon:z6-iii&from=vs'),
+    [{ body: 'sony:a7-v', lenses: [] }, { body: 'nikon:z6-iii', lenses: [] }]
+  );
+  assert.deepEqual(
+    Kit.parseQuery('?a=sony:a7-v,sony:fe-40mm-f25-g&b=nikon:z6-iii'),
+    [{ body: 'sony:a7-v', lenses: ['sony:fe-40mm-f25-g'] }, { body: 'nikon:z6-iii', lenses: [] }]
+  );
+  assert.equal(Kit.parseQuery('?from=vs'), null);
+  assert.deepEqual(
+    Kit.parseLocation('', '#kit=sony:a7-v;nikon:z6-iii&from=vs'),
+    {
+      kits: [{ body: 'sony:a7-v', lenses: [] }, { body: 'nikon:z6-iii', lenses: [] }],
+      from: 'vs',
+      fromQuery: false,
+    }
+  );
+  assert.deepEqual(
+    Kit.parseLocation('?a=sony:a7-v&b=nikon:z6-iii&from=compare', ''),
+    {
+      kits: [{ body: 'sony:a7-v', lenses: [] }, { body: 'nikon:z6-iii', lenses: [] }],
+      from: 'compare',
+      fromQuery: true,
+    }
+  );
+  // #kit= hash takes precedence when both hash and query exist.
+  assert.deepEqual(
+    Kit.parseLocation('?a=canon:eos-r8', '#kit=fujifilm:x-t5'),
+    { kits: [{ body: 'fujifilm:x-t5', lenses: [] }, empty], from: null, fromQuery: false }
+  );
+  // Unknown `from` values are ignored.
+  assert.equal(Kit.parseLocation('?from=evil', '#kit=sony:a7-v').from, null);
+});

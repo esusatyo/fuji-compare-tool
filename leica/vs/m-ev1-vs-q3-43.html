@@ -88,11 +88,17 @@
   .vs-summary { font-size: 14px; line-height: 1.5; color: var(--text-secondary); text-align: center;
                 max-width: 640px; margin: 4px auto 20px; }
 
+  .vs-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 24px 0 20px; }
   .vs-cta { display: inline-flex; align-items: center; gap: 9px; background: var(--accent-primary); color: var(--bg-deep);
             text-decoration: none; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 14px;
             margin: 24px 0 20px; box-shadow: var(--shadow); transition: transform .12s ease, box-shadow .12s ease; }
+  .vs-ctas .vs-cta { margin: 0; }
   .vs-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,.4); }
   .vs-cta .play { font-size: 11px; }
+  .vs-kit-cta { display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 999px;
+                font-weight: 600; font-size: 13px; color: var(--text-primary); background: var(--overlay-weak);
+                border: 1px solid var(--border); text-decoration: none; transition: border-color .15s, background .15s; }
+  .vs-kit-cta:hover { background: var(--overlay-medium); border-color: var(--accent-secondary); }
 
   .vs-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius);
              box-shadow: var(--shadow); overflow: hidden; }
@@ -177,7 +183,9 @@
         </div>
       </div>
     <p class="vs-summary">Leica M EV1 is $9,290 with 4.5fps burst and a 495g body; Q3 43 is $7,950 with 15fps burst and a 772g body.</p>
-    <a class="vs-cta" href="../#cameras=m-ev1,q3-43" data-goatcounter-click="vs-to-interactive:leica:m-ev1-vs-q3-43" data-goatcounter-title="Compare interactively: Leica M EV1 vs Q3 43: Spec Comparison"><span class="play">&#9654;</span> Compare these interactively</a>
+    <div class="vs-ctas">
+      <a class="vs-cta" href="../#cameras=m-ev1,q3-43" data-goatcounter-click="vs-to-interactive:leica:m-ev1-vs-q3-43" data-goatcounter-title="Compare interactively: Leica M EV1 vs Q3 43: Spec Comparison"><span class="play">&#9654;</span> Compare these interactively</a>
+    </div>
     <section class="key-specs" aria-label="Key specs">
       <h2 class="key-specs-title">Key specs</h2>
       <div class="key-tiles">

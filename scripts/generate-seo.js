@@ -634,11 +634,17 @@ const VS_CSS = `
   .vs-summary { font-size: 14px; line-height: 1.5; color: var(--text-secondary); text-align: center;
                 max-width: 640px; margin: 4px auto 20px; }
 
+  .vs-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 24px 0 20px; }
   .vs-cta { display: inline-flex; align-items: center; gap: 9px; background: var(--accent-primary); color: var(--bg-deep);
             text-decoration: none; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 14px;
             margin: 24px 0 20px; box-shadow: var(--shadow); transition: transform .12s ease, box-shadow .12s ease; }
+  .vs-ctas .vs-cta { margin: 0; }
   .vs-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,.4); }
   .vs-cta .play { font-size: 11px; }
+  .vs-kit-cta { display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 999px;
+                font-weight: 600; font-size: 13px; color: var(--text-primary); background: var(--overlay-weak);
+                border: 1px solid var(--border); text-decoration: none; transition: border-color .15s, background .15s; }
+  .vs-kit-cta:hover { background: var(--overlay-medium); border-color: var(--accent-secondary); }
 
   .vs-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius);
              box-shadow: var(--shadow); overflow: hidden; }
@@ -1665,6 +1671,13 @@ ${brands.map(b => `      <li><a href="../${b.slug}/">${esc(b.name)} cameras and 
   ${SEO_BODY_END}`;
 }
 
+// Secondary CTA on vs-pages into /kit/ with both bodies pre-loaded. Omitted
+// whenever either camera is fixed-lens (takes no lenses in the kit builder).
+function vsKitCtaHTML(prefix, idA, idB, camA, camB, eventKey, title) {
+  if (!KitBuilder.takesLenses(camA) || !KitBuilder.takesLenses(camB)) return '';
+  return `\n      <a class="vs-kit-cta" href="${prefix}kit/#kit=${esc(idA)};${esc(idB)}&amp;from=vs" data-goatcounter-click="vs-to-kit:${esc(eventKey)}" data-goatcounter-title="Compare as a kit: ${esc(title)}">Compare full kit weight &amp; price with lenses &rarr;</a>`;
+}
+
 function vsPageHTML(brand, data, site, aId, bId, allPairs, indexable = true, card = null, sizeHref = null, articles = []) {
   const cams = data.CAMERAS;
   const brandName = data.BRAND_CONFIG.name;
@@ -1747,7 +1760,9 @@ ${related.map(([x, y]) =>
 ${vsCurrencyBarHTML()}
 ${productsHTML}
     <p class="vs-summary">${esc(summary)}</p>
-    <a class="vs-cta" href="../#cameras=${aId},${bId}" data-goatcounter-click="vs-to-interactive:${brand}:${aId}-vs-${bId}" data-goatcounter-title="Compare interactively: ${esc(title)}"><span class="play">&#9654;</span> Compare these interactively</a>${keySpecsHTML(site, a.name, a, b.name, b)}
+    <div class="vs-ctas">
+      <a class="vs-cta" href="../#cameras=${aId},${bId}" data-goatcounter-click="vs-to-interactive:${brand}:${aId}-vs-${bId}" data-goatcounter-title="Compare interactively: ${esc(title)}"><span class="play">&#9654;</span> Compare these interactively</a>${vsKitCtaHTML('../../', `${brand}:${aId}`, `${brand}:${bId}`, a, b, `${brand}:${aId}-vs-${bId}`, title)}
+    </div>${keySpecsHTML(site, a.name, a, b.name, b)}
     <div class="vs-card">
       <table>
         <thead>
@@ -2046,7 +2061,9 @@ ${productCardHTML(a.data, a.brandName, a.slug, a.cam, fullName(a), 0, '../')}
 ${productCardHTML(b.data, b.brandName, b.slug, b.cam, fullName(b), 1, '../')}
       </div>
     <p class="vs-summary">${esc(summary)}</p>
-    <a class="vs-cta" href="../compare/${compareHash}" data-goatcounter-click="vs-to-interactive:cross:${a.brand}-${a.slug}-vs-${b.brand}-${b.slug}" data-goatcounter-title="Compare interactively: ${esc(title)}"><span class="play">&#9654;</span> Compare these interactively</a>${keySpecsHTML(site, fullName(a), a.cam, fullName(b), b.cam)}
+    <div class="vs-ctas">
+      <a class="vs-cta" href="../compare/${compareHash}" data-goatcounter-click="vs-to-interactive:cross:${a.brand}-${a.slug}-vs-${b.brand}-${b.slug}" data-goatcounter-title="Compare interactively: ${esc(title)}"><span class="play">&#9654;</span> Compare these interactively</a>${vsKitCtaHTML('../', `${a.brand}:${a.slug}`, `${b.brand}:${b.slug}`, a.cam, b.cam, `cross:${a.brand}-${a.slug}-vs-${b.brand}-${b.slug}`, title)}
+    </div>${keySpecsHTML(site, fullName(a), a.cam, fullName(b), b.cam)}
     <div class="vs-card">
       <table>
         <thead>
