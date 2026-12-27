@@ -224,7 +224,10 @@ const KNOWN_SHARED_LINKS = new Map([
 // L in panasonic and leica). Pre-release items (Tamron 16-50mm Z / X, Sigma
 // 50mm F1.4 CL) are not counted until they ship.
 // Compact cameras (2026-12-23): +6 current cameras entered with asin null.
-const ASIN_GAP_BASELINE = 636;
+// December 2026 additions (2026-12-25), asin null until the ASIN backfill: +3
+// Viltrox 40mm F1.2 Pro, +3 Meike 35mm F1.2 MIX, +6 TTArtisan 24mm F5.6 tilt-shift
+// / shift, +1 Leica Q3 43 Monochrom (the pre-release Septon is not counted).
+const ASIN_GAP_BASELINE = 649;
 
 const allItems = () => brandDirs().flatMap(brand => {
   const { data } = loadBrand(brand);
