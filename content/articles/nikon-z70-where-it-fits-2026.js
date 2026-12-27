@@ -110,6 +110,21 @@ module.exports = {
     evidence: 'Owner brief 2026-12-11: the Z70 differs too much from the Z50 II to frame as an upgrade, so place it between the Z50 II and Z8 and against its rivals. Launch-week question; no search-console data yet, review at 4–8 weeks.',
   },
 
+  compareBox(s) {
+    const keys = ['z70', 'z50ii'];
+    const cams = keys.map(key => s.cameras[key]);
+    return {
+      pair: 'nikon/vs/z70-vs-z50-ii',
+      names: cams.map(c => `Nikon ${c.name}`),
+      rows: [
+        ['Weight', cams.map(c => `${c.weight} g`)],
+        ['Stabilization (rated)', cams.map(c => (c.ibis ? `${c.ibisStops} stops` : 'None'))],
+        ['US launch price', keys.map(key => s.launch[key].USD && `US$${s.launch[key].USD.price.toLocaleString('en-US')}`)],
+      ],
+      also: [{ page: 'nikon/vs/z70-vs-z8', text: 'Z70 vs Z8' }],
+    };
+  },
+
   snapshot(brandData) {
     const z70 = brandData.nikon.CAMERAS.z70;
     return {
