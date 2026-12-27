@@ -1,6 +1,6 @@
 {
   "": {
-    "hash": "b86ebd4141208833",
+    "hash": "8909d6a5fe30d4a5",
     "lastmod": "2026-12-27"
   },
   "about": {
@@ -8,32 +8,32 @@
     "lastmod": "2026-12-27"
   },
   "articles/": {
-    "hash": "3d4e3e8a11898c71",
+    "hash": "b6e6ecab3880401f",
     "lastmod": "2026-12-27"
   },
   "articles/camera-specs-we-got-wrong-2026": {
-    "hash": "34d6caeefb450f32",
-    "lastmod": "2026-12-09"
+    "hash": "fce43cab5d9f8c92",
+    "lastmod": "2026-12-27"
   },
   "articles/canon-eos-r8-mark-ii-vs-r8-reviews-2026": {
-    "hash": "7368d64820ac55a1",
-    "lastmod": "2026-12-23"
+    "hash": "c2071eca089261c9",
+    "lastmod": "2026-12-27"
   },
   "articles/fujifilm-x-t6-vs-x-t5-reviews-2026": {
-    "hash": "89b85870a5da9a30",
-    "lastmod": "2026-12-13"
+    "hash": "1e3b28efe982e80f",
+    "lastmod": "2026-12-27"
   },
   "articles/nikon-z70-where-it-fits-2026": {
-    "hash": "1c862413acedbbc6",
-    "lastmod": "2026-12-13"
+    "hash": "a61f9a8334f37730",
+    "lastmod": "2026-12-27"
   },
   "articles/small-site-vs-spec-databases-2026": {
-    "hash": "4bf7dc14dac5b337",
-    "lastmod": "2026-12-13"
+    "hash": "78b59d6df07b930e",
+    "lastmod": "2026-12-27"
   },
   "articles/where-cameras-cost-the-most-december-2026": {
-    "hash": "37f5d524bf7a4e20",
-    "lastmod": "2026-12-23"
+    "hash": "286b44e40f1276f4",
+    "lastmod": "2026-12-27"
   },
   "canon/": {
     "hash": "0fd7077e0ef40df2",
@@ -200,8 +200,12 @@
     "lastmod": "2026-12-27"
   },
   "guides/": {
-    "hash": "63cfb4924fe33f92",
-    "lastmod": "2026-12-27"
+    "hash": "2a65e983f7b672e4",
+    "lastmod": "2026-12-23"
+  },
+  "guides/buying-a-camera-in-japan": {
+    "hash": "8157a8360eabf4c6",
+    "lastmod": "2026-12-23"
   },
   "guides/lightest-aps-c-cameras": {
     "hash": "db5c7c2748f43f40",
@@ -424,7 +428,7 @@
     "lastmod": "2026-12-27"
   },
   "privacy": {
-    "hash": "6179ceb20e9cb1f1",
+    "hash": "5fabc8343994a92c",
     "lastmod": "2026-12-27"
   },
   "ricoh/": {
@@ -444,7 +448,7 @@
     "lastmod": "2026-12-27"
   },
   "size/": {
-    "hash": "2825aaada5cce376",
+    "hash": "6f2a310776a3304a",
     "lastmod": "2026-12-27"
   },
   "size/canon-eos-r10-vs-sony-a6400": {
