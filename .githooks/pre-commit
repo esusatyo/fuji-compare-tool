@@ -26,7 +26,7 @@ NODE_BIN=$(command -v node) || {
   exit 1
 }
 
-TRIGGER='(^|/)data\.js$|^site-config\.js$|^scripts/generate-seo\.js$|^scripts/render-share-images\.js$|^engine\.css$|^assets/logo\.svg$|^scripts/articles\.js$|^content/'
+TRIGGER='(^|/)data\.js$|^site-config\.js$|^scripts/generate-seo\.js$|^scripts/render-share-images\.js$|^engine\.css$|^assets/logo\.svg$|^scripts/articles\.js$|^scripts/feed\.js$|^content/'
 if ! git diff --cached --name-only | grep -qE "$TRIGGER"; then
   exit 0
 fi
@@ -38,7 +38,7 @@ echo "pre-commit: staged changes affect generated output — regenerating..."
 # vs-pages, sitemap + its lastmod manifest, robots.txt, llms.txt) — scoped to what
 # it manages, not the whole tree, so unrelated dirty files elsewhere are
 # never swept in.
-git add -A -- '*.html' 'sitemap.xml' 'sitemap-lastmod.json' 'robots.txt' 'llms.txt' 'articles/*.csv'
+git add -A -- '*.html' 'sitemap.xml' 'sitemap-lastmod.json' 'robots.txt' 'llms.txt' 'feed.xml' 'articles/*.csv'
 
 # Re-render any share card (og:image) whose inputs changed. Needs Chrome;
 # without it, skip — the test gate below then fails naming the stale cards

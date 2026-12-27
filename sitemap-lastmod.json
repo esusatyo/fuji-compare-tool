@@ -1,6 +1,6 @@
 {
   "": {
-    "hash": "159078c13ddacf64",
+    "hash": "c32d82ffe679e914",
     "lastmod": "2026-12-27"
   },
   "about": {
@@ -8,31 +8,31 @@
     "lastmod": "2026-12-27"
   },
   "articles/": {
-    "hash": "744b321c5f9e3d5b",
+    "hash": "3966d4c269434863",
     "lastmod": "2026-12-27"
   },
   "articles/camera-specs-we-got-wrong-2026": {
-    "hash": "4ca4d9202e63369b",
+    "hash": "886359b20d4059c4",
     "lastmod": "2026-12-27"
   },
   "articles/canon-eos-r8-mark-ii-vs-r8-reviews-2026": {
-    "hash": "f24e27c60f8eb1af",
+    "hash": "32d7829e77071ad5",
     "lastmod": "2026-12-27"
   },
   "articles/fujifilm-x-t6-vs-x-t5-reviews-2026": {
-    "hash": "a219831867dffe98",
+    "hash": "5a1f2bbbe4138811",
     "lastmod": "2026-12-27"
   },
   "articles/nikon-z70-where-it-fits-2026": {
-    "hash": "6a077ea19df30bed",
+    "hash": "c6becbae57fa2c88",
     "lastmod": "2026-12-27"
   },
   "articles/small-site-vs-spec-databases-2026": {
-    "hash": "1dc2186e1fc18e4f",
+    "hash": "fdee4feef503c459",
     "lastmod": "2026-12-27"
   },
   "articles/where-cameras-cost-the-most-december-2026": {
-    "hash": "0538367fb1fb5733",
+    "hash": "97c17d21b6c9e05e",
     "lastmod": "2026-12-27"
   },
   "cameras/": {
@@ -204,7 +204,11 @@
     "lastmod": "2026-12-27"
   },
   "guides/": {
-    "hash": "4ee32d33bd92ab79",
+    "hash": "deaf8336573205ec",
+    "lastmod": "2026-12-27"
+  },
+  "guides/buying-a-camera-in-japan": {
+    "hash": "04077fe987b48892",
     "lastmod": "2026-12-27"
   },
   "guides/lightest-aps-c-cameras": {
@@ -432,7 +436,7 @@
     "lastmod": "2026-12-27"
   },
   "privacy": {
-    "hash": "a6a773250f70fc4e",
+    "hash": "2faccec41e6ddb35",
     "lastmod": "2026-12-27"
   },
   "sigma/": {
@@ -440,8 +444,8 @@
     "lastmod": "2026-12-22"
   },
   "size/": {
-    "hash": "408e602e8b67e3ad",
-    "lastmod": "2026-12-25"
+    "hash": "2b4b8a898918add3",
+    "lastmod": "2026-12-27"
   },
   "size/canon-eos-r10-vs-sony-a6400": {
     "hash": "be3fe5ce266a2bdc",

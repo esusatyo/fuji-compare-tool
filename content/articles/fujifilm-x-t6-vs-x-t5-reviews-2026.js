@@ -89,6 +89,19 @@ module.exports = {
     evidence: 'Owner brief 2026-12-04: launch-week upgrade question (X-T6 announced 2026-12-02), answered only across several long reviews. No search-console data yet; review at 4–8 weeks.',
   },
 
+  compareBox(s) {
+    const cams = [['t6', 'x-t6'], ['t5', 'x-t5']];
+    return {
+      pair: 'fujifilm/vs/x-t6-vs-x-t5',
+      names: cams.map(([key]) => `Fujifilm ${s[key].name}`),
+      rows: [
+        ['Weight', cams.map(([key]) => `${s[key].weight} g`)],
+        ['Stabilization (rated)', cams.map(([key]) => (s[key].ibis ? `${s[key].ibisStops} stops` : 'None'))],
+        ['US launch price', cams.map(([, id]) => s.launch[id].USD && `US$${s.launch[id].USD.price.toLocaleString('en-US')}`)],
+      ],
+    };
+  },
+
   snapshot(brandData) {
     const t6 = brandData.fujifilm.CAMERAS['x-t6'];
     const t5 = brandData.fujifilm.CAMERAS['x-t5'];
