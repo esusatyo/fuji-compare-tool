@@ -2,6 +2,7 @@
  "note": "Dates each camera was first listed, for /feed.xml. Do not edit dates by hand: after adding a camera run node scripts/record-new-cameras.js.",
  "listed": {
   "fujifilm:x-t6": "2026-12-04",
+  "leica:q3-43-monochrom": "2026-12-27",
   "nikon:z70": "2026-12-04",
   "panasonic:shx1": "2026-12-04"
  },

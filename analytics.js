@@ -39,6 +39,8 @@
 //   brand-switch:<from>:<to>          brand-pick:<brand|compare>
 //   mount-filter:<brand>:<mount|all>  theme:<light|dark|system>
 //   currency:<CUR>                    spec-section:<id>:<open|close>
+//   vs-currency-auto:<CUR>            vs-currency-method:<cf|tz|saved|default>  (vs-pages: resolved initial currency + method, once per load)
+//   vs-currency-switch:<CUR>          vs-price-source-click                     (vs-pages: manual currency switch; price source proof click)
 //   vs-to-interactive:<brand|cross>:<pair>   vs-related:<brand|cross>:<pair>
 //   vs-to-article:<article-slug>      size-to-article:<article-slug>   (the article line above a comparison)
 //   share-link:<brand|compare|kit>:<cameras|lenses|kit>:<native|copy>
