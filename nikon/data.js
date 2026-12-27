@@ -2060,6 +2060,30 @@ const LENSES = {
     ],
     priceIncomplete:true, productUrl:'https://viltrox.com/products/af-56mm-f1-2-z',
   },
+  'viltrox-40mm-f12-pro': {
+    name:'Viltrox AF 40mm f/1.2 Pro', manufacturer:'Viltrox', line:'Pro', type:'Prime',
+    mount:'z', focalLength:40, focalLengthMin:null, focalLengthMax:null, focalLengthEquiv:'60mm',
+    maxAperture:1.2, minAperture:16, weight:535, length:87.4, diameter:76.3,
+    filterThread:67, minFocusDist:47, maxMagnification:0.11,
+    elements:16, groups:12, blades:11, afType:'STM',
+    weatherSealed:true, ois:false, oisStops:null, year:2026, discontinued:false,
+    imageUrl:'https://cdn.shopify.com/s/files/1/0104/0380/7298/files/AF_40mm_F1.2_Pro_Z-front_view.png',
+    imageSource: { url:'https://viltrox.com/products/af-40mm-f1-2-z', tier:'T1', title:'Viltrox official store', note:'front view, lens alone, mount badge "AF 40/1.2 Z"', date:'2026-12-25' },
+    asin:null,
+    prices:{USD:499,AUD:null,EUR:549,GBP:439,JPY:null,CAD:699,SGD:null},
+    specSources: [
+      { url:'https://viltrox.com/products/af-40mm-f1-2-z', tier:'T1', title:'Viltrox AF 40mm f/1.2 Pro - official Viltrox store', note:'Nikon Z spec table: 16 elements in 12 groups, F1.2-F16, 11 blades, 0.47m, 0.11x, 67mm filter, ø76.3 x 87.4mm, STM + lead screw; page claims an "All-Weather-Sealed Build"', date:'2026-12-25' },
+      { url:'https://viltrox.com/blogs/new-in/viltrox-af-40mm-f1-2-pro-a-new-take-on-pro', tier:'T1', title:'Viltrox blog - AF 40mm f/1.2 Pro', note:'about 535g for Nikon Z; launch December 2026', date:'2026-12-25' },
+    ],
+    priceSource: [
+      { url:'https://viltrox.com/products/af-40mm-f1-2-z?country=US', tier:'T1', title:'Viltrox official store (US market)', note:'USD 499: regular price, no sale', date:'2026-12-25' },
+      { url:'https://viltrox.com/products/af-40mm-f1-2-xf?country=GB', tier:'T1', title:'Viltrox official store (UK market)', note:'GBP 439: Viltrox store price for the UK market, no sale shown; the store gives the same market price for all three mounts', date:'2026-12-25' },
+      { url:'https://viltrox.com/products/af-40mm-f1-2-xf?country=DE', tier:'T1', title:'Viltrox official store (Germany market)', note:'EUR 549: Viltrox store price for the German market, no sale shown; same for all three mounts', date:'2026-12-25' },
+      { url:'https://viltrox.com/products/af-40mm-f1-2-xf?country=CA', tier:'T1', title:'Viltrox official store (Canada market)', note:'CAD 699: Viltrox store price for the Canadian market, no sale shown; same for all three mounts', date:'2026-12-25' },
+    ],
+    priceIncomplete:true,
+    productUrl:'https://viltrox.com/products/af-40mm-f1-2-z',
+  },
 
   'viltrox-9mm-f28-air': {
     name:'Viltrox AF 9mm F2.8 Air', manufacturer:'Viltrox', line:'Air', type:'Prime',
@@ -5033,6 +5057,28 @@ const LENSES = {
     priceIncomplete:true,
     productUrl:'https://ttartisan.store/products/tilt-shift-17mm-f4-asph',
   },
+  'ttartisan-tilt-shift-24mm-f56-asph': {
+    name:'TTArtisan Tilt-Shift 24mm f/5.6 ASPH', manufacturer:'TTArtisan', line:'Tilt-Shift', type:'Prime',
+    mount:'z', focalLength:24, focalLengthMin:null, focalLengthMax:null, focalLengthEquiv:'24mm',
+    maxAperture:5.6, minAperture:22, weight:633, length:111, diameter:73,
+    filterThread:67, minFocusDist:20, maxMagnification:null,
+    elements:14, groups:12, blades:10, afType:'Manual',
+    weatherSealed:false, ois:false, oisStops:null, year:2026, discontinued:false,
+    imageUrl:'https://cdn.shopify.com/s/files/1/0433/2224/5282/files/TK-TS24mmF5.6ASPH.jpg',
+    imageSource: { url:'https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph', tier:'T1', title:'TTArtisan official store', note:'product image, lens alone; same shot for every mount', date:'2026-12-25' },
+    asin:null,
+    prices:{USD:329,AUD:null,EUR:null,GBP:null,JPY:85000,CAD:null,SGD:null},
+    specSources: [
+      { url:'https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph', tier:'T1', title:'TTArtisan 24mm f/5.6 ASPH - official TTArtisan store', note:'official TTArtisan store spec table: 24mm, F5.6-F22, 14 elements in 12 groups, 10 blades, 67mm filter, MFD 0.2m, manual focus, weight without hood about 599-667g for all mounts (midpoint 633), ±8mm shift, ±8° tilt; size diagram, Nikon Z: 73 x 111mm (diameter x length)', date:'2026-12-25' },
+      { url:'https://petapixel.com/2026/12/08/ttartisans-new-full-frame-24mm-f-5-6-tilt-shift-lens-costs-just-330/', tier:'NEWS', title:'PetaPixel - TTArtisan 24mm f/5.6 tilt-shift lens', note:'announcement, 2026-12-08: year 2026', date:'2026-12-25' },
+    ],
+    priceSource: [
+      { url:'https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph', tier:'T1', title:'TTArtisan official store', note:'USD 329: Nikon Z variant, compare-at equals price (no sale)', date:'2026-12-25' },
+      { url:'https://stkb.co.jp/info/p60616/', tier:'T1', title:'Shoten Kobo (Japanese importer) release', note:'JPY 85000: メーカー希望小売価格 ¥85,000 tax included, the list price; the importer\'s own shop sells below it, not used', date:'2026-12-25' },
+    ],
+    priceIncomplete:true,
+    productUrl:'https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph',
+  },
 
   'ttartisan-35mm-f14': {
     name:'TTArtisan 35mm f/1.4', manufacturer:'TTArtisan', line:'Manual', type:'Prime',
@@ -5644,6 +5690,27 @@ const LENSES = {
     priceIncomplete:true,
     productUrl:'https://meikeglobal.com/products/5617z',
   },
+  'meike-35mm-f12-mix': {
+    name:'Meike AF 35mm f/1.2 MIX', manufacturer:'Meike', line:'MIX', type:'Prime',
+    mount:'z', focalLength:35, focalLengthMin:null, focalLengthMax:null, focalLengthEquiv:'53mm',
+    maxAperture:1.2, minAperture:16, weight:422, length:92, diameter:76,
+    filterThread:62, minFocusDist:39, maxMagnification:null,
+    elements:15, groups:11, blades:11, afType:'Autofocus',
+    weatherSealed:false, ois:false, oisStops:null, year:2026, discontinued:false,
+    imageUrl:'https://cdn.shopify.com/s/files/1/0251/3508/7676/files/3512Z-1.jpg',
+    imageSource: { url:'https://meikeglobal.com/products/3512z', tier:'T1', title:'Meike official store', note:'Nikon Z product image, lens alone', date:'2026-12-25' },
+    asin:null,
+    prices:{USD:449,AUD:null,EUR:null,GBP:null,JPY:null,CAD:null,SGD:null},
+    specSources: [
+      { url:'https://meikeglobal.com/products/3512z', tier:'T1', title:'Meike AF 35mm f/1.2 MIX - official Meike store', note:'spec card image (MK3512_11.jpg), Nikon Z column: 35mm, F1.2-F16, 15 elements in 11 groups, 11 blades, MFD 0.39m, 62mm filter, ø76 x 92mm, about 422g. The maker names no motor type ("Upgraded Quiet Autofocus Motor") and claims no weather sealing; magnification not published', date:'2026-12-25' },
+      { url:'https://petapixel.com/2026/12/08/meike-announces-450-mix-35mm-f-1-2-aps-c-lens/', tier:'NEWS', title:'PetaPixel - Meike announces the MIX 35mm f/1.2 APS-C lens', note:'announcement, 2026-12-08: year 2026', date:'2026-12-25' },
+    ],
+    priceSource: [
+      { url:'https://meikeglobal.com/products/3512z', tier:'T1', title:'Meike official store', note:'USD 449: Nikon Z listing price, no compare-at or sale; other currencies not published by the maker and no local shop page found', date:'2026-12-25' },
+    ],
+    priceIncomplete:true,
+    productUrl:'https://meikeglobal.com/products/3512z',
+  },
 
   'meike-23mm-f14': {
     name:'Meike AF 23mm f/1.4', manufacturer:'Meike', line:'AF', type:'Prime',
@@ -5921,7 +5988,7 @@ const LENS_DROPDOWN_GROUPS = [
   { label: '── Telephoto / Super-Telephoto ──', ids: ['z-70-180mm-f2-8', 'z-180-600mm-f5-6-6-3-vr', 'z-400mm-f4-5-vr-s', 'z-400mm-f2-8-tc-vr-s', 'z-600mm-f6-3-vr-s-pf', 'z-600mm-f4-tc-vr-s', 'z-800mm-f6-3-vr-s-pf'] },
   { label: '── DX Lenses ──',     ids: ['z-dx-24mm-f1-7', 'z-dx-mc-35mm-f17', 'z-dx-12-28mm-pz-vr', 'z-dx-16-50mm-vr', 'z-dx-16-50mm-f28-vr', 'z-dx-18-140mm-vr', 'z-dx-50-250mm-vr'] },
   { label: '── Sigma ──', ids: ['sigma-16mm-f14', 'sigma-30mm-f14', 'sigma-56mm-f14', 'sigma-16-300mm-f35-67'] },
-  { label: '── Viltrox ──', ids: ['viltrox-13mm-f14', 'viltrox-16mm-f18', 'viltrox-27mm-f12', 'viltrox-33mm-f14', 'viltrox-56mm-f14', 'viltrox-85mm-f18-ii', 'viltrox-85mm-f20-evo', 'viltrox-85mm-f14-pro', 'viltrox-24mm-f18', 'viltrox-35mm-f18-evo', 'viltrox-40mm-f25-air', 'viltrox-90mm-f22-evo', 'viltrox-75mm-f18-evo', 'viltrox-56mm-f12-pro', 'viltrox-9mm-f28-air', 'viltrox-15mm-f17-air', 'viltrox-25mm-f17-air', 'viltrox-35mm-f17-air', 'viltrox-23mm-f14', 'viltrox-75mm-f12-pro', 'viltrox-56mm-f17-air', 'viltrox-26mm-f28-evo', 'viltrox-55mm-f18-evo', 'viltrox-50mm-f14-pro', 'viltrox-35mm-f14-pro', 'viltrox-35mm-f12-lab', 'viltrox-135mm-f18-lab', 'viltrox-14mm-f4-air', 'viltrox-28mm-f45', 'viltrox-50mm-f2-air', 'viltrox-20mm-f28-air', 'viltrox-28mm-f18', 'viltrox-20mm-f18-mf'] },
+  { label: '── Viltrox ──', ids: ['viltrox-13mm-f14', 'viltrox-16mm-f18', 'viltrox-27mm-f12', 'viltrox-33mm-f14', 'viltrox-56mm-f14', 'viltrox-85mm-f18-ii', 'viltrox-85mm-f20-evo', 'viltrox-85mm-f14-pro', 'viltrox-24mm-f18', 'viltrox-35mm-f18-evo', 'viltrox-40mm-f25-air', 'viltrox-90mm-f22-evo', 'viltrox-75mm-f18-evo', 'viltrox-56mm-f12-pro', 'viltrox-9mm-f28-air', 'viltrox-15mm-f17-air', 'viltrox-25mm-f17-air', 'viltrox-35mm-f17-air', 'viltrox-23mm-f14', 'viltrox-75mm-f12-pro', 'viltrox-56mm-f17-air', 'viltrox-26mm-f28-evo', 'viltrox-55mm-f18-evo', 'viltrox-50mm-f14-pro', 'viltrox-35mm-f14-pro', 'viltrox-35mm-f12-lab', 'viltrox-135mm-f18-lab', 'viltrox-14mm-f4-air', 'viltrox-28mm-f45', 'viltrox-50mm-f2-air', 'viltrox-20mm-f28-air', 'viltrox-28mm-f18', 'viltrox-20mm-f18-mf', 'viltrox-40mm-f12-pro'] },
   { label: '── Tamron ──', ids: ['tamron-12-20mm-f28', 'tamron-16-30mm-f28-g2', 'tamron-16-50mm-f28', 'tamron-17-70mm-f28', 'tamron-18-300mm-f35-63', 'tamron-20-40mm-f28', 'tamron-28-75mm-f28-g2', 'tamron-35-100mm-f28', 'tamron-35-150mm-f2-28', 'tamron-50-400mm-f45-63', 'tamron-70-180mm-f28-g2', 'tamron-70-300mm-f45-63', 'tamron-90mm-f28-macro', 'tamron-150-500mm-f5-67'] },
   { label: '── Voigtländer ──', ids: ['voigtlander-apo-lanthar-50mm-f2', 'voigtlander-nokton-40mm-f12', 'voigtlander-super-wide-heliar-15mm-f45', 'voigtlander-nokton-d23mm-f12', 'voigtlander-nokton-28mm-f15', 'voigtlander-apo-lanthar-28mm-f2', 'voigtlander-nokton-d35mm-f12', 'voigtlander-macro-apo-ultron-d35mm-f2', 'voigtlander-apo-lanthar-35mm-f2', 'voigtlander-septon-40mm-f2', 'voigtlander-nokton-50mm-f10', 'voigtlander-macro-apo-lanthar-65mm-f2', 'voigtlander-portrait-heliar-75mm-f18', 'voigtlander-nokton-classic-35mm-f14', 'voigtlander-nokton-75mm-f15'] },
   { label: '── Zeiss ──', ids: ['zeiss-otus-ml-35mm-f14', 'zeiss-otus-ml-50mm-f14', 'zeiss-otus-ml-85mm-f14'] },
@@ -5930,9 +5997,9 @@ const LENS_DROPDOWN_GROUPS = [
   { label: '── Thypoch ──', ids: ['thypoch-simera-28mm-f14', 'thypoch-simera-35mm-f14', 'thypoch-simera-50mm-f14'] },
   { label: '── SG-image ──', ids: ['sgimage-25mm-f18', 'sgimage-55mm-f18', 'sgimage-50mm-f14', 'sgimage-35mm-f12', 'sgimage-35mm-f095', 'sgimage-25mm-f18-mf', 'sgimage-24mm-f63', 'sgimage-12mm-f28', 'sgimage-7-5mm-f28-fisheye', 'sgimage-50mm-f18'] },
   { label: '── Yongnuo ──', ids: ['yongnuo-11mm-f18', 'yongnuo-23mm-f14', 'yongnuo-33mm-f14', 'yongnuo-35mm-f18', 'yongnuo-35mm-f2', 'yongnuo-50mm-f18-da', 'yongnuo-50mm-f18', 'yongnuo-56mm-f14', 'yongnuo-85mm-f18'] },
-  { label: '── TTArtisan ──', ids: ['ttartisan-27mm-f28', 'ttartisan-17mm-f18-air', 'ttartisan-23mm-f18', 'ttartisan-35mm-f18-ii', 'ttartisan-40mm-f2', 'ttartisan-50mm-f18-neo', 'ttartisan-56mm-f18', 'ttartisan-75mm-f2', 'ttartisan-85mm-f18-neo', 'ttartisan-50mm-f12', 'ttartisan-tilt-35mm-f14', 'ttartisan-14mm-f28-asph', 'ttartisan-40mm-f28-macro', 'ttartisan-tilt-shift-17mm-f4-asph', 'ttartisan-35mm-f14', 'ttartisan-11mm-f28-fisheye'] },
+  { label: '── TTArtisan ──', ids: ['ttartisan-27mm-f28', 'ttartisan-17mm-f18-air', 'ttartisan-23mm-f18', 'ttartisan-35mm-f18-ii', 'ttartisan-40mm-f2', 'ttartisan-50mm-f18-neo', 'ttartisan-56mm-f18', 'ttartisan-75mm-f2', 'ttartisan-85mm-f18-neo', 'ttartisan-50mm-f12', 'ttartisan-tilt-35mm-f14', 'ttartisan-14mm-f28-asph', 'ttartisan-40mm-f28-macro', 'ttartisan-tilt-shift-17mm-f4-asph', 'ttartisan-35mm-f14', 'ttartisan-11mm-f28-fisheye', 'ttartisan-tilt-shift-24mm-f56-asph'] },
   { label: '── 7Artisans ──', ids: ['7artisans-27mm-f28', '7artisans-10mm-f28', '7artisans-25mm-f18-lite', '7artisans-35mm-f18-lite', '7artisans-50mm-f18-lite', '7artisans-35mm-f18', '7artisans-40mm-f25-lite', '7artisans-50mm-f18', '7artisans-85mm-f18', '7artisans-10mm-f28-ii', '7artisans-75mm-f14', '7artisans-18mm-f56', '7artisans-10mm-f25-af-fisheye', '7artisans-24mm-f18', '7artisans-135mm-f18', '7artisans-14mm-f28', '7artisans-10mm-f35', '7artisans-10mm-f28-fisheye', '7artisans-25mm-f18', '7artisans-9mm-f56', '7artisans-60mm-f28-2x-macro', '7artisans-18mm-f63-ii'] },
-  { label: '── Meike ──', ids: ['meike-24mm-f14', 'meike-35mm-f18-pro', 'meike-50mm-f18', 'meike-85mm-f18', 'meike-85mm-f18-pro', 'meike-85mm-f18-se-ii', 'meike-85mm-f14-ii', 'meike-56mm-f17-air', 'meike-23mm-f14', 'meike-35mm-f2'] },
+  { label: '── Meike ──', ids: ['meike-24mm-f14', 'meike-35mm-f18-pro', 'meike-50mm-f18', 'meike-85mm-f18', 'meike-85mm-f18-pro', 'meike-85mm-f18-se-ii', 'meike-85mm-f14-ii', 'meike-56mm-f17-air', 'meike-23mm-f14', 'meike-35mm-f2', 'meike-35mm-f12-mix'] },
 ];
 
 return { BRAND_CONFIG, SERIES_COLORS, CAMERAS, CAMERA_ORDER,

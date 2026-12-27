@@ -154,19 +154,25 @@
     <p class="hero-subtitle">Canon EOS R50 (2023) and EOS RP (2019) compared side by side.</p>
   </div>
   <main class="vs-main">
+    <div class="vs-currency-bar">
+      <span class="vs-currency-label">Prices in</span>
+      <div class="vs-currency-pills" role="group" aria-label="Currency"><button type="button" class="vs-cur-btn active" data-currency="USD" aria-pressed="true">USD ($)</button><button type="button" class="vs-cur-btn" data-currency="AUD" aria-pressed="false">AUD (A$)</button><button type="button" class="vs-cur-btn" data-currency="EUR" aria-pressed="false">EUR (€)</button><button type="button" class="vs-cur-btn" data-currency="GBP" aria-pressed="false">GBP (£)</button><button type="button" class="vs-cur-btn" data-currency="JPY" aria-pressed="false">JPY (¥)</button><button type="button" class="vs-cur-btn" data-currency="CAD" aria-pressed="false">CAD (C$)</button><button type="button" class="vs-cur-btn" data-currency="SGD" aria-pressed="false">SGD (S$)</button></div>
+    </div>
       <div class="vs-products">
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="0">
           <div class="vs-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Canon_EOS_R50_%2852694437103%29.jpg/500px-Canon_EOS_R50_%2852694437103%29.jpg" alt="Canon EOS R50" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#1f0a0a;color:#c87070">EOS R50</div></div>
           <div class="vs-pname">EOS R50</div>
           <div class="vs-pprice">$779</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://www.usa.canon.com/shop/p/eos-r50" target="_blank" rel="noopener nofollow" title="Verified source: Canon USA store product page" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://www.usa.canon.com/cameras/eos-r50" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:canon:eos-r50" data-goatcounter-title="View: Canon EOS R50">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B0BTTVH7VF" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:canon:eos-r50" data-goatcounter-title="Buy: Canon EOS R50">Buy &#8599;</a></div>
         </div>
-        <div class="vs-product">
+        <div class="vs-product" data-vs-cam="1">
           <div class="vs-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Canon_EOS_RP_27_Mar_2019a.jpg/500px-Canon_EOS_RP_27_Mar_2019a.jpg" alt="Canon EOS RP" class="vs-img" onerror="this.style.display='none';this.parentNode.querySelector('.vs-ph').style.display='flex'">
           <div class="vs-ph" style="display:none;background:#2d0a0a;color:#e08080">EOS RP</div></div>
           <div class="vs-pname">EOS RP</div>
           <div class="vs-pprice">$1,149</div>
+          <div class="vs-psource-wrap"><a class="vs-psource" href="https://www.usa.canon.com/shop/p/eos-rp" target="_blank" rel="noopener nofollow" title="Verified source: Canon USA store product page" data-vs-price-source="cited">Verified source &#8599;</a></div>
           <div class="vs-plinks"><a class="vs-view" href="https://www.usa.canon.com/cameras/eos-rp" target="_blank" rel="noopener" data-goatcounter-click="view-product:vs:canon:eos-rp" data-goatcounter-title="View: Canon EOS RP">View &#8599;</a><a class="vs-buy" href="https://www.amazon.com/dp/B07N9KDCGV" target="_blank" rel="noopener" data-goatcounter-click="buy-click:vs:canon:eos-rp" data-goatcounter-title="Buy: Canon EOS RP">Buy &#8599;</a></div>
         </div>
       </div>
@@ -248,7 +254,7 @@
           <tr><th scope="col">Spec</th><th scope="col">EOS R50</th><th scope="col">EOS RP</th></tr>
         </thead>
         <tbody>
-      <tr><th scope="row">Price (USD RRP)</th><td>$779</td><td>$1,149</td></tr>
+      <tr data-vs-row="price"><th scope="row">Price (USD RRP)</th><td><div class="vs-table-price"><span>$779</span><a class="vs-table-source" href="https://www.usa.canon.com/shop/p/eos-r50" target="_blank" rel="noopener nofollow" title="Verified source: Canon USA store product page" data-vs-price-source="cited">Verified source &#8599;</a></div></td><td><div class="vs-table-price"><span>$1,149</span><a class="vs-table-source" href="https://www.usa.canon.com/shop/p/eos-rp" target="_blank" rel="noopener nofollow" title="Verified source: Canon USA store product page" data-vs-price-source="cited">Verified source &#8599;</a></div></td></tr>
       <tr><th scope="row">Announced</th><td>2023</td><td>2019</td></tr>
       <tr><th scope="row">Sensor</th><td>24.2 MP APS-C CMOS</td><td>26.2 MP Full-frame CMOS</td></tr>
       <tr><th scope="row">Processor</th><td>DIGIC X</td><td>DIGIC 8</td></tr>
@@ -304,5 +310,7 @@
     </p>
     <p>Created by <a href="https://esusatyo.net" target="_blank" rel="noopener">Enrico Susatyo</a> &middot; Assisted by <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></p>
   </footer>
+  <script id="vs-price-data" type="application/json">{"prefix":"../../","pair":"canon:eos-r50-vs-eos-rp","summaryPicks":[["a 24.2MP sensor","15fps burst"],["a 26.2MP sensor","5fps burst"]],"cameras":[{"name":"EOS R50","summaryName":"Canon EOS R50","brandName":"Canon","modelName":"EOS R50","discontinued":false,"preRelease":false,"asin":"B0BTTVH7VF","prices":{"USD":779,"AUD":1099,"EUR":745,"GBP":749,"JPY":111100,"CAD":null,"SGD":1029},"sources":{"USD":{"url":"https://www.usa.canon.com/shop/p/eos-r50","label":"Canon USA store product page"},"AUD":{"url":"https://www.teds.com.au/products/canon-eos-r50-body-only","label":"Ted's Cameras (Australia)"},"EUR":{"url":"https://www.canon.de/store/canon-eos-r50-spiegelloses-kameragehaeuse-schwarz/5811C003/","label":"Canon Germany Store"},"GBP":{"url":"https://www.canon.co.uk/store/canon-eos-r50-mirrorless-camera-body-black/5811C030/","label":"Canon UK Store product page"},"JPY":{"url":"https://store.canon.jp/online/g/g5811C001/","label":"Canon Online Shop Japan (Canon Marketing Japan)"},"SGD":{"url":"https://shop.sg.canon/products/eos-r50","label":"Canon Singapore eShop"}}},{"name":"EOS RP","summaryName":"EOS RP","brandName":"Canon","modelName":"EOS RP","discontinued":false,"preRelease":false,"asin":"B07N9KDCGV","prices":{"USD":1149,"AUD":1819,"EUR":1045,"GBP":1049,"JPY":132000,"CAD":1399,"SGD":1399},"sources":{"USD":{"url":"https://www.usa.canon.com/shop/p/eos-rp","label":"Canon USA store product page"},"AUD":{"url":"https://www.georges.com.au/products/canon-eos-rp-mirrorless-digital-camera-body-only","label":"Georges Cameras (Australia)"},"EUR":{"url":"https://www.canon.de/store/canon-eos-rp-spiegelloses-kameragehaeuse/3380C003/","label":"Canon Germany Store"},"GBP":{"url":"https://www.canon.co.uk/store/canon-eos-rp-mirrorless-camera-body/3380C195/","label":"Canon UK Store product page"},"JPY":{"url":"https://store.canon.jp/online/g/g3380C001/","label":"Canon Online Shop (Japan) product page: EOS RP body"},"CAD":{"url":"https://www.canon.ca/en/product?name=EOS_RP","label":"Canon Canada product page"},"SGD":{"url":"https://www.canon.ca/en/product?name=EOS_RP","label":"Canon Canada product page"}}}]}</script>
+  <script defer src="../../vs-currency.js"></script>
 </body>
 </html>
