@@ -1,38 +1,38 @@
 {
   "": {
-    "hash": "e924fe3b04ddbbc8",
-    "lastmod": "2026-12-25"
+    "hash": "40b09f55eacfd456",
+    "lastmod": "2026-12-27"
   },
   "about": {
     "hash": "8c1801b8aa6d3dbb",
     "lastmod": "2026-12-25"
   },
   "articles/": {
-    "hash": "00627e03e3aad8d3",
+    "hash": "9b91ec15495cccee",
     "lastmod": "2026-12-27"
   },
   "articles/camera-specs-we-got-wrong-2026": {
-    "hash": "21b7f9685914875e",
+    "hash": "0e406b57f3edef1f",
     "lastmod": "2026-12-27"
   },
   "articles/canon-eos-r8-mark-ii-vs-r8-reviews-2026": {
-    "hash": "99e3bd1d1b6ee023",
+    "hash": "c26d33d0f7d2fb8b",
     "lastmod": "2026-12-27"
   },
   "articles/fujifilm-x-t6-vs-x-t5-reviews-2026": {
-    "hash": "92566ccc295f3306",
+    "hash": "393386035ed341d9",
     "lastmod": "2026-12-27"
   },
   "articles/nikon-z70-where-it-fits-2026": {
-    "hash": "a76af72aa924e270",
+    "hash": "9e441bb41d6f4024",
     "lastmod": "2026-12-27"
   },
   "articles/small-site-vs-spec-databases-2026": {
-    "hash": "d95071aeca1170a2",
+    "hash": "bf6fd45761c6ba5b",
     "lastmod": "2026-12-27"
   },
   "articles/where-cameras-cost-the-most-december-2026": {
-    "hash": "8418b766612eaf69",
+    "hash": "3fe01086c674f49b",
     "lastmod": "2026-12-27"
   },
   "canon/": {
@@ -176,7 +176,11 @@
     "lastmod": "2026-12-27"
   },
   "guides/": {
-    "hash": "3de1ab30c0955375",
+    "hash": "87a3f3bf3948496f",
+    "lastmod": "2026-12-27"
+  },
+  "guides/buying-a-camera-in-japan": {
+    "hash": "5452416242c0cff1",
     "lastmod": "2026-12-27"
   },
   "guides/lightest-aps-c-cameras": {
@@ -400,7 +404,7 @@
     "lastmod": "2026-12-27"
   },
   "privacy": {
-    "hash": "d38d467fb82f37e6",
+    "hash": "4f158fa4629801c9",
     "lastmod": "2026-12-27"
   },
   "sigma/": {
@@ -408,8 +412,8 @@
     "lastmod": "2026-12-22"
   },
   "size/": {
-    "hash": "408e602e8b67e3ad",
-    "lastmod": "2026-12-25"
+    "hash": "2b4b8a898918add3",
+    "lastmod": "2026-12-27"
   },
   "size/canon-eos-r10-vs-sony-a6400": {
     "hash": "7836aad3994ada0b",
