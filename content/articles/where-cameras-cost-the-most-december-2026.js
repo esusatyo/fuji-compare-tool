@@ -153,6 +153,10 @@ const n2 = s => s.cameras.length * (CODES.length + 1);
 const byGap = (m, key) => [...CODES].sort((a, b) => m[b][key] - m[a][key]);
 
 module.exports = {
+  // The Japan guide computes from the same snapshot at the same rates.
+  RATES,
+  RATE_DATE,
+  RATE_PAGE,
   slug: 'where-cameras-cost-the-most-december-2026',
   title: 'Where Cameras Cost the Most: Sticker vs Tax (2026)',
   headline: 'Where do cameras cost the most? It depends on the tax',
@@ -298,6 +302,7 @@ ${starred ? '<p><small>* A shop’s regular price: we found no maker-published o
 <p>Pick a pair and switch the currency.</p>
 <ul class="guide-links">
 <li>${k.a('compare/', 'Compare any two to four cameras, in 7 currencies')}</li>
+<li>${k.a('guides/buying-a-camera-in-japan', 'Is it cheaper to buy a camera in Japan?')}</li>
 <li>${k.a('canon/vs/eos-r6-iii-vs-eos-r6-ii', 'Canon EOS R6 Mark III vs R6 Mark II')}</li>
 <li>${k.a('sony/vs/a7-v-vs-a7-iv', 'Sony A7 V vs A7 IV')}</li>
 <li>${k.a('vs/nikon-z5-ii-vs-panasonic-s5-ii', 'Nikon Z5 II vs Panasonic Lumix S5 II')}</li>
