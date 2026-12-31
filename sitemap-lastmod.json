@@ -1,7 +1,7 @@
 {
   "": {
-    "hash": "70edb2545d5b22c4",
-    "lastmod": "2026-12-27"
+    "hash": "b34789fe692396bb",
+    "lastmod": "2026-12-31"
   },
   "about": {
     "hash": "8c1801b8aa6d3dbb",
@@ -34,6 +34,34 @@
   "articles/where-cameras-cost-the-most-december-2026": {
     "hash": "286b44e40f1276f4",
     "lastmod": "2026-12-27"
+  },
+  "cameras/": {
+    "hash": "d965a4fbec1d8bc6",
+    "lastmod": "2026-12-31"
+  },
+  "cameras/cheapest-full-frame": {
+    "hash": "55343c3c60780a4e",
+    "lastmod": "2026-12-31"
+  },
+  "cameras/fixed-lens-compacts": {
+    "hash": "960b3c637f378a33",
+    "lastmod": "2026-12-31"
+  },
+  "cameras/highest-resolution": {
+    "hash": "e7cbe29ae85ecbbe",
+    "lastmod": "2026-12-31"
+  },
+  "cameras/lightest-aps-c": {
+    "hash": "75c4e4d603dd2006",
+    "lastmod": "2026-12-31"
+  },
+  "cameras/lightest-full-frame": {
+    "hash": "4330871617e4c248",
+    "lastmod": "2026-12-31"
+  },
+  "cameras/weather-sealed-under-1500": {
+    "hash": "7ec1377481dfa2db",
+    "lastmod": "2026-12-31"
   },
   "canon/": {
     "hash": "117d42b0e818a16d",
@@ -198,6 +226,10 @@
   "leica/": {
     "hash": "d10ca63a5281ea81",
     "lastmod": "2026-12-25"
+  },
+  "lenses/": {
+    "hash": "0aa58ffc720c10d3",
+    "lastmod": "2026-12-31"
   },
   "methodology": {
     "hash": "58dc9ebb72f2407b",
@@ -404,8 +436,8 @@
     "lastmod": "2026-12-25"
   },
   "privacy": {
-    "hash": "7fca04f46c57a8e1",
-    "lastmod": "2026-12-27"
+    "hash": "ae6b977dd8e23506",
+    "lastmod": "2026-12-31"
   },
   "sigma/": {
     "hash": "1e1f8b6c4653df52",
