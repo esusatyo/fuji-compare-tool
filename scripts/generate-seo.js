@@ -1677,6 +1677,21 @@ ${brands.map(b => `      <li><a href="../${b.slug}/">${esc(b.name)} cameras and 
   ${SEO_BODY_END}`;
 }
 
+// Secondary CTA on vs-pages into /kit/ with both bodies pre-loaded. Omitted
+// whenever either camera is fixed-lens (takes no lenses in the kit builder).
+function vsKitCtaHTML(prefix, idA, idB, camA, camB, eventKey, title) {
+  if (!KitBuilder.takesLenses(camA) || !KitBuilder.takesLenses(camB)) return '';
+  return `\n      <a class="vs-kit-cta" href="${prefix}kit/#kit=${esc(idA)};${esc(idB)}&amp;from=vs" data-goatcounter-click="vs-to-kit:${esc(eventKey)}" data-goatcounter-title="Compare as a kit: ${esc(title)}">Compare full kit weight &amp; price with lenses &rarr;</a>`;
+}
+
+// Primary interactive CTA, plus the secondary kit-builder CTA when both
+// cameras take interchangeable lenses. Fixed-lens pairs keep the bare
+// interactive link unchanged so their HTML does not churn.
+function vsCtasHTML(interactiveCta, kitCta) {
+  if (!kitCta) return interactiveCta;
+  return `<div class="vs-ctas">\n      ${interactiveCta}${kitCta}\n    </div>`;
+}
+
 function vsPageHTML(brand, data, site, aId, bId, allPairs, indexable = true, card = null, sizeHref = null, articles = []) {
   const cams = data.CAMERAS;
   const brandName = data.BRAND_CONFIG.name;
@@ -1759,7 +1774,10 @@ ${related.map(([x, y]) =>
 ${vsCurrencyBarHTML()}
 ${productsHTML}
     <p class="vs-summary">${esc(summary)}</p>
-    <a class="vs-cta" href="../#cameras=${aId},${bId}" data-goatcounter-click="vs-to-interactive:${brand}:${aId}-vs-${bId}" data-goatcounter-title="Compare interactively: ${esc(title)}"><span class="play">&#9654;</span> Compare these interactively</a>${keySpecsHTML(site, a.name, a, b.name, b)}
+    ${vsCtasHTML(
+      `<a class="vs-cta" href="../#cameras=${aId},${bId}" data-goatcounter-click="vs-to-interactive:${brand}:${aId}-vs-${bId}" data-goatcounter-title="Compare interactively: ${esc(title)}"><span class="play">&#9654;</span> Compare these interactively</a>`,
+      vsKitCtaHTML('../../', `${brand}:${aId}`, `${brand}:${bId}`, a, b, `${brand}:${aId}-vs-${bId}`, title)
+    )}${keySpecsHTML(site, a.name, a, b.name, b)}
     <div class="vs-card">
       <table>
         <thead>
@@ -2058,7 +2076,10 @@ ${productCardHTML(a.data, a.brandName, a.slug, a.cam, fullName(a), 0, '../')}
 ${productCardHTML(b.data, b.brandName, b.slug, b.cam, fullName(b), 1, '../')}
       </div>
     <p class="vs-summary">${esc(summary)}</p>
-    <a class="vs-cta" href="../compare/${compareHash}" data-goatcounter-click="vs-to-interactive:cross:${a.brand}-${a.slug}-vs-${b.brand}-${b.slug}" data-goatcounter-title="Compare interactively: ${esc(title)}"><span class="play">&#9654;</span> Compare these interactively</a>${keySpecsHTML(site, fullName(a), a.cam, fullName(b), b.cam)}
+    ${vsCtasHTML(
+      `<a class="vs-cta" href="../compare/${compareHash}" data-goatcounter-click="vs-to-interactive:cross:${a.brand}-${a.slug}-vs-${b.brand}-${b.slug}" data-goatcounter-title="Compare interactively: ${esc(title)}"><span class="play">&#9654;</span> Compare these interactively</a>`,
+      vsKitCtaHTML('../', `${a.brand}:${a.slug}`, `${b.brand}:${b.slug}`, a.cam, b.cam, `cross:${a.brand}-${a.slug}-vs-${b.brand}-${b.slug}`, title)
+    )}${keySpecsHTML(site, fullName(a), a.cam, fullName(b), b.cam)}
     <div class="vs-card">
       <table>
         <thead>
@@ -3273,7 +3294,14 @@ const VERIFIED_LINE = /(last verified: )\d{4}-\d{2}-\d{2}/g;
 // The feed's autodiscovery tag is boilerplate too: adding it changes nothing a
 // reader sees, so it moves no date.
 const FEED_LINK_LINE = /\n[ \t]*<link rel="alternate" type="application\/atom\+xml"[^>]*>/g;
-const lastmodContent = html => html.replace(VERIFIED_LINE, '$1{{verified}}').replace(FEED_LINK_LINE, '');
+// Inline <style> blocks (such as VS_CSS) are shared layout rules, like
+// engine.css: tweaking CSS must not re-stamp every page's <lastmod>, visible
+// guide "Updated" date, or /feed.xml entry.
+const INLINE_STYLE_BLOCK = /\n?[ \t]*<style\b[^>]*>[\s\S]*?<\/style>/gi;
+const lastmodContent = html => html
+  .replace(VERIFIED_LINE, '$1{{verified}}')
+  .replace(FEED_LINK_LINE, '')
+  .replace(INLINE_STYLE_BLOCK, '');
 
 // Content hash per clean sitemap path. `files` is buildSite()'s map of
 // generated pages; every sitemap path is one of them.

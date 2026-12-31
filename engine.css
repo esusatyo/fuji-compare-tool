@@ -945,6 +945,13 @@ button.cam-image-wrap--empty:hover { border-color: var(--col-accent, var(--accen
   align-items: center;
   gap: 8px;
 }
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
 .share-btn {
   display: inline-flex;
   align-items: center;
@@ -959,8 +966,11 @@ button.cam-image-wrap--empty:hover { border-color: var(--col-accent, var(--accen
   cursor: pointer;
   transition: all 0.15s;
   font-family: inherit;
+  text-decoration: none;
 }
+.share-btn[hidden] { display: none; }
 .share-btn:hover { background: var(--overlay-medium); border-color: var(--accent-primary); }
+.kit-compare-btn:hover { border-color: var(--accent-secondary); }
 .share-url {
   width: min(100%, 460px);
   padding: 7px 10px;
@@ -1280,6 +1290,59 @@ footer a:hover { text-decoration: underline; }
    lens", then the totals pinned to the card's foot so they line up across
    the two columns however many lenses each holds. */
 .kit-app { max-width: 1100px; margin: 0 auto; padding: 24px 16px 40px; }
+.kit-presets { margin-bottom: 18px; }
+.kit-presets-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.kit-preset-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.kit-preset-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s, background 0.15s;
+}
+.kit-preset-btn:hover {
+  border-color: var(--accent-primary);
+  background: var(--bg-surface-2);
+}
+.kit-preset-btn:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+.kit-preset-btn[aria-pressed="true"] {
+  border-color: var(--accent-primary);
+  background: color-mix(in srgb, var(--accent-primary) 14%, var(--bg-surface));
+}
+.kit-preset-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+.kit-preset-sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
 .kit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .kit-col {
   --col-accent: var(--accent-primary);
@@ -1564,6 +1627,11 @@ footer a:hover { text-decoration: underline; }
    reads the first 599px query in this file as *the* mobile breakpoint. */
 @media (max-width: 599px) {
   .kit-app { padding: 16px 8px 32px; }
+  .kit-presets { margin-bottom: 14px; }
+  .kit-preset-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .kit-preset-btn { padding: 9px 10px; }
+  .kit-preset-name { font-size: 12px; }
+  .kit-preset-sub { font-size: 11px; }
   .kit-grid { gap: 8px; }
   .kit-col { padding: 12px 10px; gap: 10px; }
   .kit-lens-name { font-size: 13px; }
@@ -1761,6 +1829,26 @@ footer a:hover { text-decoration: underline; }
 .vs-article a:hover { text-decoration-color: currentColor; }
 .vs-article + .vs-products { margin-top: 18px; }
 .vs-article + .vs-card { margin-top: 18px; }
+
+/* Secondary kit-builder CTA beside .vs-cta on compatible vs-pages. Kept here
+   (not in VS_CSS) so non-vs static pages do not churn their inline <style>. */
+.vs-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 24px 0 20px; }
+.vs-ctas .vs-cta { margin: 0; }
+.vs-kit-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-primary);
+  background: var(--overlay-weak);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  transition: border-color .15s, background .15s;
+}
+.vs-kit-cta:hover { background: var(--overlay-medium); border-color: var(--accent-secondary); }
 
 /* ─── VS-PAGE 7-CURRENCY SWITCHER & PRICE SOURCE PROOF ─── */
 .vs-currency-bar {

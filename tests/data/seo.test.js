@@ -107,6 +107,22 @@ test('moving the footer "last verified" date moves no <lastmod>; any other edit 
   assert.deepEqual(sitemapHashes(paths, swapped), sitemapHashes(paths, generated));
 });
 
+test('a style-only change moves no <lastmod>; a content edit still does', () => {
+  const { lastmodContent } = require('../../scripts/generate-seo');
+  const page = css => `<head>\n  <style>\n    ${css}\n  </style>\n</head><body><p>Body text</p></body>`;
+  assert.equal(lastmodContent(page('.a { color: red; }')), lastmodContent(page('.a { color: blue; } .b { gap: 8px; }')));
+  assert.notEqual(lastmodContent(page('.a { color: red; }')), lastmodContent(page('.a { color: red; }').replace('Body text', 'Other text')));
+
+  const paths = ['guides/buying-a-camera-in-japan.html', 'guides/lightest-aps-c-cameras.html', 'about.html', 'vs/sony-a7-v-vs-nikon-z6-iii.html'];
+  const prevHashes = sitemapHashes(paths, generated);
+  const restyled = new Map([...generated].map(([rel, html]) => [rel, html.replace(/<\/style>/i, '\n  .style-only-test { display: flex; }\n  </style>')]));
+  for (const p of paths) assert.notEqual(restyled.get(p), generated.get(p), `expected ${p} to carry an inline <style> block`);
+  const nextHashes = sitemapHashes(paths, restyled);
+  assert.deepEqual(nextHashes, prevHashes);
+  const prev = Object.fromEntries(Object.entries(prevHashes).map(([k, h]) => [k, { hash: h, lastmod: '2026-12-01' }]));
+  assert.deepEqual(lastmodManifest(prev, nextHashes, '2099-01-01'), prev);
+});
+
 test('lastmodManifest keeps unchanged dates, stamps changed or new pages, and drops removed ones', () => {
   const prev = {
     '': { hash: 'aaa', lastmod: '2026-01-01' },

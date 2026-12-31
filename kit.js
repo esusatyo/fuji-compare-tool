@@ -13,6 +13,48 @@
   const MAX_LENSES = 6;
   const KIT_COUNT = 2;
 
+  // One-click preset comparisons shown near the top of /kit/. Every body and
+  // lens id is canonical ('<brand>:<slug>'), current, mount-matched, and
+  // priced across all 7 currencies (enforced by tests/logic/kit.test.js).
+  const PRESETS = [
+    {
+      id: 'ff-travel',
+      label: 'Full-frame travel',
+      summary: 'Sony A7C II vs Nikon Z5 II',
+      kits: [
+        { body: 'sony:a7c-ii', lenses: ['sony:fe-20-70mm-f4-g', 'sony:fe-40mm-f25-g'] },
+        { body: 'nikon:z5-ii', lenses: ['nikon:z-24-50mm-f4-6-3', 'nikon:z-40mm-f2'] },
+      ],
+    },
+    {
+      id: 'apsc-travel',
+      label: 'APS-C travel',
+      summary: 'Fujifilm X-T50 vs Sony A6700',
+      kits: [
+        { body: 'fujifilm:x-t50', lenses: ['fujifilm:sigma-18-50mm-f28', 'fujifilm:xf-27mm-f28'] },
+        { body: 'sony:a6700', lenses: ['sony:sigma-18-50mm-f28', 'sony:viltrox-40mm-f25-air'] },
+      ],
+    },
+    {
+      id: 'hybrid-creator',
+      label: 'Hybrid creator',
+      summary: 'Canon R6 Mark III vs Sony A7 V',
+      kits: [
+        { body: 'canon:eos-r6-iii', lenses: ['canon:rf-28-70mm-f28-is-stm'] },
+        { body: 'sony:a7-v', lenses: ['sony:sigma-24-70mm-f28-dg-ii'] },
+      ],
+    },
+    {
+      id: 'budget-starter',
+      label: 'Budget starter',
+      summary: 'Canon EOS R10 vs Nikon Z30',
+      kits: [
+        { body: 'canon:eos-r10', lenses: ['canon:rfs-18-45mm-f45-63-is-stm'] },
+        { body: 'nikon:z30', lenses: ['nikon:z-dx-16-50mm-vr'] },
+      ],
+    },
+  ];
+
   const brandOf = id => id.split(':')[0];
 
   // A fixed-lens body (X100VI, Leica Q3) is a whole kit by itself.
@@ -174,19 +216,89 @@
   }
 
   // ── URL state ──────────────────────────────
-  // #kit=<body>[,<lens>…][;<body>[,<lens>…]] — raw ids, not yet checked
-  // against the data (sanitize does that). Always KIT_COUNT kits.
-  function parseHash(hash) {
-    const kits = Array.from({ length: KIT_COUNT }, () => ({ body: null, lenses: [] }));
-    const m = /^#kit=(.*)$/.exec(hash || '');
-    if (!m) return kits;
-    let raw = m[1];
-    try { raw = decodeURIComponent(raw); } catch (e) { /* keep as typed */ }
-    raw.split(';').slice(0, KIT_COUNT).forEach((part, i) => {
+  // #kit=<body>[,<lens>…][;<body>[,<lens>…]][&from=vs|compare] — raw ids, not
+  // yet checked against the data (sanitize does that). Always KIT_COUNT kits.
+  function emptyKits() {
+    return Array.from({ length: KIT_COUNT }, () => ({ body: null, lenses: [] }));
+  }
+
+  function parseKitSpec(spec) {
+    const kits = emptyKits();
+    if (!spec) return kits;
+    spec.split(';').slice(0, KIT_COUNT).forEach((part, i) => {
       const ids = part.split(',').map(s => s.trim()).filter(Boolean);
       if (ids.length) kits[i] = { body: ids[0], lenses: ids.slice(1) };
     });
     return kits;
+  }
+
+  function parseHash(hash) {
+    const m = /^#kit=(.*)$/.exec(hash || '');
+    if (!m) return emptyKits();
+    let raw = m[1];
+    try { raw = decodeURIComponent(raw); } catch (e) { /* keep as typed */ }
+    const spec = raw.split('&')[0];
+    return parseKitSpec(spec);
+  }
+
+  // Optional query pre-load: ?a=<body>[,<lens>…]&b=<body>[,<lens>…].
+  // Returns null when neither `a` nor `b` is supplied.
+  function parseQuery(search) {
+    if (!search) return null;
+    const params = new URLSearchParams(search);
+    if (!params.has('a') && !params.has('b')) return null;
+    const kits = emptyKits();
+    ['a', 'b'].forEach((key, i) => {
+      const val = params.get(key);
+      if (!val) return;
+      const ids = val.split(',').map(s => s.trim()).filter(Boolean);
+      if (ids.length) kits[i] = { body: ids[0], lenses: ids.slice(1) };
+    });
+    return kits;
+  }
+
+  // Resolve initial kits and referral source from both search and hash.
+  // #kit= takes precedence when present; otherwise ?a=&b= is read.
+  function parseLocation(search, hash) {
+    const params = new URLSearchParams(search || '');
+    let from = params.get('from');
+    const hashMatch = /^#kit=(.*)$/.exec(hash || '');
+    if (hashMatch) {
+      let raw = hashMatch[1];
+      try { raw = decodeURIComponent(raw); } catch (e) { /* keep as typed */ }
+      const [spec, ...rest] = raw.split('&');
+      if (!from && rest.length) {
+        from = new URLSearchParams(rest.join('&')).get('from');
+      }
+      return {
+        kits: parseKitSpec(spec),
+        from: (from === 'vs' || from === 'compare') ? from : null,
+        fromQuery: false,
+      };
+    }
+    const queryKits = parseQuery(search);
+    if (queryKits) {
+      return {
+        kits: queryKits,
+        from: (from === 'vs' || from === 'compare') ? from : null,
+        fromQuery: true,
+      };
+    }
+    return {
+      kits: emptyKits(),
+      from: (from === 'vs' || from === 'compare') ? from : null,
+      fromQuery: false,
+    };
+  }
+
+  // Preset id matching `kits` exactly, or null.
+  function matchingPreset(kits) {
+    const found = PRESETS.find(p => p.kits.length === kits.length && p.kits.every((pk, i) => {
+      const k = kits[i];
+      return k && k.body === pk.body && k.lenses.length === pk.lenses.length
+        && pk.lenses.every((l, j) => k.lenses[j] === l);
+    }));
+    return found ? found.id : null;
   }
 
   // '' when there is nothing to name. A kit without a body has no lenses.
@@ -197,8 +309,9 @@
   }
 
   const api = {
-    MAX_LENSES, KIT_COUNT, takesLenses, catalogue, lensGroups, sanitize,
-    priceView, totals, focalRange, filterSizes, ounces, verdict, parseHash, formatHash,
+    MAX_LENSES, KIT_COUNT, PRESETS, takesLenses, catalogue, lensGroups, sanitize,
+    priceView, totals, focalRange, filterSizes, ounces, verdict,
+    parseHash, parseQuery, parseLocation, matchingPreset, formatHash,
   };
   if (typeof window !== 'undefined') window.KitBuilder = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
