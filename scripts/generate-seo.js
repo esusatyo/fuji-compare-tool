@@ -635,17 +635,11 @@ const VS_CSS = `
   .vs-summary { font-size: 14px; line-height: 1.5; color: var(--text-secondary); text-align: center;
                 max-width: 640px; margin: 4px auto 20px; }
 
-  .vs-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 24px 0 20px; }
   .vs-cta { display: inline-flex; align-items: center; gap: 9px; background: var(--accent-primary); color: var(--bg-deep);
             text-decoration: none; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 14px;
             margin: 24px 0 20px; box-shadow: var(--shadow); transition: transform .12s ease, box-shadow .12s ease; }
-  .vs-ctas .vs-cta { margin: 0; }
   .vs-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,.4); }
   .vs-cta .play { font-size: 11px; }
-  .vs-kit-cta { display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 999px;
-                font-weight: 600; font-size: 13px; color: var(--text-primary); background: var(--overlay-weak);
-                border: 1px solid var(--border); text-decoration: none; transition: border-color .15s, background .15s; }
-  .vs-kit-cta:hover { background: var(--overlay-medium); border-color: var(--accent-secondary); }
 
   .vs-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius);
              box-shadow: var(--shadow); overflow: hidden; }
@@ -1690,6 +1684,14 @@ function vsKitCtaHTML(prefix, idA, idB, camA, camB, eventKey, title) {
   return `\n      <a class="vs-kit-cta" href="${prefix}kit/#kit=${esc(idA)};${esc(idB)}&amp;from=vs" data-goatcounter-click="vs-to-kit:${esc(eventKey)}" data-goatcounter-title="Compare as a kit: ${esc(title)}">Compare full kit weight &amp; price with lenses &rarr;</a>`;
 }
 
+// Primary interactive CTA, plus the secondary kit-builder CTA when both
+// cameras take interchangeable lenses. Fixed-lens pairs keep the bare
+// interactive link unchanged so their HTML does not churn.
+function vsCtasHTML(interactiveCta, kitCta) {
+  if (!kitCta) return interactiveCta;
+  return `<div class="vs-ctas">\n      ${interactiveCta}${kitCta}\n    </div>`;
+}
+
 function vsPageHTML(brand, data, site, aId, bId, allPairs, indexable = true, card = null, sizeHref = null, articles = []) {
   const cams = data.CAMERAS;
   const brandName = data.BRAND_CONFIG.name;
@@ -1772,9 +1774,10 @@ ${related.map(([x, y]) =>
 ${vsCurrencyBarHTML()}
 ${productsHTML}
     <p class="vs-summary">${esc(summary)}</p>
-    <div class="vs-ctas">
-      <a class="vs-cta" href="../#cameras=${aId},${bId}" data-goatcounter-click="vs-to-interactive:${brand}:${aId}-vs-${bId}" data-goatcounter-title="Compare interactively: ${esc(title)}"><span class="play">&#9654;</span> Compare these interactively</a>${vsKitCtaHTML('../../', `${brand}:${aId}`, `${brand}:${bId}`, a, b, `${brand}:${aId}-vs-${bId}`, title)}
-    </div>${keySpecsHTML(site, a.name, a, b.name, b)}
+    ${vsCtasHTML(
+      `<a class="vs-cta" href="../#cameras=${aId},${bId}" data-goatcounter-click="vs-to-interactive:${brand}:${aId}-vs-${bId}" data-goatcounter-title="Compare interactively: ${esc(title)}"><span class="play">&#9654;</span> Compare these interactively</a>`,
+      vsKitCtaHTML('../../', `${brand}:${aId}`, `${brand}:${bId}`, a, b, `${brand}:${aId}-vs-${bId}`, title)
+    )}${keySpecsHTML(site, a.name, a, b.name, b)}
     <div class="vs-card">
       <table>
         <thead>
@@ -2073,9 +2076,10 @@ ${productCardHTML(a.data, a.brandName, a.slug, a.cam, fullName(a), 0, '../')}
 ${productCardHTML(b.data, b.brandName, b.slug, b.cam, fullName(b), 1, '../')}
       </div>
     <p class="vs-summary">${esc(summary)}</p>
-    <div class="vs-ctas">
-      <a class="vs-cta" href="../compare/${compareHash}" data-goatcounter-click="vs-to-interactive:cross:${a.brand}-${a.slug}-vs-${b.brand}-${b.slug}" data-goatcounter-title="Compare interactively: ${esc(title)}"><span class="play">&#9654;</span> Compare these interactively</a>${vsKitCtaHTML('../', `${a.brand}:${a.slug}`, `${b.brand}:${b.slug}`, a.cam, b.cam, `cross:${a.brand}-${a.slug}-vs-${b.brand}-${b.slug}`, title)}
-    </div>${keySpecsHTML(site, fullName(a), a.cam, fullName(b), b.cam)}
+    ${vsCtasHTML(
+      `<a class="vs-cta" href="../compare/${compareHash}" data-goatcounter-click="vs-to-interactive:cross:${a.brand}-${a.slug}-vs-${b.brand}-${b.slug}" data-goatcounter-title="Compare interactively: ${esc(title)}"><span class="play">&#9654;</span> Compare these interactively</a>`,
+      vsKitCtaHTML('../', `${a.brand}:${a.slug}`, `${b.brand}:${b.slug}`, a.cam, b.cam, `cross:${a.brand}-${a.slug}-vs-${b.brand}-${b.slug}`, title)
+    )}${keySpecsHTML(site, fullName(a), a.cam, fullName(b), b.cam)}
     <div class="vs-card">
       <table>
         <thead>
@@ -2725,15 +2729,49 @@ function cameraIndex(brandData) {
   });
 }
 
+// Hand-picked one-click comparisons shown directly below the homepage search
+// slots. Every slug is validated against brandData at build time so a renamed
+// or removed camera fails loudly instead of shipping a dead chip.
+const HOME_TRY_PAIRS = [
+  [['sony', 'a7-v'], ['nikon', 'z6-iii']],
+  [['fujifilm', 'x-t6'], ['fujifilm', 'x-t5']],
+  [['fujifilm', 'x100vi'], ['fujifilm', 'x-e5']],
+  [['canon', 'eos-r8-ii'], ['canon', 'eos-r8']],
+];
+
+function resolveTryPairs(brandData, pairs = HOME_TRY_PAIRS) {
+  return pairs.map(pair => {
+    const sides = pair.map(([brand, slug]) => {
+      const data = brandData[brand];
+      if (!data) throw new Error(`HOME_TRY_PAIRS: unknown brand '${brand}'`);
+      const cam = data.CAMERAS[slug];
+      if (!cam) throw new Error(`HOME_TRY_PAIRS: unknown camera '${brand}:${slug}'`);
+      return { brand, slug, id: `${brand}:${slug}`, brandName: data.BRAND_CONFIG.name, name: cam.name };
+    });
+    const [a, b] = sides;
+    const same = a.brand === b.brand;
+    return {
+      ids: [a.id, b.id],
+      label: same
+        ? `${a.brandName} ${a.name} vs ${b.name}`
+        : `${a.brandName} ${a.name} vs ${b.brandName} ${b.name}`,
+      slug: same
+        ? `${a.brand}-${a.slug}-vs-${b.slug}`
+        : `${a.brand}-${a.slug}-vs-${b.brand}-${b.slug}`,
+    };
+  });
+}
+
 // The inline config that puts the engine in homepage-embed mode. JSON is
 // valid JavaScript; "<" is escaped so no camera name can close the <script>.
-function homeConfigScript(index) {
+function homeConfigScript(index, tryPairs = []) {
   const config = {
     embed: true,
     defaultSlots: 2,
     defaultSelected: [],
     dataScripts: index.map(b => `./${b.slug}/data.js`),
     index,
+    ...(tryPairs.length ? { tryPairs } : {}),
   };
   return `<script>window.COMPARE_CONFIG = ${JSON.stringify(config).replace(/</g, '\\u003c')};</script>`;
 }
@@ -2909,7 +2947,9 @@ function homeSizePreviewHTML(preview) {
         </span>`;
 }
 
-function rootBodyBlock(site, brands, crossSample = [], favourites = [], index = [], mounts = [], guides = [], articles = [], faq = [], sizePreview = null) {
+function rootBodyBlock(site, brands, crossSample = [], favourites = [], index = [], mounts = [], guides = [], articles = [], faq = [], sizePreview = null, counts = null, tryPairs = []) {
+  const nCams = counts ? counts.nCams : brands.reduce((n, b) => n + b.nCams, 0);
+  const nLenses = counts ? counts.nLenses : brands.reduce((n, b) => n + b.nLenses, 0);
   // No stripe override: the all-brands card takes the shared accent.
   const compareCard = `        <li class="brand-card">
           <a href="./compare/" data-goatcounter-click="brand-pick:compare" data-goatcounter-title="Brand pick: All brands">
@@ -2950,17 +2990,24 @@ function rootBodyBlock(site, brands, crossSample = [], favourites = [], index = 
     <div class="header-brand">
       ${lockupHTML('./?brands')}
     </div>
-    <a class="header-link" href="./size/" data-goatcounter-click="size-hub:header" data-goatcounter-title="Size comparison page (header link)">Camera size comparison</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link" href="./compare/" data-goatcounter-click="nav-click:compare" data-goatcounter-title="Nav: Compare">Compare</a>
+      <a class="nav-link" href="./size/" data-goatcounter-click="nav-click:size" data-goatcounter-title="Nav: Size">Size</a>
+      <a class="nav-link" href="./kit/" data-goatcounter-click="nav-click:kit" data-goatcounter-title="Nav: Kit Builder">Kit Builder</a>
+      <a class="nav-link" href="./guides/" data-goatcounter-click="nav-click:guides" data-goatcounter-title="Nav: Guides">Guides</a>
+      <a class="nav-link" href="./articles/" data-goatcounter-click="nav-click:articles" data-goatcounter-title="Nav: Articles">Articles</a>
+    </nav>
   </header>
   <div class="page-hero">
     <h1 class="hero-title">${esc(site.siteName)}</h1>
     <p class="hero-subtitle">Search for any mirrorless camera and compare up to four, side by side.</p>
+    <p class="hero-trust">Ad-free &middot; ${nCams.toLocaleString('en-US')} cameras &amp; ${nLenses.toLocaleString('en-US')} lenses &middot; Verified maker &amp; shop prices in ${CURRENCY_CODES.length} currencies (no estimates) &middot; To-scale size view</p>
   </div>${homePromoHTML(site.homePromo, articles)}
   <section class="quick-compare" aria-label="Compare cameras">
     <div id="app"></div>
     <noscript><p class="quick-compare-noscript">The comparison tool needs JavaScript. The pages linked below work without it.</p></noscript>
   </section>
-  ${homeConfigScript(index)}
+  ${homeConfigScript(index, tryPairs)}
   <main class="landing">
     <section>
       <h2>Compare a camera brand</h2>
@@ -3247,7 +3294,14 @@ const VERIFIED_LINE = /(last verified: )\d{4}-\d{2}-\d{2}/g;
 // The feed's autodiscovery tag is boilerplate too: adding it changes nothing a
 // reader sees, so it moves no date.
 const FEED_LINK_LINE = /\n[ \t]*<link rel="alternate" type="application\/atom\+xml"[^>]*>/g;
-const lastmodContent = html => html.replace(VERIFIED_LINE, '$1{{verified}}').replace(FEED_LINK_LINE, '');
+// Inline <style> blocks (such as VS_CSS) are shared layout rules, like
+// engine.css: tweaking CSS must not re-stamp every page's <lastmod>, visible
+// guide "Updated" date, or /feed.xml entry.
+const INLINE_STYLE_BLOCK = /\n?[ \t]*<style\b[^>]*>[\s\S]*?<\/style>/gi;
+const lastmodContent = html => html
+  .replace(VERIFIED_LINE, '$1{{verified}}')
+  .replace(FEED_LINK_LINE, '')
+  .replace(INLINE_STYLE_BLOCK, '');
 
 // Content hash per clean sitemap path. `files` is buildSite()'s map of
 // generated pages; every sitemap path is one of them.
@@ -3472,7 +3526,7 @@ function buildSite({ today = new Date().toISOString().slice(0, 10) } = {}) {
     b: x100vi && { label: `Fujifilm ${x100vi.name}`, width: x100vi.width, height: x100vi.height },
   };
   rootHtml = withHeadBlock(rootHtml, rootHeadBlock(site, brandNames, homeCard, faq), 'index.html');
-  rootHtml = withBodyBlock(rootHtml, rootBodyBlock(site, brandInfo, matchups.slice(0, 4), resolveFavourites(brandData), cameraIndex(brandData), mounts, guides, articles, faq, sizePreview), 'index.html');
+  rootHtml = withBodyBlock(rootHtml, rootBodyBlock(site, brandInfo, matchups.slice(0, 4), resolveFavourites(brandData), cameraIndex(brandData), mounts, guides, articles, faq, sizePreview, { nCams: totalCams, nLenses: totalLenses }, resolveTryPairs(brandData)), 'index.html');
   files.set('index.html', rootHtml);
   files.set('llms.txt', llmsTxt(site, { brands: brandInfo, nCams: totalCams, nLenses: totalLenses, content }));
   const lastmods = lastmodManifest(readLastmodManifest(), sitemapHashes(sitemapPaths, files), today);
@@ -3530,4 +3584,4 @@ if (require.main === module) {
   console.log(`generate-seo: ${files.size} artifacts (${written} written, ${removed} stale removed)`);
 }
 
-module.exports = { lastmodContent, homeFaq, faqText, FAQ_THIRD_PARTY, CURRENCY_CODES, llmsTxt, breadcrumbLd, ldScript, siteLd, sizeHubLd, homeSizePreviewHTML, heroText, staticH1HTML, inlineHeroTitle, lensMountText, VS_ROWS, guidePageHTML, guideIndexHTML, guideShareCard, ROOT_TITLE, mountSlug, mountModel, mountPageHTML, mountIndexHTML, MOUNT_INDEX_TITLE, keySpecsHTML, sizeEntries, vsSizeSectionHTML, sizePageHTML, crossSizePageHTML, sizeHubHeadBlock, sizeHubBodyBlock, SIZE_HUB_TITLE, kitHeadBlock, kitBodyBlock, KIT_TITLE, cameraIndex, homeConfigScript, buildSite, GLANCE_COLS, sizeText, brandGlanceHTML, uniqueItemCount, cardHash, lastmodManifest, sitemapHashes, LASTMOD_MANIFEST, vsCardHTML, infoCardHTML, shareTags, CARD_W, CARD_H, LANDING_CARD_ORDER, ALL_BRANDS_MOSAIC, orderLandingBrands, allBrandsPhotoHTML, siteConfig, curatedPairs, successorPairKeys, resolvePins, withPins, PINNED_VS_PAIRS, SUCCESSOR_INDEX_SINCE, relatedPairs, vsPageHTML, vsSummary, vsSummaryFacts, vsSummaryPicks, priceSourceForCurrency, cameraPriceSources, resolveMatchups, crossVsPageHTML, crossTitle, CROSS_BRAND_MATCHUPS, compareHeadBlock, compareBodyBlock, brandHeadBlock, rootHeadBlock, brandBodyBlock, rootBodyBlock, homePromoHTML, withHeadBlock, withBodyBlock, sitemapXML, robotsTxt, buildAll, SEO_BEGIN, SEO_END, SEO_BODY_BEGIN, SEO_BODY_END, ID_HEAD_BEGIN, ID_HEAD_END, ID_HEADER_BEGIN, ID_HEADER_END, ID_FOOTER_BEGIN, ID_FOOTER_END, identityToken, logoMark, cleanUrl, cleanHref, themeToggleHTML, collectReferences, citationText, refHostname, REFERENCE_ROWS, referenceRowsHTML };
+module.exports = { lastmodContent, homeFaq, faqText, FAQ_THIRD_PARTY, CURRENCY_CODES, HOME_TRY_PAIRS, resolveTryPairs, llmsTxt, breadcrumbLd, ldScript, siteLd, sizeHubLd, homeSizePreviewHTML, heroText, staticH1HTML, inlineHeroTitle, lensMountText, VS_ROWS, guidePageHTML, guideIndexHTML, guideShareCard, ROOT_TITLE, mountSlug, mountModel, mountPageHTML, mountIndexHTML, MOUNT_INDEX_TITLE, keySpecsHTML, sizeEntries, vsSizeSectionHTML, sizePageHTML, crossSizePageHTML, sizeHubHeadBlock, sizeHubBodyBlock, SIZE_HUB_TITLE, kitHeadBlock, kitBodyBlock, KIT_TITLE, cameraIndex, homeConfigScript, buildSite, GLANCE_COLS, sizeText, brandGlanceHTML, uniqueItemCount, cardHash, lastmodManifest, sitemapHashes, LASTMOD_MANIFEST, vsCardHTML, infoCardHTML, shareTags, CARD_W, CARD_H, LANDING_CARD_ORDER, ALL_BRANDS_MOSAIC, orderLandingBrands, allBrandsPhotoHTML, siteConfig, curatedPairs, successorPairKeys, resolvePins, withPins, PINNED_VS_PAIRS, SUCCESSOR_INDEX_SINCE, relatedPairs, vsPageHTML, vsSummary, vsSummaryFacts, vsSummaryPicks, priceSourceForCurrency, cameraPriceSources, resolveMatchups, crossVsPageHTML, crossTitle, CROSS_BRAND_MATCHUPS, compareHeadBlock, compareBodyBlock, brandHeadBlock, rootHeadBlock, brandBodyBlock, rootBodyBlock, homePromoHTML, withHeadBlock, withBodyBlock, sitemapXML, robotsTxt, buildAll, SEO_BEGIN, SEO_END, SEO_BODY_BEGIN, SEO_BODY_END, ID_HEAD_BEGIN, ID_HEAD_END, ID_HEADER_BEGIN, ID_HEADER_END, ID_FOOTER_BEGIN, ID_FOOTER_END, identityToken, logoMark, cleanUrl, cleanHref, themeToggleHTML, collectReferences, citationText, refHostname, REFERENCE_ROWS, referenceRowsHTML };

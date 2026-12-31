@@ -28,7 +28,7 @@ const SITE_CONFIG = {
   // another article, edit these two, then run node scripts/generate-seo.js.
   // `null` removes the line.
   homePromo: {
-    article: 'fujifilm-x-t6-vs-x-t5-reviews-2026', // slug in content/articles/
-    hook: "Is the Fujifilm X-T6 worth the upgrade? We read 7 reviews so you don't have to",
+    article: 'where-cameras-cost-the-most-december-2026', // slug in content/articles/
+    hook: 'Where do cameras cost the most? We compared 7 markets, with and without tax',
   },
 };
