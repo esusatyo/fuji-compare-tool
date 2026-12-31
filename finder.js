@@ -309,6 +309,18 @@
     return stateFromPairs(kind, pairs).state;
   }
 
+  // The state a visitor's browser starts from. A currency in the URL wins,
+  // then the one saved on this site, then USD. A URL that filters or sorts by
+  // price without naming one means USD (formatState leaves USD out), as on the
+  // ready-made lists: their limits and rankings must not be read in another.
+  function loadState(kind, hash, saved) {
+    const state = parseState(kind, hash);
+    const named = /(?:^#?|&)cur=([a-z]{3})(?=&|$)/i.exec(String(hash || ''));
+    if (named && CURRENCIES.includes(named[1].toUpperCase())) return state;
+    if (!usesPrice(state) && CURRENCIES.includes(saved)) state.cur = saved;
+    return state;
+  }
+
   // State → '#…' with only non-default parts, in a fixed order so one state
   // has one URL. '' for the default state.
   function formatState(kind, state) {
@@ -468,7 +480,11 @@
     const countEl = doc.getElementById('finder-count');
     const noteEl = doc.getElementById('finder-note');
     const emptyEl = doc.getElementById('finder-empty');
-    let state = parseState(kind, win.location.hash);
+    // The currency choice shared with the other pages (engine.js). Storage can
+    // be blocked, and then nothing is read or kept.
+    const savedCurrency = () => { try { return win.localStorage.getItem('currency'); } catch (e) { return null; } };
+    const saveCurrency = cur => { try { win.localStorage.setItem('currency', cur); } catch (e) { /* storage unavailable */ } };
+    let state;
 
     // Form ⇄ state. Inputs are named after their filter key.
     function writeForm() {
@@ -542,6 +558,8 @@
       const name = e.target.name;
       if (!name || name === 'pick') return;
       state = readForm();
+      // Only a pick is saved: opening a link never changes the choice.
+      if (name === 'cur') saveCurrency(state.cur);
       setHash();
       render();
       const key = name.startsWith('focal-') ? 'focal' : name;
@@ -562,8 +580,14 @@
     };
     if (clear) clear.addEventListener('click', clearAll);
     for (const b of doc.querySelectorAll('[data-finder-clear]')) b.addEventListener('click', clearAll);
+    // Reads the URL; a saved currency it applies is written back, so the
+    // address shares what is on screen.
+    function load() {
+      state = loadState(kind, win.location.hash, savedCurrency());
+      if (state.cur !== parseState(kind, win.location.hash).cur) setHash();
+    }
     win.addEventListener('hashchange', () => {
-      state = parseState(kind, win.location.hash);
+      load();
       writeForm();
       render();
     });
@@ -644,6 +668,7 @@
     const panel = doc.getElementById('finder-panel');
     if (panel && win.innerWidth < 600) panel.open = false;
 
+    load();
     form.hidden = false;
     writeForm();
     render();
@@ -653,7 +678,7 @@
   const api = {
     CURRENCIES, COMPARE_MIN, COMPARE_MAX, compareLimit, SENSOR_FORMATS, FILTERS, SORTS, DEFAULT_SORT, FIELDS,
     sensorFormat, hasViewfinder, isAutofocus, focalRange, record, rowAttrs, readRow,
-    emptyState, parseState, formatState, stateFromPairs, matches, sortItems, run, usesPrice,
+    emptyState, parseState, loadState, formatState, stateFromPairs, matches, sortItems, run, usesPrice,
     money, priceText, summary, presetState, boot,
   };
   if (typeof window !== 'undefined') {

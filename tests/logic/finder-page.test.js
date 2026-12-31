@@ -12,7 +12,7 @@ const Finder = require('../../finder.js');
 
 const FINDER_JS = fs.readFileSync(path.join(ROOT, 'finder.js'), 'utf8');
 
-async function load(kind, { hash = '', width } = {}) {
+async function load(kind, { hash = '', width, saved, blocked } = {}) {
   const html = fs.readFileSync(path.join(ROOT, kind, 'index.html'), 'utf8');
   const errors = [];
   const vc = new VirtualConsole();
@@ -22,6 +22,8 @@ async function load(kind, { hash = '', width } = {}) {
   if (width !== undefined) Object.defineProperty(window, 'innerWidth', { value: width, configurable: true });
   const events = [];
   window.trackEvent = (p, t) => events.push(p);
+  if (saved !== undefined) window.localStorage.setItem('currency', saved);
+  if (blocked) Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } });
   window.eval(FINDER_JS);
   const doc = window.document;
   // finder.js boots on DOMContentLoaded, which jsdom fires after construction.
@@ -245,4 +247,68 @@ test('compare: narrowing the window keeps the extra ticks and holds the link unt
   resize(1280);
   assert.equal(text.textContent, '3 selected');
   assert.equal(link.getAttribute('aria-disabled'), 'false');
+});
+
+const curSelect = p => p.form.querySelector('[name="cur"]').value;
+const stored = p => p.window.localStorage.getItem('currency');
+const priceHead = p => p.doc.getElementById('finder-price-head').textContent;
+
+test('saved currency: used on load by the control, the prices and the URL', async () => {
+  for (const kind of ['cameras', 'lenses']) {
+    const p = await load(kind, { saved: 'AUD' });
+    assert.equal(curSelect(p), 'AUD');
+    assert.equal(priceHead(p), 'Price (AUD)');
+    assert.equal(p.window.location.hash, '#cur=AUD');
+    for (const tr of p.visible().slice(0, 50)) assert.equal(tr.querySelector('.finder-price').textContent, Finder.priceText(p.rec(tr), 'AUD'));
+    assert.deepEqual(p.errors, []);
+  }
+});
+
+test('saved currency: a currency in the URL wins, and opening the link saves nothing', async () => {
+  for (const [hash, cur] of [['#cur=GBP', 'GBP'], ['#cur=USD', 'USD'], ['#sensor=full-frame&cur=eur', 'EUR']]) {
+    const p = await load('cameras', { hash, saved: 'AUD' });
+    assert.equal(curSelect(p), cur, hash);
+    assert.equal(stored(p), 'AUD', hash);
+  }
+  const none = await load('cameras', { hash: '#cur=GBP' });
+  assert.equal(stored(none), null);
+});
+
+test('saved currency: a link that filters or sorts by price without naming one is in USD', async () => {
+  // The ready-made lists' "Change these filters" links.
+  for (const hash of ['#maxprice=1500&sealed=1&sort=price', '#sensor=full-frame&sort=price']) {
+    const p = await load('cameras', { hash, saved: 'JPY' });
+    assert.equal(curSelect(p), 'USD', hash);
+    assert.equal(p.window.location.hash, hash);
+    assert.equal(stored(p), 'JPY', hash);
+    assert.ok(p.visible().length > 0, hash);
+  }
+});
+
+test('saved currency: a value the finder does not support is ignored and left alone', async () => {
+  for (const hash of ['', '#cur=XXX']) {
+    const p = await load('cameras', { saved: 'CHF', hash });
+    assert.equal(curSelect(p), 'USD');
+    assert.equal(p.window.location.hash, hash);
+    assert.equal(stored(p), 'CHF');
+  }
+});
+
+test('saved currency: a pick is saved, USD included; other changes save nothing', async () => {
+  const p = await load('cameras', { hash: '#cur=GBP' });
+  p.check('sensor', 'full-frame');
+  assert.equal(stored(p), null);
+  p.set('cur', 'CAD');
+  assert.equal(stored(p), 'CAD');
+  p.set('cur', 'USD');
+  assert.equal(stored(p), 'USD');
+});
+
+test('saved currency: blocked storage leaves the finder working in USD', async () => {
+  const p = await load('cameras', { blocked: true });
+  assert.equal(curSelect(p), 'USD');
+  p.set('cur', 'AUD');
+  assert.equal(priceHead(p), 'Price (AUD)');
+  assert.equal(p.window.location.hash, '#cur=AUD');
+  assert.deepEqual(p.errors, []);
 });
