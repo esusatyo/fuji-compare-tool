@@ -2,34 +2,10 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://comparecameraspecs.com/</id>
   <title>Compare Camera Specs: new articles, guides and cameras</title>
-  <updated>2026-12-31T00:00:00Z</updated>
+  <updated>2026-12-27T00:00:00Z</updated>
   <author><name>Compare Camera Specs</name></author>
   <link rel="self" type="application/atom+xml" href="https://comparecameraspecs.com/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://comparecameraspecs.com/"/>
-  <entry>
-    <id>https://comparecameraspecs.com/guides/buying-a-camera-in-japan</id>
-    <title>Is it cheaper to buy a camera in Japan?</title>
-    <link rel="alternate" type="text/html" href="https://comparecameraspecs.com/guides/buying-a-camera-in-japan"/>
-    <published>2026-12-23T00:00:00Z</published>
-    <updated>2026-12-31T00:00:00Z</updated>
-    <summary>Cameras in Japan after the tax refund and tax at home: typically 17% cheaper for US buyers, 11% for UK and 5% for Eurozone buyers. All six markets.</summary>
-  </entry>
-  <entry>
-    <id>https://comparecameraspecs.com/guides/lightest-aps-c-cameras</id>
-    <title>The lightest APS-C cameras, ranked</title>
-    <link rel="alternate" type="text/html" href="https://comparecameraspecs.com/guides/lightest-aps-c-cameras"/>
-    <published>2026-11-17T00:00:00Z</published>
-    <updated>2026-12-31T00:00:00Z</updated>
-    <summary>The lightest APS-C cameras you can buy, weighed with battery and card. The Fujifilm X-M5 leads at 355 g, plus 10 years of the lightest launches.</summary>
-  </entry>
-  <entry>
-    <id>https://comparecameraspecs.com/guides/lightest-aps-c-zoom-lenses</id>
-    <title>The lightest APS-C zoom lenses, ranked</title>
-    <link rel="alternate" type="text/html" href="https://comparecameraspecs.com/guides/lightest-aps-c-zoom-lenses"/>
-    <published>2026-11-17T00:00:00Z</published>
-    <updated>2026-12-31T00:00:00Z</updated>
-    <summary>The lightest APS-C zoom lens you can buy is Sony's E 16-50mm PZ II, at just 107 g. Here's the lightest zoom for Sony, Fujifilm, Canon and Nikon.</summary>
-  </entry>
   <entry>
     <id>tag:comparecameraspecs.com,2026:camera/leica/q3-43-monochrom</id>
     <title>New camera: Leica Q3 43 Monochrom</title>
@@ -45,6 +21,14 @@
     <published>2026-12-22T00:00:00Z</published>
     <updated>2026-12-23T00:00:00Z</updated>
     <summary>We compared 76 current cameras in seven currencies. The typical UK sticker is 8% above the US price; before tax it is 10% below. All seven markets inside.</summary>
+  </entry>
+  <entry>
+    <id>https://comparecameraspecs.com/guides/buying-a-camera-in-japan</id>
+    <title>Is it cheaper to buy a camera in Japan?</title>
+    <link rel="alternate" type="text/html" href="https://comparecameraspecs.com/guides/buying-a-camera-in-japan"/>
+    <published>2026-12-23T00:00:00Z</published>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Cameras in Japan after the tax refund and tax at home: typically 17% cheaper for US buyers, 11% for UK and 5% for Eurozone buyers. All six markets.</summary>
   </entry>
   <entry>
     <id>https://comparecameraspecs.com/articles/canon-eos-r8-mark-ii-vs-r8-reviews-2026</id>
@@ -95,6 +79,14 @@
     <summary>Fujifilm X-T6 is now listed. Compare it side by side with any other camera.</summary>
   </entry>
   <entry>
+    <id>https://comparecameraspecs.com/guides/lightest-aps-c-cameras</id>
+    <title>The lightest APS-C cameras, ranked</title>
+    <link rel="alternate" type="text/html" href="https://comparecameraspecs.com/guides/lightest-aps-c-cameras"/>
+    <published>2026-11-17T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>The lightest APS-C cameras you can buy, weighed with battery and card. The Fujifilm X-M5 leads at 355 g, plus 10 years of the lightest launches.</summary>
+  </entry>
+  <entry>
     <id>tag:comparecameraspecs.com,2026:camera/nikon/z70</id>
     <title>New camera: Nikon Z70</title>
     <link rel="alternate" type="text/html" href="https://comparecameraspecs.com/nikon/#cameras=z70"/>
@@ -109,5 +101,13 @@
     <published>2026-12-04T00:00:00Z</published>
     <updated>2026-12-04T00:00:00Z</updated>
     <summary>Panasonic Lumix SHX1 is now listed. Compare it side by side with any other camera.</summary>
+  </entry>
+  <entry>
+    <id>https://comparecameraspecs.com/guides/lightest-aps-c-zoom-lenses</id>
+    <title>The lightest APS-C zoom lenses, ranked</title>
+    <link rel="alternate" type="text/html" href="https://comparecameraspecs.com/guides/lightest-aps-c-zoom-lenses"/>
+    <published>2026-11-17T00:00:00Z</published>
+    <updated>2026-11-26T00:00:00Z</updated>
+    <summary>The lightest APS-C zoom lens you can buy is Sony's E 16-50mm PZ II, at just 107 g. Here's the lightest zoom for Sony, Fujifilm, Canon and Nikon.</summary>
   </entry>
 </feed>

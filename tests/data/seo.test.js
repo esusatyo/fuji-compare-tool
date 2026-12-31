@@ -445,3 +445,23 @@ test('the landing page <title> and description are unchanged (title experiment u
   assert.equal(html.match(/<title>([^<]*)<\/title>/)[1], 'Compare Camera &amp; Lens Specs, Size &amp; Weight Side by Side');
   assert.match(html, /<meta name="description" content="Compare cameras and lenses side by side: specs, size and weight, and prices in 7 currencies\. [^"]*">/);
 });
+
+test('the footer finder links alone move no <lastmod>; a text change still does', () => {
+  const { lastmodContent } = require('../../scripts/generate-seo');
+  // Both footer shapes: one link per line with its own separator, and About's.
+  const stacked = links => `<footer>\n      <a href="../../size/">Camera size comparison</a>\n      &middot;${links}\n      <a href="../../kit/">Kit builder</a>\n    </footer>`;
+  const inline = links => `<footer>\n    <a href="./">Back</a> &middot;${links}\n    <a href="./kit/">Kit builder</a> &middot;\n  </footer>`;
+  const stackedLinks = '\n      <a href="../../cameras/">Camera finder</a>\n      &middot;\n      <a href="../../lenses/">Lens finder</a>\n      &middot;';
+  const inlineLinks = '\n    <a href="./cameras/">Camera finder</a> &middot;\n    <a href="./lenses/">Lens finder</a> &middot;';
+  assert.equal(lastmodContent(stacked(stackedLinks)), lastmodContent(stacked('')));
+  assert.equal(lastmodContent(inline(inlineLinks)), lastmodContent(inline('')));
+  const page = stacked(stackedLinks);
+  assert.notEqual(lastmodContent(page.replace('Kit builder', 'Kit maker')), lastmodContent(page));
+  // Only the footer markup: a finder link in running text is content.
+  const prose = '<p>Try the <a href="../cameras/">Camera finder</a> first.</p>';
+  assert.equal(lastmodContent(prose), prose);
+  // A guide really carries the links, and none survives the blanking.
+  const guide = [...generated].find(([rel]) => rel.startsWith('guides/') && !rel.endsWith('index.html'))[1];
+  assert.match(guide, />Camera finder<\/a>/);
+  assert.doesNotMatch(lastmodContent(guide), />(Camera|Lens) finder<\/a>/);
+});

@@ -3692,7 +3692,11 @@ const VERIFIED_LINE = /(last verified: )\d{4}-\d{2}-\d{2}/g;
 // The feed's autodiscovery tag is boilerplate too: adding it changes nothing a
 // reader sees, so it moves no date.
 const FEED_LINK_LINE = /\n[ \t]*<link rel="alternate" type="application\/atom\+xml"[^>]*>/g;
-const lastmodContent = html => html.replace(VERIFIED_LINE, '$1{{verified}}').replace(FEED_LINK_LINE, '');
+// The footer's two finder links, with their separators, are site-wide
+// navigation: adding them to a page changes nothing in what the page says.
+const FINDER_FOOTER_LINKS = /\n[ \t]*<a href="(?:\.{1,2}\/)*(?:cameras\/">Camera|lenses\/">Lens) finder<\/a>\s*&middot;/g;
+const lastmodContent = html => html.replace(VERIFIED_LINE, '$1{{verified}}').replace(FEED_LINK_LINE, '')
+  .replace(FINDER_FOOTER_LINKS, '');
 
 // Content hash per clean sitemap path. `files` is buildSite()'s map of
 // generated pages; every sitemap path is one of them.
