@@ -35,7 +35,8 @@
 //   finder-filter:<cameras|lenses>:<key>  finder-sort:<cameras|lenses>:<sort>  finder-currency:<cameras|lenses>:<CUR>   (finder.js: which filter changed — never its value; the sort and currency chosen)
 //   finder-disc:<cameras|lenses>:<on|off>  finder-clear:<cameras|lenses>  finder-item:<cameras|lenses>  finder-compare:<n>   (the discontinued switch, Clear filters, a result opened, n cameras compared)
 //   finder-hub:home:<cameras|lenses>  finder-preset:<cameras|lenses>:<slug>  finder-preset-edit:<cameras|lenses>:<slug>   (static links: homepage cards, ready-made lists, "Change these filters")
-//   size-hub:header                   (the homepage header's "Camera size comparison" link)
+//   nav-click:<compare|size|kit|guides|articles>   (the homepage top navigation links)
+//   home-try-pair:<pair>              (homepage: one-click "Try a comparison" chip clicked)
 //   faq:<question-id>  faq-link:<id>  (homepage FAQ: a question clicked; a link inside an answer)
 //   quick-compare:<first|pair|reset>  (homepage: first camera picked, first two side by side, Reset pressed)
 //   mode-switch:<brand|compare>:<cameras|lenses>
