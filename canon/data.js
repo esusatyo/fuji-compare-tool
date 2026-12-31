@@ -795,11 +795,11 @@ const CAMERAS = {
     ],
     launchPrices:{ USD:899, CAD:1349 },
     launchPriceSource: [
-      { url:'https://web.archive.org/web/2025/https://www.usa.canon.com/newsroom/2025/20250326-camera', tier:'T1', title:'Canon USA launch release (26 March 2025, archived)', note:'USD 899: “estimated retail price of $899.99”', date:'2026-12-23' },
+      { url:'https://web.archive.org/web/20260122001721/https://www.usa.canon.com/newsroom/2025/20250326-camera', tier:'T1', title:'Canon USA launch release (26 March 2025, archived)', note:'USD 899: “estimated retail price of $899.99”', date:'2026-12-23' },
       { url:'https://www.canon.ca/en/About-Canon/News/Press-Releases/2025/20250326-New-PowerShot-EOS-V', tier:'T1', title:'Canon Canada launch release (26 March 2025)', note:'CAD 1349', date:'2026-12-23' },
     ],
     specSources: [
-      { url:'https://personal.canon.jp/product/compact-digital-camera/powershot/v1/spec', tier:'T1', title:'Canon Japan specifications', note:'no in-body stabilisation; lens gives 5.0 stops (CIPA 2024, centre); battery is the power-saving figure (340 in smooth mode)', date:'2026-12-23' },
+      { url:'https://personal.canon.jp/product/compact-digital-camera/powershot/v1/spec', tier:'T1', title:'Canon Japan specifications', note:'no in-body stabilisation; lens gives 5.0 stops (CIPA 2024, centre); battery: 340 shots in the display Smooth setting (400 is the power-saving figure, not stored)', date:'2026-12-23' },
       { url:'https://sg.canon/en/consumer/powershot-v1/specification', tier:'T1', title:'Canon Singapore specifications', note:'spec figures read from this page', date:'2026-12-23' },
       { url:'https://global.canon/en/c-museum/product/dcc914.html', tier:'T1', title:'Canon Camera Museum', note:'spec figures read from this page', date:'2026-12-23' },
     ],
@@ -814,7 +814,7 @@ const CAMERAS = {
     dpafPoints:3431,
     clogTiers:'C-Log 3',
     bluetooth:'4.2', wifi:true,
-    cardSlots:'1× SD UHS-II', batteryLife:400, usbCharging:true,
+    cardSlots:'1× SD UHS-II', batteryLife:340, usbCharging:true,
     lensType:'Fixed', lensSpec:'8.2–25.6mm f/2.8–4.5 (16–50mm equiv.)',
     lensEquiv:'16–50mm', lensAperture:'f/2.8–4.5', opticalZoom:3.1,
     lensStab:true, lensStabStops:5,

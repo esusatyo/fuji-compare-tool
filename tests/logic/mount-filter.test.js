@@ -80,6 +80,21 @@ test('[fujifilm] a mount chip never lists a built-in-lens body', () => {
 });
 
 // ── 3. the swap ─────────────────────────────────────────────────────
+for (const [mount, builtIn] of [['x', 'x100vi'], ['g', 'gfx100rf']]) {
+  test(`[fujifilm] choosing ${mount} takes a built-in-lens camera out of the table`, () => {
+    const window = page('fujifilm', { hash: `#cameras=${builtIn},x-t5,gfx100s-ii` });
+    const doc = window.document;
+    assert.ok(selected(doc).includes(builtIn));
+    chip(doc, mount).click();
+    const { CAMERAS } = loadBrand('fujifilm').data;
+    for (const id of selected(doc)) {
+      assert.equal(CAMERAS[id].mount, mount, id);
+      assert.notEqual(CAMERAS[id].lensType, 'Fixed', id);
+    }
+    assert.ok(!window.location.hash.includes(builtIn), 'the link drops it too');
+  });
+}
+
 test('[panasonic] activating a mount swaps only the out-of-mount slots', () => {
   const { CAMERAS } = loadBrand('panasonic').data;
   const window = page('panasonic');

@@ -54,6 +54,20 @@ test('every article, guide and ledger camera has an entry with its recorded date
   assert.equal(entries.length, content.length + Object.keys(ledger.listed).length);
 });
 
+test('only a camera launched in the year it was added is called new', () => {
+  const data = { canon: { BRAND_CONFIG: { name: 'Canon' }, CAMERAS: {
+    fresh: { name: 'Fresh', year: 2026 },
+    lastYear: { name: 'Last Year', year: 2025 },
+    old: { name: 'PowerShot G7 X Mark II', year: 2016 },
+  } } };
+  const listed = { 'canon:fresh': '2026-12-31', 'canon:lastYear': '2026-12-31', 'canon:old': '2026-12-31' };
+  assert.deepEqual(Feed.cameraFeedEntries(site, data, listed).map(e => e.title), [
+    'New camera: Canon Fresh',
+    'Added to the site: Canon Last Year (2025)',
+    'Added to the site: Canon PowerShot G7 X Mark II (2016)',
+  ]);
+});
+
 test('the limit keeps the newest entries', () => {
   const many = Array.from({ length: 40 }, (_, i) => {
     const date = `2026-12-${String(1 + (i % 28)).padStart(2, '0')}`;

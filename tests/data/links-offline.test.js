@@ -21,7 +21,7 @@ const ALLOWED_HOSTS = [
   'sigma-global.com', 'panasonic.com', 'panasonic.jp', 'sony.com', 'fujifilm-x.com',
   'fujifilm-x.b-cdn.net', 'nikonusa.com', 'nikon.com', 'cosina.co.jp',
   // Regional TLDs are separate suffixes — 'canon.com' does not cover 'canon.com.au'.
-  'canon.com', 'canon.com.au', 'sony.com.au',
+  'canon.com', 'canon.com.au', 'sony.com.au', 'sony.jp',
   'viltrox.com', 'venuslens.net', 'ttartisan.store', 'ttartisan.com', '7artisans.store',
   'samyangus.com', 'lksamyang.com', 'tamron-americas.com', 'tamron.com',
   'meikeglobal.com', 'yongnuo.eu', 'hkyongnuo.com', 'omsystem.com', 'zeiss.com',

@@ -33,7 +33,9 @@ function cameraFeedEntries(site, brandData, listed) {
     const name = cam.name.toLowerCase().startsWith(maker.toLowerCase()) ? cam.name : `${maker} ${cam.name}`;
     return [{
       id: `tag:${new URL(site.baseUrl).host},2026:camera/${brand}/${slug}`,
-      title: `New camera: ${name}`,
+      // The data records a launch year only, so "new" means launched in the
+      // calendar year it was added. Anything older says when it launched.
+      title: cam.year >= Number(date.slice(0, 4)) ? `New camera: ${name}` : `Added to the site: ${name} (${cam.year})`,
       url: `${site.baseUrl}/${brand}/#cameras=${slug}`,
       summary: `${name} is now listed. Compare it side by side with any other camera.`,
       published: date,

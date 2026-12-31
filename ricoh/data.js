@@ -120,7 +120,7 @@ const CAMERAS = {
     ],
     specSources: [
       { url:'https://www.ricoh-imaging.co.jp/english/products/gr-3/spec/', tier:'T1', title:'Ricoh specifications', note:'weight with battery and SD card; dimensions exclude protrusions', date:'2026-12-23' },
-      { url:'https://www.dpreview.com/reviews/ricoh-gr-iii/3', tier:'T2', title:'DPReview review, comparison table', note:'continuous drive 4 fps: Ricoh publishes no figure', date:'2026-12-23' },
+      { url:'https://www.dpreview.com/reviews/ricoh-gr-iii/3', tier:'T2', title:'DPReview review, comparison table', note:'continuous drive 4 fps: Ricoh publishes no figure; no built-in flash (table and text)', date:'2026-12-23' },
     ],
     sensorMP:24.2, sensorType:'APS-C CMOS', processor:'GR ENGINE 6',
     width:109.4, height:61.9, depth:33.2, weight:257, weatherSealed:false,
@@ -135,7 +135,7 @@ const CAMERAS = {
     lensType:'Fixed', lensSpec:'18.3mm f/2.8 (28mm equiv.)',
     lensEquiv:'28mm', lensAperture:'f/2.8', opticalZoom:1,
     lensStab:null, lensStabStops:null,
-    flash:null, micInput:null, hotShoe:true,
+    flash:false, micInput:null, hotShoe:true,
     flipScreen:'No', ndFilter:'2 stops', closestFocus:'10 cm (6 cm in macro mode)',
   },
 

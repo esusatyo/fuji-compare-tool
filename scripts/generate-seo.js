@@ -491,7 +491,7 @@ function vsSummaryFacts(cam) {
   else if (cam.lensStab === true) facts.ibis = 'lens stabilization';
   else if (!CameraType.isBuiltIn(cam)) facts.ibis = 'no IBIS';
   if (cam.maxBurst != null) facts.burst = `${cam.maxBurst}fps burst`;
-  if (cam.weight != null) facts.weight = CameraType.isBuiltIn(cam) ? `a ${cam.weight}g weight with its lens` : `a ${cam.weight}g body`;
+  if (cam.weight != null) facts.weight = CameraType.isBuiltIn(cam) ? `a weight of ${cam.weight}g including its lens` : `a ${cam.weight}g body`;
   return facts;
 }
 
@@ -632,7 +632,8 @@ function vsPriceDataScript(prefix, pairKey, camEntries) {
     prefix,
     pair: pairKey,
     // One price includes a lens and the other doesn't: no price winner.
-    mixedLensTypes: CameraType.mixed([a.cam, b.cam]),
+    // Only when true, so pages without a built-in-lens camera don't change.
+    ...(CameraType.mixed([a.cam, b.cam]) ? { mixedLensTypes: true } : {}),
     summaryPicks: vsSummaryPicks(a.cam, b.cam),
     cameras: camEntries.map(e => ({
       name: e.displayName,
@@ -2802,15 +2803,49 @@ function cameraIndex(brandData) {
   });
 }
 
+// Hand-picked one-click comparisons shown directly below the homepage search
+// slots. Every slug is validated against brandData at build time so a renamed
+// or removed camera fails loudly instead of shipping a dead chip.
+const HOME_TRY_PAIRS = [
+  [['sony', 'a7-v'], ['nikon', 'z6-iii']],
+  [['fujifilm', 'x-t6'], ['fujifilm', 'x-t5']],
+  [['fujifilm', 'x100vi'], ['fujifilm', 'x-e5']],
+  [['canon', 'eos-r8-ii'], ['canon', 'eos-r8']],
+];
+
+function resolveTryPairs(brandData, pairs = HOME_TRY_PAIRS) {
+  return pairs.map(pair => {
+    const sides = pair.map(([brand, slug]) => {
+      const data = brandData[brand];
+      if (!data) throw new Error(`HOME_TRY_PAIRS: unknown brand '${brand}'`);
+      const cam = data.CAMERAS[slug];
+      if (!cam) throw new Error(`HOME_TRY_PAIRS: unknown camera '${brand}:${slug}'`);
+      return { brand, slug, id: `${brand}:${slug}`, brandName: data.BRAND_CONFIG.name, name: cam.name };
+    });
+    const [a, b] = sides;
+    const same = a.brand === b.brand;
+    return {
+      ids: [a.id, b.id],
+      label: same
+        ? `${a.brandName} ${a.name} vs ${b.name}`
+        : `${a.brandName} ${a.name} vs ${b.brandName} ${b.name}`,
+      slug: same
+        ? `${a.brand}-${a.slug}-vs-${b.slug}`
+        : `${a.brand}-${a.slug}-vs-${b.brand}-${b.slug}`,
+    };
+  });
+}
+
 // The inline config that puts the engine in homepage-embed mode. JSON is
 // valid JavaScript; "<" is escaped so no camera name can close the <script>.
-function homeConfigScript(index) {
+function homeConfigScript(index, tryPairs = []) {
   const config = {
     embed: true,
     defaultSlots: 2,
     defaultSelected: [],
     dataScripts: index.map(b => `./${b.slug}/data.js`),
     index,
+    ...(tryPairs.length ? { tryPairs } : {}),
   };
   return `<script>window.COMPARE_CONFIG = ${JSON.stringify(config).replace(/</g, '\\u003c')};</script>`;
 }
@@ -2987,7 +3022,9 @@ function homeSizePreviewHTML(preview) {
         </span>`;
 }
 
-function rootBodyBlock(site, brands, crossSample = [], favourites = [], index = [], mounts = [], guides = [], articles = [], faq = [], sizePreview = null) {
+function rootBodyBlock(site, brands, crossSample = [], favourites = [], index = [], mounts = [], guides = [], articles = [], faq = [], sizePreview = null, counts = null, tryPairs = []) {
+  const nCams = counts ? counts.nCams : brands.reduce((n, b) => n + b.nCams, 0);
+  const nLenses = counts ? counts.nLenses : brands.reduce((n, b) => n + b.nLenses, 0);
   // No stripe override: the all-brands card takes the shared accent.
   const compareCard = `        <li class="brand-card">
           <a href="./compare/" data-goatcounter-click="brand-pick:compare" data-goatcounter-title="Brand pick: All brands">
@@ -3028,17 +3065,24 @@ function rootBodyBlock(site, brands, crossSample = [], favourites = [], index = 
     <div class="header-brand">
       ${lockupHTML('./?brands')}
     </div>
-    <a class="header-link" href="./size/" data-goatcounter-click="size-hub:header" data-goatcounter-title="Size comparison page (header link)">Camera size comparison</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link" href="./compare/" data-goatcounter-click="nav-click:compare" data-goatcounter-title="Nav: Compare">Compare</a>
+      <a class="nav-link" href="./size/" data-goatcounter-click="nav-click:size" data-goatcounter-title="Nav: Size">Size</a>
+      <a class="nav-link" href="./kit/" data-goatcounter-click="nav-click:kit" data-goatcounter-title="Nav: Kit Builder">Kit Builder</a>
+      <a class="nav-link" href="./guides/" data-goatcounter-click="nav-click:guides" data-goatcounter-title="Nav: Guides">Guides</a>
+      <a class="nav-link" href="./articles/" data-goatcounter-click="nav-click:articles" data-goatcounter-title="Nav: Articles">Articles</a>
+    </nav>
   </header>
   <div class="page-hero">
     <h1 class="hero-title">${esc(site.siteName)}</h1>
     <p class="hero-subtitle">Search for any mirrorless or compact camera and compare up to four, side by side.</p>
+    <p class="hero-trust">Ad-free &middot; ${nCams.toLocaleString('en-US')} cameras &amp; ${nLenses.toLocaleString('en-US')} lenses &middot; Verified maker &amp; shop prices in ${CURRENCY_CODES.length} currencies (no estimates) &middot; To-scale size view</p>
   </div>${homePromoHTML(site.homePromo, articles)}
   <section class="quick-compare" aria-label="Compare cameras">
     <div id="app"></div>
     <noscript><p class="quick-compare-noscript">The comparison tool needs JavaScript. The pages linked below work without it.</p></noscript>
   </section>
-  ${homeConfigScript(index)}
+  ${homeConfigScript(index, tryPairs)}
   <main class="landing">
     <section>
       <h2>Compare a camera brand</h2>
@@ -3554,7 +3598,7 @@ function buildSite({ today = new Date().toISOString().slice(0, 10) } = {}) {
     b: x100vi && { label: `Fujifilm ${x100vi.name}`, width: x100vi.width, height: x100vi.height },
   };
   rootHtml = withHeadBlock(rootHtml, rootHeadBlock(site, brandNames, homeCard, faq), 'index.html');
-  rootHtml = withBodyBlock(rootHtml, rootBodyBlock(site, brandInfo, matchups.slice(0, 4), resolveFavourites(brandData), cameraIndex(brandData), mounts, guides, articles, faq, sizePreview), 'index.html');
+  rootHtml = withBodyBlock(rootHtml, rootBodyBlock(site, brandInfo, matchups.slice(0, 4), resolveFavourites(brandData), cameraIndex(brandData), mounts, guides, articles, faq, sizePreview, { nCams: totalCams, nLenses: totalLenses }, resolveTryPairs(brandData)), 'index.html');
   files.set('index.html', rootHtml);
   files.set('llms.txt', llmsTxt(site, { brands: brandInfo, nCams: totalCams, nLenses: totalLenses, content }));
   const lastmods = lastmodManifest(readLastmodManifest(), sitemapHashes(sitemapPaths, files), today);
@@ -3612,4 +3656,4 @@ if (require.main === module) {
   console.log(`generate-seo: ${files.size} artifacts (${written} written, ${removed} stale removed)`);
 }
 
-module.exports = { lastmodContent, homeFaq, faqText, FAQ_THIRD_PARTY, CURRENCY_CODES, llmsTxt, breadcrumbLd, ldScript, siteLd, sizeHubLd, homeSizePreviewHTML, heroText, staticH1HTML, inlineHeroTitle, lensMountText, VS_ROWS, guidePageHTML, guideIndexHTML, guideShareCard, ROOT_TITLE, mountSlug, mountModel, mountPageHTML, mountIndexHTML, MOUNT_INDEX_TITLE, keySpecsHTML, sizeEntries, vsSizeSectionHTML, sizePageHTML, crossSizePageHTML, sizeHubHeadBlock, sizeHubBodyBlock, SIZE_HUB_TITLE, kitHeadBlock, kitBodyBlock, KIT_TITLE, cameraIndex, homeConfigScript, buildSite, GLANCE_COLS, sizeText, brandGlanceHTML, uniqueItemCount, cardHash, lastmodManifest, sitemapHashes, LASTMOD_MANIFEST, vsCardHTML, infoCardHTML, shareTags, CARD_W, CARD_H, LANDING_CARD_ORDER, ALL_BRANDS_MOSAIC, orderLandingBrands, allBrandsPhotoHTML, siteConfig, curatedPairs, successorPairKeys, resolvePins, withPins, PINNED_VS_PAIRS, SUCCESSOR_INDEX_SINCE, relatedPairs, vsPageHTML, vsSummary, vsSummaryFacts, vsSummaryPicks, priceSourceForCurrency, cameraPriceSources, resolveMatchups, crossVsPageHTML, crossTitle, CROSS_BRAND_MATCHUPS, compareHeadBlock, compareBodyBlock, brandHeadBlock, rootHeadBlock, brandBodyBlock, rootBodyBlock, homePromoHTML, withHeadBlock, withBodyBlock, sitemapXML, robotsTxt, buildAll, SEO_BEGIN, SEO_END, SEO_BODY_BEGIN, SEO_BODY_END, ID_HEAD_BEGIN, ID_HEAD_END, ID_HEADER_BEGIN, ID_HEADER_END, ID_FOOTER_BEGIN, ID_FOOTER_END, identityToken, logoMark, cleanUrl, cleanHref, themeToggleHTML, collectReferences, citationText, refHostname, REFERENCE_ROWS, referenceRowsHTML };
+module.exports = { lastmodContent, homeFaq, faqText, FAQ_THIRD_PARTY, CURRENCY_CODES, HOME_TRY_PAIRS, resolveTryPairs, llmsTxt, breadcrumbLd, ldScript, siteLd, sizeHubLd, homeSizePreviewHTML, heroText, staticH1HTML, inlineHeroTitle, lensMountText, VS_ROWS, guidePageHTML, guideIndexHTML, guideShareCard, ROOT_TITLE, mountSlug, mountModel, mountPageHTML, mountIndexHTML, MOUNT_INDEX_TITLE, keySpecsHTML, sizeEntries, vsSizeSectionHTML, sizePageHTML, crossSizePageHTML, sizeHubHeadBlock, sizeHubBodyBlock, SIZE_HUB_TITLE, kitHeadBlock, kitBodyBlock, KIT_TITLE, cameraIndex, homeConfigScript, buildSite, GLANCE_COLS, sizeText, brandGlanceHTML, uniqueItemCount, cardHash, lastmodManifest, sitemapHashes, LASTMOD_MANIFEST, vsCardHTML, infoCardHTML, shareTags, CARD_W, CARD_H, LANDING_CARD_ORDER, ALL_BRANDS_MOSAIC, orderLandingBrands, allBrandsPhotoHTML, siteConfig, curatedPairs, successorPairKeys, resolvePins, withPins, PINNED_VS_PAIRS, SUCCESSOR_INDEX_SINCE, relatedPairs, vsPageHTML, vsSummary, vsSummaryFacts, vsSummaryPicks, priceSourceForCurrency, cameraPriceSources, resolveMatchups, crossVsPageHTML, crossTitle, CROSS_BRAND_MATCHUPS, compareHeadBlock, compareBodyBlock, brandHeadBlock, rootHeadBlock, brandBodyBlock, rootBodyBlock, homePromoHTML, withHeadBlock, withBodyBlock, sitemapXML, robotsTxt, buildAll, SEO_BEGIN, SEO_END, SEO_BODY_BEGIN, SEO_BODY_END, ID_HEAD_BEGIN, ID_HEAD_END, ID_HEADER_BEGIN, ID_HEADER_END, ID_FOOTER_BEGIN, ID_FOOTER_END, identityToken, logoMark, cleanUrl, cleanHref, themeToggleHTML, collectReferences, citationText, refHostname, REFERENCE_ROWS, referenceRowsHTML };
