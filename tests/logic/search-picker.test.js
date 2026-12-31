@@ -27,8 +27,9 @@ test('search ignores punctuation and case', () => {
 
 test('an exact name outranks a longer name that merely starts with it', () => {
   assert.deepEqual(find('xt5'), ['Fujifilm X-T5', 'Fujifilm X-T50']);
-  assert.deepEqual(find('x100v'), ['Fujifilm X100V', 'Fujifilm X100VI']);
-  assert.deepEqual(find('x100vi'), ['Fujifilm X100VI']);
+  // "RX100 VII" reads as "rx100 7", which also contains x100v: listed, but last.
+  assert.deepEqual(find('x100v'), ['Fujifilm X100V', 'Fujifilm X100VI', 'Sony RX100 VII']);
+  assert.deepEqual(find('x100vi'), ['Fujifilm X100VI', 'Sony RX100 VII']);
 });
 
 test('roman and arabic generation numbers are the same camera', () => {

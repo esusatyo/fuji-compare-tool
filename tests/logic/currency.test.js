@@ -1,10 +1,10 @@
 // Tier 2 — Price formatting and currency switching.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { loadBrand, brandDirs } = require('../helpers/load-brand');
+const { loadBrand, brandDirs, fullBrandDirs } = require('../helpers/load-brand');
 const { setCurrency, setSlot, clickMode, slotValue } = require('../helpers/dom');
 
-for (const brand of brandDirs()) {
+for (const brand of fullBrandDirs()) {
   test(`[${brand}] formatPrice formats per currency`, () => {
     const { window } = loadBrand(brand, { engine: true });
     assert.equal(window.formatPrice(1000, 'USD'), '$1,000');

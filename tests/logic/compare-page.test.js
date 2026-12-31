@@ -62,7 +62,7 @@ test('cameras only: no mode toggle, slot-count dropdown instead', () => {
 test('the picker groups by brand and every option id is namespaced', () => {
   const { window } = loadCompare();
   const { groups, options: opts } = pickerOptions(window, 0);
-  assert.deepEqual(groups, ['Fujifilm', 'Canon', 'Sony', 'Nikon', 'Panasonic', 'Sigma', 'Olympus', 'Leica']);
+  assert.deepEqual(groups, ['Fujifilm', 'Canon', 'Sony', 'Nikon', 'Panasonic', 'Sigma', 'Olympus', 'Leica', 'Ricoh']);
   assert.ok(opts.length > 100, 'all brands\' cameras offered');
   for (const o of opts) {
     const [brand] = o.value.split(':');

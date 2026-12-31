@@ -292,3 +292,14 @@ test('engine.js shares localStorage["currency"] with /vs/ pages', () => {
   setCurrency(window, 'GBP');
   assert.equal(window.localStorage.getItem('currency'), 'GBP');
 });
+
+test('a built-in-lens camera against an interchangeable one never gets a price winner', () => {
+  const dom = loadVsDom('panasonic/vs/l10-vs-bgh1.html');
+  const doc = dom.window.document;
+  const data = JSON.parse(doc.getElementById('vs-price-data').textContent);
+  assert.equal(data.mixedLensTypes, true);
+  const [a, b] = data.cameras.map(c => c.prices.USD);
+  assert.ok(a && b && a !== b, 'the pair still has two different USD prices');
+  VsCurrency.applyCurrency(doc, data, 'USD');
+  assert.equal(doc.querySelectorAll('.key-tile[data-key-spec="price"] .key-row.key-better').length, 0);
+});

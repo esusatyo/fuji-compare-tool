@@ -186,7 +186,8 @@ test('[brand] the Size section is the last section before References', () => {
   const { window } = loadBrand('fujifilm', { engine: true });
   const order = sectionOrder(window.document);
   assert.deepEqual(order.slice(-2), ['Size', 'References']);
-  assert.equal(order[0], 'Overview');
+  // The default view includes a built-in-lens camera, so the lens rows lead.
+  assert.deepEqual(order.slice(0, 2), ['Lens', 'Overview']);
   assert.equal(sizeSection(window.document).nextElementSibling.classList.contains('refs-section'), true);
 });
 

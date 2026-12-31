@@ -88,6 +88,7 @@ function loadBrand(brand, opts = {}) {
   if (engine) {
     // size.js precedes engine.js on every real page (the engine's Size section calls it).
     run(window, fs.readFileSync(path.join(ROOT, 'size.js'), 'utf8'));
+    run(window, fs.readFileSync(path.join(ROOT, 'camera-type.js'), 'utf8'));
     const engineSrc = fs.readFileSync(path.join(ROOT, 'engine.js'), 'utf8');
     run(window, engineSrc + shimFor('__ENGINE__', ENGINE_GLOBALS));
   }
@@ -111,4 +112,12 @@ function run(window, code) {
   window.document.body.appendChild(s);
 }
 
-module.exports = { loadBrand, brandDirs, ROOT };
+// Brands whose cameras all have built-in lenses (Ricoh) have no lens view and,
+// with two cameras, no four-slot layout. Generic UI tests that need both loop
+// over this list; tests/logic/camera-type.test.js covers the rest.
+const fullBrandDirs = () => brandDirs().filter(b => {
+  const { data } = loadBrand(b);
+  return Object.keys(data.LENSES).length > 0 && data.CAMERA_ORDER.length >= 4;
+});
+
+module.exports = { loadBrand, brandDirs, fullBrandDirs, ROOT };

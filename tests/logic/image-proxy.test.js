@@ -9,7 +9,7 @@
 // rendered src differs — so this is purely a rendering-layer test.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { loadBrand, brandDirs } = require('../helpers/load-brand');
+const { loadBrand, brandDirs, fullBrandDirs } = require('../helpers/load-brand');
 const { setSlot, clickMode } = require('../helpers/dom');
 
 function expectedProxiedSrc(imageUrl) {
@@ -17,7 +17,7 @@ function expectedProxiedSrc(imageUrl) {
   return `/img-cache/${u.host}${u.pathname}${u.search}`;
 }
 
-for (const brand of brandDirs()) {
+for (const brand of fullBrandDirs()) {
   test(`[${brand}] imageUrl on a proxied host renders through /img-cache/, unproxied hosts render unchanged`, () => {
     const { window, data, engine } = loadBrand(brand, { engine: true });
     const proxiedHosts = engine.PROXIED_IMAGE_HOSTS;

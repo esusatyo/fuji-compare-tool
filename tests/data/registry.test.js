@@ -74,6 +74,7 @@ test('all brand files coexist in one page, evaluated in shuffled order', () => {
     assert.deepEqual(Object.keys(entry).sort(), [...DATASET_KEYS].sort(), `[${b}] entry keys`);
     assert.equal(entry.CAMERA_ORDER.length, Object.keys(entry.CAMERAS).length,
       `[${b}] CAMERA_ORDER should cover CAMERAS`);
-    assert.ok(Object.keys(entry.LENSES).length > 0, `[${b}] lenses intact`);
+    // Ricoh's cameras all have built-in lenses.
+    assert.equal(Object.keys(entry.LENSES).length > 0, b !== 'ricoh', `[${b}] lenses intact`);
   }
 });

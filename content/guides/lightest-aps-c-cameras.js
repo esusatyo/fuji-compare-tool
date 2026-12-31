@@ -38,7 +38,10 @@ module.exports = {
     const all = [];
     for (const [b, data] of Object.entries(brandData)) {
       for (const [id, c] of Object.entries(data.CAMERAS)) {
-        if (isApsc(c)) all.push({ ...pick(b, data.BRAND_CONFIG.name, id, c), current: !c.discontinued && !c.preRelease });
+        // Interchangeable-lens cameras only (owner, 2026-12-23): older Ricoh GR
+        // models aren't listed, so a "lightest ever" across built-in-lens
+        // cameras could be wrong.
+        if (c.lensType !== 'Fixed' && isApsc(c)) all.push({ ...pick(b, data.BRAND_CONFIG.name, id, c), current: !c.discontinued && !c.preRelease });
       }
     }
     all.sort((a, b) => a.weight - b.weight || a.name.localeCompare(b.name));
@@ -50,6 +53,8 @@ module.exports = {
     const cam = (b, id) => pick(b, brandData[b].BRAND_CONFIG.name, id, brandData[b].CAMERAS[id]);
     return {
       count: all.length,
+      brands: [...new Set(all.map(c => c.brand))].sort(),
+      gr4: cam('ricoh', 'gr-iv'),
       current: all.filter(c => c.current).slice(0, 6),
       years,
       lightestEver: all[0],
@@ -62,7 +67,7 @@ module.exports = {
 
   description(s) {
     const [first] = s.current;
-    return `The lightest APS-C cameras you can buy, weighed with battery and card. The ${first.brand} ${first.name} leads at ${first.weight} g, plus 10 years of the lightest launches.`;
+    return `The lightest APS-C cameras with interchangeable lenses, weighed with battery and card. The ${first.brand} ${first.name} leads at ${first.weight} g, plus 10 years of the lightest launches.`;
   },
 
   claims(s) {
@@ -70,7 +75,9 @@ module.exports = {
     const [first, second] = s.current;
     const y = yr => s.years.find(v => v.year === yr) || {};
     return [
-      ['The X-M5 is the lightest APS-C camera on sale', first.id === 'x-m5'],
+      ['The X-M5 is the lightest APS-C camera with interchangeable lenses on sale, at 355 g', first.id === 'x-m5' && first.weight === 355],
+      ['The Ricoh GR IV weighs 262 g with its built-in lens, lighter than the X-M5', s.gr4.weight === 262 && s.gr4.weight < first.weight],
+      ['The count covers Canon, Fujifilm, Leica, Nikon, Sigma and Sony', s.brands.join() === 'Canon,Fujifilm,Leica,Nikon,Sigma,Sony'],
       ['The EOS R100 is second, 1 g behind', second.id === 'eos-r100' && second.weight - first.weight === 1],
       ['Ten years in the chart, 2016 to 2025', s.years.length === 10],
       ['Fujifilm had the lightest launch in 6 of 10 years', wins.fujifilm === 6],
@@ -102,14 +109,14 @@ module.exports = {
       { rowHeader: 1 },
     );
     const chart = k.bars({
-      caption: 'Lightest new APS-C camera launched each year, weight with battery and card. Bars start at zero.',
+      caption: 'Lightest new interchangeable-lens APS-C camera launched each year, weight with battery and card. Bars start at zero.',
       max: 500,
       bars: s.years.map(v => ({ label: String(v.year), sub: `${v.brand} ${v.name}`, value: v.weight, series: BRAND_SERIES[v.b] || 1 })),
       legend: [['Fujifilm', 1], ['Canon', 2], ['Sony', 3], ['Nikon', 4]],
       table: { head: ['Year', 'Lightest new APS-C camera', 'Weight'], rows: s.years.map(v => [v.year, k.esc(full(v)), `${v.weight} g`]) },
     });
     return `
-<p class="guide-answer">The lightest APS-C camera you can buy new is the <strong>${k.esc(full(first))}</strong>, at <strong>${first.weight} g</strong> with battery and card. The ${k.esc(full(second))} is ${second.weight - first.weight} g behind. That's a paperclip.</p>
+<p class="guide-answer">The lightest APS-C camera with interchangeable lenses you can buy new is the <strong>${k.esc(full(first))}</strong>, at <strong>${first.weight} g</strong> with battery and card. The ${k.esc(full(second))} is ${second.weight - first.weight} g behind. That's a paperclip. If you are happy with a built-in lens, the ${k.a('vs/ricoh-gr-iv-vs-fujifilm-x100vi', k.esc(full(s.gr4)))} weighs ${s.gr4.weight} g with its lens.</p>
 
 <h2>The lightest APS-C cameras on sale now</h2>
 <p>Here are the six lightest you can still buy new. Tap a name to see how it stacks up against its closest rival.</p>
@@ -145,7 +152,7 @@ ${chart}
 </ul>
 
 <h2>How we weighed them</h2>
-<p>Weights are each maker's published figure with battery and memory card. We count every APS-C mirrorless camera in our database from Canon, Fujifilm, Leica, Nikon, Sigma and Sony, ${s.count} in all.</p>
+<p>Weights are each maker's published figure with battery and memory card. We count interchangeable-lens cameras only: every APS-C mirrorless camera of that kind in our database from Canon, Fujifilm, Leica, Nikon, Sigma and Sony, ${s.count} in all. Cameras with a built-in lens, such as the Ricoh GR and Fujifilm X100 series, are not in the tables or the chart.</p>
 <p>Canon's retired EOS M cameras aren't in the database, so they aren't in the chart. The chart stops at 2025. The Fujifilm X-T6 and Nikon Z70 were announced in December 2026, and both weigh more than anything in the list above.</p>`;
   },
 };

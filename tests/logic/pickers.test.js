@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const { JSDOM } = require('jsdom');
-const { loadBrand, brandDirs, ROOT } = require('../helpers/load-brand');
+const { loadBrand, brandDirs, fullBrandDirs, ROOT } = require('../helpers/load-brand');
 const { setSlot, clickMode, selectBrand, slotValue, pickerOptions } = require('../helpers/dom');
 
 function optionsOf(select) {
@@ -39,7 +39,7 @@ test('Compare label cell (and its slot-count dropdown) is hidden below the mobil
   assert.doesNotMatch(grid.style.cssText, /label-w/);
 });
 
-for (const brand of brandDirs()) {
+for (const brand of fullBrandDirs()) {
   test(`[${brand}] renders four slot pickers in cameras mode, three visible by default`, () => {
     const { window } = loadBrand(brand, { engine: true });
     assert.equal(window.document.querySelectorAll('.slot-picker').length, 4);

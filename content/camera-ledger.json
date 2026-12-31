@@ -1,10 +1,18 @@
 {
  "note": "Dates each camera was first listed, for /feed.xml. Do not edit dates by hand: after adding a camera run node scripts/record-new-cameras.js.",
  "listed": {
+  "canon:powershot-g7-x-mark-ii": "2026-12-27",
+  "canon:powershot-g7-x-mark-iii": "2026-12-27",
+  "canon:powershot-sx740-hs": "2026-12-27",
+  "canon:powershot-v1": "2026-12-27",
   "fujifilm:x-t6": "2026-12-04",
   "leica:q3-43-monochrom": "2026-12-27",
   "nikon:z70": "2026-12-04",
-  "panasonic:shx1": "2026-12-04"
+  "panasonic:shx1": "2026-12-04",
+  "ricoh:gr-iii": "2026-12-27",
+  "ricoh:gr-iv": "2026-12-27",
+  "sony:rx100-vii": "2026-12-27",
+  "sony:zv-1": "2026-12-27"
  },
  "beforeFeed": [
   "canon:eos-r",

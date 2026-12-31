@@ -21,12 +21,14 @@ const ALLOWED_HOSTS = [
   'sigma-global.com', 'panasonic.com', 'panasonic.jp', 'sony.com', 'fujifilm-x.com',
   'fujifilm-x.b-cdn.net', 'nikonusa.com', 'nikon.com', 'cosina.co.jp',
   // Regional TLDs are separate suffixes — 'canon.com' does not cover 'canon.com.au'.
-  'canon.com', 'canon.com.au', 'sony.com.au',
+  'canon.com', 'canon.com.au', 'sony.com.au', 'sony.jp',
   'viltrox.com', 'venuslens.net', 'ttartisan.store', 'ttartisan.com', '7artisans.store',
   'samyangus.com', 'lksamyang.com', 'tamron-americas.com', 'tamron.com',
   'meikeglobal.com', 'yongnuo.eu', 'hkyongnuo.com', 'omsystem.com', 'zeiss.com',
   'laowa.com.au', 'laowalenses.ca', 'pergear.com', 'voigtlaender.de', 'leica-camera.com',
   'sg-image.com',
+  // Canon's regional sites on its own .canon domain, and Ricoh's own sites.
+  'sg.canon', 'asia.canon', 'ricoh-imaging.com', 'ricoh-imaging.co.jp',
   // Thypoch's official Shopify store (productUrl) and site (spec tables).
   'thypoch.com',
   // DPReview: used as productUrl for a handful of discontinued Leica Q
@@ -221,10 +223,11 @@ const KNOWN_SHARED_LINKS = new Map([
 // +2 Viltrox 35mm F1.4 Pro E / Z, +5 Laowa 24mm f/2 Tilt-Shift (E / Z / RF /
 // L in panasonic and leica). Pre-release items (Tamron 16-50mm Z / X, Sigma
 // 50mm F1.4 CL) are not counted until they ship.
+// Compact cameras (2026-12-23): +6 current cameras entered with asin null.
 // December 2026 additions (2026-12-25), asin null until the ASIN backfill: +3
 // Viltrox 40mm F1.2 Pro, +3 Meike 35mm F1.2 MIX, +6 TTArtisan 24mm F5.6 tilt-shift
 // / shift, +1 Leica Q3 43 Monochrom (the pre-release Septon is not counted).
-const ASIN_GAP_BASELINE = 643;
+const ASIN_GAP_BASELINE = 649;
 
 const allItems = () => brandDirs().flatMap(brand => {
   const { data } = loadBrand(brand);

@@ -75,8 +75,8 @@ brand that keeps winning, the surprise. Conventions to respect:
   maker + name + mount (see `lightest-aps-c-zoom-lenses.js`). Never key by slug alone.
 - Sensor format: `sensorType` for cameras; for lenses, the crop in `focalLengthEquiv` (≈1.0 =
   full-frame), with `mft` and `g` known by mount.
-- Fixed-lens and DSLR-era gaps: the site is mirrorless-only (e.g. Canon EOS M isn't in the
-  data). State scope gaps in the method note rather than overclaiming.
+- Fixed-lens and DSLR-era gaps: the site covers mirrorless and compact cameras, no DSLRs, and not every line
+  (e.g. Canon EOS M isn't in the data). State scope gaps in the method note rather than overclaiming.
 
 ## Step 3 — Write the module
 

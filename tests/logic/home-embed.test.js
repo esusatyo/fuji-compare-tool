@@ -30,7 +30,9 @@ test('the name index lists exactly the cameras in the brand files, in their orde
     assert.equal(b.name, data.BRAND_CONFIG.name);
     assert.deepEqual(b.cameras, data.CAMERA_ORDER.map(id => {
       const c = data.CAMERAS[id];
-      return [id, c.name, c.year, c.discontinued ? 1 : 0];
+      const row = [id, c.name, c.year, c.discontinued ? 1 : 0];
+      if (c.lensType === 'Fixed') row.push(c.compact === false ? 2 : 1);
+      return row;
     }), `${b.slug}: index out of step with data.js — run node scripts/generate-seo.js`);
   }
   assert.deepEqual(JSON.parse(JSON.stringify(window.COMPARE_CONFIG.dataScripts)).sort(),
@@ -94,7 +96,7 @@ test('the picker searches the index straight away, and opening it starts the fet
   const { window } = home;
   openPicker(window, 0);
   assert.ok(listedOptions(window).length > 200, 'every camera of every brand');
-  assert.deepEqual(listedGroups(window), ['Fujifilm', 'Canon', 'Sony', 'Nikon', 'Panasonic', 'Sigma', 'Olympus', 'Leica']);
+  assert.deepEqual(listedGroups(window), ['Fujifilm', 'Canon', 'Sony', 'Nikon', 'Panasonic', 'Sigma', 'Olympus', 'Leica', 'Ricoh']);
   assert.equal(home.pendingData().length, brandDirs().length, 'one request per brand file');
   typeInPicker(window, 'a7 4');
   assert.equal(listedOptions(window)[0].text, 'Sony A7 IV');
